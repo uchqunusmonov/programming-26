@@ -1,23 +1,23 @@
 ---
 path: '/part-9/4-scope-of-methods'
-title: 'Scope of methods'
+title: "Metodlarning ko'rinish sohasi"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how you can limit the visibility of a method in Python
-- You will be able to write private methods
+- Python'da method (metod)ning ko'rinishini qanday cheklash mumkinligini bilib olasiz
+- Private method-larni yoza olasiz
 
 </text-box>
 
-The methods defined within a class can be hidden in exactly the same way as the attributes were in the previous section. If the method begins with two underscores `__`, it is not directly accessible by the client.
+Class (sinf) ichida aniqlangan method-larni ham xuddi oldingi bo'limda attribute (atribut)-larni yashirgandek yashirish mumkin. Agar method ikkita pastki chiziq `__` bilan boshlansa, mijoz (client) unga to'g'ridan-to'g'ri murojaat qila olmaydi.
 
-So, the technique is the same for both methods and attributes, but the use cases are usually a little different. Private attributes often come paired with getter and setter methods for controlling access to them. Private methods, on the other hand, are usually intended for internal use only, as helper methods for processes which the client does not need to know about.
+Demak, texnika method-lar va attribute-lar uchun bir xil, lekin qo'llanish holatlari odatda biroz farq qiladi. Private attribute-lar ko'pincha ularga kirishni nazorat qilish uchun getter va setter method-lar bilan birga keladi. Private method-lar esa, aksincha, odatda faqat ichki foydalanish uchun mo'ljallangan bo'ladi, ya'ni mijozga bilish shart bo'lmagan jarayonlar uchun yordamchi method-lar vazifasini bajaradi.
 
-A private method can be used within the class just like any other method, of course remembering to include the `self` prefix. The following is a simple class representing the recipient of email letters. It includes a private helper method for checking the email address is in a valid format:
+Private method-dan class ichida boshqa istalgan method kabi foydalanish mumkin, albatta `self` prefiksini unutmasdan. Quyida elektron pochta xatlarini oluvchini ifodalovchi oddiy class keltirilgan. Unda elektron pochta manzili to'g'ri formatda ekanligini tekshiradigan private yordamchi method mavjud:
 
 ```python
 class Recipient:
@@ -34,7 +34,7 @@ class Recipient:
         return len(email) > 5 and "." in email and "@" in email
 ```
 
-Attempting to call the private method directly causes an error:
+Private method-ni to'g'ridan-to'g'ri chaqirishga urinish xatoga olib keladi:
 
 ```python
 peter = Recipient("Peter Emailer", "peter@example.com")
@@ -47,7 +47,7 @@ AttributeError: 'Recipient' object has no attribute '__check_email'
 
 </sample-output>
 
-Within the class the method can be accessed normally, and it makes sense to use it also for setting a new value for the address. Let's add getter and setter methods for the email address:
+Class ichida bu method-ga odatdagidek murojaat qilish mumkin va undan manzilning yangi qiymatini o'rnatishda ham foydalanish mantiqan to'g'ri. Keling, elektron pochta manzili uchun getter va setter method-larni qo'shamiz:
 
 ```python
 class Recipient:
@@ -75,21 +75,21 @@ class Recipient:
             raise ValueError("The email address is not valid")
 ```
 
-<text-box variant="info" name="Python scope and namespace">
+<text-box variant="info" name="Python'da scope va namespace">
 
-We already came across the term _scope_ in [part 6](/part-6/4-scope-of-variables) of this material, and defined it as the sections of a program where a (variable) name is visible. Looking at the term from another direction, it also refers to what is visible from a specific point in program code. Another related term is _namespace_, which refers to the names specifically available within a defined Python unit, such as a class or a function definition.
+Biz _scope_ (ko'rinish sohasi) atamasi bilan ushbu materialning [6-qismida](/part-6/4-scope-of-variables) allaqachon tanishgan edik va uni dasturning (o'zgaruvchi) nomi ko'rinadigan qismlari deb ta'riflagan edik. Bu atamaga boshqa tomondan qaraydigan bo'lsak, u dastur kodining muayyan nuqtasidan nimalar ko'rinishini ham bildiradi. Unga bog'liq yana bir atama _namespace_ (nomlar maydoni) bo'lib, u class yoki function (funksiya) ta'rifi kabi aniq belgilangan Python birligi ichida mavjud bo'lgan nomlarni anglatadi.
 
-The scope within a method is different from the scope within a class, which is again different from the scope at the client code which creates an instance of the class. A method has access to its local variables, but also to the attributes and other methods in the class it is a part of, even if they are private. The class also has access to these, its own members, but it cannot directly access the local variables within its methods. The client code has access to only the public methods and attributes defined in the class, but of course also some other names in the environment in which it exists.
+Method ichidagi scope class ichidagi scope-dan farq qiladi, u o'z navbatida class-ning nusxasini yaratuvchi mijoz kodidagi scope-dan ham farq qiladi. Method o'zining lokal variable-lariga, shuningdek o'zi tegishli bo'lgan class-ning attribute-lari va boshqa method-lariga, hatto ular private bo'lsa ham, murojaat qila oladi. Class ham o'zining shu a'zolariga murojaat qila oladi, lekin method-lari ichidagi lokal variable-larga to'g'ridan-to'g'ri murojaat qila olmaydi. Mijoz kodi esa faqat class-da aniqlangan public method-lar va attribute-larga, shuningdek o'zi mavjud bo'lgan muhitdagi ba'zi boshqa nomlarga murojaat qila oladi.
 
-It may seem counter-intuitive that a class would not have access to all its contents, but it is essential for ensuring integrity. For example, it might make sense to use the same local variable name in various different methods within the same class, if they perform somehow similar functionalities. If the class had direct access to all of the local variables within the methods, they would have to be named differently, or else it would not be clear which version of the variable was meant where. We have already seen with attributes declared with `self` that helper variables should not be made accessible outside a method, so adding the variables as attributes or global variables should not be an option. There has to be a way to keep names in different parts of the program separate, and this is what namespaces are for.
+Class-ning o'z tarkibidagi hamma narsaga murojaat qila olmasligi g'ayritabiiy tuyulishi mumkin, ammo bu yaxlitlikni ta'minlash uchun zarur. Masalan, agar bir class ichidagi turli method-lar o'xshash vazifalarni bajarsa, ularda bir xil lokal variable nomidan foydalanish mantiqan to'g'ri bo'lishi mumkin. Agar class method-lar ichidagi barcha lokal variable-larga to'g'ridan-to'g'ri murojaat qila olganda, ularni turlicha nomlashga to'g'ri kelardi, aks holda qaysi joyda variable-ning qaysi versiyasi nazarda tutilayotgani noaniq bo'lardi. `self` bilan e'lon qilingan attribute-lar misolida biz yordamchi variable-lar method tashqarisida ko'rinmasligi kerakligini ko'rdik, shuning uchun variable-larni attribute yoki global variable sifatida qo'shish to'g'ri yechim emas. Dasturning turli qismlaridagi nomlarni bir-biridan ajratib turishning yo'li bo'lishi kerak, namespace-lar aynan shu uchun mavjud.
 
-The idea of a namespace helps with understanding how the same name can happily coexist in different functions, classes or modules at the same time. If a name is specific to a namespace, such as a method definition, it is not directly accessible outside it, and so there is no reason why another namespace could not use the same name. Mastering namespaces and scopes is essential in becoming a proficient programmer, and you will get much practice on this course.
+Namespace g'oyasi bir xil nom turli funksiyalar, class-lar yoki modul-larda bir vaqtning o'zida qanday qilib tinch-totuv yashashini tushunishga yordam beradi. Agar nom ma'lum bir namespace-ga, masalan method ta'rifiga tegishli bo'lsa, unga uning tashqarisidan to'g'ridan-to'g'ri murojaat qilib bo'lmaydi, shuning uchun boshqa namespace o'sha nomdan foydalana olmasligi uchun hech qanday sabab yo'q. Namespace va scope-larni puxta o'zlashtirish malakali dasturchi bo'lishning muhim sharti va bu kursda siz buni ko'p mashq qilasiz.
 
 </text-box>
 
-## Do I need a private method?
+## Menga private method kerakmi?
 
-In the following example the class `DeckOfCards` is a model for a deck of 52 cards. It contains the helper method `__reset_deck`, which creates a new shuffled deck of cards. The private method is at the moment only called in the constructor method, so the implementation could arguably be placed directly in the constructor. However, using a separate method makes the code easier to read and also makes it possible to access the functionality later in other methods if necessary.
+Quyidagi misolda `DeckOfCards` class-i 52 ta kartadan iborat dastaning modeli hisoblanadi. Unda aralashtirilgan yangi karta dastasini yaratuvchi `__reset_deck` yordamchi method-i bor. Private method hozircha faqat constructor method-ida chaqiriladi, shuning uchun uning amalga oshirilishini to'g'ridan-to'g'ri constructor-ga joylash ham mumkin edi. Biroq alohida method ishlatish kodni o'qishni osonlashtiradi va kerak bo'lsa, bu funksionallikdan keyinroq boshqa method-larda foydalanish imkonini ham beradi.
 
 ```python
 from random import shuffle
@@ -116,7 +116,7 @@ class DeckOfCards:
         return hand
 ```
 
-Let's test the class:
+Keling, class-ni sinab ko'ramiz:
 
 ```python
 deck = DeckOfCards()
@@ -126,7 +126,7 @@ hand2 = deck.deal(5)
 print(hand2)
 ```
 
-As the hands are randomly generated, the following is only an example of what could be printed out:
+Qo'llar tasodifiy hosil qilinganligi sababli, quyida faqat nima chop etilishi mumkinligiga misol keltirilgan:
 
 <sample-output>
 
@@ -135,24 +135,24 @@ As the hands are randomly generated, the following is only an example of what co
 
 </sample-output>
 
-Private methods are generally less common than private attributes. As a rule of thumb, a method should be hidden whenever the client has no need to directly access it. This is especially the case when it is possible that the client could adversely affect the integrity of the object by calling the method.
+Private method-lar odatda private attribute-larga qaraganda kamroq uchraydi. Qoida sifatida, mijozga method-ga to'g'ridan-to'g'ri murojaat qilish kerak bo'lmasa, uni yashirish lozim. Bu ayniqsa mijoz method-ni chaqirib, object yaxlitligiga salbiy ta'sir ko'rsatishi mumkin bo'lgan hollarda muhim.
 
-<programming-exercise name='Service charge' tmcname='part09-12_service_charge'>
+<programming-exercise name='Xizmat haqi' tmcname='part09-12_service_charge'>
 
-Please create a class named `BankAccount` which models a bank account. The class should contain 
+Iltimos, bank hisobini ifodalovchi `BankAccount` nomli class yarating. Class quyidagilarni o'z ichiga olishi kerak:
 
-* a constructor which takes the name of the owner (str), account number (str) and balance (float) as arguments
-* a method `deposit(amount: float)` for depositing money to the account
-* a method `withdraw(amount: float)` for withdrawing money from the account
-* a getter method `balance` which returns the balance of the account
+* argument sifatida egasining ismi (str), hisob raqami (str) va balansni (float) qabul qiluvchi constructor
+* hisobga pul qo'yish uchun `deposit(amount: float)` method-i
+* hisobdan pul yechish uchun `withdraw(amount: float)` method-i
+* hisob balansini qaytaruvchi `balance` getter method-i
 
-The class should also contain the private method
+Class shuningdek quyidagi private method-ni ham o'z ichiga olishi kerak:
 
-* `__service_charge()`, which decreases the balance on the account by one percent. Whenever either of the methods `deposit` or `withdraw` is called, this method should also be called. The service charge is calculated and subtracted only after the actual operation is completed (that is, after the amount specified has been added to or subtracted from the balance).
+* `__service_charge()`, hisobdagi balansni bir foizga kamaytiradi. `deposit` yoki `withdraw` method-laridan biri chaqirilganda, bu method ham chaqirilishi kerak. Xizmat haqi faqat asosiy amal tugagandan keyin (ya'ni ko'rsatilgan summa balansga qo'shilgandan yoki undan ayirilgandan keyin) hisoblanadi va ayiriladi.
 
-All data attributes within the class definition should be private.
+Class ta'rifidagi barcha data attribute-lar private bo'lishi kerak.
 
-You may use the following code for testing your class:
+Class-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 account = BankAccount("Randy Riches", "12345-6789", 1000)
@@ -172,4 +172,3 @@ print(account.balance)
 
 
 </programming-exercise>
-
