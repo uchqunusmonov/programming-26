@@ -419,7 +419,7 @@ result = grade(student_points)
 print(result)
 ```
 
-## Ma'lumotlarni bir funksiyadan boshqasiga uzatish
+## Ma'lumotlarni bir funksiyadan boshqasiga uzatish {#passing-data-from-one-function-to-another}
 
 <!--- see also section 6-4, some significant overlap-->
 Dastur bir nechta funksiyadan iborat bo'lsa, savol tug'iladi: ma'lumotlarni bir funksiyadan boshqasiga qanday uzatish kerak?

@@ -222,7 +222,7 @@ quyidagini chiqaradi:
 
 </sample-output>
 
-## Ro'yxatdan elementlarni olib tashlash
+## Ro'yxatdan elementlarni olib tashlash {#removing-items-from-a-list}
 
 Ro'yxatdan elementni olib tashlashning ikki xil yondashuvi bor:
 
@@ -517,7 +517,7 @@ Length of the list: 4
 
 </sample-output>
 
-## Argument yoki qaytariladigan qiymat sifatida ro'yxat
+## Argument yoki qaytariladigan qiymat sifatida ro'yxat {#a-list-as-an-argument-or-a-return-value}
 
 Yuqoridagi o'rnatilgan funksiyalar kabi, bizning o'z funksiyalarimiz ham argument sifatida ro'yxatni qabul qilishi va return value (qaytariladigan qiymat) sifatida ro'yxat hosil qilishi mumkin. Quyidagi funksiya tartiblangan ro'yxatning markaziy qiymatini, ya'ni _median_ qiymatni hisoblaydi:
 

@@ -185,7 +185,7 @@ Ishingiz tugagach, interpretatorni yopishni unutmang. `quit()` yoki `exit()` buy
 
 <img src="4_1_4.png">
 
-## O'rnatilgan debugger
+## O'rnatilgan debugger {#the-built-in-debugger}
 
 Biz xatolarni tuzatish (debugging) ko'nikmalarini rivojlantirishga, asosan print operatorlari yordamida xatolarni tuzatishga, ancha vaqt va kuch sarfladik. Visual Studio Code muharriri sizga yana bir vositani taqdim etadi: o'rnatilgan _visual debugger (vizual nosozliklarni tuzatuvchi)_.
 
