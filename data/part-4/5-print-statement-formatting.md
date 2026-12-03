@@ -1,21 +1,21 @@
 ---
 path: '/part-4/5-print-statement-formatting'
-title: Print statement formatting
+title: Print operatorini formatlash
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to use arguments to format the result of the `print` command
-- You will be able to use f-strings to format printouts
+- Siz `print` buyrug'i natijasini formatlash uchun argument (argument)-lardan qanday foydalanishni bilib olasiz
+- Siz chiqarilayotgan matnni formatlash uchun f-string-lardan foydalana olasiz
 
 </text-box>
 
-So far we have learnt three methods for formulating the argument given to the `print` command.
+Hozirgacha biz `print` buyrug'iga beriladigan argument-ni shakllantirishning uchta usulini o'rgandik.
 
-The first is the `+` operator for strings. It allows simple concatenation of string segments:
+Birinchisi — satrlar (string) uchun `+` operator (operator)i. U satr bo'laklarini oddiy tarzda birlashtirish imkonini beradi:
 
 ```python
 name = "Mark"
@@ -23,23 +23,23 @@ age = 37
 print("Hi " + name + " your age is " + str(age) + " years" )
 ```
 
-This method will not work if any of the segments are not strings. In the example above, the variable `age` has been converted into a string with the `str` function, since it is an integer and cannot be concatenated as is.
+Agar bo'laklardan birortasi satr bo'lmasa, bu usul ishlamaydi. Yuqoridagi misolda `age` variable (o'zgaruvchi)-si `str` function (funksiya)-si yordamida satrga aylantirilgan, chunki u integer (butun son) bo'lib, o'z holicha birlashtirib bo'lmaydi.
 
-The second method is considering each segment of the argument as a separate argument, and splitting them up with commas:
+Ikkinchi usul — argument-ning har bir bo'lagini alohida argument deb hisoblab, ularni vergul bilan ajratishdir:
 
 ```python
 print("Hi", name, "your age is", age, "years" )
 ```
 
-This code produces the exact same result as the previous version. The `print` command normally adds a space character between each argument.The advantage here is that the segments can be of different types, so there is no need to convert anything into a string.
+Bu kod avvalgi variant bilan aynan bir xil natija beradi. `print` buyrug'i odatda har bir argument orasiga probel belgisini qo'shadi. Bu usulning afzalligi shundaki, bo'laklar turli turdagi bo'lishi mumkin, shuning uchun hech narsani satrga aylantirish shart emas.
 
-If you want to remove the automatically added spaces, you can add a special named argument `sep`:
+Agar avtomatik qo'shiladigan probellarni olib tashlamoqchi bo'lsangiz, `sep` nomli maxsus argument-ni qo'shishingiz mumkin:
 
 ```python
 print("Hi", name, "your age is", age, "years", sep="")
 ```
 
-This prints out
+Bu quyidagini chiqaradi
 
 <sample-output>
 
@@ -48,7 +48,7 @@ HiMarkyour age is37years
 </sample-output>
 
 
-The argument `sep=""` is a _keyword argument_, and its name is short for _separator_. It specifies that the other arguments should now be separated by an empty string. You can set the separator to any string you like. For example, if you wanted each argument on a separate line, you could set the separator to `"\n"`, which is the newline character:
+`sep=""` argumenti _keyword argument (nomli argument)_ bo'lib, uning nomi _separator (ajratuvchi)_ so'zining qisqartmasidir. U boshqa argument-lar endi bo'sh satr bilan ajratilishini bildiradi. Ajratuvchini xohlagan satrga o'rnatishingiz mumkin. Masalan, har bir argument-ni alohida qatorga chiqarmoqchi bo'lsangiz, ajratuvchini yangi qator belgisi bo'lgan `"\n"` ga o'rnatishingiz mumkin:
 
 ```python
 print("Hi", name, "your age is", age, "years", sep="\n")
@@ -64,7 +64,7 @@ years
 
 </sample-output>
 
-By default, the print command always ends in a newline character, but you can change this as well. The keyword argument `end` specifies what is put at the end of a line. Setting `end` to an empty string means that there is no newline character at the end of the printout:
+Odatiy holda print buyrug'i doim yangi qator belgisi bilan tugaydi, ammo buni ham o'zgartirish mumkin. `end` nomli argument qator oxiriga nima qo'yilishini belgilaydi. `end`-ni bo'sh satrga o'rnatish chiqarilgan matn oxirida yangi qator belgisi bo'lmasligini anglatadi:
 
 ```python
 print("Hi ", end="")
@@ -79,7 +79,7 @@ Hi there!
 
 ## f-strings
 
-The third method to prepare strings is f-strings. The previous example with the name and the age would look like this formulated with f-strings:
+Satrlarni tayyorlashning uchinchi usuli — f-string-lar. Ism va yoshga oid avvalgi misol f-string-lar bilan quyidagicha ko'rinadi:
 
 ```python
 name = "Erkki"
@@ -87,7 +87,7 @@ age = 39
 print(f"Hi {name} your age is {age} years")
 ```
 
-Thus far we have only used very simple f-strings, but they can be very versatile in formatting string type content. One very common use case is setting the number of decimals that are printed out with a floating point number. By default the number is quite high:
+Hozirgacha biz faqat juda oddiy f-string-lardan foydalandik, lekin ular satr turidagi ma'lumotlarni formatlashda juda ko'p imkoniyatlar beradi. Eng keng tarqalgan holatlardan biri — floating point number (haqiqiy son) chiqarilganda o'nli kasr xonalari sonini belgilashdir. Odatiy holda bu son ancha katta bo'ladi:
 
 ```python
 number = 1/3
@@ -100,7 +100,7 @@ The number is 0.333333333333333
 
 </sample-output>
 
-The specific format we want the number to be displayed in can be set within the curly brackets of the variable expression. Let's add a colon character and a _format specifier_ after the variable name:
+Sonni qaysi formatda ko'rsatish kerakligini o'zgaruvchi ifodasining figurali qavslari ichida belgilash mumkin. Variable nomidan keyin ikki nuqta belgisi va _format specifier (format spetsifikatori)_ qo'shamiz:
 
 ```python
 number = 1/3
@@ -111,9 +111,9 @@ print(f"The number is {number:.2f}")
 The number is 0.33
 ```
 
-The format specifier `.2f` states that we want to display 2 decimals. The letter _f_ at the end means that we want the variable to be displayed as a `float`, i.e. a floating point number.
+`.2f` format spetsifikatori 2 ta o'nli xona ko'rsatmoqchi ekanimizni bildiradi. Oxiridagi _f_ harfi variable `float` sifatida, ya'ni haqiqiy son sifatida ko'rsatilishini anglatadi.
 
-Here's another example, where we specify the amount of whitespace reserved for the variable in the printout. Both times the variable `name` is included in the resulting string, it has a space of 15 characters reserved. First the names are justified to the left, and then they are justified to the right:
+Mana yana bir misol, unda biz chiqarilayotgan matnda variable uchun ajratilgan bo'sh joy miqdorini belgilaymiz. `name` variable-i natijaviy satrga ikki marta qo'shilgan, ikkala safar ham unga 15 belgilik joy ajratilgan. Avval ismlar chapga tekislangan, keyin esa o'ngga tekislangan:
 
 ```python
 names =  [ "Steve", "Jean", "Katherine", "Paul" ]
@@ -128,7 +128,7 @@ Katherine       centre       Katherine
 Paul            centre            Paul
 ```
 
-The uses of f-strings are not restricted to `print` commands. They can be assigned to variables and combined with other strings:
+f-string-lardan foydalanish faqat `print` buyruqlari bilan cheklanmaydi. Ularni variable-larga tayinlash va boshqa satrlar bilan birlashtirish mumkin:
 
 ```python
 name = "Larry"
@@ -144,15 +144,15 @@ Hi Larry, you are 48 years of age, and you live in Palo Alto
 
 </sample-output>
 
-You can think of an f-string as a sort of function, which creates a normal string based on the "arguments" within the curly brackets.
+f-string-ni figurali qavslar ichidagi "argument-lar" asosida oddiy satr yaratadigan o'ziga xos function deb tasavvur qilishingiz mumkin.
 
-<programming-exercise name='Integers to strings' tmcname='part04-32_integers_to_strings'>
+<programming-exercise name='Butun sonlardan satrlarga' tmcname='part04-32_integers_to_strings'>
 
-Please write a function named `formatted`, which takes a list of floating point numbers as its argument. The function returns a new list, which contains each element of the original list in string format, rounded to two decimal points. The order of the items in the list should remain unchanged.
+Iltimos, `formatted` nomli function yozing. U argument sifatida haqiqiy sonlar ro'yxati (list)ni oladi. Function yangi list qaytaradi, unda asl list-ning har bir elementi satr formatida, ikki xonali o'nli kasrgacha yaxlitlangan holda bo'ladi. List elementlarining tartibi o'zgarmasligi kerak.
 
-_Hint: use f-strings to format the floating point numbers into suitable strings._
+_Maslahat: haqiqiy sonlarni mos satrlarga formatlash uchun f-string-lardan foydalaning._
 
-An example of expected beahviour:
+Kutilayotgan natijaga misol:
 
 ```python
 my_list = [1.234, 0.3333, 0.11111, 3.446]

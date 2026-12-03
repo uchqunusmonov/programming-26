@@ -1,43 +1,43 @@
 ---
 path: '/part-4/3-lists'
-title: 'Lists'
+title: 'Ro''yxatlar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what lists are in Python
-- You will be able access a specified item within a list
-- You will know how to add items to a list, and how to remove them
-- You will be familiar with built-in list functions and methods
+- Siz Python-da list (ro'yxat)lar nima ekanini bilib olasiz
+- Siz ro'yxat ichidagi ko'rsatilgan elementga murojaat qila olasiz
+- Siz ro'yxatga elementlarni qanday qo'shishni va ularni qanday olib tashlashni bilib olasiz
+- Siz ro'yxatlar uchun o'rnatilgan function (funksiya) va method (metod)-lar bilan tanishasiz
 
 </text-box>
 
-Thus far in our programs we have stored data with variables, each bit of data usually having its own named variable. This obviously has some limitations, as it can get cumbersome to define separate variables for everything when there is a lot of data to handle. 
+Hozirgacha dasturlarimizda ma'lumotlarni variable (o'zgaruvchi)-lar yordamida saqladik, ma'lumotning har bir bo'lagi odatda o'zining nomli o'zgaruvchisiga ega edi. Bu, albatta, ba'zi cheklovlarga ega, chunki ishlov berish kerak bo'lgan ma'lumot ko'p bo'lganda, har bir narsa uchun alohida o'zgaruvchi aniqlash noqulay bo'lib qoladi.
 
-A Python _list_ is a collection of values which is accessed via a single variable name. The contents of the list are written within square brackets. The values contained in the list are called _items_, or sometimes _elements_.
+Python _list (ro'yxat)_i — bitta o'zgaruvchi nomi orqali murojaat qilinadigan qiymatlar to'plamidir. Ro'yxat mazmuni kvadrat qavslar ichida yoziladi. Ro'yxatda mavjud qiymatlar _items (elementlar)_ yoki ba'zan _elements_ deb ataladi.
 
-The following command creates a new, empty list
+Quyidagi buyruq yangi, bo'sh ro'yxat yaratadi
 
 ```python
 my_list = []
 ```
 
-whereas this command creates a list with five items in it:
+bu buyruq esa beshta elementi bor ro'yxat yaratadi:
 
 ```python
 my_list = [7, 2, 2, 5, 2]
 ```
 
-## Accessing items in a list
+## Ro'yxat elementlariga murojaat qilish
 
-The items in a list are indexed in exactly the same way as characters in a string. Indexing starts from zero, and the last index is the length of the list minus 1:
+Ro'yxat elementlari satr (string)dagi belgilar bilan aynan bir xil tarzda indekslanadi. Indekslash noldan boshlanadi va oxirgi index (indeks) ro'yxat uzunligidan 1 ayirilganiga teng:
 
-<img src="4_3_1.png" alt="Lists are indexed starting from 0">
+<img src="4_3_1.png" alt="Ro'yxatlar 0 dan boshlab indekslanadi">
 
-A single list item can be accessed just like a single character in a string is accessed, with square brackets:
+Ro'yxatning alohida elementiga satrdagi alohida belgiga murojaat qilgandek, kvadrat qavslar yordamida murojaat qilish mumkin:
 
 ```python
 my_list = [7, 2, 2, 5, 2]
@@ -58,7 +58,7 @@ The sum of the first two items: 9
 
 </sample-output>
 
-The entire contents of the list can also be printed out:
+Ro'yxatning butun mazmunini ham chiqarish mumkin:
 
 ```python
 my_list = [7, 2, 2, 5, 2]
@@ -71,7 +71,7 @@ print(my_list)
 
 </sample-output>
 
-Unlike strings, lists are mutable, which means their contents can change. You can assign a new value to an item within a list, just like you can assign a new value to a variable:
+Satrlardan farqli o'laroq, ro'yxatlar mutable (o'zgaruvchan), ya'ni ularning mazmuni o'zgarishi mumkin. Ro'yxat ichidagi elementga yangi qiymat tayinlash mumkin, xuddi o'zgaruvchiga yangi qiymat tayinlagandek:
 
 ```python
 my_list = [7, 2, 2, 5, 2]
@@ -87,7 +87,7 @@ print(my_list)
 
 </sample-output>
 
-The function `len` gives you the number of items in a list:
+`len` funksiyasi ro'yxatdagi elementlar sonini beradi:
 
 ```python
 my_list = [7, 2, 2, 5, 2]
@@ -101,11 +101,11 @@ print(len(my_list))
 </sample-output>
 
 
-<programming-exercise name='Change the value of an item' tmcname='part04-12_change_value_of_item'>
+<programming-exercise name="Element qiymatini o'zgartirish" tmcname='part04-12_change_value_of_item'>
 
-Please write a program which initialises a list with the values `[1, 2, 3, 4, 5]`. Then the program should ask the user for an index and a new value, replace the value at the given index, and print the list again. This should be looped over until the user gives -1 for the index. You can assume all given index values will fall within your list.
+Iltimos, `[1, 2, 3, 4, 5]` qiymatlari bilan ro'yxatni boshlang'ich holatga keltiradigan program (dastur) yozing. So'ng dastur foydalanuvchidan indeks va yangi qiymatni so'rashi, berilgan indeksdagi qiymatni almashtirishi va ro'yxatni qayta chiqarishi kerak. Bu foydalanuvchi indeks uchun -1 kiritmaguncha takrorlanishi kerak. Barcha berilgan indeks qiymatlari ro'yxatingiz ichida bo'ladi deb hisoblashingiz mumkin.
 
-An example execution of the program:
+Dasturning bajarilishiga misol:
 
 <sample-output>
 
@@ -122,13 +122,13 @@ Index: **-1**
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday funksiya yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-## Adding items to a list
+## Ro'yxatga elementlar qo'shish
 
-The `append` method adds items to the end of a list. It works like this:
+`append` metod-i ro'yxat oxiriga elementlar qo'shadi. U quyidagicha ishlaydi:
 
 ```python
 numbers = []
@@ -144,7 +144,7 @@ print(numbers)
 
 </sample-output>
 
-The following example makes use of two separate lists:
+Quyidagi misol ikkita alohida ro'yxatdan foydalanadi:
 
 ```python
 numbers = []
@@ -166,7 +166,7 @@ print("Shoe sizes:")
 print(shoe_sizes)
 ```
 
-The item is appended to the list on which the method is called:
+Element metod chaqirilgan ro'yxatga qo'shiladi:
 
 <sample-output>
 
@@ -177,11 +177,11 @@ Shoe sizes:
 
 </sample-output>
 
-<programming-exercise name='Add items to a list' tmcname='part04-13_add_items_to_list'>
+<programming-exercise name="Ro'yxatga elementlar qo'shish" tmcname='part04-13_add_items_to_list'>
 
-Please write a program which first asks the user for the number of items to be added. Then the program should ask for the given number of values, one by one, and add them to a list in the order they were typed in. Finally, the list is printed out.
+Iltimos, avval foydalanuvchidan qo'shiladigan elementlar sonini so'raydigan dastur yozing. So'ng dastur berilgan sondagi qiymatlarni birma-bir so'rashi va ularni kiritilgan tartibda ro'yxatga qo'shishi kerak. Nihoyat, ro'yxat chiqariladi.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 <sample-output>
 
@@ -193,17 +193,17 @@ Item 3: **34**
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday funksiya yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-## Adding to a specific location
+## Ma'lum bir joyga qo'shish
 
-If you want to specify a location in the list where an item should be added, you can use the `insert` method. The method adds an item at the specified index. All the items already in the list with an index equal to or higher than the specified index are moved one index further, "to the right":
+Agar ro'yxatda elementni qo'shish kerak bo'lgan joyni ko'rsatmoqchi bo'lsangiz, `insert` metod-idan foydalanishingiz mumkin. Metod elementni ko'rsatilgan indeksga qo'shadi. Ro'yxatda allaqachon mavjud bo'lgan, indeksi ko'rsatilgan indeksga teng yoki undan katta bo'lgan barcha elementlar bir indeksga "o'ngga" siljiydi:
 
-<img src="4_3_2.png" alt = "Inserting an item to a list">
+<img src="4_3_2.png" alt = "Ro'yxatga element kiritish">
 
-So, for instance this program
+Demak, masalan, bu dastur
 
 ```python
 numbers = [1, 2, 3, 4, 5, 6]
@@ -213,7 +213,7 @@ numbers.insert(2, 20)
 print(numbers)
 ```
 
-prints out this:
+quyidagini chiqaradi:
 
 <sample-output>
 
@@ -222,14 +222,14 @@ prints out this:
 
 </sample-output>
 
-## Removing items from a list
+## Ro'yxatdan elementlarni olib tashlash {#removing-items-from-a-list}
 
-There are two different approaches to removing an item from a list:
+Ro'yxatdan elementni olib tashlashning ikki xil yondashuvi bor:
 
-* If the _index_ of the item is known, you can use the method `pop`.
-* If the _contents_ of the item are known, you can use the method `remove`.
+* Agar elementning _indeksi_ ma'lum bo'lsa, `pop` metod-idan foydalanishingiz mumkin.
+* Agar elementning _mazmuni_ ma'lum bo'lsa, `remove` metod-idan foydalanishingiz mumkin.
 
-So, the method `pop` takes the index of the item you want to remove as its argument. The following program removes items at indexes 2 and 3 from the list. Notice how the indexes of the remaining items change when one is removed.
+Demak, `pop` metod-i olib tashlamoqchi bo'lgan elementingiz indeksini argument (argument) sifatida oladi. Quyidagi dastur ro'yxatdan 2 va 3 indeksdagi elementlarni olib tashlaydi. E'tibor bering, bittasi olib tashlanganda qolgan elementlarning indekslari qanday o'zgaradi.
 
 ```python
 my_list = [1, 2, 3, 4, 5, 6]
@@ -247,7 +247,7 @@ print(my_list)
 
 </sample-output>
 
-It's useful to remember that the method `pop` also _returns_ the removed item:
+`pop` metod-i olib tashlangan elementni ham _qaytarishini_ esda tutish foydali:
 
 ```python
 my_list = [4, 2, 7, 2, 5]
@@ -264,7 +264,7 @@ print(my_list)
 
 </sample-output>
 
-The method `remove`, on the other hand, takes the value of the item to be removed as its argument. For example, this program
+`remove` metod-i esa, aksincha, olib tashlanadigan element qiymatini argument sifatida oladi. Masalan, bu dastur
 
 ```python
 my_list = [1, 2, 3, 4, 5, 6]
@@ -275,7 +275,7 @@ my_list.remove(5)
 print(my_list)
 ```
 
-prints out this:
+quyidagini chiqaradi:
 
 <sample-output>
 
@@ -284,7 +284,7 @@ prints out this:
 
 </sample-output>
 
-The method removes the _first_ occurrence of the value in the list, much like the string function `find` returns the first occurrence of a substring:
+Metod ro'yxatdagi qiymatning _birinchi_ uchragan joyini olib tashlaydi, xuddi `find` satr funksiyasi qism satrning birinchi uchragan joyini qaytargani kabi:
 
 ```python
 my_list = [1, 2, 1, 2]
@@ -302,11 +302,11 @@ print(my_list)
 
 </sample-output>
 
-<programming-exercise name='Addition and removal' tmcname='part04-14_addition_and_removal'>
+<programming-exercise name="Qo'shish va olib tashlash" tmcname='part04-14_addition_and_removal'>
 
-Please write a program which asks the user to choose between addition and removal. Depending on the choice, the program _adds an item to_ or _removes an item from_ the end of a list. The item that is added must always be one greater than the last item in the list. The first item to be added must be 1.
+Iltimos, foydalanuvchidan qo'shish va olib tashlash o'rtasida tanlov qilishni so'raydigan dastur yozing. Tanlovga qarab, dastur ro'yxat oxiriga _element qo'shadi_ yoki oxiridan _element olib tashlaydi_. Qo'shiladigan element doim ro'yxatdagi oxirgi elementdan bittaga katta bo'lishi kerak. Qo'shiladigan birinchi element 1 bo'lishi kerak.
 
-The list is printed out in the beginning and after each operation. Have a look at the example execution below:
+Ro'yxat boshida va har bir amaldan so'ng chiqariladi. Quyidagi bajarilish misoliga qarang:
 
 <sample-output>
 
@@ -326,13 +326,13 @@ Bye!
 
 </sample-output>
 
-You may assume that, if the list is empty, there will not be an attempt to remove items.
+Agar ro'yxat bo'sh bo'lsa, elementlarni olib tashlashga urinish bo'lmaydi deb hisoblashingiz mumkin.
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday funksiya yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-If the specified item is not in the list, the `remove` function causes an error. Just like with strings, we can check for the presence of an item with the `in` operator:
+Agar ko'rsatilgan element ro'yxatda bo'lmasa, `remove` funksiyasi xatoga (error) sabab bo'ladi. Satrlardagi kabi, elementning mavjudligini `in` operator (operator)i bilan tekshirishimiz mumkin:
 
 ```python
 my_list = [1, 3, 4]
@@ -350,9 +350,9 @@ The list contains item 1
 
 </sample-output>
 
-<programming-exercise name='Same word twice' tmcname='part04-15_same_word_twice'>
+<programming-exercise name="Bir xil so'z ikki marta" tmcname='part04-15_same_word_twice'>
 
-Please write a program which asks the user for words. If the user types in a word for the second time, the program should print out the number of different words typed in, and exit.
+Iltimos, foydalanuvchidan so'zlarni so'raydigan dastur yozing. Agar foydalanuvchi so'zni ikkinchi marta kiritsa, dastur kiritilgan turli so'zlar sonini chiqarishi va tugatishi kerak.
 
 <sample-output>
 
@@ -365,13 +365,13 @@ You typed in 4 different words
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday funksiya yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-## Sorting lists
+## Ro'yxatlarni saralash
 
-The items in a list can be _sorted_ from smallest to greatest with the method `sort`.
+Ro'yxat elementlarini `sort` metod-i bilan eng kichigidan eng kattasigacha _saralash_ mumkin.
 
 ```python
 my_list = [2,5,1,2,4]
@@ -385,7 +385,7 @@ print(my_list)
 
 </sample-output>
 
-Notice how the method modifies the list itself. Sometimes we don't want to change the original list, so we use the function `sorted` instead. It _returns_ a sorted list:
+E'tibor bering, metod ro'yxatning o'zini o'zgartiradi. Ba'zan asl ro'yxatni o'zgartirishni xohlamaymiz, shuning uchun o'rniga `sorted` funksiyasidan foydalanamiz. U saralangan ro'yxatni _qaytaradi_:
 
 ```python
 my_list = [2,5,1,2,4]
@@ -398,7 +398,7 @@ print(sorted(my_list)))
 
 </sample-output>
 
-Remember the difference between the two: `sort` changes the order of the original list in place, whereas `sorted` creates a new, ordered copy of the list. With `sorted` we can preserve the original order of the list:
+Ikkalasi o'rtasidagi farqni eslab qoling: `sort` asl ro'yxat tartibini joyida o'zgartiradi, `sorted` esa ro'yxatning yangi, tartiblangan nusxasini yaratadi. `sorted` yordamida ro'yxatning asl tartibini saqlab qolishimiz mumkin:
 
 ```python
 original = [2, 5, 1, 2, 4]
@@ -414,15 +414,15 @@ print(in_order)
 
 </sample-output>
 
-<programming-exercise name='List twice' tmcname='part04-16_list_twice'>
+<programming-exercise name="Ro'yxat ikki marta" tmcname='part04-16_list_twice'>
 
-Please write a program which asks the user to type in values and adds them to a list. After each addition, the list is printed out in two different ways:
-- in the order the items were added
-- ordered from smallest to greatest
+Iltimos, foydalanuvchidan qiymatlarni kiritishni so'rab, ularni ro'yxatga qo'shadigan dastur yozing. Har bir qo'shishdan so'ng ro'yxat ikki xil usulda chiqariladi:
+- elementlar qo'shilgan tartibda
+- eng kichigidan eng kattasigacha tartiblangan holda
 
-The program exits when the user types in 0.
+Foydalanuvchi 0 kiritganda dastur tugaydi.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 <sample-output>
 
@@ -443,13 +443,13 @@ Bye!
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday funksiya yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-## Maximum, minimum and sum
+## Maksimum, minimum va yig'indi
 
-The functions `max` and `min`, short for maximum and minimum, return the greatest and smallest item in a list, respectively. The function `sum` returns the sum of all items in a list.
+Maksimum va minimum so'zlarining qisqartmasi bo'lgan `max` va `min` funksiyalari mos ravishda ro'yxatdagi eng katta va eng kichik elementni qaytaradi. `sum` funksiyasi ro'yxatdagi barcha elementlar yig'indisini qaytaradi.
 
 ```python
 my_list = [5, 2, 3, 1, 4]
@@ -471,9 +471,9 @@ Sum: 15
 
 </sample-output>
 
-## Methods vs functions
+## Metodlar va funksiyalar
 
-There are two different ways of processing lists in Python, which can get confusing. For the most part you will use list _methods_, such as `append` and `sort`. They are used with the dot `.` operator on the list variable:
+Python-da ro'yxatlarga ishlov berishning ikki xil usuli bor, bu chalkash bo'lishi mumkin. Ko'p hollarda siz `append` va `sort` kabi ro'yxat _metodlari_dan foydalanasiz. Ular ro'yxat o'zgaruvchisida nuqta `.` operator-i bilan ishlatiladi:
 
 ```python
 my_list = []
@@ -488,7 +488,7 @@ my_list.append(2)
 my_list.sort()
 ```
 
-Some _functions_ are happy to take a list as an argument. Above we saw the functions `max`,  `min`, `len` and `sorted` do just that:
+Ba'zi _funksiyalar_ argument sifatida ro'yxatni mamnuniyat bilan qabul qiladi. Yuqorida biz `max`, `min`, `len` va `sorted` funksiyalarini aynan shunday ishlashini ko'rdik:
 
 ```python
 my_list = [3, 2, 7, 1]
@@ -517,9 +517,9 @@ Length of the list: 4
 
 </sample-output>
 
-## A list as an argument or a return value
+## Argument yoki qaytariladigan qiymat sifatida ro'yxat {#a-list-as-an-argument-or-a-return-value}
 
-Just like the built-in functions above, our own functions can also take a list as an argument and produce a list as a return value. The following function works out the central value in an ordered list, also called the _median_ value:
+Yuqoridagi o'rnatilgan funksiyalar kabi, bizning o'z funksiyalarimiz ham argument sifatida ro'yxatni qabul qilishi va return value (qaytariladigan qiymat) sifatida ro'yxat hosil qilishi mumkin. Quyidagi funksiya tartiblangan ro'yxatning markaziy qiymatini, ya'ni _median_ qiymatni hisoblaydi:
 
 ```python
 def median(my_list: list):
@@ -528,9 +528,9 @@ def median(my_list: list):
     return ordered[list_centre]
 ```
 
-The function creates an ordered version of the list given as an argument and returns the item in the very middle. Notice the integer division operator `//` used here. The index of a list should always be an integer.
+Funksiya argument sifatida berilgan ro'yxatning tartiblangan versiyasini yaratadi va aynan o'rtadagi elementni qaytaradi. Bu yerda ishlatilgan `//` butun songa bo'lish operator-iga e'tibor bering. Ro'yxat indeksi doim butun son bo'lishi kerak.
 
-The function works like this:
+Funksiya quyidagicha ishlaydi:
 
 ```python
 shoe_sizes = [45, 44, 36, 39, 40]
@@ -547,7 +547,7 @@ The median of the ages is 22
 
 </sample-output>
 
-A function can also return a list. The following function asks the user to type in integers and returns the input as a list:
+Funksiya ro'yxat ham qaytarishi mumkin. Quyidagi funksiya foydalanuvchidan butun sonlar kiritishni so'raydi va kiritilganlarni ro'yxat sifatida qaytaradi:
 
 ```python
 def input_numbers():
@@ -560,9 +560,9 @@ def input_numbers():
     return numbers
 ```
 
-The function makes use of a helper variable `numbers`, which is a list. All the numbers typed in by the user are added to the list. When the loop is exited from, the function returns the list with the statement `return numbers`.
+Funksiya ro'yxat bo'lgan yordamchi `numbers` o'zgaruvchisidan foydalanadi. Foydalanuvchi kiritgan barcha sonlar ro'yxatga qo'shiladi. Sikl (loop)dan chiqilganda, funksiya `return numbers` operatori bilan ro'yxatni qaytaradi.
 
-Calling the function like this
+Funksiyani quyidagicha chaqirish
 
 ```python 
 numbers = input_numbers()
@@ -571,7 +571,7 @@ print("The greatest number is", max(numbers))
 print("The median of the numbers is", median(numbers))
 ```
 
-could print this, for example:
+masalan, buni chiqarishi mumkin:
 
 <sample-output>
 
@@ -586,9 +586,9 @@ The median of the numbers is 4
 
 </sample-output>
 
-This small example demonstrates one of the most important uses of functions: they can help you divide your code into smaller, easily understandable and logical wholes.
+Bu kichik misol funksiyalarning eng muhim qo'llanilishlaridan birini ko'rsatadi: ular kodingizni kichikroq, oson tushuniladigan va mantiqiy butunliklarga bo'lishga yordam beradi.
 
-Of course the same functionality could be achieved without writing any of our own functions:
+Albatta, xuddi shu funksionallikka o'z funksiyalarimizni yozmasdan ham erishish mumkin:
 
 ```python
 numbers = []
@@ -606,11 +606,11 @@ print("The greatest number is", max(numbers))
 print("The median of the numbers is", median)
 ```
 
-In this version, following the programming logic is more difficult, as it is no longer clear which commands are a part of which functionality. The code fulfils the same purposes - reading in input, calculating the median value, and so on - but the structure is less clear.
+Bu versiyada dasturlash mantig'ini kuzatish qiyinroq, chunki qaysi buyruqlar qaysi funksionallikning qismi ekani endi aniq emas. Kod xuddi shu maqsadlarni bajaradi: kiritishni o'qish, median qiymatni hisoblash va hokazo, lekin tuzilma kamroq aniq.
 
-Organising your code into separate functions will improve you program's readability, but also make it easier to handle logical wholes. This in turn helps you verify that the program works as intended, as each function can be tested separately.
+Kodingizni alohida funksiyalarga tashkil qilish dasturingizning o'qilishini yaxshilaydi, shuningdek mantiqiy butunliklar bilan ishlashni osonlashtiradi. Bu o'z navbatida dastur mo'ljallanganidek ishlayotganini tekshirishga yordam beradi, chunki har bir funksiyani alohida test qilish mumkin.
 
-Another important use for functions is making code _reusable_. If you need to achieve some functionality multiple times in your program, it is a good idea to create your own function and name it appropriately:
+Funksiyalarning yana bir muhim qo'llanilishi — kodni _qayta ishlatiladigan_ qilishdir. Agar dasturingizda qandaydir funksionallikka bir necha marta erishish kerak bo'lsa, o'z funksiyangizni yaratib, unga mos nom berish yaxshi fikrdir:
 
 ```python
 print("Shoe sizes:")
@@ -623,9 +623,9 @@ print("Heights:")
 heights = input_numbers()
 ```
 
-<programming-exercise name='The length of a list' tmcname='part04-17_length_of_list'>
+<programming-exercise name="Ro'yxat uzunligi" tmcname='part04-17_length_of_list'>
 
-Please write a function named `length` which takes a list as its argument and returns the length of the list.
+Iltimos, argument sifatida ro'yxatni oladigan va ro'yxat uzunligini qaytaradigan `length` nomli funksiya yozing.
 
 ```python
 my_list = [1, 2, 3, 4, 5]
@@ -646,9 +646,9 @@ The length is 4
 
 </programming-exercise>
 
-<programming-exercise name='Arithmetic mean' tmcname='part04-18_mean'>
+<programming-exercise name="O'rtacha arifmetik" tmcname='part04-18_mean'>
 
-Please write a function named `mean`, which takes a list of integers as an argument. The function returns the arithmetic mean of the values in the list.
+Iltimos, argument sifatida butun sonlar ro'yxatini oladigan `mean` nomli funksiya yozing. Funksiya ro'yxatdagi qiymatlarning o'rtacha arifmetigini qaytaradi.
 
 ```python
 my_list = [1, 2, 3, 4, 5]
@@ -664,9 +664,9 @@ mean value is 3.0
 
 </programming-exercise>
 
-<programming-exercise name='The range of a list' tmcname='part04-19_range_of_list'>
+<programming-exercise name="Ro'yxat diapazoni" tmcname='part04-19_range_of_list'>
 
-Please write a function named  `range_of_list`, which takes a list of integers as an argument. The function returns the difference between the smallest and the largest value in the list.
+Iltimos, argument sifatida butun sonlar ro'yxatini oladigan `range_of_list` nomli funksiya yozing. Funksiya ro'yxatdagi eng kichik va eng katta qiymat o'rtasidagi farqni qaytaradi.
 
 
 ```python
@@ -684,7 +684,7 @@ The range of the list is 4
 </programming-exercise>
 
 
-There are many more ways to use lists in Python. The Python [documentation](https://docs.python.org/3/tutorial/datastructures.html) is a good place to start if you want to know more.
+Python-da ro'yxatlardan foydalanishning yana ko'p usullari bor. Agar ko'proq bilmoqchi bo'lsangiz, Python [hujjatlari](https://docs.python.org/3/tutorial/datastructures.html) boshlash uchun yaxshi joy.
 
 <!---
 A quiz to review the contents of this section:

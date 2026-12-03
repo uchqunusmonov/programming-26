@@ -1,20 +1,20 @@
 ---
 path: '/part-4/4-definite-iteration'
-title: 'Definite iteration'
+title: 'Aniq takrorlash'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know the difference between definite and indefinite iteration 
-- You will know how a Python `for` loop works
-- You will be able to use a `for` loop to iterate through lists and strings
+- Siz aniq (definite) va noaniq (indefinite) takrorlash o'rtasidagi farqni bilib olasiz
+- Siz Python `for` loop (sikl)i qanday ishlashini bilib olasiz
+- Siz ro'yxatlar (list) va satrlar (string) bo'ylab yurish uchun `for` siklidan foydalana olasiz
 
 </text-box>
 
-You can use a `while` loop to go through the items in a list, just like we used while loops to go through strings. The following program prints out the items in the list, each on a separate line:
+Ro'yxat elementlari bo'ylab yurish uchun `while` siklidan foydalanishingiz mumkin, xuddi satrlar bo'ylab yurish uchun while sikllaridan foydalanganimiz kabi. Quyidagi dastur ro'yxat elementlarini har birini alohida qatorga chiqaradi:
 
 ```python
 my_list = [3, 2, 4, 5, 2]
@@ -35,26 +35,26 @@ while index < len(my_list):
 
 </sample-output>
 
-This obviously works, but it is a rather complicated way of going through a list, as you have to use a helper variable `index` to remember which item in the list you're at. Fortunately, Python offers a more intuitive way of traversing through lists, strings and other similar structures.
+Bu, shubhasiz, ishlaydi, lekin ro'yxat bo'ylab yurishning ancha murakkab usuli, chunki ro'yxatning qaysi elementida turganingizni eslab qolish uchun `index` yordamchi variable (o'zgaruvchi)sidan foydalanishingiz kerak. Yaxshiyamki, Python ro'yxatlar, satrlar va shunga o'xshash boshqa tuzilmalar bo'ylab yurishning ancha tushunarli usulini taklif qiladi.
 
-## The for loop
+## for sikli
 
-When you want to go through some ready collection of items, the Python `for` loop will do this for you. For instance, the loop can go through all items in a list from first to last.
+Tayyor elementlar to'plami bo'ylab yurmoqchi bo'lganingizda, Python-ning `for` sikli buni sizning o'rningizga bajaradi. Masalan, sikl ro'yxatdagi barcha elementlar bo'ylab birinchisidan oxirgisigacha yura oladi.
 
-When using a `while` loop the program doesn't "know" beforehand how many iterations the loop will perform. It will repeat until the condition becomes false, or the loop is otherwise broken out of. That is why it falls under _indefinite iteration_. With a for loop the number of iterations is determined when the loop is set up, and so it falls under _definite iteration_.
+`while` siklidan foydalanganda dastur sikl necha marta iteration (takrorlanish) bajarishini oldindan "bilmaydi". U shart (condition) yolg'on bo'lguncha yoki sikldan boshqacha yo'l bilan chiqilguncha takrorlanaveradi. Shu sababli u _noaniq takrorlash (indefinite iteration)_ toifasiga kiradi. for siklida takrorlanishlar soni sikl sozlanayotganda aniqlanadi, shuning uchun u _aniq takrorlash (definite iteration)_ toifasiga kiradi.
 
-The idea is that the `for` loop takes the items in the collection one by one and performs the same actions on each. The programmer does not have to worry about which item is being handled when. The syntax of the for loop is as follows:
+G'oya shundaki, `for` sikli to'plamdagi elementlarni birma-bir oladi va har biri ustida bir xil amallarni bajaradi. Dasturchi qaysi element qachon qayta ishlanayotgani haqida qayg'urishi shart emas. for siklining sintaksisi quyidagicha:
 
 ```python
 for <variable> in <collection>:
     <block>
 ```
 
-The `for` loop takes an item in the collection, assigns it to the variable, processes the block of code, and moves on to the next item. When all items in the collection have been processed, execution of the program continues from the line after the loop.
+`for` sikli to'plamdagi elementni oladi, uni o'zgaruvchiga tayinlaydi, kod blokini bajaradi va keyingi elementga o'tadi. To'plamdagi barcha elementlar qayta ishlangach, dasturning bajarilishi sikldan keyingi qatordan davom etadi.
 
-<img src="4_4_1.png" alt="Iterating through a list">
+<img src="4_4_1.png" alt="Ro'yxat bo'ylab takrorlash">
 
-The following program prints out all the items in a list using a `for` loop:
+Quyidagi dastur `for` sikli yordamida ro'yxatdagi barcha elementlarni chiqaradi:
 
 ```python
 my_list = [3, 2, 4, 5, 2]
@@ -73,9 +73,9 @@ for item in my_list:
 
 </sample-output>
 
-Compared to the example at the beginning of this section, the structure is much easier to understand. A `for` loop makes straightforward traversal through a collection of items very simple.
+Ushbu bo'limning boshidagi misol bilan solishtirganda, tuzilma tushunish uchun ancha oson. `for` sikli elementlar to'plami bo'ylab oddiy yurishni juda sodda qiladi.
 
-The same principle applies to characters in a string:
+Xuddi shu tamoyil satrdagi belgilarga ham tegishli:
 
 ```python
 name = input("Please type in your name: ")
@@ -95,11 +95,11 @@ e
 
 </sample-output>
 
-<programming-exercise name='Star-studded' tmcname='part04-20_star_studded'>
+<programming-exercise name='Yulduzlarga burkangan' tmcname='part04-20_star_studded'>
 
-Please write a program which asks the user to type in a string. The program then prints each input character on a separate line. After each character there should be a star (*) printed on its own line.
+Iltimos, foydalanuvchidan satr kiritishni so'raydigan program (dastur) yozing. So'ng dastur kiritilgan har bir belgini alohida qatorga chiqaradi. Har bir belgidan keyin o'zining qatorida yulduzcha (*) chiqarilishi kerak.
 
-This is how it should work:
+U quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -119,15 +119,15 @@ n
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday function (funksiya) yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-## The function `range`
+## `range` funksiyasi
 
-Often you know how many times you want to repeat a certain bit of code. You might, for example, wish to go through all the numbers between 1 and 100. The `range` function plugged into a `for` loop will do this for you.
+Ko'pincha kodning ma'lum bir qismini necha marta takrorlamoqchi ekaningizni bilasiz. Masalan, 1 dan 100 gacha bo'lgan barcha sonlar bo'ylab yurishni xohlashingiz mumkin. `for` siklga ulangan `range` funksiyasi buni sizning o'rningizga bajaradi.
 
-There are a few different ways to call the range function. The simplest way is to give the function just one argument, which signifies the end-point of the range. The end-point itself is excluded, just like with string slices. In other words, the function call `range(n)` provides a loop with a range from 0 to `n-1`:
+range funksiyasini chaqirishning bir necha xil usuli bor. Eng oddiy usul — funksiyaga faqat bitta argument (argument) berish, u diapazonning oxirgi nuqtasini bildiradi. Oxirgi nuqtaning o'zi kiritilmaydi, xuddi satr kesmalaridagi kabi. Boshqacha aytganda, `range(n)` funksiya chaqiruvi siklga 0 dan `n-1` gacha bo'lgan diapazonni beradi:
 
 ```python
 for i in range(5):
@@ -144,7 +144,7 @@ for i in range(5):
 
 </sample-output>
 
-With two arguments, the function will return a range between the two numbers. The function `range(a,b)` provides a range starting from `a` and ending at `b-1`:
+Ikkita argument bilan funksiya ikki son orasidagi diapazonni qaytaradi. `range(a,b)` funksiyasi `a` dan boshlanib `b-1` da tugaydigan diapazonni beradi:
 
 ```python
 for i in range(3, 7):
@@ -160,7 +160,7 @@ for i in range(3, 7):
 
 </sample-output>
 
-Finally, with a third argument you can also specify the size of the _step_ the range takes between each value. The function call `range(a, b, c)` provides a range starting from `a`, ending at `b-1`, and changing by `c` with every step:
+Nihoyat, uchinchi argument bilan diapazonning har bir qiymat orasidagi _qadam_ o'lchamini ham belgilashingiz mumkin. `range(a, b, c)` funksiya chaqiruvi `a` dan boshlanib, `b-1` da tugaydigan va har qadamda `c` ga o'zgaradigan diapazonni beradi:
 
 ```python
 for i in range(1, 9, 2):
@@ -176,7 +176,7 @@ for i in range(1, 9, 2):
 
 </sample-output>
 
-A step can also be negative. Then the range will be in reversed orded. Notice the first two arguments are also flipped here:
+Qadam manfiy ham bo'lishi mumkin. Shunda diapazon teskari tartibda bo'ladi. E'tibor bering, bu yerda dastlabki ikkita argument ham almashtirilgan:
 
 ```python
 for i in range(6, 2, -1):
@@ -192,11 +192,11 @@ for i in range(6, 2, -1):
 
 </sample-output>
 
-<programming-exercise name='From negative to positive' tmcname='part04-21_negative_to_positive'>
+<programming-exercise name='Manfiydan musbatgacha' tmcname='part04-21_negative_to_positive'>
 
-Please write a program which asks the user for a positive integer N. The program then prints out all numbers between -N and N inclusive, but _leaves out the number 0_. Each number should be printed on a separate line.
+Iltimos, foydalanuvchidan musbat butun son N ni so'raydigan dastur yozing. So'ng dastur -N va N orasidagi (ikkalasini ham qo'shgan holda) barcha sonlarni chiqaradi, lekin _0 sonini tashlab ketadi_. Har bir son alohida qatorga chiqarilishi kerak.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 <sample-output>
 
@@ -212,13 +212,13 @@ Please type in a positive integer: **4**
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashqda hech qanday funksiya yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__.
 
 </programming-exercise>
 
-## From a range to a list
+## Diapazondan ro'yxatgacha
 
-The function `range` returns a range object, which in many ways behaves like a list, but isn't actually one. If you try printing out the value the function returns, you will only see a description of a range object:
+`range` funksiyasi range obyekti (object) qaytaradi, u ko'p jihatdan ro'yxatga o'xshab ishlaydi, lekin aslida ro'yxat emas. Funksiya qaytargan qiymatni chiqarishga urinsangiz, faqat range obyektining tavsifini ko'rasiz:
 
 ```python
 numbers = range(2, 7)
@@ -231,7 +231,7 @@ range(2, 7)
 
 </sample-output>
 
-The function `list` will convert a range into a list. The list will contain all the values that are in the range. The Advanced Course in Programming course, which follows this one, will shed more light on this subject.
+`list` funksiyasi diapazonni ro'yxatga aylantiradi. Ro'yxat diapazondagi barcha qiymatlarni o'z ichiga oladi. Bundan keyingi Advanced Course in Programming kursi bu mavzuga ko'proq oydinlik kiritadi.
 
 ```python
 numbers = list(range(2, 7))
@@ -244,9 +244,9 @@ print(numbers)
 
 </sample-output>
 
-## A reminder of the demands of the automatic tests
+## Avtomatik testlar talablarini eslatish
 
-So far, when the exercises have asked you to write functions, the templates have looked like this:
+Hozirgacha mashqlar sizdan funksiyalar yozishni so'raganda, andozalar (template) quyidagicha ko'rinardi:
 
 ```python
 # Write your solution here
@@ -258,15 +258,15 @@ if __name__ == "__main__":
     print(last_word(sentence))
 ```
 
-From now on there will be no more reminders in the templates to use the `if __name__ == "__main__"` block. However, the automatic tests will still demand its use, so you will have to add the block yourself when you test your function within the main function of your program.
+Endi andozalarda `if __name__ == "__main__"` blokidan foydalanish haqida eslatmalar bo'lmaydi. Biroq avtomatik testlar baribir uning ishlatilishini talab qiladi, shuning uchun funksiyangizni dasturingizning asosiy funksiyasi ichida test qilganingizda blokni o'zingiz qo'shishingiz kerak bo'ladi.
 
-**NB:** some exercises, like the _Palindromes_ exercise coming up in this section, expect you to also write code which calls the function you wrote. This code should _not_ be placed within an `if __name__ == "__main__"` block. The automatic tests will not execute any code within that block, so your solution will not be complete if you place your function calls there.
+**Eslatma:** ba'zi mashqlar, masalan, ushbu bo'limda keladigan _Palindromlar_ mashqi, sizdan yozgan funksiyangizni chaqiradigan kodni ham yozishni kutadi. Bu kod `if __name__ == "__main__"` blokiga joylashtirilmasligi _kerak_. Avtomatik testlar o'sha blok ichidagi hech qanday kodni bajarmaydi, shuning uchun funksiya chaqiruvlarini o'sha yerga qo'ysangiz, yechimingiz to'liq bo'lmaydi.
 
-<programming-exercise name='List of stars' tmcname='part04-22_list_of_stars'>
+<programming-exercise name="Yulduzlar ro'yxati" tmcname='part04-22_list_of_stars'>
 
-Please write a function named `list_of_stars`, which takes a list of integers as its argument. The function should print out lines of star characters. The numbers in the list specify how many stars each line should contain.
+Iltimos, argument sifatida butun sonlar ro'yxatini oladigan `list_of_stars` nomli funksiya yozing. Funksiya yulduzcha belgilaridan iborat qatorlarni chiqarishi kerak. Ro'yxatdagi sonlar har bir qatorda nechta yulduzcha bo'lishini belgilaydi.
 
-For example, with the function call `list_of_stars([3, 7, 1, 1, 2])` the following should be printed out:
+Masalan, `list_of_stars([3, 7, 1, 1, 2])` funksiya chaqiruvi bilan quyidagi chiqarilishi kerak:
 
 <sample-output>
 
@@ -294,11 +294,11 @@ Ongelmaan pyritään saamaan parempi ratkaisu lähipäivinä. -->
 
 </programming-exercise>
 
-<programming-exercise name='Anagrams' tmcname='part04-23_anagrams'>
+<programming-exercise name='Anagrammalar' tmcname='part04-23_anagrams'>
 
-Please write a function named `anagrams`, which takes two strings as arguments. The function returns `True` if the strings are anagrams of each other. Two words are anagrams if they contain exactly the same characters.
+Iltimos, argument sifatida ikkita satr oladigan `anagrams` nomli funksiya yozing. Agar satrlar bir-birining anagrammasi bo'lsa, funksiya `True` qaytaradi. Ikki so'z aynan bir xil belgilarni o'z ichiga olsa, ular anagramma hisoblanadi.
 
-Some examples of how the function should work:
+Funksiya qanday ishlashi kerakligiga bir nechta misol:
 
 ```python
 print(anagrams("tame", "meta")) # True
@@ -308,15 +308,15 @@ print(anagrams("tabby", "batty")) # False
 print(anagrams("python", "java")) # False
 ```
 
-Hint: the function `sorted` can be used on strings as well.
+Maslahat: `sorted` funksiyasini satrlarda ham ishlatish mumkin.
 
 </programming-exercise>
 
-<programming-exercise name='Palindromes' tmcname='part04-24_palindromes'>
+<programming-exercise name='Palindromlar' tmcname='part04-24_palindromes'>
 
-Please write a function named `palindromes`, which takes a string argument and returns `True` if the string is a palindrome. Palindromes are words which are spelled exactly the same backwards and forwards.
+Iltimos, satr argument-ini oladigan va satr palindrom bo'lsa `True` qaytaradigan `palindromes` nomli funksiya yozing. Palindromlar — oldinga va orqaga aynan bir xil yoziladigan so'zlardir.
 
-Please also write a main program which asks the user to type in words until they type in a palindrome:
+Shuningdek, foydalanuvchi palindrom kiritmaguncha so'zlarni kiritishni so'raydigan asosiy dastur ham yozing:
 
 <sample-output>
 
@@ -331,13 +331,13 @@ neveroddoreven is a palindrome!
 
 </sample-output>
 
-**NB:**, the main program **should not be** within an `if __name__ == "__main__":` block
+**Eslatma:** asosiy dastur `if __name__ == "__main__":` bloki ichida **bo'lmasligi kerak**
 
 </programming-exercise>
 
-<programming-exercise name='The sum of positive numbers' tmcname='part04-25_sum_of_positives'>
+<programming-exercise name="Musbat sonlar yig'indisi" tmcname='part04-25_sum_of_positives'>
 
-Please write a function named `sum_of_positives`, which takes a list of integers as its argument. The function returns the sum of the positive values in the list.
+Iltimos, argument sifatida butun sonlar ro'yxatini oladigan `sum_of_positives` nomli funksiya yozing. Funksiya ro'yxatdagi musbat qiymatlar yig'indisini qaytaradi.
 
 ```python
 my_list = [1, -2, 3, -4, 5]
@@ -353,11 +353,11 @@ The result is 9
 
 </programming-exercise>
 
-In these exercises we will be using lists as arguments and return values. This was covered in the [previous section](/part-4/3-lists#a-list-as-an-argument-or-a-return-value), if you need a refresher.
+Bu mashqlarda biz ro'yxatlarni argument va qaytariladigan qiymat sifatida ishlatamiz. Bu [oldingi bo'limda](/part-4/3-lists#a-list-as-an-argument-or-a-return-value) ko'rib chiqilgan, agar takrorlash kerak bo'lsa.
 
-<programming-exercise name='Even numbers' tmcname='part04-26_even_numbers'>
+<programming-exercise name='Juft sonlar' tmcname='part04-26_even_numbers'>
 
-Please write a function named `even_numbers`, which takes a list of integers as an argument. The function returns a new list containing the even numbers from the original list.
+Iltimos, argument sifatida butun sonlar ro'yxatini oladigan `even_numbers` nomli funksiya yozing. Funksiya asl ro'yxatdagi juft sonlarni o'z ichiga olgan yangi ro'yxat qaytaradi.
 
 ```python
 my_list = [1, 2, 3, 4, 5]
@@ -375,11 +375,11 @@ new [2, 4]
 
 </programming-exercise>
 
-<programming-exercise name='The sum of lists' tmcname='part04-27_sum_of_lists'>
+<programming-exercise name="Ro'yxatlar yig'indisi" tmcname='part04-27_sum_of_lists'>
 
-Please write a function named `list_sum` which takes two lists of integers as arguments. The function returns a new list which contains the sums of the items at each index in the two original lists. You may assume both lists have the same number of items. 
+Iltimos, argument sifatida butun sonlarning ikkita ro'yxatini oladigan `list_sum` nomli funksiya yozing. Funksiya ikkita asl ro'yxatdagi har bir indeksdagi elementlar yig'indisini o'z ichiga olgan yangi ro'yxat qaytaradi. Ikkala ro'yxatda ham elementlar soni bir xil deb hisoblashingiz mumkin.
 
-An example of the function at work:
+Funksiya ish jarayoniga misol:
 
 ```python
 a = [1, 2, 3]
@@ -389,9 +389,9 @@ print(list_sum(a, b)) # [8, 10, 12]
 
 </programming-exercise>
 
-<programming-exercise name='Distinct numbers' tmcname='part04-28_distinct_numbers'>
+<programming-exercise name='Turli sonlar' tmcname='part04-28_distinct_numbers'>
 
-Please write a function named `distinct_numbers`, which takes a list of integers as its argument. The function returns a new list containing the numbers from the original list in order of magnitude, and so that each distinct number is present only once.
+Iltimos, argument sifatida butun sonlar ro'yxatini oladigan `distinct_numbers` nomli funksiya yozing. Funksiya asl ro'yxatdagi sonlarni kattaligi tartibida va har bir turli son faqat bir marta uchraydigan qilib o'z ichiga olgan yangi ro'yxat qaytaradi.
 
 ```python
 my_list = [3, 2, 2, 1, 3, 3, 1]
@@ -400,11 +400,11 @@ print(distinct_numbers(my_list)) # [1, 2, 3]
 
 </programming-exercise>
 
-## Finding the best or the worst item in a list
+## Ro'yxatdagi eng yaxshi yoki eng yomon elementni topish
 
-A very common programming task is finding the best or worst item in a list, according to some criteria. A simple solution is using a helper variable to "remember" which of the items processed so far was the most suitable. This temporary best choice is then compared to each item in turn, and at the end of the iteration the variable contains the best of the bunch.
+Dasturlashdagi juda keng tarqalgan vazifa — ma'lum mezonlarga ko'ra ro'yxatdagi eng yaxshi yoki eng yomon elementni topishdir. Oddiy yechim — hozirgacha qayta ishlangan elementlardan qaysi biri eng mos kelganini "eslab qolish" uchun yordamchi o'zgaruvchidan foydalanish. Bu vaqtinchalik eng yaxshi tanlov keyin har bir element bilan navbatma-navbat solishtiriladi va takrorlash oxirida o'zgaruvchi to'plamdagi eng yaxshisini o'z ichiga oladi.
 
-A rough draft which doesn't quite compile yet:
+Hali to'liq kompilyatsiya bo'lmaydigan taxminiy qoralama:
 
 ```python
 best = initial_value # The initial value depends on the situation
@@ -415,13 +415,13 @@ for item in my_list:
 # We now have the best one figured out!
 ```
 
-The details of the final program code depend on the type of the items in the list, and also on the criteria for choosing the best (or worst) item. Sometimes you may need more than one helper variable.
+Yakuniy dastur kodining tafsilotlari ro'yxatdagi elementlar turiga va shuningdek eng yaxshi (yoki eng yomon) elementni tanlash mezonlariga bog'liq. Ba'zan sizga bir nechta yordamchi o'zgaruvchi kerak bo'lishi mumkin.
 
-Let's practice this method a little.
+Keling, bu usulni biroz mashq qilaylik.
 
-<programming-exercise name='The length of the longest in the list' tmcname='part04-29_length_of_longest'>
+<programming-exercise name="Ro'yxatdagi eng uzunining uzunligi" tmcname='part04-29_length_of_longest'>
 
-Please write a function named `length_of_longest`, which takes a list of strings as its argument. The function returns the length of the longest string.
+Iltimos, argument sifatida satrlar ro'yxatini oladigan `length_of_longest` nomli funksiya yozing. Funksiya eng uzun satr uzunligini qaytaradi.
 
 ```python
 my_list = ["first", "second", "fourth", "eleventh"]
@@ -446,9 +446,9 @@ print(result)
 
 </programming-exercise>
 
-<programming-exercise name='The shortest in the list' tmcname='part04-30_shortest_in_list'>
+<programming-exercise name="Ro'yxatdagi eng qisqasi" tmcname='part04-30_shortest_in_list'>
 
-Please write a function named `shortest`, which takes a list of strings as its argument. The function returns whichever of the strings is the shortest. If more than one are equally short, the function can return any of the shortest strings (there will be no such situation in the tests). You may assume there will be no empty strings in the list.
+Iltimos, argument sifatida satrlar ro'yxatini oladigan `shortest` nomli funksiya yozing. Funksiya satrlardan qaysi biri eng qisqa bo'lsa, o'shani qaytaradi. Agar bir nechtasi teng darajada qisqa bo'lsa, funksiya eng qisqa satrlardan istalganini qaytarishi mumkin (testlarda bunday holat bo'lmaydi). Ro'yxatda bo'sh satrlar bo'lmaydi deb hisoblashingiz mumkin.
 
 
 ```python
@@ -474,11 +474,11 @@ tim
 
 </programming-exercise>
 
-<programming-exercise name='All the longest in the list' tmcname='part04-31_all_longest_in_list'>
+<programming-exercise name="Ro'yxatdagi barcha eng uzunlari" tmcname='part04-31_all_longest_in_list'>
 
-Please write a function named `all_the_longest`, which takes a list of strings as its argument. The function should return a new list containing the longest string in the original list. If more than one are equally long, the function should return all of the longest strings.
+Iltimos, argument sifatida satrlar ro'yxatini oladigan `all_the_longest` nomli funksiya yozing. Funksiya asl ro'yxatdagi eng uzun satrni o'z ichiga olgan yangi ro'yxat qaytarishi kerak. Agar bir nechtasi teng darajada uzun bo'lsa, funksiya eng uzun satrlarning barchasini qaytarishi kerak.
 
-The order of the strings in the returned list should be the same as in the original.
+Qaytarilgan ro'yxatdagi satrlar tartibi asl ro'yxatdagi bilan bir xil bo'lishi kerak.
 
 ```python
 my_list = ["first", "second", "fourth", "eleventh"]

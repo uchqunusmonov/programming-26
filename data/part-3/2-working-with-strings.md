@@ -1,23 +1,23 @@
 ---
 path: '/part-3/2-working-with-strings'
-title: 'Working with strings'
+title: 'Satrlar bilan ishlash'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to use the operators `+` and `*` with strings
-- You will know how to find out the length of a string
-- You will know what is meant by string indexing
-- You will know how to look for substrings within a string
+- Siz `+` va `*` operator (operator)larini string (satr)lar bilan ishlata olasiz
+- Siz satr uzunligini qanday aniqlashni bilib olasiz
+- Siz satrlarni indekslash nimani anglatishini bilib olasiz
+- Siz satr ichidan qism satrlarni qanday qidirishni bilib olasiz
 
 </text-box>
 
-## String operations
+## Satr amallari
 
-Strings can be combined, or _concatenated_, with the `+` operator:
+Satrlarni `+` operatori bilan birlashtirish, ya'ni _concatenation (konkatenatsiya)_ qilish mumkin:
 
 ```python
 begin = "ex"
@@ -32,7 +32,7 @@ example
 
 </sample-output>
 
-The `*` operator can also be used with a string, when the other operand is an integer. The string operand is then repeated the number of times specified by the integer. For example this would work:
+`*` operatorini ikkinchi operand butun son bo'lganda satr bilan ham ishlatish mumkin. Shunda satr operandi butun son bilan ko'rsatilgan marta takrorlanadi. Masalan, bu ishlaydi:
 
 ```python
 word = "banana"
@@ -45,7 +45,7 @@ bananabananabanana
 
 </sample-output>
 
-Using string operations together with a loop we can write a program which draws a pyramid:
+Satr amallarini sikl (loop) bilan birga ishlatib, piramida chizadigan dastur yozishimiz mumkin:
 
 ```python
 n = 10 # number of layers in the pyramid
@@ -57,7 +57,7 @@ while n > 0:
     n -= 1
 ```
 
-This prints out the following:
+Bu quyidagini chiqaradi:
 
 ```x
           *
@@ -72,13 +72,13 @@ This prints out the following:
  *******************
 ```
 
-The `print` command within the loop prints a line, which begins with `n` spaces, followed by whatever is stored in the variable `row`. Then two stars are added to the end of the variable `row`, and the value of the variable `n` is decreased by 1.
+Sikl ichidagi `print` buyrug'i `n` ta probel bilan boshlanadigan va undan keyin `row` o'zgaruvchisida saqlangan narsa keladigan qatorni chiqaradi. So'ng `row` o'zgaruvchisi oxiriga ikkita yulduzcha qo'shiladi va `n` o'zgaruvchisining qiymati 1 ga kamayadi.
 
-<in-browser-programming-exercise name="String multiplied" tmcname="part03-08_string_multiplied">
+<in-browser-programming-exercise name="Ko'paytirilgan satr" tmcname="part03-08_string_multiplied">
 
-Please write a program which asks the user for a string and an amount. The program then prints out the string as many times as specified by the amount. The printout should all be on one line, with no extra spaces or symbols added.
+Iltimos, foydalanuvchidan satr va miqdorni so'raydigan program (dastur) yozing. So'ng dastur satrni miqdor bilan ko'rsatilgan marta chiqaradi. Chiqarilgan matn butunlay bir qatorda bo'lishi, qo'shimcha probel yoki belgilar qo'shilmasligi kerak.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 <sample-output>
 
@@ -90,11 +90,11 @@ hiyahiyahiyahiya
 
 </in-browser-programming-exercise>
 
-## The length and index of a string
+## Satrning uzunligi va indeksi
 
-The function `len` returns the number of characters in a string, which is always an integer value. For example, `len("hey")` returns 3, because there are three characters in the string `hey`.
+`len` function (funksiya)-si satrdagi belgilar sonini qaytaradi, u doim butun son qiymatdir. Masalan, `len("hey")` 3 ni qaytaradi, chunki `hey` satrida uchta belgi bor.
 
-The following program asks the user for a string and then prints it "underlined". The program prints a second line with as many `-` characters as is the length of the input:
+Quyidagi dastur foydalanuvchidan satr so'raydi va uni "tagiga chizilgan" holda chiqaradi. Dastur ikkinchi qatorda kiritilgan satr uzunligicha `-` belgilarini chiqaradi:
 
 ```python
 input_string = input("Please type in a string: ")
@@ -113,13 +113,13 @@ Hi there!
 
 </sample-output>
 
-The length of a string includes all the characters in the string, including whitespace. For example, the length of the string `bye bye` is 7.
+Satr uzunligiga satrdagi barcha belgilar, shu jumladan probellar ham kiradi. Masalan, `bye bye` satrining uzunligi 7.
 
-<in-browser-programming-exercise name="The longer string" tmcname="part03-09_longer_string">
+<in-browser-programming-exercise name="Uzunroq satr" tmcname="part03-09_longer_string">
 
-Please write a program which asks the user for two strings and then prints out whichever is the longer of the two - that is, whichever has the more characters. If the strings are of equal length, the program should print out "The strings are equally long".
+Iltimos, foydalanuvchidan ikkita satr so'raydigan va ikkalasidan qaysi biri uzunroq bo'lsa, o'shani, ya'ni belgilari ko'proq bo'lganini chiqaradigan dastur yozing. Agar satrlar uzunligi teng bo'lsa, dastur "The strings are equally long" deb chiqarishi kerak.
 
-Some examples of expected behaviour:
+Kutilayotgan natijaga bir nechta misol:
 
 <sample-output>
 
@@ -147,13 +147,13 @@ The strings are equally long
 
 </in-browser-programming-exercise>
 
-As strings are essentially sequences of characters, any single character in a string can also be retrieved. The operator `[]` finds the character with the _index_ specified within the brackets. 
+Satrlar mohiyatan belgilar ketma-ketligi bo'lgani uchun, satrdagi har qanday alohida belgini olish ham mumkin. `[]` operatori qavslar ichida ko'rsatilgan _index (indeks)_ ga ega belgini topadi.
 
-The index refers to a position in the string, counting up from zero. The first character in the string has index 0, the second character has index 1, and so forth.
+Indeks satrdagi o'rinni bildiradi va noldan boshlab sanaladi. Satrdagi birinchi belgi 0 indeksiga, ikkinchi belgi 1 indeksiga ega va hokazo.
 
 <img src="3_2_1.png">
 
-For example, this program
+Masalan, bu dastur
 
 ```python
 
@@ -164,7 +164,7 @@ print(input_string[3])
 
 ```
 
-would print out this:
+quyidagini chiqaradi:
 
 <sample-output>
 
@@ -175,7 +175,7 @@ k
 
 </sample-output>
 
-Since the first character in a string has the index 0, the last character has the index _length - 1_. The following program prints out the first and the last characters of a string:
+Satrdagi birinchi belgi 0 indeksiga ega bo'lgani uchun, oxirgi belgi _uzunlik - 1_ indeksiga ega. Quyidagi dastur satrning birinchi va oxirgi belgilarini chiqaradi:
 
 ```python
 input_string = input("Please type in a string: ")
@@ -191,7 +191,7 @@ Last character: g
 
 </sample-output>
 
-The following program loops through all the characters in a string from first to last:
+Quyidagi dastur satrdagi barcha belgilar bo'ylab birinchisidan oxirgisigacha yuradi:
 
 ```python
 input_string = input("Please type in a string: ")
@@ -211,11 +211,11 @@ t
 
 </sample-output>
 
-You can also use negative indexing to access characters counting from the end of the string. The last character in a string is at index -1, the second to last character is at index -2, and so forth. You can think of `input_string[-1]` as shorthand for `input_string[len(input_string) - 1]`.
+Satr oxiridan boshlab sanalgan belgilarga murojaat qilish uchun manfiy indekslashdan ham foydalanishingiz mumkin. Satrdagi oxirgi belgi -1 indeksida, oxiridan ikkinchi belgi -2 indeksida va hokazo. `input_string[-1]` ni `input_string[len(input_string) - 1]` ning qisqa yozuvi deb tasavvur qilishingiz mumkin.
 
 <img src="3_2_2.png">
 
-The example from above can be simplified with negative indexing:
+Yuqoridagi misolni manfiy indekslash bilan soddalashtirish mumkin:
 
 ```python
 input_string = input("Please type in a string: ")
@@ -233,7 +233,7 @@ Last character: g
 
 ## IndexError: string index out of range
 
-If you tried the above examples for yourself, you may already have come across the error message _IndexError: string index out of range_. This error appears if you try to access an index which is not present in the string.
+Agar yuqoridagi misollarni o'zingiz sinab ko'rgan bo'lsangiz, _IndexError: string index out of range_ xato xabariga allaqachon duch kelgan bo'lishingiz mumkin. Bu xato (error) satrda mavjud bo'lmagan indeksga murojaat qilmoqchi bo'lsangiz paydo bo'ladi.
 
 ```python
 input_string = input("Please type in a string: ")
@@ -257,16 +257,16 @@ IndexError: string index out of range
 
 </sample-output>
 
-Sometimes an indexing error is caused by a bug in the code. For example, it is quite common to index too far when trying to access the last character in a string:
+Ba'zan indekslash xatosi koddagi xatolik (bug)dan kelib chiqadi. Masalan, satrdagi oxirgi belgiga murojaat qilishda juda uzoqqa indekslash ancha keng tarqalgan:
 
 ```python
 input_string = input("Please type in a string: ")
 print("Last character: " + input_string[len(input_string)])
 ```
 
-Since string indexing begins at zero, the last character is at index `len(input_string) - 1`, not at `len(input_string)`.
+Satr indekslash noldan boshlangani uchun, oxirgi belgi `len(input_string)` da emas, `len(input_string) - 1` indeksida joylashgan.
 
-There are situations where the program should prepare for errors caused by input from the user:
+Dastur foydalanuvchi kiritgan ma'lumot keltirib chiqaradigan xatolarga tayyor bo'lishi kerak bo'lgan holatlar bor:
 
 ```python
 input_string = input("Please type in a string: ")
@@ -276,13 +276,13 @@ else:
     print("The input string is empty. There is no first character.")
 ```
 
-In the example above, if the programmer hadn't included a check for the length of the input string, a string of length zero would have caused an error. A string of length zero is also called an empty string, and here it would be achieved by just pressing Enter at the input prompt.
+Yuqoridagi misolda, agar dasturchi kiritilgan satr uzunligini tekshirishni kiritmaganida, nol uzunlikdagi satr xatoga sabab bo'lar edi. Nol uzunlikdagi satr bo'sh satr deb ham ataladi va bu yerda uni kiritish so'rovida shunchaki Enter tugmasini bosish orqali hosil qilish mumkin.
 
-<in-browser-programming-exercise name="End to beginning" tmcname="part03-10_end_to_beginning">
+<in-browser-programming-exercise name="Oxiridan boshigacha" tmcname="part03-10_end_to_beginning">
 
-Please write a program which asks the user for a string. The program then prints out the input string in reversed order, from end to beginning. Each character should be on a separate line.
+Iltimos, foydalanuvchidan satr so'raydigan dastur yozing. So'ng dastur kiritilgan satrni teskari tartibda, oxiridan boshigacha chiqaradi. Har bir belgi alohida qatorda bo'lishi kerak.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 <sample-output>
 
@@ -296,9 +296,9 @@ h
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Second and second to last characters" tmcname="part03-11_second_and_second_to_last">
+<in-browser-programming-exercise name="Ikkinchi va oxiridan ikkinchi belgilar" tmcname="part03-11_second_and_second_to_last">
 
-Please write a program which asks the user for a string. The program then prints out a message based on whether the second character and the second to last character are the same or not. See the examples below.
+Iltimos, foydalanuvchidan satr so'raydigan dastur yozing. So'ng dastur ikkinchi belgi va oxiridan ikkinchi belgi bir xil yoki yo'qligiga qarab xabar chiqaradi. Quyidagi misollarga qarang.
 
 <sample-output>
 
@@ -316,9 +316,9 @@ The second and the second to last characters are a
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="A line of hashes" tmcname="part03-12_line_of_hashes">
+<in-browser-programming-exercise name="Panjara belgilaridan chiziq" tmcname="part03-12_line_of_hashes">
 
-Please write a program which prints out a line of hash characters, the width of which is chosen by the user.
+Iltimos, kengligi foydalanuvchi tomonidan tanlanadigan panjara (hash) belgilaridan iborat chiziqni chiqaradigan dastur yozing.
 
 <sample-output>
 
@@ -340,9 +340,9 @@ Width: **8**
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="A rectangle of hashes" tmcname="part03-13_rectangle_of_hashes">
+<in-browser-programming-exercise name="Panjara belgilaridan to'rtburchak" tmcname="part03-13_rectangle_of_hashes">
 
-Please modify the previous program so that it also asks for the height, and prints out a rectangle of hash characters accordingly.
+Iltimos, oldingi dasturni balandlikni ham so'raydigan va shunga mos ravishda panjara belgilaridan to'rtburchak chiqaradigan qilib o'zgartiring.
 
 <sample-output>
 
@@ -356,9 +356,9 @@ Height: **3**
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Underlining" tmcname="part03-14_underlining">
+<in-browser-programming-exercise name="Tagiga chizish" tmcname="part03-14_underlining">
 
-Please write a program which asks the user for strings using a loop. The program prints out each string underlined as shown in the examples below. The execution ends when the user inputs an empty string - that is, just presses Enter at the prompt.
+Iltimos, sikl yordamida foydalanuvchidan satrlarni so'raydigan dastur yozing. Dastur har bir satrni quyidagi misollarda ko'rsatilganidek tagiga chizilgan holda chiqaradi. Bajarilish foydalanuvchi bo'sh satr kiritganda, ya'ni so'rovda shunchaki Enter bosganda tugaydi.
 
 <sample-output>
 
@@ -383,11 +383,11 @@ Please type in a string:
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Right-aligned" tmcname="part03-15_right_aligned">
+<in-browser-programming-exercise name="O'ngga tekislangan" tmcname="part03-15_right_aligned">
 
-Please write a program which asks the user for a string and then prints it out so that exactly 20 characters are displayed. If the input is shorter than 20 characters, the beginning of the line is filled in with `*` characters.
+Iltimos, foydalanuvchidan satr so'raydigan va uni aynan 20 ta belgi ko'rsatiladigan qilib chiqaradigan dastur yozing. Agar kiritilgan satr 20 belgidan qisqa bo'lsa, qator boshi `*` belgilari bilan to'ldiriladi.
 
-You may assume the input string is at most 20 characters long.
+Kiritilgan satr ko'pi bilan 20 belgi uzunlikda deb hisoblashingiz mumkin.
 
 <sample-output>
 
@@ -419,11 +419,11 @@ Please type in a string: **averyverylongstring**
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="A framed word" tmcname="part03-16_framed_word">
+<in-browser-programming-exercise name="Ramkaga olingan so'z" tmcname="part03-16_framed_word">
 
-Please write a program which asks the user for a string and then prints out a frame of `*` characters with the word in the centre. The width of the frame should be 30 characters. You may assume the input string will always fit inside the frame.
+Iltimos, foydalanuvchidan satr so'raydigan va so'z markazda bo'lgan `*` belgilaridan iborat ramka chiqaradigan dastur yozing. Ramka kengligi 30 belgi bo'lishi kerak. Kiritilgan satr doim ramka ichiga sig'adi deb hisoblashingiz mumkin.
 
-If the length of the input string is an odd number, you may print out the word in either of the two possible centre locations.
+Agar kiritilgan satr uzunligi toq son bo'lsa, so'zni ikki mumkin bo'lgan markaziy joylashuvning istalganida chiqarishingiz mumkin.
 
 <sample-output>
 
@@ -450,15 +450,15 @@ Word: **python**
 </in-browser-programming-exercise>
 
 
-## Substrings and slices
+## Qism satrlar va kesmalar
 
-A _substring_ of a string is a sequence of characters that forms a part of the string. For example, the string `example` contains the substrings `exam`, `amp` and `ple`, among others. In Python programming, the process of selecting substrings is usually called _slicing_, and a substring is often referred to as a _slice_ of the string. The two terms can often be used interchangeably.
+Satrning _substring (qism satr)_i — satrning bir qismini tashkil etuvchi belgilar ketma-ketligi. Masalan, `example` satri `exam`, `amp` va `ple` kabi qism satrlarni o'z ichiga oladi. Python dasturlashda qism satrlarni tanlash jarayoni odatda _slicing (kesib olish)_ deb ataladi, qism satr esa ko'pincha satrning _slice (kesmasi)_ deb yuritiladi. Bu ikki atamani ko'pincha bir-birining o'rniga ishlatish mumkin.
 
-If you know the beginning and end indexes of the slice you wish to extract, you can do so with the notation `[a:b]`. This means the slice begins at the index `a` and ends at the last character before index `b` - that is, including the first, but excluding the last. You can think of the indexes as separator lines drawn on the left side of the indexed character, as illustrated in the image below:
+Agar ajratib olmoqchi bo'lgan kesmaning boshlang'ich va oxirgi indekslarini bilsangiz, buni `[a:b]` yozuvi bilan qilishingiz mumkin. Bu kesma `a` indeksidan boshlanib, `b` indeksidan oldingi oxirgi belgida tugashini bildiradi, ya'ni birinchisini qo'shgan, lekin oxirgisini qo'shmagan holda. Indekslarni indekslangan belgining chap tomoniga chizilgan ajratuvchi chiziqlar deb tasavvur qilishingiz mumkin, quyidagi rasmda ko'rsatilganidek:
 
 <img src="3_2_3.png">
 
-Let's have a closer look at some sliced strings:
+Keling, kesib olingan ba'zi satrlarni yaqinroq ko'rib chiqaylik:
 
 ```python
 input_string = "presumptious"
@@ -482,19 +482,19 @@ umptious
 
 </sample-output>
 
-<text-box variant='hint' name='Half open intervals'>
+<text-box variant='hint' name='Yarim ochiq intervallar'>
 
-In Python string processing the interval `[a:b]` is _half open_, which in this case means that the character at the beginning index `a` is included in the interval, but the character at the end index `b` is left out. Why is that?
+Python satrlarini qayta ishlashda `[a:b]` intervali _yarim ochiq_ bo'lib, bu holda boshlang'ich `a` indeksidagi belgi intervalga kiradi, lekin oxirgi `b` indeksidagi belgi kiritilmaydi. Nima uchun bunday?
 
-There is no profound reason for this feature. Rather it is a convention inherited from other programming languages.
+Bu xususiyatning chuqur sababi yo'q. Aksincha, bu boshqa dasturlash tillaridan meros qolgan an'anadir.
 
-Half open intervals may feel unintuitive, but in practice they do have some advantages. For example, you can easily calculate the length of a slice with `b-a`. On the other hand, you must always remember that the character at the end index `b` will not be included in the slice.
+Yarim ochiq intervallar noodatiy tuyulishi mumkin, lekin amalda ularning ba'zi afzalliklari bor. Masalan, kesma uzunligini `b-a` bilan osongina hisoblash mumkin. Boshqa tomondan, oxirgi `b` indeksidagi belgi kesmaga kirmasligini doim esda tutish kerak.
 
 </text-box>
 
-<in-browser-programming-exercise name="Substrings, part 1" tmcname="part03-17_substrings_part_1">
+<in-browser-programming-exercise name="Qism satrlar, 1-qism" tmcname="part03-17_substrings_part_1">
 
-Please write a program which asks the user to type in a string. The program then prints out all the substrings which begin with the first character, from the shortest to the longest. Have a look at the example below.
+Iltimos, foydalanuvchidan satr kiritishni so'raydigan dastur yozing. So'ng dastur birinchi belgidan boshlanadigan barcha qism satrlarni eng qisqasidan eng uzunigacha chiqaradi. Quyidagi misolga qarang.
 
 <sample-output>
 
@@ -508,9 +508,9 @@ test
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Substrings, part 2" tmcname="part03-18_substrings_part_2">
+<in-browser-programming-exercise name="Qism satrlar, 2-qism" tmcname="part03-18_substrings_part_2">
 
-Please write a program which asks the user to type in a string. The program then prints out all the substrings which end with the last character, from the shortest to the longest. Have a look at the example below.
+Iltimos, foydalanuvchidan satr kiritishni so'raydigan dastur yozing. So'ng dastur oxirgi belgi bilan tugaydigan barcha qism satrlarni eng qisqasidan eng uzunigacha chiqaradi. Quyidagi misolga qarang.
 
 <sample-output>
 
@@ -524,11 +524,11 @@ test
 
 </in-browser-programming-exercise>
 
-## Searching for substrings
+## Qism satrlarni qidirish
 
-The `in` operator can tell us if a string contains a particular substring. The Boolean expression `a in b` is true, if `b` contains the substring `a`.
+`in` operatori satrda ma'lum bir qism satr bor-yo'qligini aytib bera oladi. `a in b` mantiqiy ifodasi (Boolean expression), agar `b` `a` qism satrini o'z ichiga olsa, to'g'ri bo'ladi.
 
-For example, this bit of code
+Masalan, bu kod bo'lagi
 
 ```python
 input_string = "test"
@@ -539,7 +539,7 @@ print("es" in input_string)
 print("ets" in input_string)
 ```
 
-prints out the following:
+quyidagini chiqaradi:
 
 <sample-output>
 
@@ -550,7 +550,7 @@ False
 
 </sample-output>
 
-The program below lets the user search for substrings within a string hardcoded into the program:
+Quyidagi dastur foydalanuvchiga dasturga qattiq kodlangan satr ichidan qism satrlarni qidirish imkonini beradi:
 
 ```python
 input_string = "perpendicular"
@@ -575,11 +575,11 @@ Found it
 
 </sample-output>
 
-<in-browser-programming-exercise name="Does it contain vowels" tmcname="part03-19_does_it_contain_vowels">
+<in-browser-programming-exercise name="Unli harflarni o'z ichiga oladimi" tmcname="part03-19_does_it_contain_vowels">
 
-Please write a program which asks the user to input a string. The program then prints out different messages if the string contains any of the vowels a, e or o.
+Iltimos, foydalanuvchidan satr kiritishni so'raydigan dastur yozing. So'ng dastur satr a, e yoki o unli harflaridan birortasini o'z ichiga olishiga qarab turli xabarlarni chiqaradi.
 
-You may assume the input will be in lowercase entirely. Have a look at the examples below.
+Kiritilgan satr butunlay kichik harflarda bo'ladi deb hisoblashingiz mumkin. Quyidagi misollarga qarang.
 
 <sample-output>
 
@@ -602,13 +602,13 @@ o not found
 
 </in-browser-programming-exercise>
 
-The operator `in` returns a Boolean value, so it will only tell us _if_ a substring exists in a string, but it will not be useful in finding out _where_ exactly it is. Instead, the Python string method `find` can be used for this purpose. It takes the substring searched for as an argument, and returns either the first index where it is found, or `-1` if the substring is not found within the string. 
+`in` operatori mantiqiy qiymat (boolean) qaytaradi, shuning uchun u faqat qism satr satrda mavjud _yoki yo'qligini_ aytadi, lekin u aynan _qayerda_ ekanini topishda foydasiz. Buning o'rniga Python-ning `find` satr method (metod)-idan foydalanish mumkin. U qidirilayotgan qism satrni argument (argument) sifatida oladi va u topilgan birinchi indeksni yoki qism satr satr ichida topilmasa `-1` ni qaytaradi.
 
-The image below illustrates how it is used:
+Quyidagi rasm undan qanday foydalanilishini ko'rsatadi:
 
 <img src="3_2_4.png">
 
-Some examples of how `find` is used:
+`find` dan qanday foydalanilishiga ba'zi misollar:
 
 ```python
 input_string = "test"
@@ -628,7 +628,7 @@ print(input_string.find("ets"))
 
 </sample-output>
 
-The above substring search example implemented with `find`:
+Yuqoridagi qism satr qidirish misoli `find` yordamida amalga oshirilgan:
 
 ```python
 input_string = "perpendicular"
@@ -654,17 +654,17 @@ Found it at the index 3
 
 </sample-output>
 
-<text-box variant='hint' name='Methods'>
+<text-box variant='hint' name='Metodlar'>
 
-Above we used the string _method_ `find`. Methods work quite similarly to the _functions_ covered in the previous part. What distinguishes them from functions is that methods are always attached to the _object_ they are called on. The object is the entity named before the method in the method call. In the case of `find` the object is the string where the method looks for the substring it has as an argument.
+Yuqorida biz `find` satr _metod_idan foydalandik. Metodlar oldingi qismda ko'rib chiqilgan _funksiyalar_ga ancha o'xshash ishlaydi. Ularni funksiyalardan ajratib turadigan narsa shundaki, metodlar doim ular chaqirilayotgan _object (obyekt)_ga bog'langan bo'ladi. Obyekt — metod chaqiruvida metoddan oldin nomi keltirilgan mohiyat. `find` holatida obyekt — metod o'z argument-i sifatida olgan qism satrni qidiradigan satrdir.
 
 </text-box>
 
-<in-browser-programming-exercise name="Find the first substring" tmcname="part03-20_find_first_substring">
+<in-browser-programming-exercise name="Birinchi qism satrni topish" tmcname="part03-20_find_first_substring">
 
-Please write a program which asks the user to type in a string and a single character. The program then prints the first three character slice which begins with the character specified by the user. You may assume the input string is at least three characters long. The program must print out three characters, or else nothing. 
+Iltimos, foydalanuvchidan satr va bitta belgi kiritishni so'raydigan dastur yozing. So'ng dastur foydalanuvchi ko'rsatgan belgi bilan boshlanadigan birinchi uch belgili kesmani chiqaradi. Kiritilgan satr kamida uch belgi uzunlikda deb hisoblashingiz mumkin. Dastur uchta belgini chiqarishi kerak, aks holda hech narsa chiqarmasligi kerak.
 
-Pay special attention to when there are less than two characters left in the string after the first occurrence of the character looked for. In that case nothing should be printed out, and there should not be any indexing errors when executing the program.
+Qidirilayotgan belgining birinchi uchrashidan keyin satrda ikkitadan kam belgi qolgan holatga alohida e'tibor bering. Bunday holda hech narsa chiqarilmasligi kerak va dastur bajarilishida hech qanday indekslash xatolari bo'lmasligi kerak.
 
 <sample-output>
 
@@ -698,9 +698,9 @@ Please type in a character: **n**
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Find all the substrings" tmcname="part03-21_find_all_substrings">
+<in-browser-programming-exercise name="Barcha qism satrlarni topish" tmcname="part03-21_find_all_substrings">
 
-Please make an extended version of the previous program, which prints out _all the substrings which are at least three characters long_, and which begin with the character specified by the user. You may assume the input string is at least three characters long.
+Iltimos, oldingi dasturning kengaytirilgan versiyasini yozing, u _kamida uch belgi uzunlikdagi barcha qism satrlarni_ chiqaradi va ular foydalanuvchi ko'rsatgan belgi bilan boshlanadi. Kiritilgan satr kamida uch belgi uzunlikda deb hisoblashingiz mumkin.
 
 <sample-output>
 
@@ -720,7 +720,7 @@ nan
 
 </sample-output>
 
-**Hint** the following example may give you some inspiration as to how this exercise could be tackled:
+**Maslahat:** quyidagi misol bu mashqni qanday yechish mumkinligi haqida sizga ilhom berishi mumkin:
 
 ```python
 word = input("Word: ")
@@ -743,13 +743,13 @@ h
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="The second occurrence" tmcname="part03-22_second_occurrence">
+<in-browser-programming-exercise name="Ikkinchi uchrash" tmcname="part03-22_second_occurrence">
 
-Please write a program which finds the _second_ occurrence of a substring. If there is no second (or first) occurrence, the program should print out a message accordingly.
+Iltimos, qism satrning _ikkinchi_ uchrashini topadigan dastur yozing. Agar ikkinchi (yoki birinchi) uchrash bo'lmasa, dastur shunga mos xabar chiqarishi kerak.
 
-In this exercise the occurrences _cannot_ overlap. For example, in the string `aaaa` the second occurrence of the substring `aa` is at index 2.
+Bu mashqda uchrashlar bir-birining ustiga tushishi _mumkin emas_. Masalan, `aaaa` satrida `aa` qism satrining ikkinchi uchrashi 2 indeksida.
 
-Some examples of expected behaviour:
+Kutilayotgan natijaga bir nechta misol:
 
 <sample-output>
 

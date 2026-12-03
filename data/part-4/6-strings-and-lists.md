@@ -1,20 +1,20 @@
 ---
 path: '/part-4/6-strings-and-lists'
-title: 'More strings and lists'
+title: 'Satrlar va ro''yxatlar haqida batafsilroq'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with more methods for slicing strings and lists
-- You will understand what immutability of strings means
-- You will be able to use the methods `count` and `replace`
+- Siz satrlar (string) va ro'yxatlar (list)ni kesib olish (slicing) uchun ko'proq metod (method)lar bilan tanishasiz
+- Siz satrlarning immutability (o'zgarmasligi) nimani anglatishini tushunasiz
+- Siz `count` va `replace` metod-laridan foydalana olasiz
 
 </text-box>
 
-You are already familiar with the `[]` syntax for accessing a part of a string:
+Siz satrning bir qismiga murojaat qilish uchun `[]` sintaksisi bilan allaqachon tanishsiz:
 
 ```python
 my_string = "exemplary"
@@ -27,7 +27,7 @@ mpla
 
 </sample-output>
 
-The same syntax works with lists. Lists can be sliced just like strings:
+Xuddi shu sintaksis ro'yxatlar bilan ham ishlaydi. Ro'yxatlarni xuddi satrlar kabi kesib olish mumkin:
 
 ```python
 my_list = [3,4,2,4,6,1,2,4,2]
@@ -40,9 +40,9 @@ print(my_list[3:7])
 
 </sample-output>
 
-## More slices
+## Kesib olish haqida batafsilroq
 
-In fact, the `[]` syntax works very similarly to the `range` function, which means we can also give it a step:
+Aslida `[]` sintaksisi `range` funksiyasiga juda o'xshash ishlaydi, ya'ni unga qadam ham berishimiz mumkin:
 
 ```python
 my_string = "exemplary"
@@ -58,7 +58,7 @@ eepa
 
 </sample-output>
 
-If we omit either of the indexes, the operator defaults to including everything. Among other things, this allows us to write a very short program to reverse a string:
+Agar indekslardan birini tushirib qoldirsak, operator (operator) odatiy holda hamma narsani qamrab oladi. Bu, boshqa narsalar qatori, satrni teskari aylantiradigan juda qisqa dastur yozish imkonini beradi:
 
 ```python
 my_string = input("Please type in a string: ")
@@ -73,13 +73,13 @@ yralpmexe
 </sample-output>
 
 <!--a similar warning is in sections 3-4, 4-6 and 5-1, check them all if you're changing this-->
-## Warning: using global variables within functions
+## Ogohlantirish: funksiyalar ichida global o'zgaruvchilardan foydalanish
 
-We know it is possible to assign new variables within function definitions, but the function can also see variables assigned outside it, in the main function. Such variables are called _global_ variables.
+Biz function (funksiya) ta'riflari ichida yangi variable (o'zgaruvchi)-larni tayinlash mumkinligini bilamiz, lekin funksiya o'zidan tashqarida, asosiy funksiyada tayinlangan o'zgaruvchilarni ham ko'ra oladi. Bunday o'zgaruvchilar _global_ o'zgaruvchilar deb ataladi.
 
-Using global variables from within functions is usually a bad idea. Among other issues, doing so may cause bugs which are difficult to trace.
+Funksiyalar ichidan global o'zgaruvchilardan foydalanish odatda yomon fikr. Boshqa muammolar qatori, bunday qilish topish qiyin bo'lgan xatolik (bug)larga sabab bo'lishi mumkin.
 
-Below is an example of a function which uses a global variable "by mistake":
+Quyida global o'zgaruvchidan "xato tufayli" foydalanadigan funksiya misoli keltirilgan:
 
 ```python
 def print_reversed(names: list):
@@ -110,9 +110,9 @@ Steve
 
 </sample-output>
 
-Even though both function calls have the right kind of argument, the function always prints out what is stored in the global variable `name_list`.
+Ikkala funksiya chaqiruvida ham to'g'ri turdagi argument (argument) bo'lishiga qaramay, funksiya doim `name_list` global o'zgaruvchisida saqlangan narsani chiqaradi.
 
-To make matters even more muddled, remember that all code for testing your functions should be placed within the `if __name__ == "__main__":` block for the automatic tests. The previous example should be modified:
+Vaziyatni yanada chalkashtirish uchun shuni eslang: avtomatik testlar uchun funksiyalaringizni sinash kodining hammasi `if __name__ == "__main__":` blokiga joylashtirilishi kerak. Oldingi misolni o'zgartirish kerak:
 
 ```python
 def print_reversed(names: list):
@@ -131,15 +131,15 @@ if __name__ == "__main__":
     print_reversed(["Huey", "Dewey", "Louie"])
 ```
 
-Notice the global variable is assigned within the `if` block now.
+E'tibor bering, global o'zgaruvchi endi `if` bloki ichida tayinlangan.
 
-The automatic tests in the TMC system are executed without running any of the code in the `if` block. So, in this latter example the function wouldn't even theoretically work, since it refers to the variable `name_list`, which doesn't exist at all when the tests are executed.
+TMC tizimidagi avtomatik testlar `if` blokidagi hech qanday kodni ishga tushirmasdan bajariladi. Shunday qilib, bu keyingi misolda funksiya nazariy jihatdan ham ishlamas edi, chunki u testlar bajarilganda umuman mavjud bo'lmaydigan `name_list` o'zgaruvchisiga murojaat qiladi.
 
-<programming-exercise name='Everything reversed' tmcname='part04-33_everything_reversed'>
+<programming-exercise name='Hammasi teskari' tmcname='part04-33_everything_reversed'>
 
-Please write a function named `everything_reversed`, which takes a list of strings as its argument. The function returns a new list with all of the items on the original list reversed. Also the order of items should be reversed on the new list.
+Iltimos, argument sifatida satrlar ro'yxatini oladigan `everything_reversed` nomli funksiya yozing. Funksiya asl ro'yxatdagi barcha elementlari teskari aylantirilgan yangi ro'yxat qaytaradi. Shuningdek, yangi ro'yxatda elementlar tartibi ham teskari bo'lishi kerak.
 
-An example of how the function should work:
+Funksiya qanday ishlashi kerakligiga misol:
 
 ```python
 my_list = ["Hi", "there", "example", "one more"]
@@ -155,16 +155,16 @@ print(new_list)
 
 </programming-exercise>
 
-## Strings are immutable
+## Satrlar o'zgarmasdir
 
-Strings and lists have a lot in common, especially in the way they behave with different operators. The main difference is that strings are _immutable_. That means they cannot be changed.
+Satrlar va ro'yxatlar ko'p jihatdan o'xshash, ayniqsa turli operator-lar bilan o'zini tutishida. Asosiy farq shundaki, satrlar _immutable (o'zgarmas)_dir. Bu ularni o'zgartirib bo'lmasligini anglatadi.
 
 ```python
 my_string = "exemplary"
 my_string[0] = "a"
 ```
 
-Strings cannot be changed, so the execution of this program causes an error:
+Satrlarni o'zgartirib bo'lmaydi, shuning uchun bu dasturning bajarilishi xatoga (error) sabab bo'ladi:
 
 <sample-output>
 
@@ -172,11 +172,11 @@ TypeError: 'str' object does not support item assignment
 
 </sample-output>
 
-A similar error follows if you try to sort a string with the `sort` method.
+Agar satrni `sort` metod-i bilan saralashga urinsangiz, shunga o'xshash xato yuz beradi.
 
-Strings themselves are immutable, but the variables holding them are not. A string can be replaced by another string.
+Satrlarning o'zi o'zgarmas, lekin ularni saqlovchi o'zgaruvchilar o'zgarmas emas. Satr boshqa satr bilan almashtirilishi mumkin.
 
-The following two examples are thus fundamentally different:
+Shuning uchun quyidagi ikkita misol tub jihatdan farq qiladi:
 
 ```python
 my_list = [1,2,3]
@@ -192,13 +192,13 @@ my_string = my_string + "!"
 
 <img src="4_6_2.png">
 
-The first example changes the contents of the referenced list. The second example replaces the reference to the original string with a reference to another string. The original string is still somewhere in computer memory, but there is no reference to it, and it cannot be used in the program any longer.
+Birinchi misol havola (reference) qilingan ro'yxat mazmunini o'zgartiradi. Ikkinchi misol asl satrga havolani boshqa satrga havola bilan almashtiradi. Asl satr hali ham kompyuter xotirasining qayeridadir turibdi, lekin unga havola yo'q va uni dasturda boshqa ishlatib bo'lmaydi.
 
-We will return to this subject in the next part, where references to lists are explored in more detail.
+Biz bu mavzuga keyingi qismda qaytamiz, u yerda ro'yxatlarga havolalar batafsilroq o'rganiladi.
 
-## More methods for lists and strings
+## Ro'yxatlar va satrlar uchun ko'proq metodlar
 
-The method `count` counts the number of times the specified item or substring occurs in the target. The method works similarly with both strings and lists:
+`count` metod-i ko'rsatilgan element yoki qism satr tekshirilayotgan obyektda necha marta uchrashini sanaydi. Metod satrlar va ro'yxatlar bilan bir xil ishlaydi:
 
 ```python
 my_string = "How much wood would a woodchuck chuck if a woodchuck could chuck wood"
@@ -215,9 +215,9 @@ print(my_list.count(1))
 
 </sample-output>
 
-The method will not count overlapping occurrences. For example, in the string `aaaa` the method counts only two occurrences of the substring `aa`, even though there would actually be three if overlapping occurrences were allowed.
+Metod bir-birining ustiga tushadigan uchrashlarni sanamaydi. Masalan, `aaaa` satrida metod `aa` qism satrining faqat ikkita uchrashini sanaydi, garchi ustma-ust tushishga ruxsat berilganda aslida uchta bo'lar edi.
 
-The method `replace` creates a new string, where a specified substring is replaced with another string:
+`replace` metod-i yangi satr yaratadi, unda ko'rsatilgan qism satr boshqa satr bilan almashtiriladi:
 
 ```python
 my_string = "Hi there"
@@ -231,7 +231,7 @@ Hey there
 
 </sample-output>
 
-The method will replace all occurrences of the substring:
+Metod qism satrning barcha uchrashlarini almashtiradi:
 
 ```python
 sentence = "sheila sells seashells on the seashore"
@@ -244,7 +244,7 @@ SHEila sells seaSHElls on the seashore
 
 </sample-output>
 
-When using the `replace` method, a typical mistake is forgetting that strings are immutable:
+`replace` metod-idan foydalanganda odatiy xato — satrlar o'zgarmas ekanini unutishdir:
 
 ```python
 my_string = "Python is fun"
@@ -260,7 +260,7 @@ Python is fun
 
 </sample-output>
 
-If the old string is no longer needed, the new string can be assigned to the same variable:
+Agar eski satr endi kerak bo'lmasa, yangi satrni o'sha o'zgaruvchiga tayinlash mumkin:
 
 ```python
 my_string = "Python is fun"
@@ -276,11 +276,11 @@ Java is fun
 
 </sample-output>
 
-<programming-exercise name='Most common character' tmcname='part04-34_most_common_character'>
+<programming-exercise name="Eng ko'p uchraydigan belgi" tmcname='part04-34_most_common_character'>
 
-Please write a function named `most_common_character`, which takes a string argument. The function returns the character which has the most occurrences within the string. If there are many characters with equally many occurrences, the one which appears first in the string should be returned.
+Iltimos, satr argument-ini oladigan `most_common_character` nomli funksiya yozing. Funksiya satr ichida eng ko'p uchragan belgini qaytaradi. Agar teng sondagi uchrashlarga ega bir nechta belgi bo'lsa, satrda birinchi bo'lib kelgani qaytarilishi kerak.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 ```python
 first_string = "abcdbde"
@@ -300,13 +300,13 @@ e
 </programming-exercise>
 
 
-<programming-exercise name='No vowels allowed' tmcname='part04-35_no_vowels_allowed'>
+<programming-exercise name="Unli harflarsiz" tmcname='part04-35_no_vowels_allowed'>
 
-Please write a function named `no_vowels`, which takes a string argument. The function returns a new string, which should be the same as the original but with all vowels removed.
+Iltimos, satr argument-ini oladigan `no_vowels` nomli funksiya yozing. Funksiya yangi satr qaytaradi, u asl satr bilan bir xil bo'lishi, lekin barcha unli harflar olib tashlangan bo'lishi kerak.
 
-You can assume the string will contain only characters from the lowercase English alphabet a...z.
+Satr faqat ingliz alifbosining kichik harflaridan a...z iborat belgilarni o'z ichiga oladi deb hisoblashingiz mumkin.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 ```python
 my_string = "this is an example"
@@ -322,11 +322,11 @@ ths s n xmpl
 </programming-exercise>
 
 
-<programming-exercise name='No shouting allowed' tmcname='part04-36_no_shouting_allowed'>
+<programming-exercise name="Baqirish mumkin emas" tmcname='part04-36_no_shouting_allowed'>
 
-The Python string method `isupper()` returns `True` if a string consists of _only_ uppercase characters.
+Python-ning `isupper()` satr metod-i, agar satr _faqat_ bosh harflardan iborat bo'lsa, `True` qaytaradi.
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 print("XYZ".isupper())
@@ -342,9 +342,9 @@ False
 
 </sample-output>
 
-Please use the `isupper` method to write a function named `no_shouting`, which takes a list of strings as an argument. The function returns a new list, containing only those items from the original which do not consist of solely uppercase characters.
+Iltimos, `isupper` metod-idan foydalanib, argument sifatida satrlar ro'yxatini oladigan `no_shouting` nomli funksiya yozing. Funksiya yangi ro'yxat qaytaradi, unda asl ro'yxatdan faqat to'liq bosh harflardan iborat bo'lmagan elementlar bo'ladi.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 ```python
 my_list = ["ABC", "def", "UPPER", "ANOTHERUPPER", "lower", "another lower", "Capitalized"]
@@ -360,15 +360,15 @@ print(pruned_list)
 
 </programming-exercise>
 
-<programming-exercise name='Neighbours in a list' tmcname='part04-37_neighbours_in_list'>
+<programming-exercise name="Ro'yxatdagi qo'shnilar" tmcname='part04-37_neighbours_in_list'>
 
-Given a list of integers, let's decide that two consecutive items in the list are neighbours if their difference is 1. So, items 1 and 2 would be neighbours, and so would items 56 and 55.
+Butun sonlar ro'yxati berilgan bo'lsin. Ro'yxatdagi ikkita ketma-ket element, agar ularning farqi 1 bo'lsa, qo'shni hisoblanadi deb kelishaylik. Demak, 1 va 2 elementlari qo'shni bo'lar edi, 56 va 55 elementlari ham shunday.
 
-Please write a function named `longest_series_of_neighbours`, which looks for the longest series of neighbours within the list, and returns its length.
+Iltimos, ro'yxat ichidagi eng uzun qo'shnilar ketma-ketligini qidiradigan va uning uzunligini qaytaradigan `longest_series_of_neighbours` nomli funksiya yozing.
 
-For example, in the list `[1, 2, 5, 4, 3, 4]` the longest list of neighbours would be  `[5, 4, 3, 4]`, with a length of 4.
+Masalan, `[1, 2, 5, 4, 3, 4]` ro'yxatida eng uzun qo'shnilar ro'yxati `[5, 4, 3, 4]` bo'lar edi, uzunligi 4.
 
-An example function call:
+Funksiya chaqiruviga misol:
 
 ```python
 my_list = [1, 2, 5, 7, 6, 5, 6, 3, 4, 1, 0]
@@ -383,13 +383,13 @@ print(longest_series_of_neighbours(my_list))
 
 </programming-exercise>
 
-## Developing a larger programming project
+## Kattaroq dasturlash loyihasini ishlab chiqish
 
-This fourth part culminates in a slightly larger programming project, where you get to apply many of the techniques learnt so far.
+Ushbu to'rtinchi qism biroz kattaroq dasturlash loyihasi bilan yakunlanadi, unda siz hozirgacha o'rganilgan ko'plab usullarni qo'llaysiz.
 
-Rule No. 1 in tackling any programming project is not trying to solve everything at once. The program should be built out of smaller sections, such as helper functions. You should verify the operation of each part before moving on to the next. If you try to handle too much at once, most likely only chaos ensues.
+Har qanday dasturlash loyihasiga yondashishdagi 1-qoida — hamma narsani bir vaqtda yechishga urinmaslik. Dastur yordamchi funksiyalar kabi kichikroq qismlardan qurilishi kerak. Keyingisiga o'tishdan oldin har bir qismning ishlashini tekshirishingiz kerak. Agar bir vaqtda juda ko'p narsani hal qilishga urinsangiz, ehtimol faqat tartibsizlik yuzaga keladi.
 
-To do this you will need a way of testing your functions outside the main function. You can achieve this by defining a main function explicitly, and calling this function from outside any other function in the program. A single function call is then easy to comment out for testing. The first steps in building the following programming project could look like this:
+Buning uchun sizga funksiyalaringizni asosiy funksiyadan tashqarida sinash usuli kerak bo'ladi. Buni asosiy funksiyani aniq belgilab, bu funksiyani dasturdagi har qanday boshqa funksiyadan tashqarida chaqirish orqali amalga oshirishingiz mumkin. Shunda sinash uchun bitta funksiya chaqiruvini izohga (comment) olish oson. Quyidagi dasturlash loyihasini qurishdagi dastlabki qadamlar quyidagicha ko'rinishi mumkin:
 
 ```python
 def main():
@@ -399,7 +399,7 @@ def main():
 main()
 ```
 
-Now the helper functions can be tested without running the main function:
+Endi yordamchi funksiyalarni asosiy funksiyani ishga tushirmasdan sinab ko'rish mumkin:
 
 ```python
 # helper function for determining the grade based on the amount of points
@@ -419,12 +419,12 @@ result = grade(student_points)
 print(result)
 ```
 
-## Passing data from one function to another
+## Ma'lumotlarni bir funksiyadan boshqasiga uzatish {#passing-data-from-one-function-to-another}
 
 <!--- see also section 6-4, some significant overlap-->
-When a program contains multiple functions, the question arises: how do you pass data from one function to another?
+Dastur bir nechta funksiyadan iborat bo'lsa, savol tug'iladi: ma'lumotlarni bir funksiyadan boshqasiga qanday uzatish kerak?
 
-The following example asks the user for some integer values. The program then prints out these values and performs an "analysis" on them. The program is divided into three separate functions:
+Quyidagi misol foydalanuvchidan bir nechta butun son qiymatlarini so'raydi. So'ng dastur bu qiymatlarni chiqaradi va ular ustida "tahlil" o'tkazadi. Dastur uchta alohida funksiyaga bo'lingan:
 
 ```python
 def input_from_user(how_many: int):
@@ -453,7 +453,7 @@ analysis_result = analyze(inputs)
 print(analysis_result)
 ```
 
-When the program is executed, it could go like this:
+Dastur ishga tushirilganda, u quyidagicha o'tishi mumkin:
 
 <sample-output>
 
@@ -473,15 +473,15 @@ There are altogether 5 numbers, the mean is 11.6, the smallest is -53 and the gr
 
 </sample-output>
 
-The idea here is that the main function "saves" all data processed by the program. In this case all that is needed is the input from the user in the variable `inputs`.
+Bu yerdagi g'oya shundaki, asosiy funksiya dastur qayta ishlagan barcha ma'lumotlarni "saqlaydi". Bu holda kerak bo'lgan yagona narsa `inputs` o'zgaruvchisidagi foydalanuvchi kiritgan ma'lumotdir.
 
-If the input is needed in a function, it is passed as an argument. This happens with the functions `print_result` and `analyze`. If the function produces data that is needed elsewhere in the program, the function returns it with the `return` command, and it is stored in a variable in the main function. This happens with the functions `input_from_user` and `analyze`.
+Agar funksiyada kiritilgan ma'lumot kerak bo'lsa, u argument sifatida uzatiladi. Bu `print_result` va `analyze` funksiyalarida sodir bo'ladi. Agar funksiya dasturning boshqa joyida kerak bo'ladigan ma'lumot hosil qilsa, funksiya uni `return` buyrug'i bilan qaytaradi va u asosiy funksiyadagi o'zgaruvchida saqlanadi. Bu `input_from_user` va `analyze` funksiyalarida sodir bo'ladi.
 
-You could use the global variable `inputs` from the main function directly in the helper functions. We have already covered why that is a bad idea, but [here is another explanation](https://softwareengineering.stackexchange.com/questions/148108/why-is-global-state-so-evil). If functions are able to change a global variable, unexpected things may start happening in the program, especially when the number of functions grows large.
+Asosiy funksiyadagi `inputs` global o'zgaruvchisidan yordamchi funksiyalarda to'g'ridan-to'g'ri foydalanishingiz mumkin edi. Nima uchun bu yomon fikr ekanini biz allaqachon ko'rib chiqdik, lekin [mana yana bir tushuntirish](https://softwareengineering.stackexchange.com/questions/148108/why-is-global-state-so-evil). Agar funksiyalar global o'zgaruvchini o'zgartira olsa, dasturda kutilmagan narsalar yuz berishi mumkin, ayniqsa funksiyalar soni ko'payganda.
 
-Passing data into and out of functions is best handled by arguments and return values.
+Ma'lumotlarni funksiyalarga uzatish va ulardan olish argument-lar va qaytariladigan qiymat (return value)lar yordamida eng yaxshi hal qilinadi.
 
-You could also separate the implicit main function in the example above into its own function. Then the variable `inputs` would no longer be a global variable, but instead a local variable within the `main` function:
+Yuqoridagi misoldagi yashirin asosiy funksiyani ham o'z funksiyasiga ajratishingiz mumkin edi. Shunda `inputs` o'zgaruvchisi endi global o'zgaruvchi bo'lmas, balki `main` funksiyasi ichidagi lokal o'zgaruvchi bo'lar edi:
 
 ```python
 # your main function goes here
@@ -496,17 +496,17 @@ def main():
 main()
 ```
 
-<programming-exercise name='Grade statistics' tmcname='part04-38_grade_statistics'>
+<programming-exercise name="Baholash statistikasi" tmcname='part04-38_grade_statistics'>
 
-In this exercise you will write a program for printing out grade statistics for a university course.
+Bu mashqda siz universitet kursi uchun baholash statistikasini chiqaradigan dastur yozasiz.
 
-The program asks the user for results from different students on the course. These include exam points and numbers of exercises completed. The program then prints out statistics based on the results.
+Dastur foydalanuvchidan kursdagi turli talabalarning natijalarini so'raydi. Bularga imtihon ballari va bajarilgan mashqlar soni kiradi. So'ng dastur natijalar asosida statistikani chiqaradi.
 
-Exam points are integers between 0 and 20. The number of exercises completed is an integer between 0 and 100.
+Imtihon ballari 0 dan 20 gacha bo'lgan butun sonlar. Bajarilgan mashqlar soni 0 dan 100 gacha bo'lgan butun son.
 
-The program keeps asking for input until the user types in an empty line. You may assume all lines contain valid input, which means that there are two integers on each line, or the line is empty.
+Dastur foydalanuvchi bo'sh qator kiritmaguncha kiritishni so'rashda davom etadi. Barcha qatorlar to'g'ri kiritilgan deb hisoblashingiz mumkin, ya'ni har bir qatorda ikkita butun son bor yoki qator bo'sh.
 
-And example of how the data is typed in:
+Ma'lumotlar qanday kiritilishiga misol:
 
 <sample-output>
 
@@ -519,24 +519,24 @@ Statistics:
 
 </sample-output>
 
-When the user types in an empty line, the program prints out statistics. They are formulated as follows:
+Foydalanuvchi bo'sh qator kiritganda, dastur statistikani chiqaradi. U quyidagicha shakllantiriladi:
 
-The exercises completed are converted into _exercise points_, so that completing at least 10% of the exercises grants one point, 20% grants two points, and so forth. Completing all 100 exercises grants 10 exercise points. The number of exercise points granted is an integer value, rounded down.
+Bajarilgan mashqlar _mashq ballari_ga aylantiriladi: mashqlarning kamida 10 foizini bajarish bir ball, 20 foizi ikki ball beradi va hokazo. Barcha 100 ta mashqni bajarish 10 mashq balli beradi. Beriladigan mashq ballari soni butun qiymat, pastga yaxlitlangan.
 
-The grade for the course is determined based on the following table:
+Kurs bahosi quyidagi jadvalga asosan aniqlanadi:
 
-exam points + exercise points   | grade
+imtihon ballari + mashq ballari   | baho
 :--:|:----:
-0–14 | 0 (i.e. fail)
+0–14 | 0 (ya'ni o'tmadi)
 15–17 | 1
 18–20 | 2
 21–23 | 3
 24–27 | 4
 28–30 | 5
 
-There is also an exam cutoff threshold. If a student received less than 10 points from the exam, they automatically fail the course, regardless of their total number of points.
+Shuningdek, imtihon chegarasi ham bor. Agar talaba imtihondan 10 balldan kam olgan bo'lsa, umumiy ballar soniga qaramay, u kursdan avtomatik ravishda o'ta olmaydi.
 
-With the example input from above the program would print out the following statistics:
+Yuqoridagi kiritilgan ma'lumotlar bilan dastur quyidagi statistikani chiqaradi:
 
 <sample-output>
 
@@ -555,13 +555,13 @@ Grade distribution:
 
 </sample-output>
 
-Floating point numbers should be printed out with one decimal precision.
+Haqiqiy sonlar bir xonali o'nli kasr aniqligida chiqarilishi kerak.
 
-**NB:** this exercise doesn't ask you to write any specific functions, so you should __not__ place any code within an `if __name__ == "__main__"` block. If any functionality in your program is e.g. in the `main` function, you should include the code calling this function normally, and not contain it in an `if` block like in the exercises which specify certain functions.
+**Eslatma:** bu mashqda hech qanday aniq funksiyalar yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__. Agar dasturingizdagi biror funksionallik, masalan, `main` funksiyasida bo'lsa, bu funksiyani chaqiradigan kodni odatdagidek kiritishingiz kerak, aniq funksiyalarni belgilaydigan mashqlardagi kabi `if` bloki ichiga joylashtirmasligingiz kerak.
 
-**Hint:**
+**Maslahat:**
 
-The user input in this program consists of lines with two integer values:
+Bu dasturdagi foydalanuvchi kiritgan ma'lumot ikkita butun son qiymatli qatorlardan iborat:
 
 <sample-output>
 
@@ -569,7 +569,7 @@ Exam points and exercises completed: **15 87**
 
 </sample-output>
 
-You have to first split the input line in two and then convert the sections into integers with the `int` function. Splitting the input can be achieved in the same way as in the exercise [First, second and last words](/part-4/2-more-functions#programming-exercise-first-second-and-last-words), but there is a simpler way as well. The string method `split` will chop the input up nicely. You will find more information by searching for *python string split* online.
+Avval kiritilgan qatorni ikkiga bo'lishingiz, so'ng bo'limlarni `int` funksiyasi bilan butun sonlarga aylantirishingiz kerak. Kiritilgan ma'lumotni bo'lishni [Birinchi, ikkinchi va oxirgi so'zlar](/part-4/2-more-functions#programming-exercise-first-second-and-last-words) mashqidagi kabi amalga oshirish mumkin, lekin yanada oddiyroq usul ham bor. `split` satr metod-i kiritilgan ma'lumotni chiroyli bo'laklarga bo'ladi. Ko'proq ma'lumotni internetda *python string split* deb qidirib topasiz.
 
 <!-- **Huomaa** että tällä hetkellä Windowsissa on ongelmia joidenkin tehtävien testien suorittamisessa. Jos törmäät seuraavaan virheilmoitukseen
 
@@ -591,6 +591,6 @@ A quiz to review the contents of this section:
 <quiz id="925f1715-d762-5e44-a812-be13bff1aa44"></quiz>
 -->
 
-Please respond to a quick questionnaire on this week's materials.
+Iltimos, ushbu haftaning materiallari bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="1658e788-b6ce-50b0-93ee-151e9cb6a495"></quiz>
