@@ -1,28 +1,28 @@
 ---
 path: '/part-2/1-programming-terminology'
-title: 'Programming terminology'
+title: 'Dasturlash terminologiyasi'
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with some essential terminology in programming
-- You will know the difference between a statement and an expression
-- You will be able to find out the data type of an evaluated expression
-- You will have learnt to use debugging methods to find mistakes in your code
+- Siz dasturlashdagi ba'zi muhim terminologiya bilan tanishasiz
+- Siz statement (operator) va expression (ifoda) o'rtasidagi farqni bilib olasiz
+- Siz hisoblangan ifodaning data type (ma'lumot turi)ni aniqlay olasiz
+- Siz kodingizdagi xatolarni topish uchun debugging (xatolarni tuzatish) usullaridan foydalanishni o'rganasiz
 
 </text-box>
 
-In the first part of this course we didn't pay much attention to terminology, so let's have a look at some central concepts in programming.
+Ushbu kursning birinchi qismida biz terminologiyaga unchalik e'tibor bermadik, shuning uchun keling, dasturlashdagi ba'zi markaziy tushunchalarni ko'rib chiqamiz.
 
-## Statement
+## Statement (operator)
 
-A _statement_ is a part of the program which executes something. It often, but not always, refers to a single command.
+_Statement_ (operator) dasturning nimanidir bajaradigan qismidir. U ko'pincha, lekin har doim emas, bitta buyruqni bildiradi.
 
-For example, `print("Hi!")` is a statement which prints out a line of text. Likewise, `number = 2` is a statement which assigns a value to a variable.
+Masalan, `print("Hi!")` bir qator matnni chop etadigan statement-dir. Xuddi shunday, `number = 2` variable (o'zgaruvchi)ga qiymat beradigan statement-dir.
 
-A statement can also be more complicated. It can, for instance, contain other statements. The following statement spans three lines:
+Statement murakkabroq ham bo'lishi mumkin. U, masalan, boshqa statement-larni o'z ichiga olishi mumkin. Quyidagi statement uch qatorga cho'zilgan:
 
 ```python
 if name == "Anna":
@@ -30,11 +30,11 @@ if name == "Anna":
     number = 2
 ```
 
-In the above case there are two statements (a print statement and an assignment statement) within a conditional statement.
+Yuqoridagi holatda shartli operator (conditional statement) ichida ikkita statement bor (chop etish statement-i va qiymat berish statement-i).
 
-## Block
+## Blok
 
-A _block_ is a group of consecutive statements that are at the same level in the structure of the program. For example, the block of a conditional statement contains those statements which are executed only if the condition is true.
+_Blok_ (block) dastur tuzilishida bir xil darajada turgan ketma-ket statement-lar guruhidir. Masalan, shartli operator bloki faqat shart rost bo'lgandagina bajariladigan statement-larni o'z ichiga oladi.
 
 ```python
 if age > 17:
@@ -47,9 +47,9 @@ if age > 17:
 print("This here belongs to another block")
 ```
 
-In Python blocks are expressed by indenting all code in the block by the same amount of whitespace.
+Python-da blok-lar blokdagi barcha kodni bir xil miqdordagi bo'sh joy bilan chekintirish orqali ifodalanadi.
 
-NB: the main block of a Python program must always be at the leftmost edge of the file, without indentation:
+Eslatma: Python dasturining asosiy bloki doim fayl (file)ning eng chap chetida, chekinishsiz bo'lishi kerak:
 
 ```python
 # this program will not work because it is not written at the leftmost egde of the file
@@ -57,61 +57,61 @@ NB: the main block of a Python program must always be at the leftmost edge of th
   print("this program is not very good...")
 ```
 
-## Expression
+## Expression (ifoda)
 
-An _expression_ is a bit of code that results in a determined data type. When the program is executed, the expression is evaluated so that it has a value that can then be used in the program.
+_Expression_ (ifoda) aniq ma'lumot turiga olib keladigan kod parchasidir. Dastur bajarilganda ifoda hisoblanadi va uning qiymati bo'ladi, keyin bu qiymatdan dasturda foydalanish mumkin.
 
-Here are a few examples of expressions:
+Mana ifodalarga bir nechta misol:
 
-| Expression | Value  | Type    | Python data type |
+| Ifoda      | Qiymat | Tur     | Python ma'lumot turi |
 |------------|--------|---------|------------------|
-|`2 + 4 + 3` | `9`    | integer | `int` |
-|`"abc" + "de"` | `"abcde"` | string | `str`|
-|`11 / 2`    | `5.5`  | floating point number | `float` |
-|`2 * 5 > 9` | `True` | Boolean value | `bool`|
+|`2 + 4 + 3` | `9`    | butun son | `int` |
+|`"abc" + "de"` | `"abcde"` | satr | `str`|
+|`11 / 2`    | `5.5`  | haqiqiy son | `float` |
+|`2 * 5 > 9` | `True` | mantiqiy qiymat | `bool`|
 
-Because all expressions have a type, they can be assigned to variables:
+Barcha expression-larning turi bo'lgani uchun ularni variable-larga berish mumkin:
 
 ```python
 # the variable x is assigned the value of the expression 1 + 2
 x = 1 + 2
 ```
 
-Simple expressions can be assembled together to form more complicated expressions, for example with arithmetic operations:
+Oddiy expression-larni, masalan arifmetik amallar yordamida, birlashtirib murakkabroq expression-lar hosil qilish mumkin:
 
 ```python
 # the variable y is assigned the value of the expression '3 times x plus x squared'
 y = 3 * x + x**2
 ```
 
-## Function
+## Function (funksiya)
 
-A _function_ executes some functionality. Functions can also take one or more _arguments_, which are data that can be fed to and processed by the function. Arguments are sometimes also referred to as _parameters_. There is a technical distinction between an argument and a parameter, but the words are often used interchangeably. For now it should suffice to remember that both terms refer to the idea of some data passed to the function.
+_Function_ (funksiya) qandaydir vazifani bajaradi. Function-lar bir yoki bir nechta _argument_ (argument)ni ham qabul qilishi mumkin, bular function-ga berilib, u tomonidan qayta ishlanadigan ma'lumotlardir. Argument-lar ba'zan _parameter_ (parametr)lar deb ham ataladi. Argument va parameter o'rtasida texnik farq bor, lekin bu so'zlar ko'pincha bir-birining o'rnida ishlatiladi. Hozircha ikkala termin ham function-ga uzatiladigan qandaydir ma'lumot g'oyasiga ishora qilishini eslab qolish yetarli.
 
-A function is executed when it is _called_. That is, when the function (and its arguments, if any) is mentioned in the code. The following statement calls the `print` function with the argument `"this is an argument"`:
+Function _chaqirilganda_ bajariladi. Ya'ni, function (va uning argument-lari, agar bor bo'lsa) kodda tilga olinganda. Quyidagi statement `print` function-ini `"this is an argument"` argument-i bilan chaqiradi:
 
 ```python
 print("this is an argument")
 ```
 
-Another function you've already used often is the `input` function, which asks the user for input. The argument of this function is the message that is shown to the user:
+Siz allaqachon ko'p ishlatgan yana bir function `input` function-idir, u foydalanuvchidan kiritish (input) so'raydi. Bu function-ning argument-i foydalanuvchiga ko'rsatiladigan xabardir:
 
 ```python
 name = input("Please type in your name: ")
 ```
 
-In this case the function also _returns_ a value. After the function has been executed, the section of code where it was called is replaced by the value it returns; it is another expression that has now been evaluated. The function `input` returns a string value containing whatever the user typed in at the prompt. The value a function returns is often stored in a variable so that it can be used in the program later on.
+Bu holatda function qiymatni ham _qaytaradi_ (return). Function bajarilgandan keyin, u chaqirilgan kod qismi u qaytargan qiymat bilan almashtiriladi, bu endi hisoblangan yana bir expression-dir. `input` function-i foydalanuvchi so'rovda nima terib kiritgan bo'lsa, shuni o'z ichiga olgan string (satr) qiymatini qaytaradi. Function qaytargan qiymat (return value, qaytariladigan qiymat) ko'pincha keyinroq dasturda foydalanish uchun variable-da saqlanadi.
 
-## Data type
+## Data type (ma'lumot turi)
 
-_Data type_ refers to the characteristics of any value present in the program. In the following bit of code the data type of the variable `name` is string or `str`, and the data type of the variable `result` is integer or `int`:
+_Data type_ (ma'lumot turi) dasturdagi har qanday qiymatning xususiyatlarini bildiradi. Quyidagi kod parchasida `name` variable-ining data type-i string yoki `str`, `result` variable-ining data type-i integer (butun son) yoki `int`:
 
 ```python
 name = "Anna"
 result = 100
 ```
 
-You can use the function `type` to find out the data type of any expression. An example of its use:
+Har qanday expression-ning data type-ini aniqlash uchun `type` function-idan foydalanishingiz mumkin. Undan foydalanishga misol:
 
 ```python
 print(type("Anna"))
@@ -125,18 +125,18 @@ print(type(100))
 
 </sample-output>
 
-## Syntax
+## Syntax (sintaksis)
 
-Similarly to natural languages, the _syntax_ of a programming language determines how the code of a program should be written. Each programming language has its own specific syntax.
+Tabiiy tillarga o'xshab, dasturlash tilining _syntax_ (sintaksis)i dastur kodi qanday yozilishi kerakligini belgilaydi. Har bir dasturlash tilining o'ziga xos sintaksisi bor.
 
-The syntax of Python specifies, among other things, that the first line of an `if` statement should end in a colon character, and the block of the statement should be indented:
+Python sintaksisi, boshqa narsalar qatori, `if` statement-ining birinchi qatori ikki nuqta belgisi bilan tugashi va statement bloki chekintirilishi kerakligini belgilaydi:
 
 ```python
 if name == "Anna":
     print("Hi!")
 ```
 
-If the syntactic rules of the programming language are not followed, there will be an error:
+Agar dasturlash tilining sintaktik qoidalariga rioya qilinmasa, xato (error) yuzaga keladi:
 
 ```python
 if name == "Anna"
@@ -155,11 +155,11 @@ SyntaxError: invalid syntax
 
 </sample-output>
 
-## Debugging
+## Debugging (xatolarni tuzatish)
 
-If the syntax of the program is correct but the program still doesn't function as intended, there is a _bug_ in the program.
+Agar dastur sintaksisi to'g'ri bo'lsa-yu, dastur baribir mo'ljallanganidek ishlamasa, dasturda _bug_ (xatolik) bor.
 
-Bugs manifest in different ways. Some bugs cause an error during execution. For example, the following program
+Bug-lar turlicha namoyon bo'ladi. Ba'zi bug-lar bajarilish vaqtida xatoga sabab bo'ladi. Masalan, quyidagi dastur
 
 ```python
 x = 10
@@ -169,7 +169,7 @@ result = x / y
 print(f"{x} divided by {y} is {result}")
 ```
 
-causes this error:
+mana bu xatoga sabab bo'ladi:
 
 <sample-output>
 
@@ -179,17 +179,17 @@ ZeroDivisionError: integer division or modulo by zero on line 3
 
 </sample-output>
 
-The problem here is mathematical in nature: division by zero is not allowed, and this halts the execution of the program.
+Bu yerdagi muammo matematik xususiyatga ega: nolga bo'lish mumkin emas va bu dastur bajarilishini to'xtatadi.
 
-Errors during execution are usually rather easy to fix, because the error message states the line of code causing the error. Of course the actual reason for the bug might be somewhere quite different than the line of code causing the error.
+Bajarilish vaqtidagi xatolarni tuzatish odatda ancha oson, chunki xato xabarida xatoga sabab bo'lgan kod qatori ko'rsatiladi. Albatta, bug-ning haqiqiy sababi xatoga sabab bo'lgan kod qatoridan ancha boshqa joyda bo'lishi mumkin.
 
-Sometimes a bug in the program is revealed because the result the code produces is wrong. Discovering and locating this type of bug can be challenging. In the programming exercises on this course the tests are usually intended to reveal bugs of this type. Before a bug can be fixed, its cause must first be located.
+Ba'zan dasturdagi bug kod hosil qilgan natija noto'g'ri bo'lgani uchun aniqlanadi. Bunday turdagi bug-ni topish va joylashuvini aniqlash qiyin bo'lishi mumkin. Ushbu kursdagi dasturlash mashqlarida testlar odatda aynan shunday bug-larni aniqlash uchun mo'ljallangan. Bug-ni tuzatishdan oldin uning sababi topilishi kerak.
 
-Programming jargon refers to discovering the causes of bugs as _debugging_. It is an extremely important skill in any programmer's toolbox. Professional programmers often spend more time debugging than writing fresh code.
+Dasturlash jargonida bug sabablarini topish _debugging_ (xatolarni tuzatish) deb ataladi. Bu har qanday dasturchining asboblar to'plamidagi nihoyatda muhim ko'nikmadir. Professional dasturchilar ko'pincha yangi kod yozishdan ko'ra ko'proq vaqtni debugging-ga sarflaydi.
 
-A simple yet effective way of debugging a program is adding debugging print statements to your code. Verifying the results of your code with `print` commands gives a quick confirmation the code does what you want it to do.
+Dasturni debug qilishning oddiy, lekin samarali usuli kodingizga debugging print statement-larini qo'shishdir. Kodingiz natijalarini `print` buyruqlari bilan tekshirish kod siz xohlagandek ishlayotganini tez tasdiqlaydi.
 
-The following is an attempt to solve one of the exercises from the [previous section](/part-1/5-conditional-statements):
+Quyidagi [oldingi bo'lim](/part-1/5-conditional-statements)dagi mashqlardan birini yechishga urinishdir:
 
 ```python
 hourly_wage = float(input("Hourly wage: "))
@@ -203,7 +203,7 @@ if day == "sunday":
 print(f"Daily wages: {daily_wages} euros")
 ```
 
-The program doesn't work quite right. Executing the tests prints out the following:
+Dastur to'liq to'g'ri ishlamaydi. Testlarni bajarish quyidagini chop etadi:
 
 <sample-output>
 
@@ -215,7 +215,7 @@ With input 20.0,6,Sunday correct wage 240.0 is not found in output Daily wages: 
 
 </sample-output>
 
-When debugging the exercises on this course, the first step is often checking how the program behaves with the input specified in the test that failed. Indeed the result isn't what was expected:
+Ushbu kursdagi mashqlarni debug qilishda birinchi qadam ko'pincha dastur muvaffaqiyatsiz bo'lgan testda ko'rsatilgan kiritish bilan o'zini qanday tutishini tekshirishdir. Haqiqatan ham natija kutilgandek emas:
 
 <sample-output>
 
@@ -223,7 +223,7 @@ Daily wages: 120.0 euros
 
 </sample-output>
 
-Debugging usually means running the program multiple times. It can come in handy to temporarily "hard-code" the problematic input, instead of asking the user for input each time. In this case hard-coding could look like this:
+Debugging odatda dasturni bir necha marta ishga tushirishni anglatadi. Har safar foydalanuvchidan kiritish so'rash o'rniga muammoli kiritishni vaqtincha "qattiq kodlash" (hard-code) qo'l kelishi mumkin. Bu holatda qattiq kodlash mana bunday ko'rinishi mumkin:
 
 ```python
 # hourly_wage = float(input("Hourly wage: "))
@@ -240,7 +240,7 @@ if day == "sunday":
 print(f"Daily wages: {daily_wages} euros")
 ```
 
-The next step could be adding _debugging print statements_. The problematic part of the code is in the section dealing with Sundays, so let's add `print` commands before and after the line that should double the daily wages on Sundays:
+Keyingi qadam _debugging print statement_-larni qo'shish bo'lishi mumkin. Kodning muammoli qismi yakshanba kunlari bilan ishlaydigan qismda, shuning uchun yakshanba kunlari kunlik ish haqini ikki baravar qilishi kerak bo'lgan qatordan oldin va keyin `print` buyruqlarini qo'shamiz:
 
 ```python
 # ...
@@ -254,7 +254,7 @@ if day == "sunday":
 print(f"Daily wages: {daily_wages} euros")
 ```
 
-Running the code now reveals nothing - the debugging print statements aren't printed at all. It seems that the contents of the `if` block are never executed, so there must be a problem with the conditional statement. Let's try printing out the value of the Boolean expression:
+Kodni endi ishga tushirish hech narsani ko'rsatmaydi - debugging print statement-lar umuman chop etilmaydi. Ko'rinishidan, `if` blokining mazmuni hech qachon bajarilmaydi, demak shartli operator-da muammo bor. Keling, Boolean expression (mantiqiy ifoda) qiymatini chop etib ko'ramiz:
 
 ```python
 # ...
@@ -269,7 +269,7 @@ if day == "sunday":
 print(f"Daily wages: {daily_wages} euros")
 ```
 
-Indeed, the value is `False`, so the contents of the if block are never executed:
+Haqiqatan ham, qiymat `False`, shuning uchun if blokining mazmuni hech qachon bajarilmaydi:
 
 <sample-output>
 
@@ -278,7 +278,7 @@ Daily wages: 120.0 euros
 
 </sample-output>
 
-The issue must then lie within the condition of the `if` statement. As in so many situations in programming, the case of letters matters also in comparisons. Notice how the "sunday" in the Boolean expression has not been capitalized, but in the input it was. Let's fix this (in both the `print` command and the `if` statement):
+Demak, muammo `if` statement-ining shartida bo'lishi kerak. Dasturlashdagi ko'plab vaziyatlardagi kabi, taqqoslashlarda ham harflar registri muhim. E'tibor bering, Boolean expression-dagi "sunday" bosh harf bilan yozilmagan, lekin kiritishda bosh harf bilan yozilgan. Keling, buni tuzatamiz (`print` buyrug'ida ham, `if` statement-ida ham):
 
 ```python
 # ...
@@ -293,7 +293,7 @@ if day == "Sunday":
 print(f"Daily wages: {daily_wages} euros")
 ```
 
-Running this prints out the following:
+Buni ishga tushirish quyidagini chop etadi:
 
 <sample-output>
 
@@ -304,19 +304,19 @@ Daily wages: 120.0 euros
 
 </sample-output>
 
-It seems the value stored in `daily_wages` is correct at first: `hourly_wage = 20.0` and `hours = 6`, and 20.0 * 6 = 120.0. The command which is supposed to double the figure doesn't do so, however, so there must be a problem with the command. And indeed the command
+Ko'rinishidan, `daily_wages`da saqlangan qiymat dastlab to'g'ri: `hourly_wage = 20.0` va `hours = 6`, 20.0 * 6 = 120.0. Biroq, sonni ikki baravar qilishi kerak bo'lgan buyruq buni qilmayapti, demak buyruqda muammo bor. Va haqiqatan ham, mana bu buyruq
 
 ```python
 daily_wages * 2
 ```
 
-does double the value, but it doesn't store the new value anywhere. Let's change it so it also stores the new value:
+qiymatni ikki baravar qiladi, lekin yangi qiymatni hech qayerda saqlamaydi. Keling, uni yangi qiymatni ham saqlaydigan qilib o'zgartiramiz:
 
 ```python
 daily_wages *= 2
 ```
 
-Running the program again reveals that the printout at the end is now also correct:
+Dasturni yana ishga tushirish oxirgi chop etilgan natija ham endi to'g'ri ekanini ko'rsatadi:
 
 <sample-output>
 
@@ -327,15 +327,15 @@ Daily wages: 240.0 euros
 
 </sample-output>
 
-When the program has been fixed, remember to remove all debugging print statements and other code added for debugging purposes.
+Dastur tuzatilgandan keyin, barcha debugging print statement-larni va debugging maqsadida qo'shilgan boshqa kodni olib tashlashni unutmang.
 
-This example was quite simple, and in such a short program one could probably figure out the bugs just by reading the code carefully. However, using debugging print statements is often a quick way to get a feeling for where the problem might lie. Print statements can be used to figure out which parts of the program seem to work correctly, so bug tracking efforts can be concentrated on the sections of code which are the most likely culprits.
+Bu misol ancha oddiy edi va bunday qisqa dasturda bug-larni, ehtimol, kodni diqqat bilan o'qishning o'zi bilan aniqlash mumkin. Biroq, debugging print statement-lardan foydalanish muammo qayerda bo'lishi mumkinligi haqida tasavvur olishning tez usuli bo'lishi ko'p. Print statement-lar yordamida dasturning qaysi qismlari to'g'ri ishlayotgandek ko'rinishini aniqlash mumkin, shunda bug-ni izlash harakatlari eng ko'p gumon qilinadigan kod qismlariga qaratiladi.
 
-Debugging print statements are only one tool for debugging programs. We will come back to this subject later on during this course. You should now get into the habit of using debugging print statements to look for mistakes in your code. Programming professionals cannot get by without using them, so it is a very useful tool for beginners as well.
+Debugging print statement-lar dasturlarni debug qilishning faqat bitta vositasidir. Bu mavzuga kursning keyingi qismida yana qaytamiz. Hozirdan boshlab kodingizdagi xatolarni izlash uchun debugging print statement-lardan foydalanish odatini shakllantirishingiz kerak. Dasturlash mutaxassislari ularsiz ishlay olmaydi, shuning uchun bu yangi boshlovchilar uchun ham juda foydali vositadir.
 
-<in-browser-programming-exercise name="Fix the syntax" tmcname="part02-01_fix_syntax" height="400px">
+<in-browser-programming-exercise name="Sintaksisni tuzating" tmcname="part02-01_fix_syntax" height="400px">
 
-The following program contains several _syntactic errors_. Please fix the program so that the syntax is in order and the program works as specified by the examples below.
+Quyidagi dastur bir nechta _sintaktik xato_ni o'z ichiga oladi. Iltimos, sintaksis tartibga kelishi va dastur quyidagi misollarda ko'rsatilganidek ishlashi uchun dasturni tuzating.
 
 ```python
   number = input("Please type in a number: ")
@@ -370,11 +370,11 @@ Have a nice day!
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="Number of characters" tmcname="part02-02_number_of_characters">
+<in-browser-programming-exercise name="Belgilar soni" tmcname="part02-02_number_of_characters">
 
-The function `len` can be used to find out the length of a string, among other things. The function returns the number of characters in a string.
+`len` function-i, boshqa narsalar qatori, string uzunligini aniqlash uchun ishlatilishi mumkin. Function string-dagi belgilar sonini qaytaradi.
 
-Some examples of how this works:
+Bu qanday ishlashiga ba'zi misollar:
 
 ```python
 word = "abcd"
@@ -400,9 +400,9 @@ print(length)
 
 </sample-output>
 
-Please write a program which asks the user for a word and then prints out the number of characters, if there was more than one typed in.
+Iltimos, foydalanuvchidan so'z so'raydigan va agar bittadan ko'p belgi kiritilgan bo'lsa, belgilar sonini chop etadigan dastur yozing.
 
-Examples of expected behaviour:
+Kutilgan xatti-harakatga misollar:
 
 <sample-output>
 
@@ -429,9 +429,9 @@ Thank you!
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Typecasting" tmcname="part02-03_typecasting">
+<in-browser-programming-exercise name="Turni o'zgartirish" tmcname="part02-03_typecasting">
 
-When programming in Python, often we need to change the data type of a value. For example, a floating point number can be converted into an integer with the function `int`:
+Python-da dasturlashda ko'pincha qiymatning ma'lumot turini o'zgartirish kerak bo'ladi. Masalan, floating point number (haqiqiy son)ni `int` function-i bilan integer-ga aylantirish mumkin:
 
 ```python
 
@@ -451,7 +451,7 @@ The temperature is 5.15
 
 </sample-output>
 
-Notice the function always rounds down, and not according to the rounding rules in mathematics. This is an example of a _floor function_.
+E'tibor bering, function har doim pastga yaxlitlaydi, matematikadagi yaxlitlash qoidalariga ko'ra emas. Bu _floor function_ (butun qism funksiyasi)ga misoldir.
 
 <sample-output>
 
@@ -461,11 +461,11 @@ The temperature is 8.99
 
 </sample-output>
 
-Please write a program which asks the user for a floating point number and then prints out the integer part and the decimal part separately. Use the Python `int` function.
+Iltimos, foydalanuvchidan floating point number so'raydigan va keyin butun qismi va o'nli qismini alohida chop etadigan dastur yozing. Python-ning `int` function-idan foydalaning.
 
-You can assume the number given by the user is always greater than zero.
+Foydalanuvchi bergan son har doim noldan katta deb hisoblashingiz mumkin.
 
-An example of expected behaviour:
+Kutilgan xatti-harakatga misol:
 
 <sample-output>
 

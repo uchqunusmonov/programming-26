@@ -1,20 +1,20 @@
 ---
 path: '/part-2/2-else-elif'
-title: 'More conditionals'
+title: 'Shartli operatorlar davomi'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to create multiple branches within conditional statements
-- You will understand the purpose of `if`, `elif` and `else` statements within a conditional statement
-- You will be able to use the modulo operation `%` in Boolean expressions
+- Siz conditional statement (shartli operator)lar ichida bir nechta tarmoq yaratishni bilib olasiz
+- Siz shartli operator ichidagi `if`, `elif` va `else` operator-larining vazifasini tushunasiz
+- Siz modulo amali `%` ni Boolean expression (mantiqiy ifoda)larda ishlata olasiz
 
 </text-box>
 
-Let's have a look at a program which asks the user to input a number, and then prints out different messages based on whether the number is negative, positive, or equal to zero:
+Keling, foydalanuvchidan son kiritishni so'raydigan va keyin son manfiy, musbat yoki nolga tengligiga qarab turli xabarlar chop etadigan dasturni ko'rib chiqamiz:
 
 ```python
 number = int(input("Please type in a number: "))
@@ -26,11 +26,11 @@ if number >= 0:
     print("The number is positive or zero")
 ```
 
-This looks a bit clumsy and repetitive. We only ever want to execute one of the `if` blocks, because the input will always be either below zero, or zero or above. That is, either `number < 0` or `number >= 0` is true, but never both at the same time. So, the first conditional statement actually contains all we need here. If it is true, the number is negative. If it is false, the number equals zero or is positive.
+Bu biroz noqulay va takroriy ko'rinadi. Biz `if` bloklaridan faqat bittasini bajarishni xohlaymiz, chunki kiritilgan son har doim yo noldan kichik, yo nol yoki undan katta bo'ladi. Ya'ni, `number < 0` yoki `number >= 0` rost bo'ladi, lekin hech qachon ikkalasi bir vaqtda emas. Demak, birinchi shartli operator aslida bu yerda bizga kerak bo'lgan hamma narsani o'z ichiga oladi. Agar u rost bo'lsa, son manfiy. Agar yolg'on bo'lsa, son nolga teng yoki musbat.
 
-Instead of creating a whole another conditional statement, as in the example above, it is possible to create another branch of the same conditional statement to cover all cases _where the condition was false_. This is called the `else` statement.
+Yuqoridagi misoldagidek butunlay boshqa shartli operator yaratish o'rniga, _shart yolg'on bo'lgan_ barcha holatlarni qamrab oladigan xuddi shu shartli operator-ning yana bir tarmog'ini yaratish mumkin. Bu `else` operator-i deb ataladi.
 
-The previous example rewritten:
+Oldingi misol qayta yozilgan holda:
 
 ```python
 number = int(input("Please type in a number: "))
@@ -41,13 +41,13 @@ else:
     print("The number is positive or zero")
 ```
 
-When using an if-else construction, one and exactly one of the branches will always be executed. The following picture illustrates the structure:
+if-else konstruksiyasidan foydalanilganda tarmoqlardan bittasi va aynan bittasi doim bajariladi. Quyidagi rasmda tuzilma ko'rsatilgan:
 
 <img src="2_2_1.png">
 
-NB: there can never be an else branch without an if branch before it. The if-else construction as a whole forms a single _conditional statement_.
+Eslatma: o'zidan oldin if tarmog'i bo'lmagan else tarmog'i hech qachon bo'la olmaydi. if-else konstruksiyasi yaxlit holda bitta _shartli operator_ni tashkil qiladi.
 
-The following example checks whether a number given by the user is even or not. Parity can be checked with the modulo operator `%`, which produces the remainder of an integer division operation. When divided by two, if the remainder is zero, the number is even. Otherwise the number is odd.
+Quyidagi misol foydalanuvchi bergan son juft yoki toq ekanini tekshiradi. Juft-toqlikni butun songa bo'lish amalining qoldig'ini beradigan modulo operator (operator) `%` yordamida tekshirish mumkin. Ikkiga bo'lganda qoldiq nol bo'lsa, son juft. Aks holda son toq.
 
 ```python
 number = int(input("Please type in a number: "))
@@ -65,7 +65,7 @@ The number is odd
 
 </sample-output>
 
-Another example with string comparison:
+String (satr) taqqoslash bilan yana bir misol:
 
 ```python
 correct = "kittycat"
@@ -77,7 +77,7 @@ else:
     print("No admittance")
 ```
 
-With two different inputs this should print out:
+Ikki turli kiritishda bu quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -94,11 +94,11 @@ No admittance
 </sample-output>
 
 
-<in-browser-programming-exercise name="Age of maturity" tmcname="part02-04_age_of_maturity" height="400px">
+<in-browser-programming-exercise name="Voyaga yetgan yosh" tmcname="part02-04_age_of_maturity" height="400px">
 
-Please write a program which asks the user for their age. The program should then print out a message based on whether the user is of age or not, using 18 as the age of maturity.
+Iltimos, foydalanuvchining yoshini so'raydigan dastur yozing. Keyin dastur foydalanuvchi voyaga yetgan yoki yetmaganiga qarab xabar chop etishi kerak, voyaga yetish yoshi sifatida 18 olinadi.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -117,15 +117,15 @@ You are of age!
 
 </in-browser-programming-exercise>
 
-## Alternative branches using the elif statement
+## elif operatori yordamida muqobil tarmoqlar
 
-Often there are more than two options the program should account for. For example, the result of a football match could go three ways: home wins, away wins, or there is a tie.
+Ko'pincha dastur hisobga olishi kerak bo'lgan variantlar ikkitadan ko'p bo'ladi. Masalan, futbol o'yinining natijasi uch xil bo'lishi mumkin: uy egalari yutadi, mehmonlar yutadi yoki durang bo'ladi.
 
-A conditional statement can be added to with an `elif` branch. It is short for the words "else if", which means the branch will contain an alternative to the original condition. Importantly, an `elif` statement is executed only if none of the preceding branches is executed.  
+Shartli operator-ga `elif` tarmog'i qo'shilishi mumkin. Bu "else if" so'zlarining qisqartmasi bo'lib, tarmoq asl shartga muqobilni o'z ichiga olishini bildiradi. Muhimi, `elif` operatori faqat oldingi tarmoqlarning hech biri bajarilmagandagina bajariladi.
 
 <img src="2_2_2.png">
 
-Let's have a look at a program which determines the winner of a match:
+Keling, o'yin g'olibini aniqlaydigan dasturni ko'rib chiqamiz:
 
 ```python
 goals_home = int(input("Home goals scored: "))
@@ -139,7 +139,7 @@ else:
     print("It's a tie!")
 ```
 
-This program could print out three different statements given different inputs:
+Bu dastur turli kiritishlarda uch xil xabar chop etishi mumkin:
 
 <sample-output>
 
@@ -165,9 +165,9 @@ It's a tie!
 
 </sample-output>
 
-In the above example there are three alternative branches, exactly one of which will always be executed. However, there is no limit to the number of `elif` branches a conditional statement can contain, and the `else` branch is not mandatory.
+Yuqoridagi misolda uchta muqobil tarmoq bor, ulardan aynan bittasi doim bajariladi. Biroq, shartli operator o'z ichiga olishi mumkin bo'lgan `elif` tarmoqlari soniga chegara yo'q va `else` tarmog'i majburiy emas.
 
-This is also a valid conditional statement:
+Bu ham to'g'ri shartli operator:
 
 ```python
 print("Holiday calendar")
@@ -192,7 +192,7 @@ Thanks and bye.
 
 </sample-output>
 
-Notice the previous example has no `else` branch. If the user inputs a date which is not mentioned in any of the `if` or `elif` branches, or inputs a date in a different format, none of the three branches of the conditional statement is executed.
+E'tibor bering, oldingi misolda `else` tarmog'i yo'q. Agar foydalanuvchi `if` yoki `elif` tarmoqlarining birortasida tilga olinmagan sanani kiritsa yoki sanani boshqa formatda kiritsa, shartli operator-ning uchta tarmog'idan hech biri bajarilmaydi.
 
 <sample-output>
 
@@ -202,11 +202,11 @@ Thanks and bye.
 
 </sample-output>
 
-<in-browser-programming-exercise name="Greater than or equal to" tmcname="part02-05_greater_or_equal"  height="400px">
+<in-browser-programming-exercise name="Katta yoki teng" tmcname="part02-05_greater_or_equal"  height="400px">
 
-Please write a program which asks for two integer numbers. The program should then print out whichever is greater. If the numbers are equal, the program should print a different message.
+Iltimos, ikkita butun son so'raydigan dastur yozing. Keyin dastur ulardan qaysi biri kattaroq bo'lsa, shuni chop etishi kerak. Agar sonlar teng bo'lsa, dastur boshqa xabar chop etishi kerak.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -235,11 +235,11 @@ The numbers are equal!
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="The elder" tmcname="part02-06_elder" height="550px">
+<in-browser-programming-exercise name="Kattaroq yoshdagi" tmcname="part02-06_elder" height="550px">
 
-Please write a program which asks for the names and ages of two persons. The program should then print out the name of the elder.
+Iltimos, ikki kishining ismi va yoshini so'raydigan dastur yozing. Keyin dastur kattaroq yoshdagi kishining ismini chop etishi kerak.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -267,17 +267,17 @@ Bill and Jean are the same age
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Alphabetically last" tmcname="part02-07_alphabetically_last"  height="500px">
+<in-browser-programming-exercise name="Alifbo bo'yicha oxirgisi" tmcname="part02-07_alphabetically_last"  height="500px">
 
-Python comparison operators can also be used on strings. String `a` is smaller than string `b` if it comes alphabetically before `b`. Notice however that the comparison is only reliable if
-- the characters compared are of the same case, i.e. both UPPERCASE or both lowercase
-- only the standard English alphabet of a to z, or A to Z, is used.
+Python taqqoslash operator-larini string-larda ham ishlatish mumkin. `a` string-i alifbo bo'yicha `b` dan oldin kelsa, `b` string-idan kichik hisoblanadi. Biroq e'tibor bering, taqqoslash faqat quyidagi hollardagina ishonchli:
+- taqqoslanayotgan belgilar bir xil registrda, ya'ni ikkalasi ham BOSH harf yoki ikkalasi ham kichik harf
+- faqat a dan z gacha yoki A dan Z gacha bo'lgan standart ingliz alifbosi ishlatilgan.
 
-Please write a program which asks the user for two words. The program should then print out whichever of the two comes alphabetically last.
+Iltimos, foydalanuvchidan ikkita so'z so'raydigan dastur yozing. Keyin dastur ikkalasidan alifbo bo'yicha oxirgisini chop etishi kerak.
 
-You can assume all words will be typed in lowercase entirely.
+Barcha so'zlar to'liq kichik harflarda kiritiladi deb hisoblashingiz mumkin.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
