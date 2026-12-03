@@ -1,20 +1,20 @@
 ---
 path: '/part-8/4-defining-methods'
-title: 'Defining methods'
+title: 'Metodlarni aniqlash'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how class methods work
-- You will be able to write new methods in your own classes
-- You will understand the concepts of encapsulation and client in object oriented programming
+- Siz sinf metodlari qanday ishlashini bilib olasiz
+- Siz o'z sinflaringizda yangi metodlar yoza olasiz
+- Siz obyektga yo'naltirilgan dasturlashdagi encapsulation (inkapsulyatsiya) va client (mijoz) tushunchalarini anglab olasiz
 
 </text-box>
 
-Classes which contain only data attributes are not very different from dictionaries. Below you will find two ways to model a bank account, first with a class definition, and then using a dictionary.
+Faqat ma'lumot atributlarini o'z ichiga olgan sinflar lug'atlardan unchalik farq qilmaydi. Quyida bank hisobini modellashtirishning ikki usulini topasiz: avval sinf ta'rifi bilan, so'ng lug'at yordamida.
 
 ```python
 # Example 1: bank account with class definition
@@ -34,15 +34,15 @@ peters_account = BankAccount("12345-678", "Peter Python", 1500.0, 0.015)
 peters_account = {"account_number": "12345-678", "owner": "Peter Python", "balance": 1500.0, "annual_interest": 0.015}
 ```
 
-With a dictionary the implementation is much shorter and more straightforward. With a class, however, the structure is more "tightly bound", so that we can expect all `BankAccount` objects to be structurally alike. A class is also named. The `BankAccount` class is referenced when creating a new bank account, and the type of the object is `BankAccount`, not `dict`.
+Lug'at bilan amalga oshirish ancha qisqa va sodda. Biroq sinf bilan tuzilma "mustahkamroq bog'langan", shuning uchun barcha `BankAccount` obyektlari tuzilishi jihatidan o'xshash bo'lishini kutishimiz mumkin. Sinfning nomi ham bor. Yangi bank hisobi yaratilganda `BankAccount` sinfiga murojaat qilinadi va obyektning turi `dict` emas, `BankAccount` bo'ladi.
 
-Another significant advantage of classes is that in addition to data, they can contain functionality. One of the guiding principles of object oriented programming is that an object is used to access both the data attached to an object and the functionality to process that data.
+Sinflarning yana bir muhim afzalligi shundaki, ular ma'lumotlardan tashqari funksionallikni ham o'z ichiga olishi mumkin. Obyektga yo'naltirilgan dasturlashning asosiy tamoyillaridan biri shuki, obyekt ham o'ziga biriktirilgan ma'lumotlarga, ham bu ma'lumotlarni qayta ishlash funksionalligiga murojaat qilish uchun ishlatiladi.
 
-## Methods in classes
+## Sinflardagi metodlar
 
-A method is a subprogram or function that is bound to a specific class. Usually a method only affects a single object. A method is defined within the class definition, and it can access the data attributes of the class just like any other variable.
+Metod bu muayyan sinfga bog'langan quyi dastur yoki funksiya. Odatda metod faqat bitta obyektga ta'sir qiladi. Metod sinf ta'rifi ichida aniqlanadi va u sinfning ma'lumot atributlariga xuddi boshqa o'zgaruvchilar kabi murojaat qila oladi.
 
-Let's continue with the `BankAccount` class introduced above. Below we have a new method which adds interest to the account:
+Keling, yuqorida kiritilgan `BankAccount` sinfini davom ettiraylik. Quyida hisobga foiz qo'shadigan yangi metod keltirilgan:
 
 ```python
 class BankAccount:
@@ -69,9 +69,9 @@ print(peters_account.balance)
 
 </sample-output>
 
-The `add_interest` method multiplies the balance of the account by the annual interest percentage, and then adds the result to the current balance. The method acts only on the object which it is called on.
+`add_interest` metodi hisob balansini yillik foiz stavkasiga ko'paytiradi va natijani joriy balansga qo'shadi. Metod faqat o'zi chaqirilgan obyektga ta'sir qiladi.
 
-Let's see how this works when we have created multiple instances of the class:
+Keling, sinfning bir nechta nusxasi yaratilganda bu qanday ishlashini ko'raylik:
 
 ```python
 # The class BankAccount is defined in the previous example
@@ -98,13 +98,13 @@ print(pippas_account.balance)
 
 </sample-output>
 
-As you can see above, the annual interest is added only to those accounts which the method is called on. As the annual interest rates are different for Peter's and Paula's accounts, the results are different for these two accounts. The balance on Pippa's account does not change, because the `add_interest` method is not called on the object `pippas_account`.
+Yuqorida ko'rganingizdek, yillik foiz faqat metod chaqirilgan hisoblarga qo'shiladi. Piter va Paula hisoblari uchun yillik foiz stavkalari har xil bo'lgani uchun, bu ikki hisobning natijalari ham turlicha. Pippa hisobidagi balans o'zgarmaydi, chunki `add_interest` metodi `pippas_account` obyektida chaqirilmagan.
 
-## Encapsulation
+## Inkapsulyatsiya
 
-In object oriented programming the word _client_ comes up from time to time. This is used to refer to a section of code which creates an object and uses the service provided by its methods. When the data contained in an object is used only through the methods it provides, the _internal integrity_ of the object is guaranteed. In practice this means that, for example, a `BankAccount` class offers methods to handle the `balance` attribute, so the balance is never accessed directly by the client. These methods can then verify that the balance is not allowed to go below zero, for instance.
+Obyektga yo'naltirilgan dasturlashda _client_ (mijoz) so'zi vaqti-vaqti bilan uchrab turadi. U obyekt yaratadigan va uning metodlari taqdim etadigan xizmatdan foydalanadigan kod qismiga ishora qilish uchun ishlatiladi. Obyektda saqlangan ma'lumotlardan faqat u taqdim etadigan metodlar orqali foydalanilganda, obyektning _ichki yaxlitligi_ kafolatlanadi. Amalda bu, masalan, `BankAccount` sinfi `balance` atributini qayta ishlash uchun metodlar taklif qilishini, shuning uchun mijoz balansga hech qachon to'g'ridan-to'g'ri murojaat qilmasligini bildiradi. Keyin bu metodlar, masalan, balans noldan pastga tushishiga ruxsat berilmasligini tekshirishi mumkin.
 
-An example of how this would work:
+Bu qanday ishlashiga misol:
 
 ```python
 class BankAccount:
@@ -149,9 +149,9 @@ The withdrawal was unsuccessful, the balance is insufficient
 
 </sample-output>
 
-Maintaining the internal integrity of the object and offering suitable methods to ensure this is called _encapsulation_. The idea is that the inner workings of the object are hidden from the client, but the object offers methods which can be used to access the data stored in the object.
+Obyektning ichki yaxlitligini saqlash va buni ta'minlash uchun mos metodlarni taklif qilish _encapsulation_ (inkapsulyatsiya) deb ataladi. G'oya shundaki, obyektning ichki ishlashi mijozdan yashirilgan, ammo obyekt unda saqlangan ma'lumotlarga murojaat qilish uchun ishlatilishi mumkin bo'lgan metodlarni taklif qiladi.
 
-Adding a method does not automatically hide the attribute. Even though the `BankAccount` class definition contains the `withdraw` method for withdrawing money, the client code can still access and change the `balance` attribute directly:
+Metod qo'shish atributni avtomatik ravishda yashirmaydi. `BankAccount` sinfi ta'rifi pul yechib olish uchun `withdraw` metodini o'z ichiga olsa ham, mijoz kodi baribir `balance` atributiga to'g'ridan-to'g'ri murojaat qilishi va uni o'zgartirishi mumkin:
 
 ```python
 peters_account = BankAccount("12345-678", "Peter Python", 1500.0, 0.015)
@@ -175,13 +175,13 @@ The balance is now: -500.0
 
 </sample-output>
 
-It is possible to hide the data attributes from the client code, which can help in solving this problem. We will return to this topic in the next part.
+Ma'lumot atributlarini mijoz kodidan yashirish mumkin, bu esa ushbu muammoni hal qilishga yordam beradi. Biz bu mavzuga keyingi qismda qaytamiz.
 
 <programming-exercise name='Decreasing counter' tmcname='part08-10_decreasing_counter'>
 
-This exercise has multiple parts. You can submit the parts separately. Each part is worth one exercise point.
+Ushbu mashq bir necha qismdan iborat. Qismlarni alohida topshirishingiz mumkin. Har bir qism bitta mashq ballini beradi.
 
-The exercise template contains a partially completed class `DecreasingCounter`:
+Mashq shablonida qisman tugallangan `DecreasingCounter` sinfi bor:
 
 ```python
 class DecreasingCounter:
@@ -197,7 +197,7 @@ class DecreasingCounter:
     # define the rest of your methods here
 ```
 
-The class can now be used as shown below, and should produce the following printout after completing the first part of the exercise:
+Sinfdan endi quyida ko'rsatilganidek foydalanish mumkin va mashqning birinchi qismini tugatgandan so'ng quyidagi chiqishni berishi kerak:
 
 ```python
 counter = DecreasingCounter(10)
@@ -217,13 +217,13 @@ value: 8
 </sample-output>
 
 
-### Decreasing the value of the counter
+### Hisoblagich qiymatini kamaytirish
 
-Please complete the method `decrease` defined in the template, so that it decreases the value stored in the counter by one. See the example above for expected behaviour.
+Iltimos, shablonda aniqlangan `decrease` metodini hisoblagichda saqlangan qiymatni bittaga kamaytiradigan qilib tugallang. Kutilgan xatti-harakat uchun yuqoridagi misolga qarang.
 
-### The counter must not have a negative value
+### Hisoblagich manfiy qiymatga ega bo'lmasligi kerak
 
-Please add functionality to your `decrease` method, so that the value of the counter will never reach negative values. If the value of the counter is 0, it will not be further decreased.
+Iltimos, `decrease` metodingizga hisoblagich qiymati hech qachon manfiy qiymatlarga yetmaydigan qilib funksionallik qo'shing. Agar hisoblagich qiymati 0 bo'lsa, u boshqa kamaytirilmaydi.
 
 ```python
 counter = DecreasingCounter(2)
@@ -245,9 +245,9 @@ value: 0
 
 </sample-output>
 
-### Setting the value to zero
+### Qiymatni nolga o'rnatish
 
-Please add a method `set_to_zero` which sets the value of the counter to 0:
+Iltimos, hisoblagich qiymatini 0 ga o'rnatadigan `set_to_zero` metodini qo'shing:
 
 ```python
 counter = DecreasingCounter(100)
@@ -263,9 +263,9 @@ value: 0
 
 </sample-output>
 
-### Resetting the counter
+### Hisoblagichni qayta o'rnatish
 
-Please add a method `reset_original_value()` which resets the counter to its initial state:
+Iltimos, hisoblagichni dastlabki holatiga qaytaradigan `reset_original_value()` metodini qo'shing:
 
 ```python
 counter = DecreasingCounter(55)
@@ -287,7 +287,7 @@ value: 55
 
 </programming-exercise>
 
-To finish off this section, lets have a look at a class which models the personal best of a player. The class definition contains separate validator methods which ascertain that the arguments passed are valid. The methods are called already within the constructor. This ensures the object created is internally sound.
+Ushbu bo'limni yakunlash uchun o'yinchining shaxsiy rekordini modellashtiradigan sinfni ko'raylik. Sinf ta'rifi berilgan argumentlar to'g'ri ekanini aniqlaydigan alohida validator metodlarini o'z ichiga oladi. Metodlar konstruktorning o'zida chaqiriladi. Bu yaratilgan obyektning ichki jihatdan sog'lom bo'lishini ta'minlaydi.
 
 ```python
 from datetime import date
@@ -348,13 +348,13 @@ Paula
 
 </sample-output>
 
-In the example above also the helper methods were called via the `self` parameter name when they were used in the constructor. It is possible to also include _static_ method definitions in class definitions. These are methods which can be called without ever creating an instance of the class. We will return to this subject in the next part.
+Yuqoridagi misolda yordamchi metodlar ham konstruktorda ishlatilganda `self` parametr nomi orqali chaqirildi. Sinf ta'riflariga _static_ (statik) metod ta'riflarini ham kiritish mumkin. Bular sinfning nusxasini hech qachon yaratmasdan chaqirilishi mumkin bo'lgan metodlardir. Biz bu mavzuga keyingi qismda qaytamiz.
 
-The parameter name `self` is only used when referring to the features of the _object as an instance of the class_. These include both the data attributes and the methods attached to an object. To make the terminology more confusing, the data attributes and methods are together sometimes referred to simply as the _attributes_ of the object, which is why in this material we have often specified _data attributes_ when we mean the variables defined within the class. This is where the terminology of some Python programmers slightly differs from the terminology used in object oriented programming more widely, where _attributes_ usually refers to just the data attributes of an object.
+`self` parametr nomi faqat _obyektning sinf nusxasi sifatidagi_ xususiyatlariga murojaat qilishda ishlatiladi. Bularga obyektga biriktirilgan ma'lumot atributlari ham, metodlar ham kiradi. Terminologiyani yanada chalkashtirish uchun, ma'lumot atributlari va metodlar birgalikda ba'zan oddiygina obyektning _atributlari_ deb ataladi, shuning uchun ham ushbu materialda sinf ichida aniqlangan o'zgaruvchilarni nazarda tutganda ko'pincha _ma'lumot atributlari_ deb aniqlashtirdik. Bu yerda ba'zi Python dasturchilarining terminologiyasi obyektga yo'naltirilgan dasturlashda kengroq qo'llaniladigan terminologiyadan biroz farq qiladi, u yerda _atributlar_ odatda faqat obyektning ma'lumot atributlariga ishora qiladi.
 
-It is also possible to create local variables within method definitions without referring to `self`. You should do so if there is no need to access the variables outside the method. Local variables within methods have no special keywords; they are used just like any normal variables you have come across thus far.
+Metod ta'riflari ichida `self`ga murojaat qilmasdan lokal o'zgaruvchilar yaratish ham mumkin. O'zgaruvchilarga metoddan tashqarida murojaat qilish kerak bo'lmasa, shunday qilishingiz kerak. Metodlar ichidagi lokal o'zgaruvchilar uchun maxsus kalit so'zlar yo'q, ular hozirgacha uchratgan har qanday oddiy o'zgaruvchilar kabi ishlatiladi.
 
-So, for example this would work:
+Demak, masalan, quyidagi ishlaydi:
 
 ```python
 class BonusCard:
@@ -383,15 +383,15 @@ class BonusCard:
 
 <programming-exercise name="First and last name" tmcname='part08-11_first_and_last_name'>
 
-Please write a class named `Person` with a _single attribute_ `name`, which is set with an argument given to the constructor.
+Iltimos, konstruktorga berilgan argument bilan o'rnatiladigan _yagona atribut_ `name` ga ega `Person` nomli sinf yozing.
 
-Please also add two methods:
+Shuningdek, ikkita metod qo'shing:
 
-The method `return_first_name` should return the first name of the person, while the method `return_last_name` should return the last name of the person.
+`return_first_name` metodi shaxsning ismini qaytarishi kerak, `return_last_name` metodi esa shaxsning familiyasini qaytarishi kerak.
 
-You may assume that the name passed to the constructor will contain exactly two name elements separated with a space character.
+Konstruktorga berilgan ism bo'sh joy belgisi bilan ajratilgan aynan ikkita ism elementidan iborat bo'ladi deb hisoblashingiz mumkin.
 
-An example use case:
+Foydalanish misoli:
 
 ```python
 if __name__ == "__main__":
@@ -418,18 +418,18 @@ Pythonnen
 
 <programming-exercise name='Statistics on numbers' tmcname='part08-12_number_stats'>
 
-In this exercise you are asked to create a program for working with numbers, similarly to the exercise completed at the [end of part 2](/part-2/4-simple-loops#programming-exercise-working-with-numbers) in the Introduction to Programming course. This time you will define a class for the purpose.
+Ushbu mashqda sizdan sonlar bilan ishlash uchun dastur yaratish so'raladi, Dasturlashga kirish kursining [2-qismi oxirida](/part-2/4-simple-loops#programming-exercise-working-with-numbers) bajarilgan mashqqa o'xshash. Bu safar buning uchun sinf aniqlaysiz.
 
-### Count the numbers
+### Sonlarni sanash
 
-Please write a class named `NumberStats` with the following methods:
+Iltimos, quyidagi metodlarga ega `NumberStats` nomli sinf yozing:
 
-- the method `add_number` adds a new number to the statistical record
-- the method `count_numbers` returns the count of how many numbers have been added
+- `add_number` metodi statistik yozuvga yangi son qo'shadi
+- `count_numbers` metodi nechta son qo'shilganini qaytaradi
 
-At this point there is no need to store the numbers themselves in any data structure. It is enough to simply remember how many have been added. The `add_number` method does take an argument, but there is no need to process the actual value in any way just yet.
+Bu bosqichda sonlarning o'zini biror ma'lumotlar strukturasida saqlash shart emas. Nechta son qo'shilganini eslab qolishning o'zi yetarli. `add_number` metodi argument qabul qiladi, ammo hozircha haqiqiy qiymatni biron-bir tarzda qayta ishlash shart emas.
 
-The exercise template contains the following skeleton for the class definition:
+Mashq shablonida sinf ta'rifi uchun quyidagi skelet bor:
 
 ```python
 class  NumberStats:
@@ -458,12 +458,12 @@ Numbers added: 4
 
 </sample-output>
 
-### The sum and the mean
+### Yig'indi va o'rtacha qiymat
 
-Please add the following methods to your class definition:
+Iltimos, sinf ta'rifingizga quyidagi metodlarni qo'shing:
 
-- the method `get_sum` should return the sum of the numbers added (if no numbers have been added, the method should return 0)
-- the method `average` should return the mean of the numbers added (if no numbers have been added, the method should return 0)
+- `get_sum` metodi qo'shilgan sonlar yig'indisini qaytarishi kerak (agar hech qanday son qo'shilmagan bo'lsa, metod 0 qaytarishi kerak)
+- `average` metodi qo'shilgan sonlarning o'rtacha qiymatini qaytarishi kerak (agar hech qanday son qo'shilmagan bo'lsa, metod 0 qaytarishi kerak)
 
 ```python
 stats = NumberStats()
@@ -484,15 +484,15 @@ Mean of numbers: 2.75
 
 </sample-output>
 
-### User input
+### Foydalanuvchi kiritishi
 
-Please write a main program which keeps asking the user for integer numbers until the user types in -1. The program should then print out the sum and the mean of the numbers typed in.
+Iltimos, foydalanuvchi -1 kiritmaguncha undan butun sonlarni so'rayveradigan asosiy dastur yozing. Keyin dastur kiritilgan sonlarning yig'indisi va o'rtachasini chiqarishi kerak.
 
-Your program should use a `NumberStats` object to keep a record of the numbers added.
+Dasturingiz qo'shilgan sonlar yozuvini yuritish uchun `NumberStats` obyektidan foydalanishi kerak.
 
-NB: you do not need to change the `NumberStats` class in this part of the exercise, provided it passed the tests for the previous part of the exercise. Use an instance of the class to complete this part.
+Diqqat: agar `NumberStats` sinfi mashqning oldingi qismi testlaridan o'tgan bo'lsa, mashqning ushbu qismida uni o'zgartirishingiz shart emas. Ushbu qismni bajarish uchun sinfning nusxasidan foydalaning.
 
-NB2: your main program should not be contained in a `if __name__ == "__main__"` block, or the tests will not work.
+Diqqat 2: asosiy dasturingiz `if __name__ == "__main__"` bloki ichida bo'lmasligi kerak, aks holda testlar ishlamaydi.
 
 <sample-output>
 
@@ -507,15 +507,15 @@ Mean of numbers: 3.25
 
 </sample-output>
 
-### Multiple sums
+### Bir nechta yig'indi
 
-Please add to your main program so that it also counts separately the sum of the even and the odd numbers added.
+Iltimos, asosiy dasturingizni qo'shilgan juft va toq sonlar yig'indisini alohida ham sanaydigan qilib to'ldiring.
 
-NB: do not change your `NumberStats` class definition in this part of exercise, either. Instead, define three `NumberStats` objects. One of them should keep track of all the numbers, another should track the even numbers, and the third should track the odd numbers typed in.
+Diqqat: mashqning ushbu qismida ham `NumberStats` sinf ta'rifingizni o'zgartirmang. Buning o'rniga uchta `NumberStats` obyektini aniqlang. Ularning biri barcha sonlarni, ikkinchisi juft sonlarni, uchinchisi esa kiritilgan toq sonlarni kuzatishi kerak.
 
-NB2: your main program should not be contained in a `if __name__ == "__main__"` block, or the tests will not work.
+Diqqat 2: asosiy dasturingiz `if __name__ == "__main__"` bloki ichida bo'lmasligi kerak, aks holda testlar ishlamaydi.
 
-Please have look at this example of how your main function should work:
+Asosiy funksiyangiz qanday ishlashi kerakligiga ushbu misolga qarang:
 
 <sample-output>
 

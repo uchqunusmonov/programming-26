@@ -378,7 +378,7 @@ usefull: usefully, useful, museful
 
 </sample-output>
 
-Takliflar Python standart kutubxonasining [difflib](https://docs.python.org/3/library/difflib.html) modulidagi [get\_close\_matches](https://docs.python.org/3/library/difflib.html#difflib.get_close_matches) funksiyasi bilan aniqlanishi kerak.
+Takliflar [get\_close\_matches](https://docs.python.org/3/library/difflib.html#difflib.get_close_matches) funksiyasi bilan aniqlanishi kerak, bu funksiya Python standart kutubxonasining [difflib](https://docs.python.org/3/library/difflib.html) modulida joylashgan.
 
 **Diqqat**: Avtomatik testlar to'g'ri ishlashi uchun funksiyadan "standart sozlamalar" bilan foydalaning. Ya'ni, funksiyaga faqat ikkita argument bering: xato yozilgan so'z va so'zlar ro'yxati.
 

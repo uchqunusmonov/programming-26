@@ -230,13 +230,13 @@ Sinfingiz quyidagicha ishlashi kerak:
 python = Book("Fluent Python", "Luciano Ramalho", "programming", 2015)
 everest = Book("High Adventure", "Edmund Hillary", "autobiography", 1956)
 
-print(f"{python.author}: {python.name} ({python.year})")
+print(f"{python.author}: {python.name} ({python.year})")
 print(f"The genre of the book {everest.name} is {everest.genre}")
 ```
 
 <sample-output>
 
-Luciano Ramalho: Fluent Python (2015)
+Luciano Ramalho: Fluent Python (2015)
 The genre of the book High Adventure is autobiography
 
 </sample-output>
@@ -357,7 +357,7 @@ books = [python, everest, norma, Book("The Snowman", "Jo Nesbø", "crime", 2007)
 
 print("Books in the crime genre:")
 for book in books_of_genre(books, "crime"):
-    print(f"{book.author}: {book.name}")
+    print(f"{book.author}: {book.name}")
 ```
 
 <sample-output>
