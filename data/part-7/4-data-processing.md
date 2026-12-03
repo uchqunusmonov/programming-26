@@ -1,22 +1,22 @@
 ---
 path: '/part-7/4-data-processing'
-title: 'Data processing'
+title: "Ma'lumotlarni qayta ishlash"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to use a module to process CSV files
-- You will know how to use a module to process JSON files
-- You will be able to retrieve and read files from the internet
+- Siz CSV fayllarini qayta ishlash uchun moduldan foydalanishni bilib olasiz
+- Siz JSON fayllarini qayta ishlash uchun moduldan foydalanishni bilib olasiz
+- Siz internetdan fayllarni olishni va o'qishni o'rganasiz
 
 </text-box>
 
-## Reading CSV files
+## CSV fayllarini o'qish
 
-CSV is such a simple format that so far we have accessed the with hand-written code. There is, however, a ready-made module in the Python standard library for working with CSV files: [csv](https://docs.python.org/3/library/csv.html). It works like this:
+CSV shunchalik oddiy formatki, hozirgacha biz unga qo'lda yozilgan kod bilan murojaat qilib kelganmiz. Biroq Python standart kutubxonasida CSV fayllari bilan ishlash uchun tayyor modul bor: [csv](https://docs.python.org/3/library/csv.html). U quyidagicha ishlaydi:
 
 ```python
 import csv
@@ -26,7 +26,7 @@ with open("test.csv") as my_file:
         print(line)
 ```
 
-The above code reads all lines in the CSV file `test.csv`, separates the contents of each line into a list using the delimiter `;`, and prints each list. So, assuming the contents of the line are as follows:
+Yuqoridagi kod `test.csv` CSV faylidagi barcha qatorlarni o'qiydi, har bir qator mazmunini `;` delimiter (ajratuvchi) yordamida ro'yxatga ajratadi va har bir ro'yxatni chiqaradi. Aytaylik, qatorlar mazmuni quyidagicha bo'lsin:
 
 ```x
 012121212;5
@@ -34,7 +34,7 @@ The above code reads all lines in the CSV file `test.csv`, separates the content
 015151515;4
 ```
 
-The code would print out this:
+Kod quyidagini chiqaradi:
 
 <sample-output>
 
@@ -44,13 +44,13 @@ The code would print out this:
 
 </sample-output>
 
-Since the CSV format is so simple, what's the use of having a separate module when we can just as well use the `split` function? Well, for one, the way the module is built, it will also work correctly if the values in the file are strings, which may also contain the delimiter character. If some line in the file looked like this
+CSV formati shunchalik oddiy bo'lsa, `split` funksiyasidan ham foydalanish mumkin ekan, alohida modulning nima keragi bor? Birinchidan, modul shunday tuzilganki, fayldagi qiymatlar ajratuvchi belgini o'z ichiga olishi mumkin bo'lgan satrlar bo'lsa ham, u to'g'ri ishlaydi. Agar fayldagi qaysidir qator quyidagicha ko'rinsa
 
 ```x
 "aaa;bbb";"ccc;ddd"
 ```
 
-the above code would produce this:
+yuqoridagi kod quyidagini chiqaradi:
 
 <sample-output>
 
@@ -58,13 +58,13 @@ the above code would produce this:
 
 </sample-output>
 
-Using the `split` function would also split within the strings, which would likely break the data, and our program in the process.
+`split` funksiyasidan foydalanish satrlar ichidan ham ajratib yuborgan bo'lardi. Bu esa ehtimol ma'lumotlarni va shu bilan birga dasturimizni buzgan bo'lardi.
 
-## Reading JSON files
+## JSON fayllarini o'qish
 
-CSV is just one of many machine-readable data formats. [JSON](https://www.json.org/json-en.html) is another, and it is used often when data has to be transferred between applications.
+CSV mashina o'qiy oladigan ko'plab ma'lumot formatlaridan biri xolos. [JSON](https://www.json.org/json-en.html) boshqasi bo'lib, ma'lumotlarni ilovalar orasida uzatish kerak bo'lganda tez-tez ishlatiladi.
 
-JSON files are text files with a strict format, which is perhaps a little less accessible to the human eye than the CSV format. The following example uses the file `courses.json`, which contains information about some courses:
+JSON fayllari qat'iy formatga ega matnli fayllar bo'lib, inson ko'zi uchun CSV formatiga qaraganda biroz noqulayroq bo'lishi mumkin. Quyidagi misol ba'zi kurslar haqida ma'lumot o'z ichiga olgan `courses.json` faylidan foydalanadi:
 
 ```x
 [
@@ -86,9 +86,9 @@ JSON files are text files with a strict format, which is perhaps a little less a
 ]
 ```
 
-The structure of a JSON file might look quite familiar to you by now. The JSON file above looks exactly like a Python list, which contains three Python dictionaries.
+JSON faylining tuzilishi sizga endi ancha tanish ko'rinishi mumkin. Yuqoridagi JSON fayli uchta Python lug'atini o'z ichiga olgan Python ro'yxatiga aynan o'xshaydi.
 
-The standard library has a module for working with JSON files: [json](https://docs.python.org/3/library/json.html). The function `loads` takes any argument passed in a JSON format and transforms it into a Python data structure. So, processing the `courses.json` file with the code below
+Standart kutubxonada JSON fayllari bilan ishlash uchun modul bor: [json](https://docs.python.org/3/library/json.html). `loads` funksiyasi JSON formatida berilgan istalgan argumentni olib, uni Python ma'lumotlar strukturasiga aylantiradi. Demak, `courses.json` faylini quyidagi kod bilan qayta ishlash
 
 ```python
 import json
@@ -100,7 +100,7 @@ courses = json.loads(data)
 print(courses)
 ```
 
-would print out the following:
+quyidagini chiqaradi:
 
 <sample-output>
 
@@ -108,7 +108,7 @@ would print out the following:
 
 </sample-output>
 
-If we also wanted to print out the name of each course, we could expand our program with a `for` loop:
+Agar har bir kursning nomini ham chiqarmoqchi bo'lsak, dasturimizni `for` sikli bilan kengaytirishimiz mumkin:
 
 ```python
 for course in courses:
@@ -126,7 +126,7 @@ Database Application
 
 <programming-exercise name='Handling JSON files' tmcname='part07-12_json_files'>
 
-Let's have a look at a JSON file, which contains some information about students in the following format:
+Keling, talabalar haqida ba'zi ma'lumotlarni quyidagi formatda o'z ichiga olgan JSON fayliga qaraylik:
 
 ```json
 [
@@ -150,7 +150,7 @@ Let's have a look at a JSON file, which contains some information about students
 ]
 ```
 
-Please write a function named `print_persons(filename: str)`, which reads a JSON file in the above format, and prints the contents as shown below. The file may contain any number of entries.
+Iltimos, yuqoridagi formatdagi JSON faylini o'qiydigan va mazmunini quyida ko'rsatilganidek chiqaradigan `print_persons(filename: str)` nomli function yozing. Fayl istalgan sonli yozuvlarni o'z ichiga olishi mumkin.
 
 <sample-output>
 
@@ -159,15 +159,15 @@ Jean Javanese 24 years (coding, rock climbing, reading)
 
 </sample-output>
 
-The hobbies should be listed in the same order as they appear in the JSON file.
+Hobbilar JSON faylida uchragan tartibda keltirilishi kerak.
 
 </programming-exercise>
 
-## Retrieving a file from the internet
+## Internetdan fayl olish
 
-The Python standard library also contains modules for dealing with online content, and one useful function is [urllib.request.urlopen](https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen). You are encouraged to have a look at the entire module, but the following example should be enough for you to get to grips with the function. It can be used to retrieve content from the internet, so it can be processed in your programs.
+Python standart kutubxonasida onlayn kontent bilan ishlash uchun modullar ham bor va foydali funksiyalardan biri [urllib.request.urlopen](https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen). Butun modul bilan tanishib chiqishingiz tavsiya etiladi, ammo quyidagi misol funksiyani tushunib olishingiz uchun yetarli bo'lishi kerak. U internetdan kontent olish uchun ishlatilishi mumkin, shunda uni dasturlaringizda qayta ishlash mumkin bo'ladi.
 
-The following code would print out the contents of the University of Helsinki front page:
+Quyidagi kod Helsinki universiteti bosh sahifasining mazmunini chiqaradi:
 
 ```python
 import urllib.request
@@ -176,15 +176,15 @@ my_request = urllib.request.urlopen("https://helsinki.fi")
 print(my_request.read())
 ```
 
-Pages intended for human eyes do not usually look very pretty when their code is printed out. In the following examples, however, we will work with machine-readable _data_ from an online source. Much of the machine-readable data available online is in JSON format.
+Inson ko'zi uchun mo'ljallangan sahifalar kodi chiqarilganda odatda unchalik chiroyli ko'rinmaydi. Biroq quyidagi misollarda biz onlayn manbadagi mashina o'qiy oladigan _ma'lumotlar_ bilan ishlaymiz. Onlayn mavjud bo'lgan mashina o'qiy oladigan ma'lumotlarning aksariyati JSON formatida.
 
 <programming-exercise name='Course statistics' tmcname='part07-13_course_statistics'>
 
-#### Retrieving the list of active courses
+#### Faol kurslar ro'yxatini olish
 
-At the address <https://studies.cs.helsinki.fi/stats-mock/api/courses> you will find basic information about some of the courses offered by the University of Helsinki Department of Computer Science, in JSON format.
+<https://studies.cs.helsinki.fi/stats-mock/api/courses> manzilida Helsinki universiteti Kompyuter fanlari kafedrasi taklif qiladigan ba'zi kurslar haqida asosiy ma'lumotlarni JSON formatida topasiz.
 
-Please write a function named `retrieve_all()`, which retrieves the data of all the courses which are currently active (the field `enabled` has the value `true`). These should be returned as a list of tuples, in the following format:
+Iltimos, hozirda faol bo'lgan (`enabled` maydoni `true` qiymatiga ega) barcha kurslar ma'lumotlarini oladigan `retrieve_all()` nomli function yozing. Ular quyidagi formatda kortejlar ro'yxati sifatida qaytarilishi kerak:
 
 <sample-output>
 
@@ -199,19 +199,19 @@ Please write a function named `retrieve_all()`, which retrieves the data of all 
 
 </sample-output>
 
-Each tuple contains the following fields from the original data:
+Har bir kortej asl ma'lumotlardan quyidagi maydonlarni o'z ichiga oladi:
 
-- the name of the course: `fullName`
+- kursning nomi: `fullName`
 - `name`
 - `year`
-- the sum of the values listed in `exercises`
+- `exercises` ichida keltirilgan qiymatlar yig'indisi
 
 
-**NB**: It is essential that you retrieve the data with the function `urllib.request.urlopen`, or the automated tests may not work correctly.
+**Diqqat**: Ma'lumotlarni `urllib.request.urlopen` funksiyasi bilan olishingiz shart, aks holda avtomatik testlar to'g'ri ishlamasligi mumkin.
 
-**NB2:** The tests are designed so that they slightly modify the data retrieved from the internet, to make sure you do not hard-code your return values.
+**Diqqat 2:** Testlar internetdan olingan ma'lumotlarni biroz o'zgartiradigan qilib tuzilgan, shunda siz qaytariladigan qiymatlarni qattiq kodlab qo'ymaysiz.
 
-**NB3:** Some Mac users have come across the following issue:
+**Diqqat 3:** Ba'zi Mac foydalanuvchilari quyidagi muammoga duch kelishgan:
 
 ```sh
 File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/urllib/request.py", line 1353, in do_open
@@ -219,18 +219,18 @@ File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/urllib/req
 urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1124)>
 ```
 
-The solution depends on how Python is installed on your machine. In some cases executing the following in a terminal helps:
+Yechim Python kompyuteringizda qanday o'rnatilganiga bog'liq. Ba'zi hollarda terminalda quyidagini bajarish yordam beradi:
 
 ```sh
 cd "/Applications/Python 3.8/"
 sudo "./Install Certificates.command
 ```
 
-The path used in the `cd` command above depends on the version of Python you have installed. The path may also be, for example, `"/Applications/Python 3.9/"`.
+Yuqoridagi `cd` buyrug'ida ishlatilgan yo'l o'rnatilgan Python versiyasiga bog'liq. Yo'l, masalan, `"/Applications/Python 3.9/"` ham bo'lishi mumkin.
 
-[Various solutions](https://stackoverflow.com/questions/27835619/urllib-and-ssl-certificate-verify-failed-error) to the problem have been suggested.
+Muammoga [turli yechimlar](https://stackoverflow.com/questions/27835619/urllib-and-ssl-certificate-verify-failed-error) taklif qilingan.
 
-One trick some have found useful:
+Ba'zilar foydali deb topgan usul:
 
 ```python
 import urllib.request
@@ -243,7 +243,7 @@ def retrieve_all():
     # the rest of your function
 ```
 
-Another potential workaround:
+Yana bir mumkin bo'lgan aylanib o'tish usuli:
 
  ```python
 import urllib.request
@@ -257,15 +257,15 @@ def retrieve_all():
     # the rest of your function
 ```
 
-#### Retrieving the data for a single course
+#### Bitta kurs ma'lumotlarini olish
 
-Each course also has its own URL, where more specific weekly data about the course is available. The URLs follow the format <https://studies.cs.helsinki.fi/stats-mock/api/courses/****/stats>, where you would replace the stars with the contents of the field `name` for the course you want to access.
+Har bir kursning o'z URL manzili ham bor, u yerda kurs haqida batafsilroq haftalik ma'lumotlar mavjud. URL manzillar <https://studies.cs.helsinki.fi/stats-mock/api/courses/****/stats> formatiga amal qiladi, bunda yulduzchalar o'rniga murojaat qilmoqchi bo'lgan kursingizning `name` maydoni mazmunini qo'yasiz.
 
-For example, the data for the course `docker2019` is at the address <https://studies.cs.helsinki.fi/stats-mock/api/courses/docker2019/stats>.
+Masalan, `docker2019` kursining ma'lumotlari <https://studies.cs.helsinki.fi/stats-mock/api/courses/docker2019/stats> manzilida joylashgan.
 
-Please write a function named `retrieve_course(course_name: str)`, which returns statistics for the specified course, in dictionary format.
+Iltimos, belgilangan kurs statistikasini dictionary (lug'at) formatida qaytaradigan `retrieve_course(course_name: str)` nomli function yozing.
 
-For example, the function call `retrieve_course("docker2019")` would return a dictionary with the following contents:
+Masalan, `retrieve_course("docker2019")` funksiya chaqiruvi quyidagi mazmundagi lug'atni qaytaradi:
 
 <sample-output>
 
@@ -282,24 +282,24 @@ For example, the function call `retrieve_course("docker2019")` would return a di
 
 </sample-output>
 
-The values in the dictionary are determined as follows:
+Lug'atdagi qiymatlar quyidagicha aniqlanadi:
 
-- `weeks`: the number of JSON object literals retrieved
-- `students`: the maximum number of students in all the weeks
-- `hours`: the sum of all `hour_total` values in the different weeks
-- `hours_average`: the `hours` value divided by the `students` value (rounded down to the closest integer value)
-- `exercises`: the sum of all `exercise_total` values in the different weeks
-- `exercises_average`: the `exercises` value divided by the `students` value (rounded down to the closest integer value)
+- `weeks`: olingan JSON obyekt literallari soni
+- `students`: barcha haftalardagi talabalarning maksimal soni
+- `hours`: turli haftalardagi barcha `hour_total` qiymatlarining yig'indisi
+- `hours_average`: `hours` qiymatining `students` qiymatiga bo'linmasi (eng yaqin butun songa pastga yaxlitlangan)
+- `exercises`: turli haftalardagi barcha `exercise_total` qiymatlarining yig'indisi
+- `exercises_average`: `exercises` qiymatining `students` qiymatiga bo'linmasi (eng yaqin butun songa pastga yaxlitlangan)
 
-**NB**: See the notices in Part 1 of the exercise, as they apply here, too.
+**Diqqat**: Mashqning 1-qismidagi eslatmalarga qarang, ular bu yerda ham amal qiladi.
 
-**NB2**: The Python [math](https://docs.python.org/3/library/math.html) module has a useful function for rounding down integers.
+**Diqqat 2**: Python [math](https://docs.python.org/3/library/math.html) modulida butun sonlarni pastga yaxlitlash uchun foydali funksiya bor.
 
 </programming-exercise>
 
 <programming-exercise name='Who cheated' tmcname='part07-14_who_cheated'>
 
-The file `start_times.csv` contains individual start times for a programming exam, in the format `name;hh:mm`. An example:
+`start_times.csv` fayli dasturlash imtihoni uchun individual boshlanish vaqtlarini `name;hh:mm` formatida o'z ichiga oladi. Masalan:
 
 ```csv
 jarmo;09:00
@@ -307,7 +307,7 @@ timo;18:42
 kalle;13:23
 ```
 
-Additionally, the file `submissions.csv` contains points and handin times for individual exercises. The format here is `name;task;points;hh:mm`. An example:
+Bundan tashqari, `submissions.csv` fayli alohida mashqlar bo'yicha ballar va topshirish vaqtlarini o'z ichiga oladi. Bu yerda format `name;task;points;hh:mm`. Masalan:
 
 ```csv
 jarmo;1;8;16:05
@@ -316,44 +316,44 @@ jarmo;2;10;19:15
 jne...
 ```
 
-Your task is to find the students who spent over 3 hours on the exam tasks. That is, any student whose _any_ task was handed in over 3 hours later than their exam start time is labelled a cheater. There may be more than one submission for the same task for each student. You may assume all times are within the same day.
+Vazifangiz imtihon topshiriqlariga 3 soatdan ortiq vaqt sarflagan talabalarni topishdir. Ya'ni, _istalgan_ topshirig'i imtihon boshlanish vaqtidan 3 soatdan ortiq keyin topshirilgan har bir talaba aldovchi deb belgilanadi. Har bir talaba uchun bitta topshiriq bo'yicha bir nechta topshirish bo'lishi mumkin. Barcha vaqtlar bir kun ichida deb hisoblashingiz mumkin.
 
-Please write a function named `cheaters()`, which returns a list containing the names of the students who cheated
+Iltimos, aldagan talabalarning ismlarini o'z ichiga olgan ro'yxatni qaytaradigan `cheaters()` nomli function yozing
 
 </programming-exercise>
 
 <programming-exercise name='Who cheated, version 2' tmcname='part07-15_who_cheated_2'>
 
-You have the CSV files from the previous exercise at your disposal again. Please write a function named `final_points()`, which returns the final exam points received by the students, in a dictionary format, following these criteria:
+Oldingi mashqdagi CSV fayllari yana sizning ixtiyoringizda. Iltimos, talabalar olgan yakuniy imtihon ballarini quyidagi mezonlarga muvofiq lug'at formatida qaytaradigan `final_points()` nomli function yozing:
 
-* If there are multiple submissions for the same task, the submission with the highest number of points is taken into account.
-* If the submission was made over 3 hours after the start time, the submission is ignored.
+* Agar bitta topshiriq bo'yicha bir nechta topshirish bo'lsa, eng ko'p ball olgan topshirish hisobga olinadi.
+* Agar topshirish boshlanish vaqtidan 3 soatdan ortiq keyin qilingan bo'lsa, u e'tiborga olinmaydi.
 
-The tasks are numbered 1 to 8, and each submission is graded with 0 to 6 points.
+Topshiriqlar 1 dan 8 gacha raqamlangan va har bir topshirish 0 dan 6 gacha ball bilan baholanadi.
 
-In the dictionary returned the key should be the name of the student, and the value the total points received by the student.
+Qaytarilgan lug'atda kalit talabaning ismi, qiymat esa talaba olgan jami ball bo'lishi kerak.
 
-Hint: nested dictionaries might be a good approach when processing the tasks and submission times of each student.
+Maslahat: har bir talabaning topshiriqlari va topshirish vaqtlarini qayta ishlashda ichma-ich joylashgan lug'atlar yaxshi yondashuv bo'lishi mumkin.
 
 </programming-exercise>
 
-## Looking for modules
+## Modullarni izlash
 
-The official Python documentation contains information on all modules available in the standard library:
+Rasmiy Python hujjatlarida standart kutubxonada mavjud barcha modullar haqida ma'lumot bor:
 
 * https://docs.python.org/3/library/
 
-In addition to the standard library, the internet is full of freely available Python modules for different purposes. Some commonly used modules are listed here:
+Standart kutubxonadan tashqari, internet turli maqsadlar uchun erkin foydalanish mumkin bo'lgan Python modullariga to'la. Ba'zi keng qo'llaniladigan modullar bu yerda keltirilgan:
 
 * https://wiki.python.org/moin/UsefulModules
 
 <programming-exercise name='Spell checker, version 2' tmcname='part07-16_spellchecker_2'>
 
-In this exercise you will write an improved version of the Spell checker from the [previous part](/part-6/1-reading-files).
+Ushbu mashqda siz [oldingi qismdagi](/part-6/1-reading-files) Spell checker (imlo tekshiruvchi)ning yaxshilangan versiyasini yozasiz.
 
-Just like in the previous version, the program should ask the user to type in a line of text. Your program should then perform a spell check, and print out feedback to the user, so that all misspelled words have stars around them. Additionally, _the program should print out a list of suggestions for the misspelled words_.
+Oldingi versiyadagi kabi, dastur foydalanuvchidan matn qatorini kiritishni so'rashi kerak. So'ng dasturingiz imlo tekshiruvini bajarishi va foydalanuvchiga qayta aloqa chiqarishi kerak, shunda xato yozilgan so'zlarning atrofida yulduzchalar bo'ladi. Bundan tashqari, _dastur xato yozilgan so'zlar uchun takliflar ro'yxatini chiqarishi kerak_.
 
-Please have a look at the following two examples.
+Iltimos, quyidagi ikkita misolga qarang.
 
 <sample-output>
 
@@ -378,9 +378,9 @@ usefull: usefully, useful, museful
 
 </sample-output>
 
-The suggestions should be determined with the function [get\_close\_matches](https://docs.python.org/3/library/difflib.html#difflib.get_close_matches) from the Python standard library module [difflib](https://docs.python.org/3/library/difflib.html).
+Takliflar [get\_close\_matches](https://docs.python.org/3/library/difflib.html#difflib.get_close_matches) funksiyasi bilan aniqlanishi kerak, bu funksiya Python standart kutubxonasining [difflib](https://docs.python.org/3/library/difflib.html) modulida joylashgan.
 
-**NB**: For the automatic tests to work correctly, please use the function with the "default settings". That is, please pass only two arguments to the function: the misspelled word, and the word list.
+**Diqqat**: Avtomatik testlar to'g'ri ishlashi uchun funksiyadan "standart sozlamalar" bilan foydalaning. Ya'ni, funksiyaga faqat ikkita argument bering: xato yozilgan so'z va so'zlar ro'yxati.
 
 </programming-exercise>
 

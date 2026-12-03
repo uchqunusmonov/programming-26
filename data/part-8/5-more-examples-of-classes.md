@@ -1,22 +1,22 @@
 ---
 path: '/part-8/5-more-examples-of-classes'
-title: 'More examples of classes'
+title: 'Sinflarga ko''proq misollar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to create more versatile classes
-- You will know how to add a `__str__` method to your class definitions
+- Siz ko'proq imkoniyatli sinflar yarata olasiz
+- Siz sinf ta'riflaringizga `__str__` metodini qo'shishni bilib olasiz
 
 </text-box>
 
 
-## Example 1: the Rectangle class
+## 1-misol: Rectangle sinfi
 
-Let's have a look at a class which models a rectangle in two-dimensional space:
+Keling, ikki o'lchovli fazodagi to'rtburchakni modellashtiradigan sinfni ko'raylik:
 
 ```python
 class Rectangle:
@@ -39,13 +39,13 @@ class Rectangle:
         self.right_lower = (corner[0]+x_change, corner[1]+y_change)
 ```
 
-A new `Rectangle` is created with two tuples as arguments. These tuples contain the x and y coordinates of the upper left corner and the lower right corner. The constructor calculates the height and width of the rectangle based on these values.
+Yangi `Rectangle` ikkita kortej argument bilan yaratiladi. Bu kortejlar yuqori chap burchak va pastki o'ng burchakning x va y koordinatalarini o'z ichiga oladi. Konstruktor shu qiymatlar asosida to'rtburchakning balandligi va kengligini hisoblaydi.
 
-The methods `area` and `perimeter` calculate the area and perimeter of the rectangle based on the height and width. The method `move` moves the rectangle by the x and y values given as arguments.
+`area` va `perimeter` metodlari balandlik va kenglik asosida to'rtburchakning yuzi va perimetrini hisoblaydi. `move` metodi to'rtburchakni argument sifatida berilgan x va y qiymatlariga siljitadi.
 
-The rectanlge is represented in a coordinate system where the x coordinates increase from left to right, and the y coordinates increase from top to bottom. This is a common way of handling coordinates in programming because it is often easier and more natural to consider the top left corner of the computer screen as the point where x and y equal zero.
+To'rtburchak koordinatalar sistemasida ifodalanadi, bunda x koordinatalari chapdan o'ngga, y koordinatalari esa yuqoridan pastga o'sadi. Bu dasturlashda koordinatalar bilan ishlashning keng tarqalgan usuli, chunki kompyuter ekranining yuqori chap burchagini x va y nolga teng bo'lgan nuqta deb hisoblash ko'pincha osonroq va tabiiyroq.
 
-The following program tests the `Rectangle` class:
+Quyidagi dastur `Rectangle` sinfini sinaydi:
 
 ```python
 rectangle = Rectangle((1, 1), (4, 3))
@@ -74,16 +74,16 @@ print(rectangle.right_lower)
 
 </sample-output>
 
-## Printing an object
+## Obyektni chop etish
 
-When you have an object created from a class defined by yourself, the default reaction to calling the `print` command with that object as its argument is not very informative:
+O'zingiz aniqlagan sinfdan yaratilgan obyektingiz bo'lsa, `print` buyrug'ini shu obyekt bilan argument sifatida chaqirishning standart natijasi unchalik ma'lumotli emas:
 
 ```python
 rectangle = Rectangle((1, 1), (4, 3))
 print(rectangle)
 ```
 
-The printout should look a bit like this:
+Chiqish taxminan quyidagicha ko'rinishi kerak:
 
 <sample-output>
 
@@ -91,9 +91,9 @@ The printout should look a bit like this:
 
 </sample-output>
 
-Obviously, we want more control over what is printed out. The easiest way to do this is to add a special `__str__` method to the class definition. Its purpose is to return a snapshot of the state of the object in string format. If the class definition contains a `__str__` method, the value returned by the method is the one printed out when the `print` command is executed.
+Tabiiyki, nima chop etilishi ustidan ko'proq nazorat istaymiz. Buni qilishning eng oson yo'li sinf ta'rifiga maxsus `__str__` metodini qo'shishdir. Uning vazifasi obyekt holatining lahzali tasvirini satr formatida qaytarishdir. Agar sinf ta'rifi `__str__` metodini o'z ichiga olsa, `print` buyrug'i bajarilganda metod qaytargan qiymat chop etiladi.
 
-So, let's add a `__str__` method definition to our `Rectangle` class:
+Keling, `Rectangle` sinfimizga `__str__` metodi ta'rifini qo'shaylik:
 
 ```python
 class Rectangle:
@@ -105,7 +105,7 @@ class Rectangle:
         return f"rectangle {self.left_upper} ... {self.right_lower}"
 ```
 
-Now the `print` command produces something more user-friendly:
+Endi `print` buyrug'i foydalanuvchi uchun qulayroq natija beradi:
 
 ```python
 rectangle = Rectangle((1, 1), (4, 3))
@@ -118,7 +118,7 @@ rectangle (1, 1) ... (4, 3)
 
 </sample-output>
 
-The `__str__` method is perhaps more often used for formulating a string representation of the object with the `str` function, as seen in the following program:
+`__str__` metodi ko'pincha obyektning satr ko'rinishini `str` funksiyasi bilan shakllantirish uchun ishlatiladi, quyidagi dasturda ko'rinib turganidek:
 
 ```python
 rectangle = Rectangle((1, 1), (4, 3))
@@ -132,11 +132,11 @@ rectangle (1, 1) ... (4, 3)
 
 </sample-output>
 
-There are many more special underscored methods which can be defined for classes. One rather similar to the `__str__` method is the `__repr__` method. Its purpose is to provide a technical representation of the state of the object. We will come across this method later.
+Sinflar uchun aniqlanishi mumkin bo'lgan pastki chiziqli maxsus metodlar yana ko'p. `__str__` metodiga ancha o'xshashlaridan biri `__repr__` metodidir. Uning vazifasi obyekt holatining texnik tasvirini taqdim etishdir. Biz bu metodga keyinroq duch kelamiz.
 
 <programming-exercise name='Stopwatch' tmcname='part08-13_stopwatch'>
 
-The exercise template contains the following skeleton for the `Stopwatch` class:
+Mashq shablonida `Stopwatch` sinfi uchun quyidagi skelet bor:
 
 ```python
 class Stopwatch:
@@ -145,7 +145,7 @@ class Stopwatch:
         self.minutes = 0
 ```
 
-Please add to the class definition so that it works as follows:
+Iltimos, sinf ta'rifini quyidagicha ishlaydigan qilib to'ldiring:
 
 ```python
 watch = Stopwatch()
@@ -171,15 +171,15 @@ for i in range(3600):
 
 </sample-output>
 
-So, the method `tick` adds one second to the stopwatch. The maximum value for both seconds and minutes is 59. Your class definition should also contain a `__str__` method, which returns a string representation of the state of the stopwatch, as shown in the example above.
+Demak, `tick` metodi sekundomerga bir soniya qo'shadi. Soniyalar va daqiqalar uchun maksimal qiymat 59. Sinf ta'rifingiz shuningdek sekundomer holatining satr ko'rinishini qaytaradigan `__str__` metodini ham o'z ichiga olishi kerak, yuqoridagi misolda ko'rsatilganidek.
 
-**Hint:** it might make it easier to test the `tick` method if you temporarily set the initial values of the seconds and minutes to some value closer to 59 in the constructor. If you do change the initial values, remember to change them back before submitting.
+**Maslahat:** `tick` metodini sinash osonroq bo'lishi uchun konstruktorda soniyalar va daqiqalarning boshlang'ich qiymatlarini vaqtincha 59 ga yaqinroq qiymatga o'rnatishingiz mumkin. Agar boshlang'ich qiymatlarni o'zgartirsangiz, topshirishdan oldin ularni qaytarib qo'yishni unutmang.
 
 </programming-exercise>
 
 <programming-exercise name='Clock' tmcname='part08-14_clock'>
 
-Please define a new class named `Clock` which expands on the capabilities of your `Stopwatch` class. It should work as follows:
+Iltimos, `Stopwatch` sinfingiz imkoniyatlarini kengaytiradigan `Clock` nomli yangi sinf aniqlang. U quyidagicha ishlashi kerak:
 
 ```python
 clock = Clock(23, 59, 55)
@@ -212,25 +212,25 @@ print(clock)
 12:05:00
 </sample-output>
 
-As you can see above, the constructor should take initial values for the hours, minutes and seconds as arguments, and set these appropriately. The `tick` method adds one second to the clock. The `set` method sets new values for the hours and the minutes, and _sets the seconds to zero_.
+Yuqorida ko'rganingizdek, konstruktor soatlar, daqiqalar va soniyalar uchun boshlang'ich qiymatlarni argument sifatida qabul qilishi va ularni mos ravishda o'rnatishi kerak. `tick` metodi soatga bir soniya qo'shadi. `set` metodi soatlar va daqiqalar uchun yangi qiymatlarni o'rnatadi va _soniyalarni nolga o'rnatadi_.
 
 </programming-exercise>
 
 <programming-exercise name='LunchCard' tmcname='part08-15_lunchcard'>
 
-At Unicafe, the student cafeteria at the University of Helsinki, students can pay for their lunch with a special debit card.
+Helsinki universitetining talabalar oshxonasi Unicafe'da talabalar tushlik uchun maxsus debet karta bilan to'lashlari mumkin.
 
-In this exercise you will write a class called `LunchCard`, with the purpose of emulating the functions provided by the cafeteria's debit card.
+Ushbu mashqda siz oshxona debet kartasi taqdim etadigan funksiyalarni taqlid qilish maqsadida `LunchCard` nomli sinf yozasiz.
 
-### The structure of the new class
+### Yangi sinf tuzilishi
 
-Please create a new class named `LunchCard`.
+Iltimos, `LunchCard` nomli yangi sinf yarating.
 
-First write the constructor for the class. It should take the initial balance available on the card as an argument, and save it as an attribute. This is provided for you in the skeleton below.
+Avval sinf uchun konstruktorni yozing. U kartadagi boshlang'ich balansni argument sifatida qabul qilishi va uni atribut sifatida saqlashi kerak. Bu quyidagi skeletda sizga tayyor berilgan.
 
-Next, write a `__str__` method, which returns a string containing the balance: "The balance is X euros". The available balance should be printed out with one decimal place precision. Please see the example below for usage.
+Keyin balansni o'z ichiga olgan satrni qaytaradigan `__str__` metodini yozing: "The balance is X euros". Mavjud balans bir o'nlik xona aniqligida chop etilishi kerak. Foydalanish uchun quyidagi misolga qarang.
 
-Here is a skeleton implementation for the class:
+Sinf uchun skelet amalga oshirish:
 
 ```python
 class LunchCard:
@@ -241,14 +241,14 @@ class LunchCard:
         pass
 ```
 
-A usage example:
+Foydalanish misoli:
 
 ```python
 card = LunchCard(50)
 print(card)
 ```
 
-Executing the above should produce the following printout:
+Yuqoridagini bajarish quyidagi chiqishni berishi kerak:
 
 <sample-output>
 
@@ -256,14 +256,14 @@ The balance is 50.0 euros
 
 </sample-output>
 
-### Paying for lunch
+### Tushlik uchun to'lash
 
-Please implement the following methods in your LunchCard class:
+Iltimos, LunchCard sinfingizda quyidagi metodlarni amalga oshiring:
 
-- `eat_lunch` subtracts 2.60 euros from the balance on the card
-- `eat_special` subtracts 4.60 euros from the balance on the card
+- `eat_lunch` kartadagi balansdan 2.60 yevro ayiradi
+- `eat_special` kartadagi balansdan 4.60 yevro ayiradi
 
-You can use the following main function to test your class:
+Sinfingizni sinash uchun quyidagi asosiy funksiyadan foydalanishingiz mumkin:
 
 ```python
 card = LunchCard(50)
@@ -277,7 +277,7 @@ card.eat_lunch()
 print(card)
 ```
 
-This should produce the following printout:
+Bu quyidagi chiqishni berishi kerak:
 
 <sample-output>
 
@@ -287,7 +287,7 @@ The balance is 40.2 euros
 
 </sample-output>
 
-Make sure the balance is never allowed to reach numbers below zero:
+Balans hech qachon noldan past sonlarga yetmasligiga ishonch hosil qiling:
 
 ```python
 card = LunchCard(4)
@@ -308,13 +308,13 @@ The balance is 1.4 euros
 
 </sample-output>
 
-If there is not enough money on the card to pay for the lunch, the price of the lunch should not be subtracted from the balance.
+Agar kartada tushlik uchun to'lashga yetarli pul bo'lmasa, tushlik narxi balansdan ayirilmasligi kerak.
 
-### Depositing money on the card
+### Kartaga pul qo'yish
 
-Implement the `deposit_money` method in your `LunchCard` class.
+`LunchCard` sinfingizda `deposit_money` metodini amalga oshiring.
 
-The method increases the balance on the card by the amount given as an argument.
+Metod kartadagi balansni argument sifatida berilgan miqdorga oshiradi.
 
 ```python
 card = LunchCard(10)
@@ -336,7 +336,7 @@ The balance is 235.0 euros
 
 </sample-output>
 
-The method should account for arguments below zero by [raising an exception](/part-6/3-errors#raising-exceptions) of type `ValueError`:
+Metod noldan kichik argumentlarni `ValueError` turidagi [istisno chiqarish](/part-6/3-errors#raising-exceptions) orqali hisobga olishi kerak:
 
 ```python
 card = LunchCard(10)
@@ -350,26 +350,26 @@ ValueError: You cannot deposit an amount of money less than zero
 
 </sample-output>
 
-**NB:** this method should _raise_ an exception. Please see the instructions for raising exceptions in [part 6](/part-6/3-errors#raising-exceptions). Under no circumstances should the method itself print out anything - the example above is a printout from the Python interpreter coming across the exception.
+**Diqqat:** bu metod istisno _chiqarishi_ (raise) kerak. Istisnolarni chiqarish bo'yicha ko'rsatmalar uchun [6-qismga](/part-6/3-errors#raising-exceptions) qarang. Hech qanday sharoitda metodning o'zi biror narsa chop etmasligi kerak, yuqoridagi misol Python interpretatori istisnoga duch kelganda chiqargan natijadir.
 
-### Multiple cards
+### Bir nechta karta
 
-Please write a main function which contains the following sequence of events:
+Iltimos, quyidagi voqealar ketma-ketligini o'z ichiga olgan asosiy funksiya yozing:
 
-- Create a lunch card for Peter. The initial balance on the card is 20 euros.
-- Create a lunch card for Grace. The initial balance on the card is 30 euros.
-- Peter eats a special
-- Grace eats a regular lunch
-- _Print out the balance on each card (on separate lines, with the name of the owner at the beginning of the line)_
-- Peter deposits 20 euros
-- Grace eats the special
-- _Print out the balance on each card (on separate lines, with the name of the owner at the beginning of the line)_
-- Peter eats a regular lunch
-- Peter eats a regular lunch
-- Grace deposits 50 euros
-- _Print out the balance on each card (on separate lines, with the name of the owner at the beginning of the line)_
+- Piter uchun tushlik kartasini yarating. Kartadagi boshlang'ich balans 20 yevro.
+- Greys uchun tushlik kartasini yarating. Kartadagi boshlang'ich balans 30 yevro.
+- Piter maxsus taom yeydi
+- Greys oddiy tushlik qiladi
+- _Har bir kartadagi balansni chop eting (alohida qatorlarda, qator boshida egasining ismi bilan)_
+- Piter 20 yevro qo'yadi
+- Greys maxsus taom yeydi
+- _Har bir kartadagi balansni chop eting (alohida qatorlarda, qator boshida egasining ismi bilan)_
+- Piter oddiy tushlik qiladi
+- Piter oddiy tushlik qiladi
+- Greys 50 yevro qo'yadi
+- _Har bir kartadagi balansni chop eting (alohida qatorlarda, qator boshida egasining ismi bilan)_
 
-Body of the main program
+Asosiy dastur tanasi
 
 ```python
 peters_card = LunchCard(20)
@@ -377,7 +377,7 @@ graces_card = LunchCard(30)
 # the rest of your main function
 ```
 
-Your main function should print out exactly the following:
+Asosiy funksiyangiz aynan quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -392,9 +392,9 @@ Grace: The balance is 72.8 euros
 
 </programming-exercise>
 
-## Example 2: Task list
+## 2-misol: Vazifalar ro'yxati
 
-The following class `TaskList` models a list of tasks:
+Quyidagi `TaskList` sinfi vazifalar ro'yxatini modellashtiradi:
 
 ```python
 class TaskList:
@@ -418,11 +418,11 @@ class TaskList:
         self.tasks = []
 ```
 
-The method `add_task` adds a new task to the list. Each task also has a priority attached, which is used for sorting the tasks. The method `get_next` removes and returns the task with the highest priority on the list. There is also the `number_of_tasks` method, which returns the number of tasks on the list, and finally the method `clear_tasks`, which clears the task list.
+`add_task` metodi ro'yxatga yangi vazifa qo'shadi. Har bir vazifaga shuningdek vazifalarni saralash uchun ishlatiladigan ustuvorlik (priority) biriktirilgan. `get_next` metodi ro'yxatdagi eng yuqori ustuvorlikka ega vazifani olib tashlaydi va qaytaradi. Shuningdek, ro'yxatdagi vazifalar sonini qaytaradigan `number_of_tasks` metodi va nihoyat vazifalar ro'yxatini tozalaydigan `clear_tasks` metodi bor.
 
-Within the object, the tasks are stored in a list. Each task is of a tuple containing the priority of the task and its name. The priority value is stored first, so that when the list is sorted, the task with the highest priority is the last item on the list. This is why we can then simply use the `pop` method to retrieve and remove the highest priority item.
+Obyekt ichida vazifalar ro'yxatda saqlanadi. Har bir vazifa vazifaning ustuvorligi va nomini o'z ichiga olgan kortejdir. Ustuvorlik qiymati birinchi saqlanadi, shunda ro'yxat saralanganda eng yuqori ustuvorlikka ega vazifa ro'yxatdagi oxirgi element bo'ladi. Shuning uchun eng yuqori ustuvorlikdagi elementni olish va olib tashlash uchun oddiygina `pop` metodidan foydalanishimiz mumkin.
 
-Please have a look at the following program with the task list in action:
+Iltimos, vazifalar ro'yxati ishlayotgan quyidagi dasturga qarang:
 
 ```python
 tasks = TaskList()
@@ -456,9 +456,9 @@ studying
 
 <programming-exercise name='Series' tmcname='part08-16_series'>
 
-### A class named Series
+### Series nomli sinf
 
-Please write a class named `Series` with the following functionality:
+Iltimos, quyidagi funksionallikka ega `Series` nomli sinf yozing:
 
 ```python
 dexter = Series("Dexter", 8, ["Crime", "Drama", "Mystery", "Thriller"])
@@ -473,9 +473,9 @@ no ratings
 
 </sample-output>
 
-The constructor should take the title, the number of seasons and a list of genres for the series as its arguments.
+Konstruktor serialning nomini, fasllar sonini va janrlar ro'yxatini argument sifatida qabul qilishi kerak.
 
-**Hint:** whenever you need to produce a string from a list containing strings, with a separating character of your choice in between the entries, you can use the `join` method as follows:
+**Maslahat:** satrlarni o'z ichiga olgan ro'yxatdan, yozuvlar orasida o'zingiz tanlagan ajratuvchi belgi bilan satr hosil qilish kerak bo'lganda, `join` metodidan quyidagicha foydalanishingiz mumkin:
 
 ```python
 genre_list = ["Crime", "Drama", "Mystery", "Thriller"]
@@ -489,9 +489,9 @@ Crime, Drama, Mystery, Thriller
 
 </sample-output>
 
-### Adding reviews
+### Baholar qo'shish
 
-Please implement the method `rate(rating: int)` which lets you add a rating between 0 and 5 to any series object. You will also need to adjust the `__str__` method so that in case there are ratings, the method prints out the number of ratings added, and their average rounded to one decimal point.
+Iltimos, istalgan serial obyektiga 0 dan 5 gacha baho qo'shish imkonini beradigan `rate(rating: int)` metodini amalga oshiring. Shuningdek, `__str__` metodini ham, agar baholar mavjud bo'lsa, metod qo'shilgan baholar sonini va ularning bir o'nlik xonagacha yaxlitlangan o'rtachasini chop etadigan qilib o'zgartirishingiz kerak bo'ladi.
 
 ```python
 dexter = Series("Dexter", 8, ["Crime", "Drama", "Mystery", "Thriller"])
@@ -511,11 +511,11 @@ genres: Crime, Drama, Mystery, Thriller
 
 </sample-output>
 
-### Searching for series
+### Seriallarni qidirish
 
-Please implement these two functions which allow you to search through a list of series: `minimum_grade(rating: float, series_list: list)` and `includes_genre(genre: str, series_list: list)`.
+Iltimos, seriallar ro'yxati bo'ylab qidirish imkonini beradigan ikkita funksiyani amalga oshiring: `minimum_grade(rating: float, series_list: list)` va `includes_genre(genre: str, series_list: list)`.
 
-Here is an example of how the new methods are used:
+Yangi metodlardan foydalanishga misol:
 
 ```python
 s1 = Series("Dexter", 8, ["Crime", "Drama", "Mystery", "Thriller"])
@@ -548,11 +548,11 @@ Friends
 
 </sample-output>
 
-The code above and the automatic tests for this exercise assume your class contains an attribute `title`. If you used some other attribute name to refer to the name of the series, please change it before submitting.
+Yuqoridagi kod va ushbu mashq uchun avtomatik testlar sinfingiz `title` atributini o'z ichiga oladi deb hisoblaydi. Agar serial nomiga murojaat qilish uchun boshqa atribut nomidan foydalangan bo'lsangiz, topshirishdan oldin uni o'zgartiring.
 
 </programming-exercise>
 
-Please respond to a quick questionnaire on this week's materials.
+Iltimos, ushbu haftaning materiallari bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="e56e0522-daf3-5ab3-922a-0b23870a6e97"></quiz>
 

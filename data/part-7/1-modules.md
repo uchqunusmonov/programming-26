@@ -1,52 +1,52 @@
 ---
 path: '/part-7/1-modules'
-title: 'Modules'
+title: 'Modullar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what a Python module is
-- You will be able to include a module in your program with the `import` statement
-- You will know how to look for more information on the contents of modules
+- Siz Python module (modul) nima ekanini bilib olasiz
+- Siz `import` statement (operator)i yordamida modulni dasturingizga qo'shishni o'rganasiz
+- Siz modullarning mazmuni haqida qo'shimcha ma'lumotni qayerdan izlashni bilib olasiz
 
 </text-box>
 
-## Debugging revisited
+## Debugging (xatolarni tuzatish) bo'yicha takrorlash
 
-We have already come across quite a few debugging methods on this course. The [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit) should now be familiar to you, and [debugging print outs](/part-2/1-programming-terminology#debugging) are a good old staple by now. You have possibly also tried the Visual Studio Code [built-in debugger](/part-4/1-vscode#the-built-in-debugger). If you come across problems with the debugger not finding your files, there were some tips for handling these situations in the [previous part](/part-6/1-reading-files#debugging-code-which-handles-files).
+Ushbu kursda biz debugging-ning bir qancha usullariga duch keldik. [Vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) endi sizga tanish bo'lishi kerak, [debugging uchun print chiqishlari](/part-2/1-programming-terminology#debugging) esa allaqachon eski, sinalgan usulga aylangan. Ehtimol, Visual Studio Code-ning [o'rnatilgan debugger-ini](/part-4/1-vscode#the-built-in-debugger) ham sinab ko'rgandirsiz. Agar debugger fayllaringizni topa olmayotgan bo'lsa, bunday holatlarni hal qilish bo'yicha ba'zi maslahatlar [oldingi qismda](/part-6/1-reading-files#debugging-code-which-handles-files) berilgan edi.
 
-In Python version 3.7 brought yet another easy and useful tool for debugging programs: the [breakpoint()](https://docs.python.org/3/library/functions.html?highlight=breakpoint#breakpoint) command.
+Python 3.7 versiyasi dasturlarni debugging qilish uchun yana bir oson va foydali vositani olib keldi: [breakpoint()](https://docs.python.org/3/library/functions.html?highlight=breakpoint#breakpoint) buyrug'i.
 
-You can add this command to any point in your code (within normal syntactic rules, of course). When the program is run, the execution halts at the point where you inserted the `breakpoint` command. Here is an example of debugging efforts when completing one of the exercises from the previous part (please ignore the Finnish variable names in the images, and concentrate on the functionality):
+Bu buyruqni kodingizning istalgan joyiga qo'shishingiz mumkin (albatta, odatiy sintaksis qoidalari doirasida). Dastur ishga tushirilganda, bajarilish `breakpoint` buyrug'ini joylashtirgan joyingizda to'xtaydi. Quyida oldingi qismdagi mashqlardan birini bajarishda debugging qilishga misol keltirilgan (rasmlardagi finlandcha o'zgaruvchi nomlariga e'tibor bermang, funksionallikka e'tibor qarating):
 
 <img src="7_1_1.png">
 
-When the execution halts at the `breakpoint` command, an interactive console window is opened. Here you can write any code just as you would in a normal Python console, and see how the code works at exactly that point in the program.
+Bajarilish `breakpoint` buyrug'ida to'xtaganda, interaktiv konsol oynasi ochiladi. Bu yerda oddiy Python konsolidagi kabi istalgan kodni yozishingiz va kod dasturning aynan shu nuqtasida qanday ishlashini ko'rishingiz mumkin.
 
-The `breakpoint` command is especially useful when you know that some line of code causes an error, but you are not quite sure why that is. Add a breakpoint just before the problematic line of code and run your program. Now you can try out different options in the interactive console window, and figure out the correct commands to include in your program.
+`breakpoint` buyrug'i, ayniqsa, qaysidir kod qatori error (xato) berishini bilganingizda, ammo sababini aniq tushunmaganingizda juda foydali. Muammoli kod qatoridan oldin breakpoint qo'shing va dasturni ishga tushiring. Endi interaktiv konsol oynasida turli variantlarni sinab ko'rib, dasturingizga kiritish kerak bo'lgan to'g'ri buyruqlarni aniqlashingiz mumkin.
 
-It is also possible to continue execution from where it halted. The command `continue`, or the shorthand `c`, typed into the debugging console will resume execution until the next breakpoint is reached. The following picture depicts a situation where the loop has already been executed a few times:
+Bajarilishni to'xtagan joyidan davom ettirish ham mumkin. Debugging konsoliga yozilgan `continue` buyrug'i yoki uning qisqartmasi `c` keyingi breakpoint-ga yetguncha bajarilishni davom ettiradi. Quyidagi rasmda loop (sikl) allaqachon bir necha marta bajarilgan holat tasvirlangan:
 
 <img src="7_1_2.png">
 
-There are also some other commands available in the debugging console. You may find them [here](https://docs.python.org/3/library/pdb.html#debugger-commands), or else you can type in _help_ in the debugging console:
+Debugging konsolida boshqa buyruqlar ham mavjud. Ularni [bu yerda](https://docs.python.org/3/library/pdb.html#debugger-commands) topishingiz mumkin yoki debugging konsoliga _help_ deb yozishingiz mumkin:
 
 <img src="7_1_3.png">
 
-The command _exit_ finishes the execution of the program.
+_exit_ buyrug'i dasturning bajarilishini tugatadi.
 
-When you are done debugging, remember to remove the `breakpoint` commands from your code!
+Debugging tugagach, `breakpoint` buyruqlarini kodingizdan olib tashlashni unutmang!
 
-## Using modules
+## Modullardan foydalanish
 
-The Python language definition already contains some useful functions, such as the `len` function which returns the length of a string or a list, or the `sum` function which returns the sum of items in a data structure, but they will only get a programmer so far. The Python _standard library_ is a collection of standardised functions and objects, which can be used to expand the expressive power of Python in many ways. We have already used some functions defined in the standard library in previous exercises, for example when calculating square roots.
+Python tilining ta'rifida allaqachon ba'zi foydali funksiyalar mavjud, masalan, satr yoki ro'yxatning uzunligini qaytaradigan `len` funksiyasi yoki ma'lumotlar strukturasidagi elementlar yig'indisini qaytaradigan `sum` funksiyasi, ammo ular dasturchiga faqat ma'lum darajagacha yordam beradi. Python _standart kutubxonasi_ (standard library) standartlashtirilgan funksiyalar va obyektlar to'plami bo'lib, ular Python imkoniyatlarini turli yo'llar bilan kengaytirish uchun ishlatilishi mumkin. Biz standart kutubxonada aniqlangan ba'zi funksiyalardan oldingi mashqlarda allaqachon foydalanganmiz, masalan, kvadrat ildizni hisoblashda.
 
-The standard library is comprised of _modules_, which contain functions and classes grouped around different themes and functionalities. In this part of the course we will familiarize ourselves with some useful Python modules. We will also learn to write our own modules.
+Standart kutubxona _modullardan_ iborat bo'lib, ular turli mavzular va vazifalar atrofida guruhlangan funksiyalar va sinflarni o'z ichiga oladi. Kursning ushbu qismida biz ba'zi foydali Python modullari bilan tanishamiz. Shuningdek, o'z modullarimizni yozishni ham o'rganamiz.
 
-The command `import` makes the contents of the given module accessible in the current program. Let's have a closer look at working with the `math` module. It contains the definitions of some mathematical functions, such as `sqrt` for square root and `log` for logarithm.
+`import` buyrug'i berilgan modulning mazmunini joriy dasturda ishlatish uchun ochib beradi. Keling, `math` moduli bilan ishlashni batafsilroq ko'rib chiqamiz. U ba'zi matematik funksiyalarning ta'riflarini o'z ichiga oladi, masalan, kvadrat ildiz uchun `sqrt` va logarifm uchun `log`.
 
 
 ```python
@@ -65,11 +65,11 @@ print(math.log(8, 2))
 
 </sample-output>
 
-The functions are defined in the `math` module, so they must be referred to as `math.sqrt` and `math.log` in the program code.
+Funksiyalar `math` modulida aniqlangan, shuning uchun dastur kodida ularga `math.sqrt` va `math.log` deb murojaat qilish kerak.
 
-## Selecting distinct sections from a module 
+## Moduldan alohida qismlarni tanlash 
 
-Another way to use modules is to select a distinct entity from the module with the `from` command. In case we want to use just the functions `sqrt` and `log` from the module `math`, we can do the following:
+Modullardan foydalanishning yana bir usuli `from` buyrug'i yordamida moduldan alohida elementni tanlashdir. Agar biz `math` modulidan faqat `sqrt` va `log` funksiyalaridan foydalanmoqchi bo'lsak, quyidagicha qilishimiz mumkin:
 
 ```python
 from math import sqrt, log
@@ -78,9 +78,9 @@ print(sqrt(5))
 print(log(5,2))
 ```
 
-As you can see above, we do not need the `math` prefix when using the functions imported in this manner.
+Yuqorida ko'rganingizdek, bu usulda import qilingan funksiyalardan foydalanganda `math` prefiksi kerak emas.
 
-Sometimes a handy shortcut is to import _all_ the contents of a module with the star notation:
+Ba'zan modulning _barcha_ mazmunini yulduzcha belgisi bilan import qilish qulay yo'l bo'ladi:
 
 ```python
 from math import *
@@ -89,15 +89,15 @@ print(sqrt(5))
 print(log(5,2))
 ```
 
-Importing modules with the star notation can be useful when testing and in some smaller projects, but it can pose some new problems, too. We will come across these later.
+Modullarni yulduzcha belgisi bilan import qilish testlash vaqtida va ba'zi kichikroq loyihalarda foydali bo'lishi mumkin, ammo u yangi muammolarni ham keltirib chiqarishi mumkin. Biz ular bilan keyinroq tanishamiz.
 
 <programming-exercise name='Hypotenuse' tmcname='part07-01_hypotenuse'>
 
-Please write a function named `hypotenuse(leg1: float, leg2: float)`, which takes the lengths of the two sides adjacent to the right angle of an orthogonal triangle. The function should return the length of the hypotenuse, or the side opposite to the right angle.
+Iltimos, `hypotenuse(leg1: float, leg2: float)` nomli function yozing. U to'g'ri burchakli uchburchakning to'g'ri burchakka tutashgan ikki tomonining uzunliklarini qabul qiladi. Funksiya gipotenuzaning, ya'ni to'g'ri burchakka qarama-qarshi tomonning uzunligini qaytarishi kerak.
 
-You can use the [Pythagorean theorem](https://en.wikipedia.org/wiki/Pythagorean_theorem) to calculate the result. You will need the `sqrt` function from the `math` module.
+Natijani hisoblash uchun [Pifagor teoremasidan](https://en.wikipedia.org/wiki/Pythagorean_theorem) foydalanishingiz mumkin. Sizga `math` modulidagi `sqrt` funksiyasi kerak bo'ladi.
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 print(hypotenuse(3,4)) # 5.0
@@ -107,13 +107,13 @@ print(hypotenuse(1,1)) # 1.4142135623730951
 
 </programming-exercise>
 
-## The contents of a module
+## Modulning mazmuni
 
-The Python documentation has extensive resources on each module in the Python standard library. The documentation contains information on the functions and methods defined in the module, and how the module can be used. For example, here is the link to the documentation for the `math` module:
+Python hujjatlarida Python standart kutubxonasidagi har bir modul haqida keng ma'lumotlar mavjud. Hujjatlarda modulda aniqlangan funksiyalar va metodlar hamda moduldan qanday foydalanish mumkinligi haqida ma'lumot beriladi. Masalan, `math` moduli hujjatlariga havola:
 
 * https://docs.python.org/3/library/math.html
 
-We can also have a look at the contents of the module with the function `dir`:
+Modulning mazmunini `dir` funksiyasi yordamida ham ko'rishimiz mumkin:
 
 ```python
 import math
@@ -121,7 +121,7 @@ import math
 print(dir(math))
 ```
 
-The function returns a list of names defined by the module. These may be, for example, names of classes, constant values or functions:
+Funksiya modul tomonidan aniqlangan nomlar ro'yxatini qaytaradi. Bular, masalan, sinflar nomlari, doimiy qiymatlar yoki funksiyalar bo'lishi mumkin:
 
 <sample-output>
 
@@ -131,15 +131,15 @@ The function returns a list of names defined by the module. These may be, for ex
 
 <programming-exercise name='Special characters' tmcname='part07-02_special_characters'>
 
-The Python module [string](https://docs.python.org/3/library/string.html) contains some string constants, which define certain groups of characters. These include for example lowercase letters and punctuation characters. Please familiarize yourself with these constants, and then write a function named `separate_characters(my_string: str)`. The function takes a string as its argument, and it should separate the characters in the string into three other strings, and return these in a tuple:
+Python [string](https://docs.python.org/3/library/string.html) moduli ma'lum belgilar guruhlarini aniqlaydigan ba'zi satr konstantalarini o'z ichiga oladi. Ular orasida, masalan, kichik harflar va tinish belgilari bor. Iltimos, ushbu konstantalar bilan tanishib chiqing, so'ng `separate_characters(my_string: str)` nomli function yozing. Funksiya argument sifatida satr qabul qiladi va satrdagi belgilarni uchta boshqa satrga ajratib, ularni tuple (kortej) ichida qaytarishi kerak:
 
-* The first string should contain the lowercase and uppercase ASCII letters (string constant `ascii_letters`)
-* The second string should contain all punctuation characters defined by the string constant `punctuation`
-* The third string should contain all the other characters (including whitespace)
+* Birinchi satr kichik va katta ASCII harflarini o'z ichiga olishi kerak (satr konstantasi `ascii_letters`)
+* Ikkinchi satr `punctuation` satr konstantasi bilan aniqlangan barcha tinish belgilarini o'z ichiga olishi kerak
+* Uchinchi satr barcha boshqa belgilarni (jumladan, bo'sh joylarni) o'z ichiga olishi kerak
 
-The characters should appear in the three strings in the same order as they appeared in the original string.
+Belgilar uchta satrda asl satrdagi tartibda joylashishi kerak.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 parts = separate_characters("Olé!!! Hey, are ümläüts wörking?")
@@ -160,9 +160,9 @@ OlHeyaremltswrking
 
 <programming-exercise name='Fractions' tmcname='part07-03_fractions'>
 
-Please familiarize yourself with the Python module `fractions`. Use it to write a function named `fractionate(amount: int)`, which takes the number of parts as its argument. The function should divide the number 1 into as many equal sized fractions as is specified by the argument, and return these in a list.
+Iltimos, Python `fractions` moduli bilan tanishib chiqing. Undan foydalanib, `fractionate(amount: int)` nomli function yozing. U argument sifatida qismlar sonini qabul qiladi. Funksiya 1 sonini argument bilan belgilangan miqdordagi teng kattalikdagi kasrlarga bo'lishi va ularni ro'yxatda qaytarishi kerak.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 for p in fractionate(3):
