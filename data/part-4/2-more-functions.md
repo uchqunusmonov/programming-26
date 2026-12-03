@@ -591,7 +591,7 @@ print(same_chars("programmer", 0, 12)) # False
 
 </programming-exercise>
 
-<programming-exercise name="Birinchi, ikkinchi va oxirgi so'zlar" tmcname='part04-11_first_second_last'>
+<programming-exercise name='First, second and last words' tmcname='part04-11_first_second_last'>
 
 Iltimos, uchta funksiya yozing: `first_word`, `second_word` va `last_word`. Har bir funksiya argument sifatida satr oladi.
 
