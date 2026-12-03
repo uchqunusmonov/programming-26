@@ -1,6 +1,6 @@
 ---
 path: '/part-5'
-title: 'Part 5'
+title: '5-qism'
 overview: true
 hidden: false
 ---

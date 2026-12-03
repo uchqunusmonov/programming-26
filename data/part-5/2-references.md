@@ -1,29 +1,29 @@
 ---
 path: '/part-5/2-references'
-title: 'References'
+title: "Reference (havola)lar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what is meant by a reference to a variable
-- You will understand that there can be multiple references to the same object
-- You will be able to use lists as parameters in functions
-- You will know what is meant by a side effect of a function
+- Variable (o'zgaruvchi)-ga reference (havola) nimani anglatishini bilib olasiz
+- Bitta object (obyekt)-ga bir nechta reference bo'lishi mumkinligini tushunasiz
+- List (ro'yxat)-lardan function (funksiya)-larda parameter (parametr) sifatida foydalana olasiz
+- Function-ning side effect (yon ta'sir)i nimani anglatishini bilib olasiz
 
 </text-box>
 
-Thus far we have thought of a variable as a sort of a "box" which contains the value of the variable. Technically this is not true in Python. What is stored in a variable is not the value per se, but a _reference_ to the _object_ which is the actual value of the variable. The object can be e.g. a number, a string or a list.
+Hozirgacha biz variable-ni uning qiymatini o'z ichiga olgan qandaydir "quti" deb tasavvur qilib keldik. Texnik jihatdan Python-da bunday emas. Variable-da qiymatning o'zi emas, balki variable-ning haqiqiy qiymati bo'lgan _obyekt_ga _havola_ (reference) saqlanadi. Obyekt masalan son, satr yoki list bo'lishi mumkin.
 
-In practice, this means that the value of the variable _is not stored_ in the variable itself. Instead, there is information about the location in computer memory where the value can be found.
+Amalda bu variable-ning qiymati variable-ning o'zida _saqlanmasligini_ anglatadi. Buning o'rniga, kompyuter xotirasida qiymat topiladigan joy haqidagi ma'lumot saqlanadi.
 
-A reference is often represented by an arrow from the variable to the actual value in memory:
+Reference ko'pincha variable-dan xotiradagi haqiqiy qiymatga yo'nalgan o'q bilan tasvirlanadi:
 
 <img src="5_2_1.png">
 
-So, a reference tells us where the value can be found. The function `id` can be used to find out the exact location the variable points to:
+Demak, reference qiymatni qayerdan topish mumkinligini aytadi. `id` function-i yordamida variable aynan qayerga ishora qilayotganini bilib olish mumkin:
 
 ```python
 a = [1, 2, 3]
@@ -39,23 +39,23 @@ print(id(b))
 
 </sample-output>
 
-The reference, or the ID of the variable, is an integer, which can be thought of as the address in computer memory where the value of the variable is stored. If you execute the above code on your own computer, the result will likely be different, as your variables will point to different locations - the references will be different.
+Reference, ya'ni variable-ning ID-si butun son bo'lib, uni variable qiymati saqlanayotgan kompyuter xotirasidagi manzil deb tasavvur qilish mumkin. Agar yuqoridagi kodni o'z kompyuteringizda bajarsangiz, natija ehtimol boshqacha bo'ladi, chunki sizning variable-laringiz boshqa joylarga ishora qiladi, ya'ni havolalar boshqacha bo'ladi.
 
-The Python Tutor visualisation tool also shows references as arrows from the variable to the actual content, as we saw in the [previous section](/part-5/1-more-lists#visualising-code-containing-lists-within-lists). The tool "cheats" a bit when it comes to strings, however. It displays strings as if they are stored in the variables themselves:
+Python Tutor vizualizatsiya vositasi ham [oldingi bo'limda](/part-5/1-more-lists#visualising-code-containing-lists-within-lists) ko'rganimizdek, reference-larni variable-dan haqiqiy mazmunga yo'nalgan o'qlar sifatida ko'rsatadi. Biroq satrlarga kelganda vosita biroz "aldaydi". U satrlarni go'yo variable-larning o'zida saqlanayotgandek ko'rsatadi:
 
 <img src="5_2_2.png">
 
-In reality, Python strings are handled very much like lists, with references to locations in memory.
+Aslida Python satrlari xotiradagi joylarga reference-lar bilan, list-larga juda o'xshash tarzda ishlanadi.
 
-Many of the builtin types in Python, such as `str`, are _immutable_. This means the value of the object, or any part of it, cannot change. The value can be replaced with a new value:
+Python-ning ko'plab o'rnatilgan turlari, masalan `str`, _o'zgarmas_ (immutable) hisoblanadi. Bu obyektning qiymati yoki uning biror qismi o'zgara olmasligini anglatadi. Qiymat yangi qiymat bilan almashtirilishi mumkin:
 
 <img src="5_2_3.png">
 
-Some of Python types are _mutable_. For example, the contents of a list can change without needing to create a whole new list:
+Python-ning ba'zi turlari _o'zgaruvchan_ (mutable). Masalan, list-ning mazmuni butunlay yangi list yaratmasdan o'zgarishi mumkin:
 
 <img src="5_2_4.png">
 
-It may surprise you that also the basic data types `int`, `float` and `bool` are immutable in Python. Let's have a look at the following bit of code:
+Python-da `int`, `float` va `bool` kabi asosiy ma'lumotlar turlari ham o'zgarmas ekanligi sizni hayratga solishi mumkin. Quyidagi kodga qaraylik:
 
 ```python
 number = 1
@@ -63,9 +63,9 @@ number = 2
 number += 10
 ```
 
-It seems that the commands above are just changing the value stored in the variable, but in fact each command creates a whole new number in the computer's memory.
+Yuqoridagi buyruqlar shunchaki variable-da saqlangan qiymatni o'zgartirayotganday ko'rinadi, lekin aslida har bir buyruq kompyuter xotirasida butunlay yangi son yaratadi.
 
-The printout from the following program illuminates the situation:
+Quyidagi dasturning chiqishi vaziyatni yoritib beradi:
 
 ```python
 number = 1
@@ -84,15 +84,15 @@ print(id(a))
 
 </sample-output>
 
-At first, the variable `number` points to the memory location 4535856912. When `number` is assigned a new value, it points to the location 4535856944. Now, when the variable `a` is assigned the value 1, `a` points to the very same location where `number` was pointing, when it was also assigned the value 1.
+Dastlab `number` variable-i 4535856912 xotira manziliga ishora qiladi. `number`-ga yangi qiymat berilganda, u 4535856944 manzilga ishora qiladi. Endi `a` variable-iga 1 qiymati berilganda, `a` aynan `number` ham 1 qiymatini olgan paytda ishora qilgan joyga ishora qiladi.
 
-It seems Python has stored the value 1 in the memory location 4535856912. Whenever a variable is assigned the value 1, it _refers_ to that location in computer memory.
+Ko'rinishidan, Python 1 qiymatini 4535856912 xotira manzilida saqlagan. Variable-ga 1 qiymati berilganda, u kompyuter xotirasidagi shu manzilga _havola qiladi_.
 
-It is good to keep in mind that _almost everything is a reference_ in Python, but all this is rarely relevant to everyday programming tasks. So let's get back to more practical matters.
+Python-da _deyarli hamma narsa reference_ ekanligini yodda tutgan ma'qul, lekin bularning barchasi kundalik dasturlash vazifalarida kamdan-kam ahamiyatli bo'ladi. Shunday ekan, keling, amaliyroq masalalarga qaytaylik.
 
-## Multiple references to the same list
+## Bitta list-ga bir nechta reference
 
-What actually happens when you assign a list variable to a new variable - is the list copied over?
+List variable-ini yangi variable-ga berganingizda aslida nima sodir bo'ladi - list nusxalanadimi?
 
 ```python
 a = [1, 2, 3]
@@ -100,13 +100,13 @@ b = a
 b[0] = 10
 ```
 
-The assignment `b = a` copies the value stored in variable `a` to the variable `b`. However, the value stored in `a` is not the list _itself_, but a _reference_ to the list.
+`b = a` qiymat berish operatori `a` variable-ida saqlangan qiymatni `b` variable-iga nusxalaydi. Biroq `a`-da saqlangan qiymat list-ning _o'zi_ emas, balki list-ga _havola_.
 
-So, the assignment `b = a` copies the reference. As a result there are now two references to the same memory location containing the list.
+Demak, `b = a` qiymat berish operatori reference-ni nusxalaydi. Natijada endi list joylashgan bitta xotira joyiga ikkita reference bor.
 
 <img src="5_2_5.png">
 
-The list can be accessed through either of the two references:
+List-ga ikkala reference-ning istalgan biri orqali murojaat qilish mumkin:
 
 ```python
 list1 = [1, 2, 3, 4]
@@ -126,15 +126,15 @@ print(list2)
 
 </sample-output>
 
-If there is more than one reference to the same list, any one of the references can be used to access the list. On the other hand, a change made through any one of the references affects also the other references, as their target is the same.
+Agar bitta list-ga bir nechta reference bo'lsa, list-ga murojaat qilish uchun ulardan istalgan biridan foydalanish mumkin. Boshqa tomondan, reference-lardan biri orqali kiritilgan o'zgarish boshqa reference-larga ham ta'sir qiladi, chunki ularning maqsadi bir xil.
 
-The visualisation tool is again very useful in figuring out what is happening:
+Nima sodir bo'layotganini tushunishda vizualizatsiya vositasi yana juda foydali:
 
 <img src="5_2_6.png">
 
-## Copying a list
+## List-ni nusxalash
 
-If you want to create an actual separate copy of a list, you can create a new list and add each item from the original list in turn:
+Agar list-ning haqiqiy alohida nusxasini yaratmoqchi bo'lsangiz, yangi list yaratib, unga asl list-dagi har bir elementni navbatma-navbat qo'shishingiz mumkin:
 
 
 ```python
@@ -157,13 +157,13 @@ new_list [10, 2, 3, 3, 5, 6]
 
 </sample-output>
 
-A snapshot of the copying process in the visualisation tool:
+Vizualizatsiya vositasida nusxalash jarayonining lahzali ko'rinishi:
 
 <img src="5_2_7.png">
 
-The variable `new_list` points to a different list than the variable `my_list`.
+`new_list` variable-i `my_list` variable-idan boshqa list-ga ishora qiladi.
 
-An easier way to copy a list is the bracket operator `[]`, which we used for slices previously. The notation `[:]` selects all items in the collection. As a side effect, it creates a copy of the list:
+List-ni nusxalashning osonroq yo'li avval slice (kesim)lar uchun ishlatgan kvadrat qavs operatori `[]`dir. `[:]` yozuvi to'plamdagi barcha elementlarni tanlaydi. Yon ta'sir sifatida u list-ning nusxasini yaratadi:
 
 ```python
 my_list = [1,2,3,4]
@@ -183,11 +183,11 @@ print(new_list)
 
 </sample-output>
 
-## Using lists as parameters in functions
+## List-lardan function-larda parameter sifatida foydalanish
 
-When you pass a list as an argument to a function, you are passing a reference to that list. This means that the function can modify the list directly.
+List-ni function-ga argument (argument) sifatida uzatganingizda, siz shu list-ga reference uzatasiz. Bu function list-ni to'g'ridan-to'g'ri o'zgartira olishini anglatadi.
 
-The following function takes a list as an argument and adds a new item to the end of the list:
+Quyidagi function argument sifatida list oladi va list oxiriga yangi element qo'shadi:
 
 ```python
 def add_item(my_list: list):
@@ -205,15 +205,15 @@ print(a_list)
 [1, 2, 3, 10]
 </sample-output>
 
-Notice the function `add_item` does not have a return value. It only changes the list it takes as an argument.
+E'tibor bering, `add_item` function-ining return value (qaytariladigan qiymat)i yo'q. U faqat argument sifatida olgan list-ni o'zgartiradi.
 
-The visualisation tool may help you understand what is happening here:
+Vizualizatsiya vositasi bu yerda nima sodir bo'layotganini tushunishga yordam berishi mumkin:
 
 <img src="5_2_8.png">
 
-_Global frame_ refers to the variables defined in the main function, whereas the *add_item* frame with a blue background represents the parameters and variables within that function. As you can see from the visualisation, the `add_item` function refers to the very same list as the main function. The changes made within the `add_item` function also affect the main function.
+_Global frame_ main function-da aniqlangan variable-larni bildiradi, ko'k fonli *add_item* frame esa shu function ichidagi parametr va variable-larni ifodalaydi. Vizualizatsiyadan ko'rinib turibdiki, `add_item` function-i main function bilan aynan bir xil list-ga murojaat qiladi. `add_item` function-i ichida kiritilgan o'zgarishlar main function-ga ham ta'sir qiladi.
 
-Another way to implement this functionality would be to create a new list within the function, and return that:
+Bu funksionallikni amalga oshirishning yana bir usuli function ichida yangi list yaratib, uni qaytarishdir:
 
 ```python
 def add_item(my_list: list) -> list:
@@ -236,11 +236,11 @@ new list: [1, 2, 3, 10]
 
 </sample-output>
 
-If you aren't absolutely sure you understand what is happening in the code above, please go through it in the visualisation tool.
+Agar yuqoridagi kodda nima sodir bo'layotganini aniq tushunganingizga ishonchingiz komil bo'lmasa, iltimos, uni vizualizatsiya vositasida ko'rib chiqing.
 
-## Editing a list given as an argument
+## Argument sifatida berilgan list-ni tahrirlash
 
-The following is an attempt at a function which should augment each item in a list by ten:
+Quyida list-dagi har bir elementni o'nga oshirishi kerak bo'lgan function-ga urinish keltirilgan:
 
 ```python
 def augment_all(my_list: list):
@@ -262,9 +262,9 @@ after the function is executed: [1, 2, 3]
 
 </sample-output>
 
-For some reason the function doesn't work, so what is going on?
+Nima sababdandir function ishlamayapti, xo'sh, nima bo'layapti?
 
-The function takes a _reference_ to a list as an argument. This is stored in the variable `my_list`. The assignment `my_list = new_list` assigns a new value to that same variable. The variable `my_list` now points to the new list created inside the function, and the reference to the original list is no longer available within the function. This assignment has no effect outside the function, however.
+Function argument sifatida list-ga _reference_ oladi. U `my_list` variable-ida saqlanadi. `my_list = new_list` qiymat berish operatori shu variable-ga yangi qiymat beradi. Endi `my_list` variable-i function ichida yaratilgan yangi list-ga ishora qiladi va asl list-ga reference function ichida endi mavjud emas. Biroq bu qiymat berish operatori function tashqarisida hech qanday ta'sir ko'rsatmaydi.
 
 <!---
 The following sequence of images illustrates the states of the variables at different stages during the execution of the function:
@@ -272,13 +272,13 @@ The following sequence of images illustrates the states of the variables at diff
 <img src="5_2_9.png" width="400">
 -->
 
-Furthermore, the variable `new_list`, which contains the new, augmented values, is not accessible from outside the function. It is "lost" as the execution of the function finishes, and focus returns to the main function. The variable `numbers` in the main function always points to the original list.
+Bundan tashqari, yangi, oshirilgan qiymatlarni o'z ichiga olgan `new_list` variable-iga function tashqarisidan murojaat qilib bo'lmaydi. Function bajarilishi tugab, e'tibor main function-ga qaytganda u "yo'qoladi". Main function-dagi `numbers` variable-i doim asl list-ga ishora qiladi.
 
-The visualisation tool is your friend here, too. Please go through the stages carefully, and see how the original list is not affected by the execution of the function at all:
+Vizualizatsiya vositasi bu yerda ham sizning do'stingiz. Iltimos, bosqichlarni diqqat bilan ko'rib chiqing va asl list function bajarilishidan umuman ta'sirlanmasligini kuzating:
 
 <img src="5_2_10.png">
 
-One way to fix this is to copy all the items from the new list to the old list, one by one:
+Buni tuzatishning bir yo'li yangi list-dagi barcha elementlarni eski list-ga birma-bir nusxalashdir:
 
 ```python
 def augment_all(my_list: list):
@@ -291,7 +291,7 @@ def augment_all(my_list: list):
         my_list[i] = new_list[i]
 ```
 
-Python also has a nifty shorthand for assigning multiple items in a collection at once:
+Python-da to'plamdagi bir nechta elementga bir vaqtda qiymat berish uchun ixcham qisqartma ham bor:
 
 ```python
 >>> my_list = [1, 2, 3, 4]
@@ -300,9 +300,9 @@ Python also has a nifty shorthand for assigning multiple items in a collection a
 [1, 10, 20, 4]
 ```
 
-In the example above a slice of the list is assigned values from another collection.
+Yuqoridagi misolda list-ning kesimiga boshqa to'plamdagi qiymatlar beriladi.
 
-As we know, a slice can include the entire collection:
+Bilganimizdek, kesim butun to'plamni o'z ichiga olishi mumkin:
 
 ```python
 >>> my_list = [1, 2, 3, 4]
@@ -311,7 +311,7 @@ As we know, a slice can include the entire collection:
 [100, 99, 98, 97]
 ```
 
-The entire contents of the old list are replaced. Inspired by this, a working version of the augmenting function could look like this:
+Eski list-ning butun mazmuni almashtiriladi. Shundan ilhomlanib, oshiruvchi function-ning ishlaydigan versiyasi quyidagicha ko'rinishi mumkin:
 
 ```python
 def augment_all(my_list: list):
@@ -322,7 +322,7 @@ def augment_all(my_list: list):
     my_list[:] = new_list
 ```
 
-Actually, there is no need to create a new list within the function at all. We can just assign the new values directly into the original list:
+Aslida function ichida yangi list yaratishning umuman hojati yo'q. Yangi qiymatlarni to'g'ridan-to'g'ri asl list-ga berishimiz mumkin:
 
 ```python
 def augment_all(my_list: list):
@@ -332,13 +332,13 @@ def augment_all(my_list: list):
 ```
 
 
-<programming-exercise name='Items multiplied by two' tmcname='part05-08_items_multiplied_by_two'>
+<programming-exercise name="Ikkiga ko'paytirilgan elementlar" tmcname='part05-08_items_multiplied_by_two'>
 
-Please write a function named `double_items(numbers: list)`, which takes a list of integers as its argument.
+Iltimos, argument sifatida butun sonlar list-ini oladigan `double_items(numbers: list)` nomli function yozing.
 
-The function should return a new list, which contains all values from the original list doubled. The function should _not_ change the original list.
+Function asl list-dagi barcha qiymatlar ikki baravar oshirilgan yangi list qaytarishi kerak. Function asl list-ni _o'zgartirmasligi_ kerak.
 
-An example of the function at work:
+Function ishlashiga misol:
 
 ```python
 if __name__ == "__main__":
@@ -357,15 +357,15 @@ doubled: [4, 8, 10, 6, 22, -8]
 </programming-exercise>
 
 
-<programming-exercise name='Remove the smallest' tmcname='part05-09_remove_smallest'>
+<programming-exercise name="Eng kichigini o'chirish" tmcname='part05-09_remove_smallest'>
 
-Please write a function named `remove_smallest(numbers: list)`, which takes a list of integers as its argument.
+Iltimos, argument sifatida butun sonlar list-ini oladigan `remove_smallest(numbers: list)` nomli function yozing.
 
-The functions should find and remove the smallest item in the list. You may assume there is a single smallest item in the list.
+Function list-dagi eng kichik elementni topib, o'chirishi kerak. List-da eng kichik element yagona deb hisoblashingiz mumkin.
 
-The function should not have a return value - it should directly modify the list it receives as a parameter.
+Function-ning return value-si bo'lmasligi kerak - u parametr sifatida olgan list-ni to'g'ridan-to'g'ri o'zgartirishi kerak.
 
-An example of how the function works:
+Function qanday ishlashiga misol:
 
 ```python
 if __name__ == "__main__":
@@ -382,13 +382,13 @@ if __name__ == "__main__":
 </programming-exercise>
 
 
-<programming-exercise name='Sudoku: print out the grid and add a number' tmcname='part05-10_sudoku_print_and_add'>
+<programming-exercise name="Sudoku: setkani chiqarish va raqam qo'shish" tmcname='part05-10_sudoku_print_and_add'>
 
-In this exercise we will complete two more functions for the sudoku project from the previous section: `print_sudoku` and `add_number`.
+Ushbu mashqda biz oldingi bo'limdagi sudoku loyihasi uchun yana ikkita function-ni yakunlaymiz: `print_sudoku` va `add_number`.
 
-The function `print_sudoku(sudoku: list)` takes a two-dimensional array representing a sudoku grid as its argument. The function should print out the grid in the format specified in the examples below.
+`print_sudoku(sudoku: list)` function-i argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni oladi. Function setkani quyidagi misollarda ko'rsatilgan formatda chiqarishi kerak.
 
-The function `add_number(sudoku: list, row_no: int, column_no: int, number:int)` takes a two-dimensional array representing a sudoku grid, two integers referring to the row and column indexes of a single square, and a single digit between 1 and 9, as its arguments. The function should add the digit to the specified location in the grid.
+`add_number(sudoku: list, row_no: int, column_no: int, number:int)` function-i argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni, bitta katakning qator va ustun indekslariga ishora qiluvchi ikkita butun sonni va 1 dan 9 gacha bo'lgan bitta raqamni oladi. Function raqamni setkaning ko'rsatilgan joyiga qo'shishi kerak.
 
 ```python
 sudoku  = [
@@ -446,9 +446,9 @@ _ _ _  _ _ _  _ _ _
 
 </sample-output>
 
-**Hint**
+**Maslahat**
 
-Remember it is possible to call the `print` function without causing a line change:
+Esingizda bo'lsin, `print` function-ini qator o'tkazmasdan chaqirish mumkin:
 
 ```python
 print("characters ", end="")
@@ -461,7 +461,7 @@ characters without carriage returns
 
 </sample-output>
 
-Sometimes you need just a new line, which a print statement without any argument will achieve:
+Ba'zan sizga faqat yangi qator kerak bo'ladi, buni argumentsiz print operatori bajaradi:
 
 ```python
 print()
@@ -469,13 +469,13 @@ print()
 
 </programming-exercise>
 
-<programming-exercise name='Sudoku: add number to a copy of the grid' tmcname='part05-11_sudoku_add_to_copy'>
+<programming-exercise name="Sudoku: raqamni setka nusxasiga qo'shish" tmcname='part05-11_sudoku_add_to_copy'>
 
-This is the very last sudoku task. This time we will create a slightly different version of the function for adding new numbers to the grid.
+Bu sudoku bo'yicha eng oxirgi topshiriq. Bu safar biz setkaga yangi raqamlarni qo'shish function-ining biroz boshqacha versiyasini yaratamiz.
 
-The function `copy_and_add(sudoku: list, row_no: int, column_no: int, number: int)` takes a two-dimensional array representing a sudoku grid, two integers referring to the row and column indexes of a single square, and a single digit between 1 and 9, as its arguments. The function should _return_ a copy of the original grid with the new digit added in the correct location. The function should _not_ change the original grid received as a parameter.
+`copy_and_add(sudoku: list, row_no: int, column_no: int, number: int)` function-i argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni, bitta katakning qator va ustun indekslariga ishora qiluvchi ikkita butun sonni va 1 dan 9 gacha bo'lgan bitta raqamni oladi. Function yangi raqam to'g'ri joyga qo'shilgan asl setkaning nusxasini _qaytarishi_ kerak. Function parametr sifatida olingan asl setkani _o'zgartirmasligi_ kerak.
 
-The `print_sudoku` function from the previous exercise could be useful for testing, and it is used in the example below:
+Oldingi mashqdagi `print_sudoku` function-i test qilish uchun foydali bo'lishi mumkin va u quyidagi misolda ishlatilgan:
 
 ```python
 sudoku  = [
@@ -531,28 +531,28 @@ _ _ _  _ _ _  _ _ _
 
 </sample-output>
 
-**Hint** 
-When dealing with nested lists you should be extra careful when copying. What all needs to be explicitly copied, and where do changes actually have an effect? The [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit) is a great help here, too, although the size of the sudoku grid will make the view less orderly than usual.
+**Maslahat** 
+Ichma-ich joylashgan list-lar bilan ishlaganda nusxalashda alohida ehtiyot bo'lish kerak. Aynan nimalarni aniq nusxalash kerak va o'zgarishlar aslida qayerda ta'sir qiladi? [Vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) bu yerda ham katta yordam beradi, garchi sudoku setkasining o'lchami ko'rinishni odatdagidan kamroq tartibli qilsa ham.
 
 </programming-exercise>
 
-<programming-exercise name='Tic-Tac-Toe' tmcname='part05-12_tic_tac_toe'>
+<programming-exercise name='Krestiklar-nollar' tmcname='part05-12_tic_tac_toe'>
 
-Tic-Tac-Toe is played on a 3 by 3 grid, by two players who take turns inputting noughts and crosses. If either player succeeds in placing three of their own symbols on any row, column or diagonal, they win. If neither player manages this, it is a draw.
+Krestiklar-nollar (Tic-Tac-Toe) 3 ga 3 setkada ikki o'yinchi tomonidan o'ynaladi, ular navbatma-navbat nollar va krestiklar kiritadi. Agar o'yinchilardan biri o'z belgilaridan uchtasini istalgan qator, ustun yoki diagonalga joylashtira olsa, u g'alaba qozonadi. Agar hech biri buni uddalay olmasa, durang bo'ladi.
 
-Please write a function named `play_turn(game_board: list, x: int, y: int, piece: str)`, which places the given symbol at the given coordinates on the board. The values of the coordinates on the board are between 0 and 2.
+Iltimos, berilgan belgini taxtadagi berilgan koordinatalarga qo'yadigan `play_turn(game_board: list, x: int, y: int, piece: str)` nomli function yozing. Taxtadagi koordinatalar qiymatlari 0 dan 2 gacha.
 
-**NB:** when compared to the sudoku exercises, the arguments the function takes are the other way around here. The column `x` comes first, and the row `y` second.
+**Eslatma:** sudoku mashqlari bilan solishtirganda, bu yerda function oladigan argumentlar tartibi teskari. Avval `x` ustuni, keyin `y` qatori keladi.
 
-The board consists of the following strings:
+Taxta quyidagi satrlardan iborat:
 
-* `""`: empty square
-* `"X"`: player 1 symbol
-* `"O"`: player 2 symbol
+* `""`: bo'sh katak
+* `"X"`: 1-o'yinchi belgisi
+* `"O"`: 2-o'yinchi belgisi
 
-The function should return `True` if the square was empty and the symbol was successfully placed on the game board. The function should return `False` if the square was occupied, or if the coordinates weren't valid.
+Agar katak bo'sh bo'lsa va belgi o'yin taxtasiga muvaffaqiyatli qo'yilgan bo'lsa, function `True` qaytarishi kerak. Agar katak band bo'lsa yoki koordinatalar yaroqsiz bo'lsa, function `False` qaytarishi kerak.
 
-An example execution of the function:
+Function bajarilishiga misol:
 
 ```python
 game_board = [["", "", ""], ["", "", ""], ["", "", ""]]
@@ -569,13 +569,13 @@ True
 
 </programming-exercise>
 
-<programming-exercise name='Transpose a matrix' tmcname='part05-13_transpose_matrix'>
+<programming-exercise name='Matritsani transponirlash' tmcname='part05-13_transpose_matrix'>
 
-Please write a function named `transpose(matrix: list)`, which takes a two-dimensional integer array, i.e., a matrix, as its argument. The function should _transpose_ the matrix. Transposing means essentially flipping the matrix over its diagonal: columns become rows, and rows become columns.
+Iltimos, argument sifatida ikki o'lchamli butun sonlar massivini, ya'ni matritsani oladigan `transpose(matrix: list)` nomli function yozing. Function matritsani _transponirlashi_ kerak. Transponirlash asosan matritsani diagonali bo'ylab ag'darishni anglatadi: ustunlar qatorga, qatorlar ustunga aylanadi.
 
-You may assume the matrix is a square matrix, so it will have an equal number of rows and columns.
+Matritsa kvadrat matritsa, ya'ni qatorlar va ustunlar soni teng deb hisoblashingiz mumkin.
 
-The following matrix
+Quyidagi matritsa
 
 ```python
 1 2 3
@@ -583,7 +583,7 @@ The following matrix
 7 8 9
 ```
 
-transposed looks like this:
+transponirlangandan keyin quyidagicha ko'rinadi:
 
 ```python
 1 4 7
@@ -591,15 +591,15 @@ transposed looks like this:
 3 6 9
 ```
 
-The function should not have a return value. The matrix should be modified directly through the reference.
+Function-ning return value-si bo'lmasligi kerak. Matritsa reference orqali to'g'ridan-to'g'ri o'zgartirilishi kerak.
 
 </programming-exercise>
 
-## Side effects of functions
+## Function-larning yon ta'sirlari
 
-If a function takes a reference to a list as an argument, it will be able to modify that list. If direct modifications were not intended by the programmer, accidentally modifying the list received as a parameter could cause problems elsewhere in the program.
+Agar function argument sifatida list-ga reference olsa, u shu list-ni o'zgartira oladi. Agar dasturchi to'g'ridan-to'g'ri o'zgartirishlarni nazarda tutmagan bo'lsa, parametr sifatida olingan list-ni tasodifan o'zgartirish dasturning boshqa joylarida muammolarga olib kelishi mumkin.
 
-Let's take a look at a function which is supposed to find the second smallest item in a list:
+Keling, list-dagi ikkinchi eng kichik elementni topishi kerak bo'lgan function-ni ko'rib chiqaylik:
 
 ```python
 def second_smallest(my_list: list) -> int:
@@ -617,9 +617,9 @@ print(numbers)
 [1, 2, 3, 4, 4, 5, 6, 7]
 </sample-output>
 
-The function does find the second smallest item reliably, but it additionally sorts the list in place, changing the order of the items. If the order is significant elsewhere in the program, calling the function could cause errors. Unintentional modifications to an object accessed through a reference is called a _side effect_ of a function.
+Function ikkinchi eng kichik elementni ishonchli topadi, lekin bundan tashqari list-ni joyida saralaydi va elementlar tartibini o'zgartiradi. Agar tartib dasturning boshqa joylarida muhim bo'lsa, function-ni chaqirish xatolarga olib kelishi mumkin. Reference orqali murojaat qilingan obyektga ataylab qilinmagan o'zgartirishlar function-ning _yon ta'siri_ (side effect) deb ataladi.
 
-We can avoid the side effect by making a small change to the function:
+Function-ga kichik o'zgartirish kiritib, yon ta'sirdan qochishimiz mumkin:
 
 ```python
 def second_smallest(my_list: list) -> int:
@@ -638,11 +638,11 @@ print(numbers)
 
 </sample-output>
 
-The function `sorted` returns a new, sorted copy of the list, so looking for the second smallest item no longer messes with the order of the original list.
+`sorted` function-i list-ning yangi, saralangan nusxasini qaytaradi, shuning uchun ikkinchi eng kichik elementni qidirish endi asl list tartibiga aralashmaydi.
 
-It is generally considered a good programming practice to avoid causing side effects with functions. Side effects can make it more difficult to verify that the program functions as intended in all situations.
+Function-larning yon ta'sir keltirib chiqarishidan qochish odatda yaxshi dasturlash amaliyoti hisoblanadi. Yon ta'sirlar dasturning barcha holatlarda mo'ljallanganidek ishlashini tekshirishni qiyinlashtirishi mumkin.
 
-Functions free of side effects are also called _pure functions_. Especially when adhering to a functional programming style, this is a common ideal to follow. We will explore this topic further in _Advanced Course in Programming_, which is the course following this one.
+Yon ta'sirlardan xoli function-lar _sof function-lar_ (pure functions) deb ham ataladi. Ayniqsa funksional dasturlash uslubiga amal qilinganda bu keng tarqalgan ideal hisoblanadi. Biz bu mavzuni yanada chuqurroq _Dasturlash bo'yicha ilg'or kurs_ (Advanced Course in Programming)da o'rganamiz, bu kurs ushbu kursdan keyingisidir.
 
 <!---
 A quiz to review the contents of this section:

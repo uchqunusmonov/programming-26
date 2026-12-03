@@ -1,35 +1,35 @@
 ---
 path: '/part-5/1-more-lists'
-title: 'More lists'
+title: "Ko'proq list (ro'yxat)lar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to create lists with different types of items
-- You will know how to use lists to organise data
-- You will be able to store a matrix as a two-dimensional list
+- Turli turdagi elementlarga ega list (ro'yxat)lar yarata olasiz
+- Ma'lumotlarni tartibga solish uchun list-lardan qanday foydalanishni bilib olasiz
+- Matritsani ikki o'lchamli list sifatida saqlay olasiz
 
 </text-box>
 
 <!--the same text is in sections 3-1, 5-1 and 6-1, check them all if you're changing this-->
-<text-box variant='hint' name="About the exercises on this course">
+<text-box variant='hint' name="Ushbu kursdagi mashqlar haqida">
 
-Becoming a proficient programmer requires a lot of practice, sometimes even quite mechanical practice. It also involves developing problem solving skills and applying intuition. This is why there are a lot of exercises of different kinds on this course. Some of them ask you to quite straightforwardly apply what you have learnt in the material, but some of them are intentionally more challenging and open-ended.
+Malakali dasturchi bo'lish ko'p mashq qilishni, ba'zan hatto ancha mexanik mashqlarni ham talab qiladi. Bu shuningdek masalalarni yechish ko'nikmalarini rivojlantirish va intuitsiyadan foydalanishni o'z ichiga oladi. Shuning uchun ushbu kursda turli xil mashqlar juda ko'p. Ularning ba'zilari sizdan materialda o'rgangan narsangizni oddiygina qo'llashni talab qiladi, ba'zilari esa ataylab murakkabroq va ochiq yechimli.
 
-Some of the exercises might at first seem overwhelming, but this is nothing to worry about. None of the exercises is strictly mandatory, and in fact _only 25 % of the points in each part is required to pass the course._ You can find more details about passing the course on the [page on grading](/grading-and-exams).
+Ba'zi mashqlar dastlab juda qiyin tuyulishi mumkin, lekin bunda tashvishlanishga hojat yo'q. Mashqlarning hech biri qat'iy majburiy emas, aslida kursdan o'tish uchun _har bir qismdagi ballarning atigi 25 % i talab qilinadi._ Kursdan o'tish haqida batafsil ma'lumotni [baholash sahifasida](/grading-and-exams) topishingiz mumkin.
 
-**The exercises are not in any specific order of difficulty.** Each section usually introduces some new programming concepts, and these are then practised with both simpler and more complicated exercises. **If you come across an exercise that feels too difficult, move on to the next one.** You can always come back to the more difficult exercises if you have time later.
+**Mashqlar qiyinlik darajasi bo'yicha biror tartibda joylashtirilmagan.** Har bir bo'lim odatda ba'zi yangi dasturlash tushunchalarini taqdim etadi, so'ngra bu tushunchalar ham oddiyroq, ham murakkabroq mashqlar bilan mustahkamlanadi. **Agar siz juda qiyin tuyulgan mashqqa duch kelsangiz, keyingisiga o'ting.** Keyinroq vaqtingiz bo'lsa, qiyinroq mashqlarga istalgan payt qaytishingiz mumkin.
 
-When the going inevitably gets tough, a word of consolation: a task that seems impossibly difficult this week will likely feel rather easy in about four weeks' time.
+Ishlar muqarrar ravishda qiyinlashganda, bir tasalli so'z: bu hafta imkonsiz darajada qiyin tuyulgan topshiriq, taxminan to'rt haftadan keyin ancha oson bo'lib tuyulishi ehtimoldan xoli emas.
 
 </text-box>
 
-## Lists with different types of data
+## Turli turdagi ma'lumotlarga ega list-lar
 
-In the previous part we mainly handled lists with integer items, but any types of values can be stored in lists. A list of strings could look like this:
+Oldingi qismda biz asosan butun son elementli list-lar bilan ishladik, lekin list-larda istalgan turdagi qiymatlarni saqlash mumkin. String (satr)-lar list-i quyidagicha ko'rinishi mumkin:
 
 ```python
 names = ["Marlyn", "Ruth", "Paul"]
@@ -57,7 +57,7 @@ Ruth
 
 </sample-output>
 
-Floating point numbers are also valid list items:
+Floating point number (haqiqiy son)-lar ham list elementi bo'la oladi:
 
 ```python
 measurements = [-2.5, 1.1, 7.5, 14.6, 21.0, 19.2]
@@ -83,13 +83,13 @@ The mean is: 10.15
 </sample-output>
 
 <!--a similar warning is in sections 3-4, 4-6 and 5-1, check them all if you're changing this-->
-## Reminder: using global variables within functions
+## Eslatma: function-lar ichida global variable-lardan foydalanish
 
-We know it is possible to assign new variables within function definitions, but the function can also see variables assigned outside it, in the main function. Such variables are called _global_ variables.
+Biz function (funksiya) ta'riflari ichida yangi variable (o'zgaruvchi)-lar yaratish mumkinligini bilamiz, lekin function o'zidan tashqarida, main function-da yaratilgan variable-larni ham ko'ra oladi. Bunday variable-lar _global_ variable-lar deb ataladi.
 
-Using global variables from within functions is usually a bad idea. Among other issues, doing so may cause bugs which are difficult to trace.
+Function-lar ichidan global variable-lardan foydalanish odatda yomon g'oya. Boshqa muammolar qatorida, bu izlash qiyin bo'lgan bug (xatolik)-larga sabab bo'lishi mumkin.
 
-Below is an example of a function which uses a global variable "by mistake":
+Quyida "xato tufayli" global variable-dan foydalanadigan function misoli keltirilgan:
 
 ```python
 def print_reversed(names: list):
@@ -120,9 +120,9 @@ Steve
 
 </sample-output>
 
-Even though both function calls have the right kind of argument, the function always prints out what is stored in the global variable `name_list`.
+Ikkala function chaqiruvida ham to'g'ri turdagi argument (argument) bo'lsa-da, function doim global `name_list` variable-ida saqlangan narsani chiqaradi.
 
-To make matters even more muddled, remember that all code for testing your functions should be placed within the `if __name__ == "__main__":` block for the automatic tests. The previous example should be modified:
+Vaziyatni yanada chalkashtirish uchun shuni eslang: avtomatik testlar uchun function-laringizni sinash maqsadidagi barcha kod `if __name__ == "__main__":` bloki ichiga joylashtirilishi kerak. Oldingi misolni o'zgartirish kerak:
 
 ```python
 def print_reversed(names: list):
@@ -141,13 +141,13 @@ if __name__ == "__main__":
     print_reversed(["Huey", "Dewey", "Louie"])
 ```
 
-Notice the global variable is assigned within the `if` block now.
+E'tibor bering, global variable endi `if` bloki ichida yaratilmoqda.
 
-The automatic tests in the TMC system are executed without running any of the code in the `if` block. So, in this latter example the function wouldn't even theoretically work, since it refers to the variable `name_list`, which doesn't exist at all when the tests are executed.
+TMC tizimidagi avtomatik testlar `if` blokidagi kodning birortasini ham bajarmasdan ishga tushiriladi. Shuning uchun bu oxirgi misolda function nazariy jihatdan ham ishlamaydi, chunki u testlar bajarilayotganda umuman mavjud bo'lmagan `name_list` variable-iga murojaat qiladi.
 
-## Warning: overwriting a parameter and returning too early
+## Ogohlantirish: parameter (parametr)ni qayta yozish va juda erta qaytish
 
-There are a couple of novel sources of bugs we should look at before jumping into the exercises in this part. Let's have a look at a function which tells us whether an integer is found within a list. Both are defined as parameters of the function:
+Ushbu qismdagi mashqlarga o'tishdan oldin ko'rib chiqishimiz kerak bo'lgan bir nechta yangi xatolik manbalari bor. Keling, butun son list-da topilgan yoki topilmaganini aytadigan function-ni ko'rib chiqaylik. Ikkalasi ham function parametrlari sifatida aniqlangan:
 
 ```python
 def number_in_list(numbers: list, number: int):
@@ -158,9 +158,9 @@ def number_in_list(numbers: list, number: int):
             return False
 ```
 
-This function seems to always return `True`. The reason is that the `for` loop overwrites the value stored in the parameter `number`. Thus the condition in the `if` statement is always true.
+Bu function doim `True` qaytaradiganga o'xshaydi. Sababi `for` loop (sikl)i `number` parametrida saqlangan qiymatni qayta yozib yuboradi. Shu sababli `if` operatoridagi shart doim rost bo'ladi.
 
-Renaming the parameter solves the problem:
+Parametr nomini o'zgartirish muammoni hal qiladi:
 
 ```python
 def number_in_list(numbers: list, searched_number: int):
@@ -171,14 +171,14 @@ def number_in_list(numbers: list, searched_number: int):
             return False
 ```
 
-Now the condition in the `if` statement looks better. But there is a new problem, since the function still doesn't seem to work correctly. Trying out the following manifests a bug:
+Endi `if` operatoridagi shart yaxshiroq ko'rinadi. Lekin yangi muammo bor, chunki function hali ham to'g'ri ishlamayotganga o'xshaydi. Quyidagini sinab ko'rish xatolikni namoyon qiladi:
 
 ```python
 found = number_in_list([1, 2, 3, 4], 3)
 print(found)  # prints out False
 ```
 
-The issue here is that the function returns too early, without checking all the numbers in the list. In fact, the function takes only the first item in the list, and returns `True` or `False` depending on its value. We cannot know whether a number is _not present_ in the list until we have checked all the items in the list. The `return False` command should be placed outside the `for` loop:
+Muammo shundaki, function list-dagi barcha sonlarni tekshirmasdan juda erta qaytadi. Aslida function list-ning faqat birinchi elementini olib, uning qiymatiga qarab `True` yoki `False` qaytaradi. Son list-da _yo'qligini_ list-dagi barcha elementlarni tekshirib chiqmaguncha bila olmaymiz. `return False` buyrug'i `for` siklidan tashqariga joylashtirilishi kerak:
 
 ```python
 def number_in_list(numbers: list, searched_number: int):
@@ -189,7 +189,7 @@ def number_in_list(numbers: list, searched_number: int):
     return False
 ```
 
-Let's have a look at another faulty function:
+Keling, yana bitta noto'g'ri function-ni ko'rib chiqaylik:
 
 ```python
 def unique_numbers(numbers: list):
@@ -207,9 +207,9 @@ unique = unique_numbers([1, 2, 2])
 print(unique)  # prints out True
 ```
 
-This function is supposed to check whether all numbers in a list are distinct from each other, but it always returns `True`.
+Bu function list-dagi barcha sonlar bir-biridan farq qilishini tekshirishi kerak, lekin u doim `True` qaytaradi.
 
-Here the function again overwrites the value stored in its parameter by mistake. The function tries to use the variable `numbers` to store all the numbers already checked, but this overwrites the original argument list. Renaming the helper variable is an easy fix:
+Bu yerda function yana xato tufayli o'z parametrida saqlangan qiymatni qayta yozib yuboradi. Function `numbers` variable-idan allaqachon tekshirilgan barcha sonlarni saqlash uchun foydalanmoqchi bo'ladi, lekin bu asl argument list-ni qayta yozib yuboradi. Yordamchi variable nomini o'zgartirish oson yechimdir:
 
 ```python
 def unique_numbers(numbers: list):
@@ -227,13 +227,13 @@ unique = unique_numbers([1, 2, 2])
 print(unique)  # prints out False
 ```
 
-Problems like this, and many others, can be located and fixed with the help of the debugger or the [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit). Learning to use these efficiently cannot be emphasised enough.
+Shunga o'xshash va boshqa ko'plab muammolarni debugger (xatolarni tuzatish vositasi) yoki [vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) yordamida topish va tuzatish mumkin. Ulardan samarali foydalanishni o'rganish naqadar muhimligini yetarlicha ta'kidlab bo'lmaydi.
 
-<programming-exercise name='The longest string' tmcname='part05-01_longest_string'>
+<programming-exercise name='Eng uzun satr' tmcname='part05-01_longest_string'>
 
-Please write a function named `longest(strings: list)`, which takes a list of strings as its argument. The function finds and returns the longest string in the list. You may assume there is always a single longest string in the list.
+Iltimos, argument sifatida satrlar list-ini oladigan `longest(strings: list)` nomli function yozing. Function list-dagi eng uzun satrni topib, qaytaradi. List-da doim bitta eng uzun satr bor deb hisoblashingiz mumkin.
 
-An example of expected behaviour:
+Kutilayotgan xatti-harakatga misol:
 
 ```python
 
@@ -251,9 +251,9 @@ howdydoody
 
 </programming-exercise>
 
-## Lists within lists
+## List ichidagi list-lar
 
-The items in a list can be lists themselves:
+List elementlari o'zlari ham list bo'lishi mumkin:
 
 ```python
 my_list = [[5, 2, 3], [4, 1], [2, 2, 5, 1]]
@@ -269,15 +269,15 @@ print(my_list[1][0])
 
 </sample-output>
 
-Why would lists within lists be useful?
+List ichidagi list-lar nima uchun foydali bo'lishi mumkin?
 
-Remember that lists can contain items of different types. You could store information about a person in a list. For instance, you could include their name as the first item, their age as the second item, and their height in meters as the third item:
+Esingizda bo'lsin, list-lar turli turdagi elementlarni o'z ichiga olishi mumkin. Siz inson haqidagi ma'lumotni list-da saqlashingiz mumkin. Masalan, birinchi element sifatida uning ismini, ikkinchi element sifatida yoshini, uchinchi element sifatida esa bo'yini metrda kiritishingiz mumkin:
 
 ```python
 ["Anne", 12, 1.45]
 ```
 
-A database of persons could then be a list, whose items would be lists containing information about a single person:
+Insonlar ma'lumotlar bazasi esa list bo'lishi mumkin, uning elementlari bitta inson haqidagi ma'lumotni o'z ichiga olgan list-lar bo'ladi:
 
 ```python
 persons = [["Betty", 10, 1.37], ["Peter", 7, 1.25], ["Emily", 32, 1.64], ["Alan", 39, 1.78]]
@@ -298,25 +298,25 @@ Alan: age 39 years, height 1.78 meters
 
 </sample-output>
 
-The `for` loop goes through the items in the outer list one by one. That is, each list containing information about a single person is, in turn, assigned to the variable `person`.
+`for` sikli tashqi list-dagi elementlar bo'ylab birma-bir o'tadi. Ya'ni, bitta inson haqidagi ma'lumotni o'z ichiga olgan har bir list navbatma-navbat `person` variable-iga beriladi.
 
-Lists arent always the best way to present data, such as information about a person. We will soon come across Python _dictionaries_, which are often better suited to such situations.
+List-lar har doim ham ma'lumotni, masalan inson haqidagi ma'lumotni ifodalashning eng yaxshi usuli emas. Biz tez orada Python _dictionary_ (lug'at)lariga duch kelamiz, ular ko'pincha bunday holatlarga ko'proq mos keladi.
 
-## Matrices
+## Matritsalar
 
-A two-dimensional array, or a _matrix_, is also a natural application of a list within a list.
+Ikki o'lchamli massiv yoki _matritsa_ ham list ichidagi list-ning tabiiy qo'llanilishidir.
 
-For example, the following matrix
+Masalan, quyidagi matritsa
 
 <img src="5_1_1.png">
 
-could be presented as a two-dimensional list in Python like so:
+Python-da ikki o'lchamli list sifatida quyidagicha ifodalanishi mumkin:
 
 ```python
 my_matrix = [[1, 2, 3], [3, 2, 1], [4, 5, 6]]
 ```
 
-Since a matrix is a list containing lists, the individual elements within the matrix can be accessed using consecutive square brackets. The first index refers to the row, and the second to the column. Indexing starts from zero, so for example `my_matrix[0][1]` refers to the second item on the first row.
+Matritsa list-lardan iborat list bo'lgani uchun, matritsa ichidagi alohida elementlarga ketma-ket kvadrat qavslar yordamida murojaat qilish mumkin. Birinchi index (indeks) qatorga, ikkinchisi esa ustunga ishora qiladi. Indekslash noldan boshlanadi, shuning uchun masalan `my_matrix[0][1]` birinchi qatordagi ikkinchi elementga ishora qiladi.
 
 ```python
 my_matrix = [[1, 2, 3], [3, 2, 1], [4, 5, 6]]
@@ -333,7 +333,7 @@ print(my_matrix)
 
 </sample-output>
 
-Like any other list, the rows of the matrix can be traversed with a `for` loop. The following code prints out each row of the matrix on a separate line:
+Har qanday boshqa list kabi, matritsaning qatorlari bo'ylab `for` sikli bilan aylanib chiqish mumkin. Quyidagi kod matritsaning har bir qatorini alohida qatorda chiqaradi:
 
 ```python
 my_matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -350,7 +350,7 @@ for row in my_matrix:
 
 </sample-output>
 
-Likewise, nested loops can be used to access the individual elements. The following code prints out each element in the matrix on a separate line with the help of two `for` loops:
+Xuddi shunday, alohida elementlarga murojaat qilish uchun ichma-ich sikllardan foydalanish mumkin. Quyidagi kod ikkita `for` sikli yordamida matritsadagi har bir elementni alohida qatorda chiqaradi:
 
 ```python
 my_matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -378,21 +378,21 @@ a new row
 
 </sample-output>
 
-## Visualising code containing lists within lists
+## List ichida list-lar bo'lgan kodni vizualizatsiya qilish
 
-Programs containing lists within lists can feel hard to grasp at first. The [visualisation tool](http://www.pythontutor.com/visualize.html) from Python Tutor is a great help in understanding how they work. The following is a visualisation of the example above:
+List ichida list-lar bo'lgan dasturlarni dastlab tushunish qiyin tuyulishi mumkin. Python Tutor-ning [vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html) ularning qanday ishlashini tushunishda katta yordam beradi. Quyida yuqoridagi misolning vizualizatsiyasi keltirilgan:
 
 <img src="5_1_2.png">
 
-The image above reveals that a 3 by 3 matrix technically consists of four lists. The first list represents the entire matrix. The three remaining lists are items in the first list, and represent the rows.
+Yuqoridagi rasm 3 ga 3 matritsa texnik jihatdan to'rtta list-dan iboratligini ko'rsatadi. Birinchi list butun matritsani ifodalaydi. Qolgan uchta list birinchi list-ning elementlari bo'lib, qatorlarni ifodalaydi.
 
-As multidimensional lists can be traversed with nested loops, it would be natural to think of the lists themselves as nested, but the image above shows us this isn't actually so. Instead, the list representing the whole matrix "points" to each individual list representing a row in the matrix. This is called a _reference_, and in the [following section](/part-5/2-references) the idea will be explored more thoroughly.
+Ko'p o'lchamli list-lar bo'ylab ichma-ich sikllar bilan aylanib chiqish mumkin bo'lgani uchun, list-larning o'zini ham ichma-ich joylashgan deb o'ylash tabiiy, lekin yuqoridagi rasm aslida bunday emasligini ko'rsatadi. Buning o'rniga, butun matritsani ifodalovchi list matritsadagi har bir qatorni ifodalovchi alohida list-ga "ishora qiladi". Bu _reference_ (havola) deb ataladi va [keyingi bo'limda](/part-5/2-references) bu g'oya chuqurroq o'rganiladi.
 
-In the image above the execution has progressed to the second row of the matrix, and this list is what the variable `row` currently refers to. The variable `element` contains the element the execution is currently at. The value stored in `element` is the middle item in the list, i.e. 5.
+Yuqoridagi rasmda bajarilish matritsaning ikkinchi qatoriga yetib kelgan va `row` variable-i hozir aynan shu list-ga havola qiladi. `element` variable-i bajarilish hozir turgan elementni o'z ichiga oladi. `element`-da saqlangan qiymat list-ning o'rtadagi elementi, ya'ni 5.
 
-## Accessing items in a matrix
+## Matritsadagi elementlarga murojaat qilish
 
-Accessing a single row within a matrix is simple - just choose the desired row. The following function calculates the sum of the elements on a chosen row:
+Matritsa ichidagi bitta qatorga murojaat qilish oddiy - shunchaki kerakli qatorni tanlang. Quyidagi function tanlangan qatordagi elementlar yig'indisini hisoblaydi:
 
 ```python
 def sum_of_row(my_matrix, row_no: int):
@@ -410,7 +410,7 @@ my_sum = sum_of_row(m, 1)
 print(my_sum) # prints out 33 (which equals 9 + 1 + 12 + 11)
 ```
 
-Working with columns within a matrix is slightly more complicated, as the matrix is stored by rows: 
+Matritsa ichidagi ustunlar bilan ishlash biroz murakkabroq, chunki matritsa qatorlar bo'yicha saqlanadi: 
 
 ```python
 def sum_of_column(my_matrix, column_no: int):
@@ -427,11 +427,11 @@ my_sum = sum_of_column(m, 2)
 print(my_sum) # prints out 39 (which equals 3 + 12 + 9 + 15)
 ```
 
-The column handled here consists of the elements at index 2 on _each row_.
+Bu yerda ko'rib chiqilayotgan ustun _har bir qatordagi_ 2-indeksdagi elementlardan iborat.
 
-[The visualisation tool](http://www.pythontutor.com/visualize.html) is definitely recommended for understanding how these functions work.
+Bu function-lar qanday ishlashini tushunish uchun [vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html) albatta tavsiya etiladi.
 
-Changing the value of a single element within the matrix is simple: choose a row within the matrix, and then a column within the row:
+Matritsa ichidagi bitta elementning qiymatini o'zgartirish oddiy: matritsa ichidan qatorni, so'ngra qator ichidan ustunni tanlang:
 
 ```python
 def change_value(my_matrix, row_no: int, column_no: int, new_value: int):
@@ -454,9 +454,9 @@ print(m)
 
 </sample-output>
 
-Notice how above we used the indexes of the row and column to access a chosen element. If we want to change the contents of the matrix, we have to access the elements by their indexes. This means that we can't use a simple `for item in list` loop to traverse the matrix if we want to change the contents of the matrix.
+E'tibor bering, yuqorida tanlangan elementga murojaat qilish uchun qator va ustun indekslaridan foydalandik. Agar matritsa mazmunini o'zgartirmoqchi bo'lsak, elementlarga ularning indekslari orqali murojaat qilishimiz kerak. Bu shuni anglatadiki, matritsa mazmunini o'zgartirmoqchi bo'lsak, matritsa bo'ylab aylanib chiqish uchun oddiy `for item in list` siklidan foydalana olmaymiz.
 
-Instead, we will have to keep track of the indexes of the elements, for example with a `while` loop, or a `for` loop using the `range` function. The following code increases the value of each element in the matrix by one:
+Buning o'rniga, elementlar indekslarini, masalan `while` sikli yoki `range` function-idan foydalanadigan `for` sikli yordamida kuzatib borishimiz kerak. Quyidagi kod matritsadagi har bir elementning qiymatini bittaga oshiradi:
 
 ```python
 m = [[1,2,3], [4,5,6], [7,8,9]]
@@ -474,13 +474,13 @@ print(m)
 
 </sample-output>
 
-The outer loop goes through indexes from zero to the length of the matrix, that is, the number of rows in the matrix. The inner loop goes through indexes from zero to the length of each row within the matrix.
+Tashqi sikl noldan matritsa uzunligigacha, ya'ni matritsadagi qatorlar soniga qadar bo'lgan indekslar bo'ylab o'tadi. Ichki sikl esa noldan matritsa ichidagi har bir qator uzunligigacha bo'lgan indekslar bo'ylab o'tadi.
 
-<programming-exercise name='Number of matching elements' tmcname='part05-02_number_of_elements'>
+<programming-exercise name='Mos keladigan elementlar soni' tmcname='part05-02_number_of_elements'>
 
-Please write a function named `count_matching_elements(my_matrix: list, element: int)`, which takes a two-dimensional array of integers and a single integer value as its arguments. The function then counts how many elements within the matrix match the argument value.
+Iltimos, argument sifatida butun sonlarning ikki o'lchamli massivini va bitta butun son qiymatini oladigan `count_matching_elements(my_matrix: list, element: int)` nomli function yozing. Function matritsa ichida nechta element argument qiymatiga mos kelishini sanaydi.
 
-An example of how the function should work:
+Function qanday ishlashi kerakligiga misol:
 
 ```python
 m = [[1, 2, 1], [0, 3, 4], [1, 0, 0]]
@@ -495,13 +495,13 @@ print(count_matching_elements(m, 1))
 
 </programming-exercise>
 
-## A two-dimensional array as a data structure in a game
+## O'yinda ma'lumotlar tuzilmasi sifatida ikki o'lchamli massiv
 
-A matrix can be a very useful data structure in many different games. For example, the grid of a sudoku game in the image below
+Matritsa turli o'yinlarda juda foydali ma'lumotlar tuzilmasi bo'lishi mumkin. Masalan, quyidagi rasmdagi sudoku o'yinining setkasi
 
 <img src="5_1_3.png">
 
-can be represented in matrix form like so:
+matritsa shaklida quyidagicha ifodalanishi mumkin:
 
 ```python
 sudoku = [
@@ -517,9 +517,9 @@ sudoku = [
 ]
 ```
 
-Here the value zero represents an empty square, as zero is not an acceptable value in a finished sudoku puzzle.
+Bu yerda nol qiymati bo'sh katakni ifodalaydi, chunki nol tugallangan sudoku jumboqida qabul qilinadigan qiymat emas.
 
-Here is a simple function for printing out the above sudoku grid:
+Quyida yuqoridagi sudoku setkasini chiqarish uchun oddiy function keltirilgan:
 
 ```python
 def print_grid(sudoku):
@@ -534,7 +534,7 @@ def print_grid(sudoku):
 print_grid(sudoku)
 ```
 
-The printout should look like this::
+Chiqish quyidagicha ko'rinishi kerak::
 
 ```x
 
@@ -550,29 +550,29 @@ The printout should look like this::
 
 ```
 
-Any common game with a gameboard layout can be modelled in a similar fashion. Among others, chess, Minesweeper, Battleship or Mastermind are all based on a two-dimensional grid. For sudoku, it is natural to use numbers to represent the game state, but for other games, different methods may be better.
+O'yin taxtasi ko'rinishidagi har qanday keng tarqalgan o'yinni shunga o'xshash tarzda modellashtirish mumkin. Shaxmat, Minesweeper, Dengiz jangi (Battleship) yoki Mastermind kabi o'yinlarning barchasi ikki o'lchamli setkaga asoslangan. Sudoku uchun o'yin holatini ifodalashda raqamlardan foydalanish tabiiy, lekin boshqa o'yinlar uchun boshqa usullar yaxshiroq bo'lishi mumkin.
 
-<programming-exercise name='Go' tmcname='part05-03_go'>
+<programming-exercise name="Go o'yini" tmcname='part05-03_go'>
 
-In a game of Go two players take turns to place black and white stones on a game board. The winner is the player who manages to encircle a bigger area on the board with their own game pieces. 
+Go o'yinida ikki o'yinchi navbatma-navbat o'yin taxtasiga qora va oq toshlarni qo'yadi. G'olib - taxtada o'z o'yin donalari bilan kattaroq maydonni o'rab ola oladigan o'yinchi. 
 
-Please write a function named `who_won(game_board: list)`, which takes a two-dimensional array as its argument. The array consists of integer values, which represent the following situations:
+Iltimos, argument sifatida ikki o'lchamli massivni oladigan `who_won(game_board: list)` nomli function yozing. Massiv quyidagi holatlarni ifodalovchi butun son qiymatlaridan iborat:
 
-* 0: empty square
-* 1: player 1 game piece
-* 2: player 2 game piece
+* 0: bo'sh katak
+* 1: 1-o'yinchi o'yin donasi
+* 2: 2-o'yinchi o'yin donasi
 
-The scoring rules of Go can be quite complex, but in this exercise it is enough to compare the number of pieces each player has on the game board. Also, the size of the game board is not limited.
+Go-ning hisoblash qoidalari ancha murakkab bo'lishi mumkin, lekin bu mashqda har bir o'yinchining taxtadagi donalari sonini solishtirish yetarli. Shuningdek, o'yin taxtasining o'lchami cheklanmagan.
 
-The function should return the value 1 if player 1 won, and the value 2 if player 2 won. If both players have the same number of pieces on the board, the function should return the value 0.
+Agar 1-o'yinchi g'alaba qozonsa, function 1 qiymatini, 2-o'yinchi g'alaba qozonsa, 2 qiymatini qaytarishi kerak. Agar ikkala o'yinchining taxtadagi donalari soni teng bo'lsa, function 0 qiymatini qaytarishi kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Sudoku: check row' tmcname='part05-04_sudoku_row'>
+<programming-exercise name='Sudoku: qatorni tekshirish' tmcname='part05-04_sudoku_row'>
 
-Please write a function named `row_correct(sudoku: list, row_no: int)`, which takes a two-dimensional array representing a sudoku grid, and an integer referring to a single row, as its arguments. Rows are indexed from 0.
+Iltimos, argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni va bitta qatorga ishora qiluvchi butun sonni oladigan `row_correct(sudoku: list, row_no: int)` nomli function yozing. Qatorlar 0 dan indekslanadi.
 
-The function should return `True` or `False`, depending on whether the row is filled in correctly, that is, whether it contains each of the numbers 1 to 9 at most once.
+Function qator to'g'ri to'ldirilganligiga, ya'ni unda 1 dan 9 gacha bo'lgan raqamlarning har biri ko'pi bilan bir martadan uchrashiga qarab `True` yoki `False` qaytarishi kerak.
 
 ```python
 sudoku = [
@@ -600,11 +600,11 @@ False
 
 </programming-exercise>
 
-<programming-exercise name='Sudoku: check column' tmcname='part05-05_sudoku_column'>
+<programming-exercise name='Sudoku: ustunni tekshirish' tmcname='part05-05_sudoku_column'>
 
-Please write a function named `column_correct(sudoku: list, column_no: int)`, which takes a two-dimensional array representing a sudoku grid, and an integer referring to a single column, as its arguments. Columns are indexed from 0. 
+Iltimos, argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni va bitta ustunga ishora qiluvchi butun sonni oladigan `column_correct(sudoku: list, column_no: int)` nomli function yozing. Ustunlar 0 dan indekslanadi. 
 
-The function should return `True` or `False`, depending on whether the column is filled in correctly, that is, whether it contains each of the numbers 1 to 9 at most once.
+Function ustun to'g'ri to'ldirilganligiga, ya'ni unda 1 dan 9 gacha bo'lgan raqamlarning har biri ko'pi bilan bir martadan uchrashiga qarab `True` yoki `False` qaytarishi kerak.
 
 ```python
 sudoku = [
@@ -632,13 +632,13 @@ True
 
 </programming-exercise>
 
-<programming-exercise name='Sudoku: check block' tmcname='part05-06_sudoku_block'>
+<programming-exercise name='Sudoku: blokni tekshirish' tmcname='part05-06_sudoku_block'>
 
-Please write a function named `block_correct(sudoku: list, row_no: int, column_no: int)`, which takes a two-dimensional array representing a sudoku grid, and two integers referring to the row and column indexes of a single square, as its arguments. Rows and columns are indexed from 0. 
+Iltimos, argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni va bitta katakning qator va ustun indekslariga ishora qiluvchi ikkita butun sonni oladigan `block_correct(sudoku: list, row_no: int, column_no: int)` nomli function yozing. Qatorlar va ustunlar 0 dan indekslanadi. 
 
-The function should return `True` or `False` depending on whether the 3 by 3 block to the right and down from the given indexes is filled in correctly. That is, whether the block contains each of the numbers 1 to 9 at most once.
+Function berilgan indekslardan o'ngga va pastga qarab joylashgan 3 ga 3 blok to'g'ri to'ldirilganligiga qarab `True` yoki `False` qaytarishi kerak. Ya'ni blokda 1 dan 9 gacha bo'lgan raqamlarning har biri ko'pi bilan bir martadan uchrashiga qarab.
 
-Notice that this function does not strictly follow the rules of sudoku. In a real game of sudoku there are only 9 blocks to check, and these are located at indexes (0, 0), (0, 3), (0, 6), (3, 0), (3, 3), (3, 6), (6, 0), (6, 3) and (6, 6). Such restrictions on indexes should not be implemented here.
+E'tibor bering, bu function sudoku qoidalariga qat'iy amal qilmaydi. Haqiqiy sudoku o'yinida tekshiriladigan bloklar atigi 9 ta bo'lib, ular (0, 0), (0, 3), (0, 6), (3, 0), (3, 3), (3, 6), (6, 0), (6, 3) va (6, 6) indekslarida joylashgan. Bu yerda indekslarga bunday cheklovlar joriy qilinmasligi kerak.
 
 ```python
 sudoku = [
@@ -664,7 +664,7 @@ True
 
 </sample-output>
 
-The first function call should check the 3 by 3 block beginning with the square at indexes `0, 0`:
+Birinchi function chaqiruvi `0, 0` indekslaridagi katakdan boshlanuvchi 3 ga 3 blokni tekshirishi kerak:
 
 <pre>
 9 0 0
@@ -672,7 +672,7 @@ The first function call should check the 3 by 3 block beginning with the square 
 0 2 0
 </pre>
 
-The second function call should check the 3 by 3 block beginning with the square at row 1, column 2:
+Ikkinchi function chaqiruvi 1-qator, 2-ustundagi katakdan boshlanuvchi 3 ga 3 blokni tekshirishi kerak:
 
 <pre>
 0 2 5
@@ -680,17 +680,17 @@ The second function call should check the 3 by 3 block beginning with the square
 4 0 0
 </pre>
 
-This second block would not be checked in an actual game of sudoku, but your function should allow for it to be checked.
+Bu ikkinchi blok haqiqiy sudoku o'yinida tekshirilmagan bo'lardi, lekin sizning function-ingiz uni tekshirishga imkon berishi kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Sudoku: check grid' tmcname='part05-07_sudoku_grid'>
+<programming-exercise name='Sudoku: setkani tekshirish' tmcname='part05-07_sudoku_grid'>
 
-Please write a function named `sudoku_grid_correct(sudoku: list)`, which takes a two-dimensional array representing a sudoku grid as its argument. The function should use the functions from the three previous exercises to determine whether the complete sudoku grid is filled in correctly. Copy the functions from the exercises above into your Python code file for this exercise.
+Iltimos, argument sifatida sudoku setkasini ifodalovchi ikki o'lchamli massivni oladigan `sudoku_grid_correct(sudoku: list)` nomli function yozing. Function to'liq sudoku setkasi to'g'ri to'ldirilganligini aniqlash uchun oldingi uchta mashqdagi function-lardan foydalanishi kerak. Yuqoridagi mashqlardagi function-larni ushbu mashq uchun Python kod faylingizga nusxalang.
 
-The function should check each of the nine rows, columns and 3 by 3 blocks in the grid. If all contain each of the numbers 1 to 9 at most once, the function returns `True`. If a single one is filled in incorrectly, the function returns `False`. 
+Function setkadagi to'qqizta qator, ustun va 3 ga 3 bloklarning har birini tekshirishi kerak. Agar ularning barchasida 1 dan 9 gacha bo'lgan raqamlarning har biri ko'pi bilan bir martadan uchrasa, function `True` qaytaradi. Agar bittasi ham noto'g'ri to'ldirilgan bo'lsa, function `False` qaytaradi. 
 
-The image of a sudoku grid above these exercises has the nine blocks within the grid indicated with thicker borders. These are the blocks the function should check, and they begin at the indexes (0, 0), (0, 3), (0, 6), (3, 0), (3, 3), (3, 6), (6, 0), (6, 3) and (6, 6). 
+Ushbu mashqlar ustidagi sudoku setkasi rasmida setka ichidagi to'qqizta blok qalinroq chegaralar bilan ko'rsatilgan. Function aynan shu bloklarni tekshirishi kerak va ular (0, 0), (0, 3), (0, 6), (3, 0), (3, 3), (3, 6), (6, 0), (6, 3) va (6, 6) indekslaridan boshlanadi. 
 
 ```python
 sudoku1 = [
