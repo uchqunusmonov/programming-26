@@ -4,6 +4,7 @@ const blue = require("@material-ui/core/colors/red").default
 const CourseSettings = require('./course-settings')
 
 module.exports = {
+  pathPrefix: "/programming-26",
   siteMetadata: {
     title: CourseSettings.name,
     siteUrl: CourseSettings.siteUrl,
@@ -32,6 +33,7 @@ module.exports = {
             options: {
               isIconAfterHeader: true,
               removeAccents: true,
+              enableCustomId: true,
             }
           },
           {
