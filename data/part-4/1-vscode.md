@@ -1,31 +1,31 @@
 ---
 path: '/part-4/1-vscode'
-title: 'The Visual Studio Code editor, Python interpreter and built-in debugging tool'
+title: 'Visual Studio Code muharriri, Python interpretatori va o''rnatilgan xatolarni tuzatish vositasi'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be equipped to use the Visual Studio Code editor to complete exercises on this course
-- You will be familiar with the interactive Python interpreter, and will be able to use it to run code
+- Siz ushbu kursdagi mashqlarni bajarish uchun Visual Studio Code muharriridan foydalanishga tayyor bo'lasiz
+- Siz interaktiv Python interpretatori (interpreter) bilan tanishasiz va undan kodni ishga tushirish uchun foydalana olasiz
 
 </text-box>
 
-Thus far all the exercises on this course have been completed directly on the course pages in embedded editor windows. Programming in the browser is very suitable for the very first steps in programming, but now it is time to start using a separate editor especially made for programming.
+Hozirgacha bu kursdagi barcha exercise (mashq)-lar to'g'ridan-to'g'ri kurs sahifalaridagi o'rnatilgan muharrir oynalarida bajarildi. Brauzerda dasturlash (programming) dasturlashdagi eng birinchi qadamlar uchun juda mos keladi, ammo endi dasturlash uchun maxsus yaratilgan alohida muharrirdan foydalanishni boshlash vaqti keldi.
 
-There are dozens of different editors that are suited to programming. On this course we will use the [Visual Studio Code](https://code.visualstudio.com/) editor, which has been gaining traction in recent years.
+Dasturlash uchun mos keladigan o'nlab turli muharrirlar bor. Ushbu kursda biz so'nggi yillarda ommalashib borayotgan [Visual Studio Code](https://code.visualstudio.com/) muharriridan foydalanamiz.
 
-Please install the Visual Studio Code editor on your own computer now. You may also need to install Python and the Visual Studio Code plugin for Python. You will also need the TMC plugin, which will take care of running the tests that go with the exercises. In the TMC plugin, select **MOOC** as the organization and **Python Programming 2026** as the course.
+Iltimos, Visual Studio Code muharririni hoziroq o'z kompyuteringizga o'rnating. Sizga Python va Visual Studio Code uchun Python plagini (plugin) ham o'rnatish kerak bo'lishi mumkin. Shuningdek, sizga TMC plagini kerak bo'ladi, u mashqlarga biriktirilgan test (test)-larni ishga tushirishni o'z zimmasiga oladi. TMC plaginida tashkilot (organization) sifatida **MOOC**, kurs sifatida esa **Python Programming 2026** ni tanlang.
 
-[Here is a guide](https://www.mooc.fi/en/installation/vscode) to installing and running all of these. Read the instructions on working on and submitting exercises, and then complete the task below:
+[Mana bularning barchasini o'rnatish va ishga tushirish bo'yicha qo'llanma](https://www.mooc.fi/en/installation/vscode). Mashqlar ustida ishlash va ularni topshirish bo'yicha ko'rsatmalarni o'qing, so'ngra quyidagi topshiriqni bajaring:
 
-<programming-exercise name='Hello Visual Studio Code' tmcname='part04-01_hello_visual_studio_code'>
+<programming-exercise name='Salom Visual Studio Code' tmcname='part04-01_hello_visual_studio_code'>
 
-Please write a program which asks the user which editor they are using. The program should keep on asking until the user types in _Visual Studio Code_.
+Iltimos, foydalanuvchidan qaysi muharrirdan foydalanayotganini so'raydigan program (dastur) yozing. Dastur foydalanuvchi _Visual Studio Code_ deb kiritmaguncha so'rashda davom etishi kerak.
 
-Have a look at the example of expected behaviour below:
+Quyida kutilayotgan natijaga misol keltirilgan:
 
 <sample-output>
 
@@ -42,9 +42,9 @@ an excellent choice!
 
 </sample-output>
 
-If the user types in Word or Notepad, the program counters with _awful_. Other unacceptable editor choices receive the reply _not good_.
+Agar foydalanuvchi Word yoki Notepad deb kiritsa, dastur _awful_ deb javob beradi. Boshqa maqbul bo'lmagan muharrir tanlovlariga _not good_ javobi beriladi.
 
-The program should be case-insensitive in its reactions. That is, the same user input in lowercase, uppercase or mixed case should trigger the same reaction:
+Dastur o'z reaksiyalarida katta-kichik harflarni farqlamasligi kerak. Ya'ni, bir xil kiritish (input) kichik harflarda, bosh harflarda yoki aralash harflarda bo'lsa ham, bir xil reaksiyani keltirib chiqarishi kerak:
 
 <sample-output>
 
@@ -55,7 +55,7 @@ an excellent choice!
 
 </sample-output>
 
-Hint: The simplest way to achieve this is converting all characters to the same case. The Python string method `lower` converts a string to lowercase entirely. An example of its use:
+Maslahat: Buning eng oson yo'li — barcha belgilarni bir xil registrga o'tkazishdir. Python-ning `lower` string (satr) method (metod)-i satrni to'liq kichik harflarga aylantiradi. Uni ishlatishga misol:
 
 ```python
 mystring = "Visual Studio CODE"
@@ -63,33 +63,33 @@ if "visual studio code" == mystring.lower():
     print("this was the string I was looking for!")
 ```
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block. The same applies to any upcoming exercises that don't explicitly ask for functions.
+**Eslatma:** bu mashqda hech qanday function (funksiya) yozish talab qilinmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` blokiga joylashtirmasligingiz __kerak__. Bu funksiyalar yozishni aniq talab qilmaydigan keyingi barcha mashqlarga ham tegishli.
 
 </programming-exercise>
 
-## Executing code
+## Kodni ishga tushirish
 
-In Visual Studio Code, the easiest way to execute your code is clicking on the triangle in the upper right hand corner. Sometimes it happens that some program is left running in the background, maybe waiting for input from the user or stuck in an infinite loop, without you realising it. You might only notice this when trying to execute the next program, which simply will not run because the previous execution is still hogging up resources. A quick fix is pressing on the keys _Control_+_C_ at the same time, which stops the execution of any ongoing process. The next program should now run fine.
+Visual Studio Code-da kodni ishga tushirishning eng oson yo'li — yuqori o'ng burchakdagi uchburchakni bosishdir. Ba'zan qandaydir dastur siz sezmagan holda fonda ishlab qolishi mumkin, masalan, foydalanuvchidan kiritishni kutib yoki infinite loop (cheksiz sikl)da qotib qolishi mumkin. Buni faqat keyingi dasturni ishga tushirmoqchi bo'lganingizda sezishingiz mumkin: u shunchaki ishlamaydi, chunki avvalgi ishga tushirish hali ham resurslarni band qilib turibdi. Tez yechim — _Control_+_C_ tugmalarini bir vaqtda bosishdir, bu davom etayotgan har qanday jarayonni to'xtatadi. Endi keyingi dastur muammosiz ishlashi kerak.
 
-## The interactive Python interpreter
+## Interaktiv Python interpretatori
 
-One of the most important tools for any Python programmer is the interactive Python interpreter.
+Har qanday Python dasturchisi uchun eng muhim vositalardan biri — interaktiv Python interpretatoridir.
 
-Starting up the interpreter may depend on your platform. In a Linux or Mac system, you can type in `python3` in the terminal. In Windows, the command on the command line might be `python`. Firing up the interpreter on a Mac looks like this:
+Interpretatorni ishga tushirish platformangizga bog'liq bo'lishi mumkin. Linux yoki Mac tizimida terminalga `python3` deb yozishingiz mumkin. Windows-da buyruq satridagi buyruq `python` bo'lishi mumkin. Mac-da interpretatorni ishga tushirish quyidagicha ko'rinadi:
 
 <img src="4_1_1.png">
 
-It is also possible to start the interpreter inside Visual Studio Code. First you should execute a program by clicking on the triangle. This should open a _Terminal_ section on your screen, where you can now type in `python3` (or `python`):
+Interpretatorni Visual Studio Code ichida ham ishga tushirish mumkin. Avval uchburchakni bosib dasturni ishga tushirishingiz kerak. Bu ekranda _Terminal_ bo'limini ochadi, unga endi `python3` (yoki `python`) deb yozishingiz mumkin:
 
 <img src="4_1_2.png">
 
-You can also try a browser-based Python interpreter, such as <https://www.python.org/shell/>.
+Shuningdek, <https://www.python.org/shell/> kabi brauzerga asoslangan Python interpretatorini ham sinab ko'rishingiz mumkin.
 
-The interpreter is a way of executing Python code line by line as soon as you write it. When you write a line of code and press _Enter_, the interpreter executes the code right away and shows you the results:
+Interpretator — Python kodini yozishingiz bilan uni qatorma-qator bajarish usulidir. Siz kod qatorini yozib, _Enter_ tugmasini bosganingizda, interpretator kodni darhol bajaradi va natijalarni ko'rsatadi:
 
 <img src="4_1_3.png">
 
-Any Python code that can be written in a file can also be written in the interpreter. You can even assign variables and define methods:
+Faylga yozish mumkin bo'lgan har qanday Python kodini interpretatorda ham yozish mumkin. Hatto variable (o'zgaruvchi)-larga qiymat berish va metod-larni aniqlash ham mumkin:
 
 ```python
 >>> t = [1,2,3,4,5]
@@ -119,7 +119,7 @@ NameError: name 'number' is not defined
 >>>
 ```
 
-The interpreter is best suited to making small checks. For instance, you can try out functions and methods, or check if they exist at all:
+Interpretator kichik tekshiruvlar uchun eng mos keladi. Masalan, funksiya va metod-larni sinab ko'rishingiz yoki ular umuman mavjudligini tekshirishingiz mumkin:
 
 ```python
 >>> "TextYteXt".toupper()
@@ -131,7 +131,7 @@ AttributeError: 'str' object has no attribute 'toupper'
 >>>
 ```
 
-If there is a method you need, and you can _almost_ remember its name, it's sometimes faster to skip Google and use the `dir` function in the interpreter. It tells you which methods are available to use on a given object:
+Agar sizga kerakli metod bo'lsa va uning nomini _deyarli_ eslay olsangiz, ba'zan Google-dan voz kechib, interpretatorda `dir` function-idan foydalanish tezroq bo'ladi. U berilgan object (obyekt) ustida qaysi metod-lardan foydalanish mumkinligini ko'rsatadi:
 
 ```python
 >>> dir("this is a string")
@@ -147,9 +147,9 @@ If there is a method you need, and you can _almost_ remember its name, it's some
 'title', 'translate', 'upper', 'zfill']
 ```
 
-Python strings have a lot of methods available, as you can see above. At this point it might be best to ignore any methods that have underscores in their names, but the rest may well prove useful. Some of them you can figure out by trying them out, and the rest you can search for online.
+Yuqorida ko'rganingizdek, Python satrlarida juda ko'p metod mavjud. Hozircha nomida pastki chiziq bo'lgan metod-larni e'tiborsiz qoldirgan ma'qul, qolganlari esa juda foydali bo'lishi mumkin. Ularning ba'zilarini sinab ko'rib tushunib olishingiz mumkin, qolganlarini internetdan qidirishingiz mumkin.
 
-Python lists don't have quite so many methods:
+Python ro'yxatlari (list)da metod-lar unchalik ko'p emas:
 
 ```python
 >>> dir([])
@@ -163,7 +163,7 @@ Python lists don't have quite so many methods:
 >>>
 ```
 
-Let's try a few of them, `reverse` and `clear` seem promising:
+Ulardan bir nechtasini sinab ko'raylik, `reverse` va `clear` istiqbolli ko'rinadi:
 
 ```python
 >>> numbers = [1,2,3,4,5]
@@ -175,44 +175,44 @@ Let's try a few of them, `reverse` and `clear` seem promising:
 []
 ```
 
-As you can see, these methods do pretty much what you would expect based on their names.
+Ko'rib turganingizdek, bu metod-lar nomlaridan kutilganidek ish qiladi.
 
-Notice how the interpreter doesn't print out anything when you run the command `numbers.reverse()`. This is because the interpreter prints something out only if the line of code has a value. The `reverse()` method here doesn't return any value.
+E'tibor bering, `numbers.reverse()` buyrug'ini ishga tushirganingizda interpretator hech narsa chiqarmaydi. Buning sababi shundaki, interpretator faqat kod qatorining qiymati bo'lgandagina nimadir chiqaradi. Bu yerdagi `reverse()` metod-i hech qanday qiymat qaytarmaydi.
 
-In the above example we printed out the value of the list `numbers` by typing in just the name of the variable. In fact, it is rarely necessary to explicitly type in `print` commands in the interpreter. You can include them if you want to, however.
+Yuqoridagi misolda biz `numbers` list-ining qiymatini faqat variable nomini yozish orqali chiqardik. Aslida interpretatorda `print` buyruqlarini aniq yozish kamdan-kam kerak bo'ladi. Xohlasangiz, ularni qo'shishingiz mumkin.
 
-Remember to close the interpreter when you are finished. The commands `quit()` or `exit()` will close it, as will the key combo _Control_+_D_ (Linux/Mac) or _Control_+_Z_ (Windows). Especially in Visual Studio Code this is important, as trying to execute another Python program while the interpreter is still running results in a rather cryptic error message:
+Ishingiz tugagach, interpretatorni yopishni unutmang. `quit()` yoki `exit()` buyruqlari, shuningdek _Control_+_D_ (Linux/Mac) yoki _Control_+_Z_ (Windows) tugmalar kombinatsiyasi uni yopadi. Ayniqsa Visual Studio Code-da bu muhim, chunki interpretator hali ishlab turganda boshqa Python dasturini ishga tushirishga urinish ancha tushunarsiz xato xabariga olib keladi:
 
 <img src="4_1_4.png">
 
-## The built-in debugger
+## O'rnatilgan debugger
 
-We have already spent a fair amount of time and effort on developing debugging skills, mainly through print statement debugging. The Visual Studio Code editor has another tool at your disposal: a built-in _visual debugger_.
+Biz xatolarni tuzatish (debugging) ko'nikmalarini rivojlantirishga, asosan print operatorlari yordamida xatolarni tuzatishga, ancha vaqt va kuch sarfladik. Visual Studio Code muharriri sizga yana bir vositani taqdim etadi: o'rnatilgan _visual debugger (vizual nosozliklarni tuzatuvchi)_.
 
-To start debugging, first you have to define a _breakpoint_ in your code. A breakpoint is a point in your program where the debugger halts execution. You can set a breakpoint by clicking on the left edge of any line in your program.
+Xatolarni tuzatishni boshlash uchun avval kodingizda _breakpoint (to'xtash nuqtasi)_ belgilashingiz kerak. Breakpoint — dasturingizdagi debugger bajarilishni to'xtatadigan nuqta. Breakpoint-ni dasturingizdagi har qanday qatorning chap chetini bosib o'rnatishingiz mumkin.
 
-The following example is a slightly faulty attempt at solving the exercise _The sum of consecutive numbers_ in the [previous part](/part-3/1-loops-with-conditions). There is a breakpoint on line 5:
+Quyidagi misol [oldingi qismdagi](/part-3/1-loops-with-conditions) _Ketma-ket sonlar yig'indisi_ mashqini yechishga qilingan biroz xato urinishdir. 5-qatorda breakpoint bor:
 
 <img src="4_1_5.png">
 
-After the breakpoint has been set, choose _Start debugging_ from the _Run_ menu. This opens a list of options, where you should select _Python File_:
+Breakpoint o'rnatilgandan so'ng, _Run_ menyusidan _Start debugging_ ni tanlang. Bu variantlar ro'yxatini ochadi, unda _Python File_ ni tanlashingiz kerak:
 
 <img src="4_1_6.png">
 
-This starts the debugger, which executes your code as usual until the execution reaches a breakpoint and halts. If your code asks for input, remember to type that in in the terminal:
+Bu debugger-ni ishga tushiradi, u kodingizni odatdagidek bajaradi, bajarilish breakpoint-ga yetib to'xtaguncha. Agar kodingiz kiritish so'rasa, uni terminalga yozishni unutmang:
 
 <img src="4_1_7.png">
 
-On the left there is now the _Variables_ view, which contains the current values of all variables active in the code. You can proceed with the execution line by line by clicking on the down arrow, which is labelled _Step into_.
+Chap tomonda endi _Variables_ ko'rinishi bor, unda kodda faol bo'lgan barcha variable-larning joriy qiymatlari mavjud. Bajarilishni _Step into_ deb nomlangan pastga strelkani bosish orqali qatorma-qator davom ettirishingiz mumkin.
 
-In the image below the loop in the code has already been repeated a few times:
+Quyidagi rasmda koddagi loop (sikl) allaqachon bir necha marta takrorlangan:
 
 <img src="4_1_8.png">
 
-The debugger has a _Debug console_ tab, which lets you evaluate expressions with the current values stored in the variables. For example, you can check the value of the Boolean expression in the condition of the loop:
+Debugger-da _Debug console_ yorlig'i bor, u sizga variable-larda saqlangan joriy qiymatlar bilan expression (ifoda)-larni hisoblash imkonini beradi. Masalan, siklning condition (shart)-idagi mantiqiy ifoda qiymatini tekshirishingiz mumkin:
 
 <img src="4_1_9.png">
 
-You can include several breakpoints in your program code. When execution has halted, you can start it again by clicking on the blue triangle. Execution proceeds until it reaches the next breakpoint.
+Dastur kodingizga bir nechta breakpoint kiritishingiz mumkin. Bajarilish to'xtaganda, uni ko'k uchburchakni bosib qayta boshlashingiz mumkin. Bajarilish keyingi breakpoint-ga yetguncha davom etadi.
 
-The built-in visual debugger is a good alternative to debugging print statements. It is up to you which you choose to employ more in the future. Each programmer has their own preferences, but it's always a good idea to try different options before settling on any single solution.
+O'rnatilgan vizual debugger — print operatorlari yordamida xatolarni tuzatishga yaxshi muqobildir. Kelgusida qaysi birini ko'proq qo'llash o'zingizga bog'liq. Har bir dasturchining o'z afzalliklari bor, ammo birorta yechimga to'xtalishdan oldin turli variantlarni sinab ko'rish har doim yaxshi fikrdir.
