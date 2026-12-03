@@ -1,24 +1,24 @@
 ---
 path: '/part-10/1-class-hierarchies'
-title: 'Class hierarchies'
+title: "Class ierarxiyalari"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what inheritance means in a programming context
-- You will be able to write classes which inherit other classes
-- You will know how inheritance affects the traits in classes
+- Dasturlash kontekstida inheritance (meros olish) nimani anglatishini bilib olasiz
+- Boshqa class (sinf)-lardan meros oluvchi class-larni yoza olasiz
+- Inheritance class-lardagi trait (xususiyat)-larga qanday ta'sir qilishini bilib olasiz
 
 </text-box>
 
-## Special classes for special purposes
+## Maxsus maqsadlar uchun maxsus class-lar
 
-Sometimes you come across a situation where you have already defined a class, but then realize you need special traits in some, but not all, instances of the class. Then again, sometimes you realize you've defined two very similar classes with only minor differences. As programmers we aim to always repeat ourselves as little as possible, while maintaining clarity and readability. So how can we accommodate for different implementations of intrinsically similar objects?
+Ba'zan siz class-ni allaqachon aniqlagan bo'lasiz, lekin keyin class-ning barcha emas, ayrim instance (nusxa)-larida maxsus trait-lar kerakligini anglab qolasiz. Yoki aksincha, ba'zan faqat unchalik katta bo'lmagan farqlarga ega ikkita juda o'xshash class aniqlaganingizni payqaysiz. Dasturchilar sifatida biz aniqlik va o'qilishni saqlagan holda imkon qadar o'zimizni kam takrorlashga intilamiz. Xo'sh, mohiyatan o'xshash object (obyekt)-larning turlicha amalga oshirilishini qanday qilib joylashtirish mumkin?
 
-Let's have a look at two class definitions: `Student` and `Teacher`. Getter and setter methods have been left out for now, in order to keep the example short.
+Keling, ikkita class ta'rifini ko'rib chiqamiz: `Student` va `Teacher`. Misol qisqa bo'lishi uchun getter va setter method (metod)-lar hozircha tushirib qoldirilgan.
 
 ```python
 
@@ -40,9 +40,9 @@ class Teacher:
 
 ```
 
-Even in a stripped down example, like the above, we already have quite a bit of repetition: both classes contain attributes `name` and `email`. It would be a good idea to have a single attribute definition, so that a single function would suffice for editing both attributes. 
+Hatto yuqoridagi kabi soddalashtirilgan misolda ham biz ancha takrorlanishga egamiz: ikkala class ham `name` va `email` attribute (atribut)-larini o'z ichiga oladi. Yagona attribute ta'rifiga ega bo'lish yaxshi g'oya bo'lardi, shunda ikkala attribute-ni tahrirlash uchun bitta function (funksiya) yetarli bo'lardi.
 
-For example, imagine the school's email address changed. All addresses would have to be updated. We _could_ write two separate versions of essentially the same function:
+Masalan, maktabning elektron pochta manzili o'zgargan deb tasavvur qiling. Barcha manzillarni yangilash kerak bo'ladi. Biz mohiyatan bir xil function-ning ikkita alohida versiyasini yozishimiz _mumkin edi_:
 
 ```python
 
@@ -54,15 +54,15 @@ def update_email2(o: Teacher):
 
 ```
 
-Writing practically the same thing twice is unnecessary repetition, not to mention it doubles the possibilities for errors. It would be a definite improvement if we could use a single function to work with instances of both classes.
+Amalda bir xil narsani ikki marta yozish keraksiz takrorlanish, xatolar ehtimolini ikki baravar oshirishni aytmasa ham. Agar ikkala class-ning instance-lari bilan ishlash uchun bitta function-dan foydalana olsak, bu aniq yaxshilanish bo'lardi.
 
-Both classes also have attributes which are unique to them. Simply combining _all_ attributes in a single class would mean _all_ instances of the class would then have unnecessary attributes, just different ones for different instances. That doesn't seem like an ideal situation, either.
+Ikkala class-da ham faqat o'ziga xos attribute-lar bor. _Barcha_ attribute-larni shunchaki bitta class-da birlashtirish class-ning _barcha_ instance-lari keraksiz attribute-larga ega bo'lishini anglatardi, faqat turli instance-lar uchun turlicha. Bu ham ideal vaziyat emasga o'xshaydi.
 
  ## Inheritance
 
-Object oriented programming languages usually feature a technique called _inheritance_. A class can _inherit_ the traits of another class. In addition to these inherited traits a class can also contain traits which are unique to it.
+Object oriented programming (obyektga yo'naltirilgan dasturlash) tillarida odatda _inheritance_ deb ataladigan texnika mavjud. Class boshqa class-ning trait-larini _meros qilib olishi_ mumkin. Bu meros qilib olingan trait-lardan tashqari, class o'ziga xos trait-larni ham o'z ichiga olishi mumkin.
 
-Knowing this, it would make sense for the `Teacher` and `Student` classes to have a common base or parent class `Person`:
+Buni bilgan holda, `Teacher` va `Student` class-lari umumiy base class (asos sinf) yoki parent class (ota sinf) `Person`ga ega bo'lishi mantiqan to'g'ri:
 
  ```python
 
@@ -74,9 +74,9 @@ class Person:
 
  ```
 
-The new class contains those traits which are shared by the other two classes. Now `Student` and `Teacher` can _inherit_ these traits and add their own besides.
+Yangi class qolgan ikkita class uchun umumiy bo'lgan trait-larni o'z ichiga oladi. Endi `Student` va `Teacher` bu trait-larni _meros qilib olishi_ va qo'shimcha ravishda o'zlariga xosini qo'shishi mumkin.
 
-The syntax for inheritance simply involves adding the base class name in parentheses on the header line:
+Inheritance sintaksisi shunchaki sarlavha qatorida qavs ichiga base class nomini qo'shishdan iborat:
 
  ```python
 class Person:
@@ -119,9 +119,9 @@ if __name__ == "__main__":
 
  ```
 
-Both `Student` and `Teacher` inherit the `Person` class, so both have the traits defined in the `Person` class, including the method `update_email_domain`. The same method works for instances of both the derived classes.
+`Student` ham, `Teacher` ham `Person` class-idan meros oladi, shuning uchun ikkalasida ham `Person` class-ida aniqlangan trait-lar, shu jumladan `update_email_domain` method-i bor. Bu method ikkala derived class (hosila sinf)-ning instance-lari uchun ishlaydi.
 
-Let's have a look at another example. We have a `Bookshelf` which inherits the class `BookContainer`:
+Keling, yana bir misolni ko'rib chiqamiz. Bizda `BookContainer` class-idan meros oluvchi `Bookshelf` bor:
 
  ```python
 class Book:
@@ -156,11 +156,11 @@ class Bookshelf(BookContainer):
 
  ```
 
-The class `Bookshelf` contains the method `add_book`. A method with the same name is defined in the base class  `BookContainer`. This is called _overriding_: if a derived class has a method with the same name as the base class, the derived version overrides the original in instances of the derived class.
+`Bookshelf` class-i `add_book` method-ini o'z ichiga oladi. Xuddi shu nomdagi method base class `BookContainer`da ham aniqlangan. Bu _overriding_ (qayta aniqlash) deb ataladi: agar derived class-da base class-dagi bilan bir xil nomli method bo'lsa, derived versiya derived class instance-larida asl versiyani almashtiradi.
 
-The idea in the example above is that a new book added to a BookContainer always goes to the top, but with a Bookshelf you can specify the location yourself. The method `list_books` works the same for both classes, as there is no overriding method in the derived class.
+Yuqoridagi misoldagi g'oya shundaki, BookContainer-ga qo'shilgan yangi kitob doimo tepaga tushadi, Bookshelf bilan esa joyni o'zingiz belgilashingiz mumkin. `list_books` method-i ikkala class uchun bir xil ishlaydi, chunki derived class-da uni qayta aniqlovchi method yo'q.
 
-Let's try out these classes:
+Keling, bu class-larni sinab ko'ramiz:
 
  ```python
 if __name__ == "__main__":
@@ -206,13 +206,13 @@ Old Man and the Sea (Ernest Hemingway)
 
  </sample-output>
 
-So, the Bookshelf class also has access to the `list_books` method. Through inheritance the method is a member of all the classes derived from the `BookContainer` class.
+Demak, Bookshelf class-i ham `list_books` method-iga ega. Inheritance orqali bu method `BookContainer` class-idan hosil bo'lgan barcha class-larning a'zosi hisoblanadi.
 
- ## Inheritance and scope of traits
+ ## Inheritance va trait-larning ko'rinish sohasi
 
-A derived class inherits all traits from its base class. Those traits are directly accessible in the derived class, unless they have been defined as private in the base class (with two underscores before the name of the trait).
+Derived class o'z base class-ining barcha trait-larini meros qilib oladi. Bu trait-larga derived class-da to'g'ridan-to'g'ri murojaat qilish mumkin, agar ular base class-da private deb aniqlanmagan bo'lsa (trait nomi oldida ikkita pastki chiziq bilan).
 
-As the attributes of a Bookshelf are identical to a BookContainer, there was no need to rewrite the constructor of Bookshelf. We simply called the constructor of the base class:
+Bookshelf attribute-lari BookContainer-nikiga bir xil bo'lgani uchun, Bookshelf constructor (konstruktor)ini qayta yozish shart emas edi. Biz shunchaki base class constructor-ini chaqirdik:
 
  ```python
 class Bookshelf(BookContainer):
@@ -222,9 +222,9 @@ class Bookshelf(BookContainer):
 
 ```
 
-Any trait in the base class can be accessed from the derived class with the function `super()`. The `self` argument is left out from the method call, as Python adds it automatically.
+Base class-dagi har qanday trait-ga derived class-dan `super()` function-i orqali murojaat qilish mumkin. `self` argument (argument) method chaqiruvidan tushirib qoldiriladi, chunki Python uni avtomatik qo'shadi.
 
-But what if the attributes are not identical; can we still use the base class constructor in some way? Let's have a look at a class named `Thesis` which inherits the `Book` class. The derived class _can_ still call the constructor from the base class:
+Lekin attribute-lar bir xil bo'lmasa-chi, base class constructor-idan baribir qandaydir tarzda foydalana olamizmi? Keling, `Book` class-idan meros oluvchi `Thesis` nomli class-ni ko'rib chiqamiz. Derived class base class constructor-ini baribir chaqira _oladi_:
 
 ```python
 
@@ -245,9 +245,9 @@ class Thesis(Book):
 
 ```
 
-The constructor in the `Thesis` class calls the constructor in the base class `Book` with the arguments for `name` and `author`. Additionally, the constructor in the derived class sets the value for the attribute `grade`. This naturally cannot be a part of the base class constructor, as the base class has no such attribute.
+`Thesis` class-idagi constructor base class `Book`ning constructor-ini `name` va `author` uchun argument-lar bilan chaqiradi. Bundan tashqari, derived class-dagi constructor `grade` attribute-i uchun qiymat o'rnatadi. Bu tabiiyki base class constructor-ining qismi bo'la olmaydi, chunki base class-da bunday attribute yo'q.
 
-The above class can be used like this:
+Yuqoridagi class-dan quyidagicha foydalanish mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -268,7 +268,7 @@ Peter Pythons
 
 </sample-output>
 
-Even if a derived class _overrides_ a method in its base class, the derived class can _still_ call the overridden method in the base class. In the following example we have a basic `BonusCard` and a special `PlatinumCard` for especially loyal customers. The `calculate_bonus` method is overridden in the derived class, but the overriding method calls the base method:
+Derived class base class-dagi method-ni _qayta aniqlasa_ ham, derived class qayta aniqlangan base class method-ini _baribir_ chaqira oladi. Quyidagi misolda bizda oddiy `BonusCard` va ayniqsa sodiq mijozlar uchun maxsus `PlatinumCard` bor. `calculate_bonus` method-i derived class-da qayta aniqlangan, lekin qayta aniqlovchi method base method-ni chaqiradi:
 
 ```python
 
@@ -307,7 +307,7 @@ class PlatinumCard(BonusCard):
         return bonus
 ```
 
-So, the bonus for a PlatinumCard is calculated by calling the overriden method in the base class, and then adding an extra 5 percent to the base result. An example of how these classes are used:
+Demak, PlatinumCard uchun bonus base class-dagi qayta aniqlangan method-ni chaqirib, so'ng asosiy natijaga qo'shimcha 5 foiz qo'shish orqali hisoblanadi. Bu class-lardan qanday foydalanishga misol:
 
 ```python
 if __name__ == "__main__":
@@ -332,13 +332,13 @@ if __name__ == "__main__":
 
 </sample-output>
 
-<programming-exercise name='Laptop computer' tmcname='part10-01_laptop_computer'>
+<programming-exercise name='Noutbuk kompyuter' tmcname='part10-01_laptop_computer'>
 
-The exercise template contains a class definition for a `Computer`, which has the attributes `model` and `speed`.
+Mashq shablonida `model` va `speed` attribute-lariga ega `Computer` uchun class ta'rifi bor.
 
-Please define a class named `LaptopComputer` which _inherits_ the class `Computer`. The constructor of the new class should take a third argument: `weight`, of type integer.
+Iltimos, `Computer` class-idan _meros oluvchi_ `LaptopComputer` nomli class aniqlang. Yangi class-ning constructor-i uchinchi argument-ni ham qabul qilishi kerak: butun son (integer) turidagi `weight`.
 
-Please also include a `__str__` method in your class definition. See the example below for the expected format of the string representation printed out.
+Iltimos, class ta'rifingizga `__str__` method-ini ham kiriting. Chop etiladigan string (satr) ko'rinishining kutilgan formati uchun quyidagi misolga qarang.
 
 ```python
 laptop = LaptopComputer("NoteBook Pro15", 1500, 2)
@@ -353,17 +353,17 @@ NoteBook Pro15, 1500 MHz, 2 kg
 
 </programming-exercise>
 
-<programming-exercise name='Game Museum' tmcname='part10-02_game_museum'>
+<programming-exercise name="O'yin muzeyi" tmcname='part10-02_game_museum'>
 
-The exercise template contains class definitions for a `ComputerGame` and a `GameWarehouse`. A GameWarehouse object is used to store ComputerGame objects.
+Mashq shablonida `ComputerGame` va `GameWarehouse` uchun class ta'riflari bor. GameWarehouse object-i ComputerGame object-larini saqlash uchun ishlatiladi.
 
-Please familiarize yourself with these classes. Then define a new class named `GameMuseum` which inherits the `GameWarehouse` class.
+Iltimos, bu class-lar bilan tanishib chiqing. Keyin `GameWarehouse` class-idan meros oluvchi `GameMuseum` nomli yangi class aniqlang.
 
-The GameMuseum class should _override_ the `list_games()` method, so that it returns a list of only those games which were made before the year 1990.
+GameMuseum class-i `list_games()` method-ini _qayta aniqlashi_ kerak, shunda u faqat 1990-yildan oldin yaratilgan o'yinlar list (ro'yxat)ini qaytaradi.
 
-The new class should also have a constructor which _calls the constructor from the parent class `GameWarehouse`_. The constructor takes no arguments.
+Yangi class-da shuningdek _`GameWarehouse` parent class-ining constructor-ini chaqiruvchi_ constructor ham bo'lishi kerak. Constructor argument qabul qilmaydi.
 
-You may use the following code to test your implementation:
+Amalga oshirilishingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 museum = GameMuseum()
@@ -383,9 +383,9 @@ Bubble Bobble
 
 </programming-exercise>
 
-<programming-exercise name='Areas' tmcname='part10-03_areas'>
+<programming-exercise name='Yuzalar' tmcname='part10-03_areas'>
 
-The exercise template contains a class definition for a `Rectangle`. It represents a [rectangle shape](https://en.wikipedia.org/wiki/Rectangle). A Rectangle works like this:
+Mashq shablonida `Rectangle` uchun class ta'rifi bor. U [to'rtburchak shaklini](https://en.wikipedia.org/wiki/Rectangle) ifodalaydi. Rectangle quyidagicha ishlaydi:
 
 ```python
 rectangle = Rectangle(2, 3)
@@ -400,11 +400,11 @@ area: 6
 
 </sample-output>
 
-## Square
+## Kvadrat
 
-Please define a class named `Square` which inherits the `Rectangle` class. The sides of a [square](https://en.wikipedia.org/wiki/Square) are all of equal length, which makes the square a special case of the rectangle. The new class should not contain any new attributes.
+Iltimos, `Rectangle` class-idan meros oluvchi `Square` nomli class aniqlang. [Kvadrat](https://en.wikipedia.org/wiki/Square)ning barcha tomonlari teng uzunlikda, bu kvadratni to'rtburchakning alohida holatiga aylantiradi. Yangi class hech qanday yangi attribute-larni o'z ichiga olmasligi kerak.
 
-A Square object is used as follows:
+Square object-i quyidagicha ishlatiladi:
 
 ```python
 square = Square(4)
@@ -421,9 +421,9 @@ area: 16
 
 </programming-exercise>
 
-<programming-exercise name='Word game' tmcname='part10-04_word_game'>
+<programming-exercise name="So'z o'yini" tmcname='part10-04_word_game'>
 
-The exercise template contains the class definition for a `WordGame`. It provides some basic functionality for playing different word-based games:
+Mashq shablonida `WordGame` uchun class ta'rifi bor. U turli so'zga asoslangan o'yinlarni o'ynash uchun ba'zi asosiy funksionallikni ta'minlaydi:
 
 ```python
 import random
@@ -459,7 +459,7 @@ class WordGame():
         print(f"player 2: {self.wins2}")
 ```
 
-The game is played as follows:
+O'yin quyidagicha o'ynaladi:
 
 ```python
 p = WordGame(3)
@@ -487,13 +487,13 @@ player 2: 1
 
 </sample-output>
 
-In this "basic" version of the game the winner is determined randomly. The input from the players has no effect on the result.
+Ushbu "asosiy" versiyada g'olib tasodifiy aniqlanadi. O'yinchilarning kiritishi (input) natijaga ta'sir qilmaydi.
 
-## Longest word wins
+## Eng uzun so'z yutadi
 
-Please define a class named `LongestWord`. It is a version of the game where whoever types in the longest word on each round wins.
+Iltimos, `LongestWord` nomli class aniqlang. Bu o'yinning shunday versiyasiki, har bir raundda eng uzun so'zni kiritgan kishi yutadi.
 
-The new version of the game is implemented by _inheriting_ the `WordGame` class. The `round_winner` method should also be suitably overridden. The outline of the new class is as follows:
+O'yinning yangi versiyasi `WordGame` class-idan _meros olish_ orqali amalga oshiriladi. `round_winner` method-i ham mos ravishda qayta aniqlanishi kerak. Yangi class-ning rejasi quyidagicha:
 
 ```python
 class LongestWord(WordGame):
@@ -504,7 +504,7 @@ class LongestWord(WordGame):
         # your code for determining the winner goes here
 ```
 
-An example of how the new game is played:
+Yangi o'yin qanday o'ynalishiga misol:
 
 ```python
 p = LongestWord(3)
@@ -531,23 +531,23 @@ player 2: 1
 
 </sample-output>
 
-## Most vowels wins
+## Eng ko'p unli harf yutadi
 
-Please define another WordGame class named `MostVowels`. In this version of the game whoever has squeezed more vowels into their word wins the round.
+Iltimos, `MostVowels` nomli yana bir WordGame class-i aniqlang. O'yinning ushbu versiyasida o'z so'ziga ko'proq unli harf joylagan kishi raundni yutadi.
 
-## Rock paper scissors
+## Tosh, qog'oz, qaychi
 
-Finally, please define a class named `RockPaperScissors` which allows you to play a game of [rock paper scissors](https://en.wikipedia.org/wiki/Rock_paper_scissors).
+Nihoyat, [tosh, qog'oz, qaychi](https://en.wikipedia.org/wiki/Rock_paper_scissors) o'yinini o'ynash imkonini beruvchi `RockPaperScissors` nomli class aniqlang.
 
-The rules of the game are as follows:
+O'yin qoidalari quyidagicha:
 
-- rock beats scissors (the rock can break the scissors but the scissors can't cut the rock)
-- paper beats rock (the paper can cover the rock)
-- scissors beats paper (the scissors can cut the paper)
+- tosh qaychini yengadi (tosh qaychini sindira oladi, lekin qaychi toshni kesa olmaydi)
+- qog'oz toshni yengadi (qog'oz toshni yopa oladi)
+- qaychi qog'ozni yengadi (qaychi qog'ozni kesa oladi)
 
-If the input from either player is invalid, they lose the round. If both players type in something else than _rock_, _paper_ or _scissors_, the result is a tie.
+Agar o'yinchilardan birining kiritgani noto'g'ri bo'lsa, u raundni yutqazadi. Agar ikkala o'yinchi ham _rock_, _paper_ yoki _scissors_ dan boshqa narsa kiritsa, natija durang bo'ladi.
 
-An example of how the game is played:
+O'yin qanday o'ynalishiga misol:
 
 ```python
 p = RockPaperScissors(4)
