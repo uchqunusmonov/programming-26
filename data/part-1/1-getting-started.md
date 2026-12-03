@@ -1,30 +1,30 @@
 ---
 path: '/part-1/1-getting-started'
-title: 'Getting started'
+title: 'Boshlash'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name='Learning objectives'>
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will have written and executed your first Python program
-- You will know how to use the print command
-- You will be able to use programming for arithmetic operations
+- Siz birinchi Python program (dastur)ingizni yozasiz va ishga tushirasiz
+- Siz print buyrug'idan qanday foydalanishni bilib olasiz
+- Siz arifmetik amallar uchun dasturlashdan foydalana olasiz
 
 </text-box>
 
-Computer programs consist of _commands_, each command instructing the computer to take some action. A computer executes these commands one by one. Among other things, commands can be used to perform calculations, compare things in the computer's memory, cause changes in how the program functions, relay messages or ask for information from the program's user.
+Computer program-lar (kompyuter dasturlari) _buyruqlar_dan iborat bo'lib, har bir buyruq kompyuterga qandaydir amalni bajarishni buyuradi. Kompyuter bu buyruqlarni birin-ketin bajaradi. Buyruqlar yordamida, boshqa narsalar qatori, hisob-kitoblarni bajarish, kompyuter xotirasidagi narsalarni solishtirish, dastur ishlashini o'zgartirish, xabarlarni uzatish yoki dastur foydalanuvchisidan ma'lumot so'rash mumkin.
 
-Let's begin programming by getting familiar with the `print` command, which _prints_ text. In this context, printing essentially means that the program will show some text on the screen.
+Keling, dasturlashni matnni _chop etuvchi_ `print` buyrug'i bilan tanishishdan boshlaymiz. Bu yerda chop etish dastur ekranda qandaydir matnni ko'rsatishini bildiradi.
 
-The following program will print the line "Hi there!":
+Quyidagi dastur "Hi there!" qatorini chop etadi:
 
 ```python
 print("Hi there!")
 ```
 
-When the program is run, it produces this:
+Dastur ishga tushirilganda, u quyidagini chiqaradi:
 
 <sample-output>
 
@@ -32,13 +32,13 @@ Hi there!
 
 </sample-output>
 
-The program will not work unless the code is written exactly as it is above. For example, trying to run the print command without the quotation marks, like so
+Kod aynan yuqoridagidek yozilmasa, dastur ishlamaydi. Masalan, print buyrug'ini qo'shtirnoqsiz, mana bunday ishga tushirishga urinish
 
 ```python
 print(Hi there!)
 ```
 
-will not print out the message, but instead causes an error:
+xabarni chop etmaydi, aksincha xatoga (error) sabab bo'ladi:
 
 <sample-output>
 
@@ -51,25 +51,25 @@ SyntaxError: invalid syntax
 
 </sample-output>
 
-In summary, if you want to print text, the text must all be encased in quotation marks or Python will not interpret it correctly.
+Xulosa qilib aytganda, agar matnni chop etmoqchi bo'lsangiz, matn to'liq qo'shtirnoq ichiga olinishi kerak, aks holda Python uni to'g'ri talqin qilmaydi.
 
-<in-browser-programming-exercise name="Emoticon" tmcname="part01-01_emoticon" height="300px">
+<in-browser-programming-exercise name="Emotikon" tmcname="part01-01_emoticon" height="300px">
 
-Please write a program which prints out an emoticon: :-)
+Iltimos, emotikonni chop etadigan dastur yozing: :-)
 
 </in-browser-programming-exercise>
 
-## A program of multiple commands
+## Bir nechta buyruqdan iborat dastur
 
-Multiple commands written in succession will be executed in order from first to last.
-For example this program
+Ketma-ket yozilgan bir nechta buyruq birinchisidan oxirgisigacha tartib bilan bajariladi.
+Masalan, mana bu dastur
 
 ```python
 print("Welcome to Introduction to Programming!")
 print("First we will practice using the print command.")
 print("This program prints three lines of text on the screen.")
 ```
-prints the following lines on the screen:
+ekranga quyidagi qatorlarni chop etadi:
 
 <sample-output>
 
@@ -79,11 +79,11 @@ This program prints three lines of text on the screen.
 
 </sample-output>
 
-<in-browser-programming-exercise name="Fix the code: Seven Brothers" tmcname="part01-02_seven_brothers">
+<in-browser-programming-exercise name="Kodni tuzating: Yetti aka-uka" tmcname="part01-02_seven_brothers">
 
-"Seitsemän veljestä" is one of the first novels ever written in Finnish. It is the story of seven orphaned brothers learning to make their way in the world ([read more on Wikipedia](https://en.wikipedia.org/wiki/Seitsem%C3%A4n_veljest%C3%A4)).
+"Seitsemän veljestä" fin tilida yozilgan birinchi romanlardan biridir. Bu hayotda o'z yo'lini topishni o'rganayotgan yetti yetim aka-uka haqidagi hikoyadir ([Wikipedia'da batafsil o'qing](https://en.wikipedia.org/wiki/Seitsem%C3%A4n_veljest%C3%A4)).
 
-This program is supposed to print out the names of the brothers in alphabetical order, but it's not working quite right yet. Please fix the program so that the names are printed in the correct order.
+Bu dastur aka-ukalarning ismlarini alifbo tartibida chop etishi kerak, lekin hozircha u to'g'ri ishlamayapti. Iltimos, ismlar to'g'ri tartibda chop etilishi uchun dasturni tuzating.
 
 
 ```python
@@ -101,7 +101,7 @@ print("Timo")
 
 <in-browser-programming-exercise name="Row, Row, Row Your Boat" tmcname="part01-03_row_your_boat">
 
-Please write a program which prints out the following lines exactly as they are written here, punctuation and all:
+Iltimos, quyidagi qatorlarni bu yerda yozilganidek, tinish belgilarigacha aynan chop etadigan dastur yozing:
 
 <sample-output>
 
@@ -115,16 +115,16 @@ Life is but a dream.
 </in-browser-programming-exercise>
 
 
-## Arithmetic operations
+## Arifmetik amallar
 
-You can also put arithmetic operations inside a `print` command. Running it will then print out the result of the operation. For example, the following program
+Arifmetik amallarni `print` buyrug'ining ichiga ham yozish mumkin. Ishga tushirilganda amal natijasi chop etiladi. Masalan, quyidagi dastur
 
 ```python
 print(2 + 5)
 print(3 * 3)
 print(2 + 2 * 10)
 ```
-prints out these lines:
+mana bu qatorlarni chop etadi:
 
 <sample-output>
 
@@ -134,15 +134,15 @@ prints out these lines:
 
 </sample-output>
 
-Notice the lack of quotation marks around the arithmetic operations above. Quotation marks are used to signify _strings_. In the context of programming, strings are sequences of characters. They can consist of letters, numbers and any other types of characters, such as punctuation. Strings aren't just words as we commonly understand them, but instead a single string can be as long as multiple complete sentences.
-Strings are usually printed out exactly as they are written. Thus, the following two commands produce two quite different results:
+Yuqoridagi arifmetik amallar atrofida qo'shtirnoq yo'qligiga e'tibor bering. Qo'shtirnoq _satr_ (string)larni belgilash uchun ishlatiladi. Dasturlash kontekstida string-lar belgilar ketma-ketligidir. Ular harflar, raqamlar va boshqa har qanday belgilardan, masalan tinish belgilaridan iborat bo'lishi mumkin. String-lar biz odatda tushunadigan so'zlar bilan cheklanmaydi, bitta string bir nechta to'liq gapdan iborat bo'lishi ham mumkin.
+String-lar odatda aynan yozilganidek chop etiladi. Shuning uchun quyidagi ikki buyruq ancha farqli natija beradi:
 
 ```python
 print(2 + 2 * 10)
 print("2 + 2 * 10")
 ```
 
-This program prints out:
+Bu dastur quyidagini chop etadi:
 
 <sample-output>
 
@@ -151,14 +151,14 @@ This program prints out:
 
 </sample-output>
 
-With the second line of code, Python does not calculate the result of the operation, but instead prints out the operation itself, as a string.
-So, strings are printed out just as they are written, without any reference to their contents.
+Ikkinchi kod qatorida Python amal natijasini hisoblamaydi, buning o'rniga amalning o'zini string sifatida chop etadi.
+Demak, string-lar mazmuniga e'tibor berilmasdan, aynan yozilganidek chop etiladi.
 
-## Commenting
+## Izoh yozish
 
-Any line beginning with the pound sign `#`, also known as a hash or a number sign, is a comment. This means that any text on that line following the `#` symbol will not in any way affect how the program functions. Python will simply ignore it.
+`#` belgisi (panjara yoki raqam belgisi deb ham ataladi) bilan boshlanadigan har qanday qator izoh (comment) hisoblanadi. Bu shuni anglatadiki, o'sha qatorda `#` belgisidan keyingi matn dastur ishlashiga hech qanday ta'sir qilmaydi. Python uni shunchaki e'tiborsiz qoldiradi.
 
-Comments are used for explaining how a program works, to both the programmer themselves, and others reading the program code. In this program a comment explains the calculation performed in the code:
+Izohlar dastur qanday ishlashini dasturchining o'ziga ham, dastur kodini o'qiyotgan boshqalarga ham tushuntirish uchun ishlatiladi. Quyidagi dasturda izoh koddagi hisob-kitobni tushuntiradi:
 
 ```python
 print("Hours in a year:")
@@ -166,7 +166,7 @@ print("Hours in a year:")
 print(365*24)
 ```
 
-When the program is run, the comment will not be visible to the user:
+Dastur ishga tushirilganda izoh foydalanuvchiga ko'rinmaydi:
 
 <sample-output>
 
@@ -175,24 +175,24 @@ Hours in a year:
 
 </sample-output>
 
-Short comments can also be added to the end of a line:
+Qisqa izohlarni qator oxiriga ham qo'shish mumkin:
 
 ```python
 print("Hours in a year:")
 print(365*24) # 365 days, 24 hours in each day
 ```
 
-<in-browser-programming-exercise name="Minutes in a year" tmcname="part01-04_minutes_in_a_year">
+<in-browser-programming-exercise name="Bir yildagi daqiqalar" tmcname="part01-04_minutes_in_a_year">
 
-Please write a program which prints out the number of minutes in a year. Use Python code to perform the calculation, as in the previous code example.
+Iltimos, bir yildagi daqiqalar sonini chop etadigan dastur yozing. Hisob-kitobni oldingi kod misolidagi kabi Python kodi yordamida bajaring.
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Print some code" tmcname="part01-05_print_code">
+<in-browser-programming-exercise name="Kodni chop eting" tmcname="part01-05_print_code">
 
-Thus far, you have probably used double quotation marks `"` to print out strings. In addition to the double quotation marks, Python also accepts single quotation marks `'`.
+Hozirgacha siz string-larni chop etish uchun, ehtimol, qo'sh qo'shtirnoq `"` dan foydalangansiz. Qo'sh qo'shtirnoqdan tashqari, Python bitta qo'shtirnoq `'` ni ham qabul qiladi.
 
-This comes in handy if you ever want to print out the actual quotation marks themselves:
+Bu qo'shtirnoqlarning o'zini chop etmoqchi bo'lsangiz qo'l keladi:
 
 ```python
 
@@ -206,7 +206,7 @@ print('"Come right back!", shouted the police officer.')
 
 </sample-output>
 
-Please write a program which prints out the following:
+Iltimos, quyidagini chop etadigan dastur yozing:
 
 <sample-output>
 

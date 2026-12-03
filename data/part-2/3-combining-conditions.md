@@ -1,23 +1,23 @@
 ---
 path: '/part-2/3-combining-conditions'
-title: 'Combining conditions'
+title: 'Shartlarni birlashtirish'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to use the operators `and`, `or` and `not` in conditions
-- You will be able to write nested conditionals
+- Siz shartlarda `and`, `or` va `not` operator (operator)laridan foydalanishni bilib olasiz
+- Siz ichma-ich joylashgan shartli operator (conditional statement)larni yoza olasiz
 
 </text-box>
 
-## Logical operators
+## Mantiqiy operatorlar
 
-You can combine conditions with the logical operators `and` and `or`. The operator `and` specifies that all the given conditions must be true at the same time. The operator `or` specifies that at least one of the given conditions must be true.
+Shartlarni `and` va `or` mantiqiy operator-lari bilan birlashtirish mumkin. `and` operator-i barcha berilgan shartlar bir vaqtning o'zida rost bo'lishi kerakligini belgilaydi. `or` operator-i berilgan shartlardan kamida bittasi rost bo'lishi kerakligini belgilaydi.
 
-For example, the condition `number >= 5 and number <= 8` determines that `number` must simultaneously be at least 5 and at most 8. That is, it must be between 5 and 8.
+Masalan, `number >= 5 and number <= 8` sharti `number` bir vaqtning o'zida kamida 5 va ko'pi bilan 8 bo'lishi kerakligini belgilaydi. Ya'ni, u 5 bilan 8 orasida bo'lishi kerak.
 
 ```python
 number = int(input("Please type in a number: "))
@@ -25,7 +25,7 @@ if number >= 5 and number <= 8:
     print("The number is between 5 and 8")
 ```
 
-Meanwhile, the condition `number < 5 or number > 8` determines that `number` must be either less than 5 or greater than 8. That is, it must not be within the range of 5 to 8.
+Shu bilan birga, `number < 5 or number > 8` sharti `number` yo 5 dan kichik, yo 8 dan katta bo'lishi kerakligini belgilaydi. Ya'ni, u 5 dan 8 gacha oraliqda bo'lmasligi kerak.
 
 ```python
 number = int(input("Please type in a number: "))
@@ -33,7 +33,7 @@ if number < 5 or number > 8:
     print("The number is not within the range of 5 to 8")
 ```
 
-The following truth table contains the behaviour of these operators in different situations:
+Quyidagi rostlik jadvalida bu operator-larning turli vaziyatlardagi xatti-harakati ko'rsatilgan:
 
 a     | b     | a and b | a or b |
 :----:|:-----:|:-------:|:------:|
@@ -42,14 +42,14 @@ True  | False | False   | True   |
 False | True  | False   | True   |
 True  | True  | True    | True   |
 
-Sometimes it is necessary to know if something is _not_ true. The operator `not` negates a condition:
+Ba'zan nimadir rost _emasligini_ bilish kerak bo'ladi. `not` operator-i shartni inkor qiladi:
 
 a     | not a
 :----:|:----:
 True  | False
 False | True
 
-The above example with the range of 5 to 8 _excluded_ could also be programmed like this:
+5 dan 8 gacha oraliq _chiqarib tashlangan_ yuqoridagi misolni mana bunday ham dasturlash mumkin:
 
 ```python
 number = int(input("Please type in a number: "))
@@ -57,19 +57,19 @@ if not (number >= 5 and number <= 8):
     print("The number is not within the range of 5 to 8")
 ```
 
-Especially in programming, logical operators are often called _Boolean operators_.
+Ayniqsa dasturlashda mantiqiy operator-lar ko'pincha _Boolean operator-lar_ deb ataladi.
 
-<text-box variant='hint' name="Simplified combined conditions">
+<text-box variant='hint' name="Soddalashtirilgan birlashtirilgan shartlar">
 
-The condition `x >= a and x <= b` is a very common way of checking whether the number `x` falls within the range of `a` to `b`. An expression with this structure works the same way in most programming languages.
+`x >= a and x <= b` sharti `x` soni `a` dan `b` gacha oraliqqa tushishini tekshirishning juda keng tarqalgan usulidir. Bunday tuzilishdagi expression (ifoda) ko'pchilik dasturlash tillarida xuddi shunday ishlaydi.
 
-Python also allows a simplified notation for combining conditions: `a <= x <= b` achieves the same result as the longer version using `and`. This shorter notation might be more familiar from mathematics, but it is not very widely used in Python programming, possibly because very few other programming languages have a similar shorthand.
+Python shartlarni birlashtirishning soddalashtirilgan yozuvini ham ruxsat etadi: `a <= x <= b` `and` yordamidagi uzunroq variant bilan bir xil natijaga erishadi. Bu qisqaroq yozuv matematikadan tanishroq bo'lishi mumkin, lekin Python dasturlashda keng ishlatilmaydi, ehtimol shunga o'xshash qisqartmaga ega boshqa dasturlash tillari juda kam bo'lgani uchundir.
 
 </text-box>
 
-## Combining and chaining conditions
+## Shartlarni birlashtirish va zanjirlash
 
-The following program asks the user to type in four numbers. It then works out which of the four is the greatest, with the help of some conditions:
+Quyidagi dastur foydalanuvchidan to'rtta son kiritishni so'raydi. Keyin u bir nechta shart yordamida to'rttadan qaysi biri eng katta ekanini aniqlaydi:
 
 ```python
 n1 = int(input("Number 1: "))
@@ -99,13 +99,13 @@ Number 4: **1**
 
 </sample-output>
 
-In the above example the first condition `n1 > n2 and n1 > n3 and n1 > n4` is true only if all three conditions within are true.
+Yuqoridagi misolda birinchi `n1 > n2 and n1 > n3 and n1 > n4` sharti faqat ichidagi uchala shart ham rost bo'lgandagina rost bo'ladi.
 
-<in-browser-programming-exercise name="Age check" tmcname="part02-08_age_check">
+<in-browser-programming-exercise name="Yoshni tekshirish" tmcname="part02-08_age_check">
 
-Please write a program which asks for the user's age. If the age is not plausible, that is, it is under 5 or something that can't be an actual human age, the program should print out a comment.
+Iltimos, foydalanuvchining yoshini so'raydigan dastur yozing. Agar yosh ishonarli bo'lmasa, ya'ni 5 dan kichik yoki haqiqiy inson yoshi bo'la olmaydigan narsa bo'lsa, dastur izoh chop etishi kerak.
 
-Have a look at the examples of expected behaviour below to figure out which comment is applicable in each case.
+Har bir holatda qaysi izoh mos kelishini aniqlash uchun quyidagi kutilgan xatti-harakat misollarini ko'rib chiqing.
 
 <sample-output>
 
@@ -130,13 +130,13 @@ That must be a mistake
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Nephews" tmcname="part02-09_nephews">
+<in-browser-programming-exercise name="Jiyanlar" tmcname="part02-09_nephews">
 
-Please write a program which asks for the user's name. If the name is Huey, Dewey or Louie, the program should recognise the user as one of Donald Duck's nephews.
+Iltimos, foydalanuvchining ismini so'raydigan dastur yozing. Agar ism Huey, Dewey yoki Louie bo'lsa, dastur foydalanuvchini Donald Dakning jiyanlaridan biri sifatida tanishi kerak.
 
-In a similar fashion, if the name is Morty or Ferdie, the program should recognise the user as one of Mickey Mouse's nephews.
+Xuddi shunday, agar ism Morty yoki Ferdie bo'lsa, dastur foydalanuvchini Mikki Sichqonchaning jiyanlaridan biri sifatida tanishi kerak.
 
-Some examples:
+Ba'zi misollar:
 
 <sample-output>
 
@@ -161,11 +161,11 @@ You're not a nephew of any character I know of.
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Grades and points" tmcname="part02-10_grades_and_points">
+<in-browser-programming-exercise name="Baholar va ballar" tmcname="part02-10_grades_and_points">
 
-The table below outlines the grade boundaries on a certain university course. Please write a program which asks for the amount of points received and then prints out the grade attained according to the table.
+Quyidagi jadvalda ma'lum bir universitet kursidagi baho chegaralari ko'rsatilgan. Iltimos, olingan ballar miqdorini so'raydigan va keyin jadvalga muvofiq erishilgan bahoni chop etadigan dastur yozing.
 
-points   | grade
+ball   | baho
 :--:|:----:
 < 0 |  impossible!
 0-49 | fail
@@ -176,7 +176,7 @@ points   | grade
 90-100 | 5
 \> 100 |  impossible!
 
-Some examples:
+Ba'zi misollar:
 
 <sample-output>
 
@@ -203,9 +203,9 @@ Grade: impossible!
 
 <in-browser-programming-exercise name="FizzBuzz" tmcname="part02-11_fizzbuzz">
 
-Please write a program which asks the user for an integer number. If the number is divisible by three, the program should print out Fizz. If the number is divisible by five, the program should print out Buzz. If the number is divisible by both three and five, the program should print out FizzBuzz.
+Iltimos, foydalanuvchidan butun son so'raydigan dastur yozing. Agar son uchga bo'linsa, dastur Fizz chop etishi kerak. Agar son beshga bo'linsa, dastur Buzz chop etishi kerak. Agar son ham uchga, ham beshga bo'linsa, dastur FizzBuzz chop etishi kerak.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -236,9 +236,9 @@ FizzBuzz
 
 </in-browser-programming-exercise>
 
-## Nested conditionals
+## Ichma-ich shartli operatorlar
 
-Conditional statements can also be nested within other conditional statements. For example, the following program checks whether a number is above zero, and then whether it is odd or even:
+Shartli operator-lar boshqa shartli operator-lar ichiga ham joylashtirilishi mumkin. Masalan, quyidagi dastur sonning noldan katta ekanini, keyin esa toq yoki juftligini tekshiradi:
 
 ```python
 number = int(input("Please type in a number: "))
@@ -252,7 +252,7 @@ else:
     print("The number is negative or zero")
 ```
 
-Some examples of how this program behaves:
+Bu dasturning o'zini qanday tutishiga ba'zi misollar:
 
 <sample-output>
 
@@ -267,9 +267,9 @@ The number is negative or zero
 
 </sample-output>
 
-With nested conditional statements it is crucial to get the indentations right. Indentations determine which branches are linked together. For example, an `if` branch and an `else` branch with the same amount of whitespace are determined to be branches of the same conditional statement.
+Ichma-ich shartli operator-larda chekinishlarni to'g'ri qo'yish juda muhim. Chekinishlar qaysi tarmoqlar o'zaro bog'langanini belgilaydi. Masalan, bir xil miqdordagi bo'sh joyga ega `if` tarmog'i va `else` tarmog'i bir xil shartli operator-ning tarmoqlari deb aniqlanadi.
 
-The same result can often be achieved using either nested conditional statements or conditions combined with logical operators. The example below is functionally no different from the example above, in the sense that it will print out the exactly same things with the same inputs:
+Xuddi shu natijaga ko'pincha ichma-ich shartli operator-lar yoki mantiqiy operator-lar bilan birlashtirilgan shartlar yordamida erishish mumkin. Quyidagi misol yuqoridagi misoldan funksional jihatdan farq qilmaydi, ya'ni bir xil kiritishlarda aynan bir xil narsalarni chop etadi:
 
 ```python
 number = int(input("Please type in a number: "))
@@ -282,15 +282,15 @@ else:
     print("The number is negative or zero")
 ```
 
-Neither approach is intrinsically better than the other, but in different situations one or the other may seem more logical. In this particular example most people tend to find the first version with nesting to be more intuitive.
+Yondashuvlarning hech biri o'z-o'zidan boshqasidan yaxshiroq emas, lekin turli vaziyatlarda biri yoki boshqasi mantiqiyroq tuyulishi mumkin. Aynan shu misolda ko'pchilik ichma-ich joylashtirilgan birinchi versiyani tushunarliroq deb hisoblaydi.
 
-<in-browser-programming-exercise name="Leap year" tmcname="part02-12_leap_year">
+<in-browser-programming-exercise name="Kabisa yili" tmcname="part02-12_leap_year">
 
-Generally, any year that is divisible by four is a leap year. However, if the year is additionally divisible by 100, it is a leap year only if it also divisible by 400.
+Odatda to'rtga bo'linadigan har qanday yil kabisa yilidir. Biroq, agar yil bundan tashqari 100 ga ham bo'linsa, u faqat 400 ga ham bo'linsagina kabisa yili bo'ladi.
 
-Please write a program which asks the user for a year, and then prints out whether that year is a leap year or not.
+Iltimos, foydalanuvchidan yilni so'raydigan va keyin bu yil kabisa yili yoki emasligini chop etadigan dastur yozing.
 
-Some examples:
+Ba'zi misollar:
 
 <sample-output>
 
@@ -315,13 +315,13 @@ That year is not a leap year.
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Alphabetically in the middle" tmcname="part02-13_alphabetically_in_the_middle">
+<in-browser-programming-exercise name="Alifbo bo'yicha o'rtadagisi" tmcname="part02-13_alphabetically_in_the_middle">
 
-Please write a program which asks the user for three letters. The program should then print out whichever of the three letters would be in the middle if the letters were in alphabetical order.
+Iltimos, foydalanuvchidan uchta harf so'raydigan dastur yozing. Keyin dastur harflar alifbo tartibida joylashtirilganda o'rtada bo'ladigan harfni chop etishi kerak.
 
-You may assume the letters will be either all uppercase, or all lowercase.
+Harflar yo hammasi bosh harf, yo hammasi kichik harf bo'ladi deb hisoblashingiz mumkin.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -344,15 +344,15 @@ The letter in the middle is B
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="Gift tax calculator" tmcname="part02-14_gift_tax_calculator"  height="500px">
+<in-browser-programming-exercise name="Sovg'a solig'i kalkulyatori" tmcname="part02-14_gift_tax_calculator"  height="500px">
 
-Some say paying taxes makes Finns happy, so let's see if the secret of happiness lies in one of the taxes set out in Finnish tax code. 
+Ba'zilar soliq to'lash finlarni xursand qiladi deydi, keling, baxt siri Finlyandiya soliq kodeksida belgilangan soliqlardan birida yashiringanmi, ko'rib chiqamiz. 
 
-[According to the Finnish Tax Administration](https://www.vero.fi/en/individuals/property/gifts/), a gift is a transfer of property to another person against no compensation or payment. If the total value of the gifts you receive from the same donor in the course of 3 years is €5,000 or more, you must pay gift tax.
+[Finlyandiya Soliq ma'muriyatiga ko'ra](https://www.vero.fi/en/individuals/property/gifts/), sovg'a bu mulkni boshqa shaxsga hech qanday kompensatsiya yoki to'lovsiz topshirishdir. Agar bir xil sovg'a beruvchidan 3 yil davomida olingan sovg'alarning umumiy qiymati €5,000 yoki undan ko'p bo'lsa, siz sovg'a solig'ini to'lashingiz kerak.
 
-When the gift is received from a close relative or a family member, the amount of tax to be paid is determined by the following table, which is also available on [this website](https://www.vero.fi/en/individuals/property/gifts/gift-tax-calculator/):
+Sovg'a yaqin qarindosh yoki oila a'zosidan olinganda, to'lanadigan soliq miqdori quyidagi jadval bilan belgilanadi, u [shu veb-saytda](https://www.vero.fi/en/individuals/property/gifts/gift-tax-calculator/) ham mavjud:
 
-Value of gift | Tax at the lower limit | Tax rate for the exceeding part (%)
+Sovg'a qiymati | Quyi chegaradagi soliq | Oshgan qism uchun soliq stavkasi (%)
 :------------:|:----------------------:|:-----------------------------------:
 5 000 — 25 000 |        100     |       8
 25 000 — 55 000	|       1 700   |	10
@@ -360,9 +360,9 @@ Value of gift | Tax at the lower limit | Tax rate for the exceeding part (%)
 200 000 — 1 000 000 |   22 100  |	15
 1 000 000 —	|       142 100 |	17
 
-So, for a gift of 6 000 euros the recipient pays a tax of 180 euros (100 + (6 000 - 5 000) * 0.08). Similarly, for a gift of 75 000 euros the recipient pays a tax of 7 100 euros (4 700 + (75 000 - 55 000) * 0.12).
+Demak, 6 000 yevrolik sovg'a uchun oluvchi 180 yevro soliq to'laydi (100 + (6 000 - 5 000) * 0.08). Xuddi shunday, 75 000 yevrolik sovg'a uchun oluvchi 7 100 yevro soliq to'laydi (4 700 + (75 000 - 55 000) * 0.12).
 
-Please write a program which calculates the correct amount of tax for a gift from a close relative. Have a look at the examples below to see what is expected. Notice the lack of thousands separators in the input values - you may assume there will be no spaces or other thousands separators in the numbers in the input, as we haven't yet covered dealing with these.
+Iltimos, yaqin qarindoshdan olingan sovg'a uchun to'g'ri soliq miqdorini hisoblaydigan dastur yozing. Nima kutilayotganini ko'rish uchun quyidagi misollarni ko'rib chiqing. Kiritilgan qiymatlarda minglik ajratgichlar yo'qligiga e'tibor bering - kiritilgan sonlarda bo'sh joylar yoki boshqa minglik ajratgichlar bo'lmaydi deb hisoblashingiz mumkin, chunki biz hali ularni qayta ishlashni ko'rib chiqmadik.
 
 <sample-output>
 

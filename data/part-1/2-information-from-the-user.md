@@ -1,29 +1,29 @@
 ---
 path: '/part-1/2-information-from-the-user'
-title: 'Information from the user'
+title: 'Foydalanuvchidan ma''lumot olish'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name='Learning objectives'>
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to write a program which uses input from the user
-- You will know how to use variables to store input and print it out
-- You will be able to combine strings
+- Siz foydalanuvchi kiritgan ma'lumotdan foydalanadigan dastur yozishni bilib olasiz
+- Siz kiritilgan ma'lumotni saqlash va chop etish uchun variable (o'zgaruvchi)lardan foydalanishni bilib olasiz
+- Siz string (satr)larni birlashtira olasiz
 
 </text-box>
 
-_Input_ refers to any information a user gives to the program. Specifically, the Python command `input` reads in a line of input typed in by the user. It may also be used to display a message to the user, to prompt for specific input.
+_Input_ (kiritish) foydalanuvchi dasturga beradigan har qanday ma'lumotni bildiradi. Aniqroq aytganda, Python-ning `input` buyrug'i foydalanuvchi terib kiritgan bir qator ma'lumotni o'qiydi. U foydalanuvchiga xabar ko'rsatish va ma'lum bir ma'lumotni so'rash uchun ham ishlatilishi mumkin.
 
-The following program reads in the name of the user with the `input` command. It then prints it out with the `print` command:
+Quyidagi dastur `input` buyrug'i yordamida foydalanuvchining ismini o'qiydi. Keyin uni `print` buyrug'i bilan chop etadi:
 
 ```python
 name = input("What is your name? ")
 print("Hi there, " + name)
 ```
 
-The execution of this program could look like this (input from the user in red):
+Bu dasturning bajarilishi mana bunday ko'rinishi mumkin (foydalanuvchi kiritgan ma'lumot qizil rangda):
 
 <sample-output>
 
@@ -32,7 +32,7 @@ Hi there, Paul Python
 
 </sample-output>
 
-What this program prints out is partially dependent on input from the user. That means the execution of the program could also look like this:
+Bu dastur nimani chop etishi qisman foydalanuvchi kiritgan ma'lumotga bog'liq. Demak, dasturning bajarilishi mana bunday ham bo'lishi mumkin:
 
 <sample-output>
 
@@ -41,21 +41,21 @@ Hi there, Paula Programmer
 
 </sample-output>
 
-The word `name` in this program is a _variable_. In the context of programming, a variable is a location for storing some _value_, such as a string or a number. This value can be used later, and it can also be changed.
+Bu dasturdagi `name` so'zi _variable_ hisoblanadi. Dasturlash kontekstida variable string yoki son kabi qandaydir _qiymat_ni saqlash uchun joydir. Bu qiymatdan keyinroq foydalanish mumkin, uni o'zgartirish ham mumkin.
 
-<text-box variant="hint" name="Naming variables">
+<text-box variant="hint" name="O'zgaruvchilarni nomlash">
 
-In principle, variables can be named quite freely, within certain limits specified in the Python language.
+Prinsip jihatdan, variable-larga Python tilida belgilangan ma'lum chegaralar doirasida ancha erkin nom berish mumkin.
 
-It is a common international programming practice to name variables in English, but you may come across code where variables are named in other languages, such as the native language of the programmer. The name of the variable has no direct effect on its content, so the name, in that sense, does not matter. However, it can often be helpful in understanding how code functions if variables are named logically and in English.
+Variable-larga ingliz tilida nom berish xalqaro dasturlash odatidir, lekin variable-lar boshqa tillarda, masalan dasturchining ona tilida nomlangan kodga ham duch kelishingiz mumkin. Variable nomi uning mazmuniga to'g'ridan-to'g'ri ta'sir qilmaydi, shuning uchun bu ma'noda nom muhim emas. Biroq, variable-lar mantiqiy tarzda va ingliz tilida nomlangan bo'lsa, kod qanday ishlashini tushunishga ko'pincha yordam beradi.
 
 </text-box>
 
-<in-browser-programming-exercise name="Name twice" tmcname="part01-06_name_twice">
+<in-browser-programming-exercise name="Ikki marta ism" tmcname="part01-06_name_twice">
 
-Please write a program which asks for the user's name and then prints it twice, on two consecutive lines.
+Iltimos, foydalanuvchining ismini so'rab, keyin uni ketma-ket ikki qatorda ikki marta chop etadigan dastur yozing.
 
-An example of the how the program should function:
+Dastur qanday ishlashi kerakligiga misol:
 
 <sample-output>
 
@@ -67,9 +67,9 @@ Paul
 
 </in-browser-programming-exercise>
 
-## Referencing a variable
+## O'zgaruvchiga murojaat qilish
 
-A single variable can be referred to many times in a program:
+Bitta variable-ga dasturda ko'p marta murojaat qilish mumkin:
 
 ```python
 name = input("What is your name? ")
@@ -78,7 +78,7 @@ print("Hi, " + name + "!")
 print(name + " is quite a nice name.")
 ```
 
-If the user gives the name `Paul Python`, this program prints out the following:
+Agar foydalanuvchi `Paul Python` ismini kiritsa, bu dastur quyidagini chop etadi:
 
 <sample-output>
 
@@ -88,9 +88,9 @@ Paul Python is quite a nice name.
 
 </sample-output>
 
-Let's have a closer look at the way the `print` command is used above. Within the brackets of the command there is both text in quotation marks as well as variable names which refer to input from the user. These have been combined with a `+` operator, which _concatenates_ two strings into a single string.
+Keling, yuqorida `print` buyrug'i qanday ishlatilganiga yaqinroq nazar tashlaymiz. Buyruqning qavslari ichida ham qo'shtirnoq ichidagi matn, ham foydalanuvchi kiritgan ma'lumotga havola qiluvchi variable nomlari bor. Ular ikkita string-ni bitta string-ga _birlashtiruvchi_ (concatenate) `+` operator (operator) yordamida birlashtirilgan.
 
-Strings and variables can be combined quite freely:
+String-lar va variable-larni ancha erkin birlashtirish mumkin:
 
 ```python
 name = input("What is your name? ")
@@ -98,7 +98,7 @@ name = input("What is your name? ")
 print("Hi " + name + "! Let me make sure: your name is " + name + "?")
 ```
 
-If the user gives the name `Ellen Example` this prints out
+Agar foydalanuvchi `Ellen Example` ismini kiritsa, bu quyidagini chop etadi
 
 <sample-output>
 
@@ -107,11 +107,11 @@ Hi Ellen Example! Let me make sure: your name is Ellen Example?
 
 </sample-output>
 
-<in-browser-programming-exercise name="Name and exclamation marks" tmcname="part01-07_name_and_exclamation_marks">
+<in-browser-programming-exercise name="Ism va undov belgilari" tmcname="part01-07_name_and_exclamation_marks">
 
-Please write a program which asks for the user's name and then prints it out twice on a single line so that there is an exclamation mark at the beginning of the line, another between the two names and a third one at the end of the line.
+Iltimos, foydalanuvchining ismini so'rab, keyin uni bitta qatorda ikki marta chop etadigan dastur yozing, bunda qator boshida bitta undov belgisi, ikki ism orasida ikkinchisi va qator oxirida uchinchisi bo'lsin.
 
-The program should function as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -122,9 +122,9 @@ What is your name? **Paul**
 
 </in-browser-programming-exercise>
 
-## More than one input
+## Bir nechta kiritish
 
-A program can ask for more than one input. Notice how below each `input` command stores the received value in a different variable.
+Dastur bir nechta ma'lumot so'rashi mumkin. Quyida har bir `input` buyrug'i qabul qilingan qiymatni alohida variable-da saqlayotganiga e'tibor bering.
 
 ```python
 name = input("What is your name? ")
@@ -137,7 +137,7 @@ print("Your email address: " + email)
 print("Your nickname: " + nickname)
 ```
 
-The program could print out this, for example:
+Dastur, masalan, buni chop etishi mumkin:
 
 <sample-output>
 
@@ -151,7 +151,7 @@ Your nickname: Fran
 
 </sample-output>
 
-If the same variable is used to store more than one input, each new value will replace the previous one. For example:
+Agar bitta variable bir nechta kiritilgan ma'lumotni saqlash uchun ishlatilsa, har bir yangi qiymat oldingisining o'rnini egallaydi. Masalan:
 
 ```python
 address = input("What is your address? ")
@@ -161,7 +161,7 @@ address = input("Please type in a new address: ")
 print("Your address is now " + address)
 ```
 
-An example execution of the program:
+Dasturning bajarilishiga misol:
 
 <sample-output>
 
@@ -172,7 +172,7 @@ Your address is now New Road 999
 
 </sample-output>
 
-This means that if the same variable is used to store two inputs in succession, there is no way to access the first input value after it has been replaced by the second:
+Bu shuni anglatadiki, agar bitta variable ketma-ket ikkita kiritilgan ma'lumotni saqlash uchun ishlatilsa, birinchi qiymat ikkinchisi bilan almashtirilgandan keyin unga murojaat qilishning imkoni yo'q:
 
 ```python
 address = input("What is your address? ")
@@ -181,7 +181,7 @@ address = input("Please type in a new address: ")
 print("Your address is now " + address)
 ```
 
-An example of how the program's output might look like:
+Dastur chiqishi qanday ko'rinishi mumkinligiga misol:
 
 <sample-output>
 
@@ -191,9 +191,9 @@ Your address is now Programmer's Walk 23
 
 </sample-output>
 
-<in-browser-programming-exercise name="Name and address" tmcname="part01-08_name_and_address">
+<in-browser-programming-exercise name="Ism va manzil" tmcname="part01-08_name_and_address">
 
-Please write a program which asks for the user's name and address. The program should also print out the given information, as follows:
+Iltimos, foydalanuvchining ismi va manzilini so'raydigan dastur yozing. Dastur berilgan ma'lumotni quyidagicha chop etishi ham kerak:
 
 <sample-output>
 
@@ -209,9 +209,9 @@ London EC05 6AW
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Fix the code: Utterances" tmcname="part01-09_utterances">
+<in-browser-programming-exercise name="Kodni tuzating: Gaplar" tmcname="part01-09_utterances">
 
-Here is a program which should ask for three utterances and print them out, like so:
+Mana uchta gapni so'rab, ularni chop etishi kerak bo'lgan dastur, quyidagicha:
 
 <sample-output>
 
@@ -222,13 +222,13 @@ hickory-dickory-dock!
 
 </sample-output>
 
-However, there is something wrong with the code below. Please fix it.
+Biroq, quyidagi kodda nimadir noto'g'ri. Iltimos, uni tuzating.
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Story" tmcname="part01-10_story">
+<in-browser-programming-exercise name="Hikoya" tmcname="part01-10_story">
 
-Please write a program which prints out the following story. The user gives a name and a year, which should be inserted into the printout.
+Iltimos, quyidagi hikoyani chop etadigan dastur yozing. Foydalanuvchi ism va yilni kiritadi, ular chop etiladigan matnga qo'yilishi kerak.
 
 <sample-output>
 
@@ -239,7 +239,7 @@ Mary is a valiant knight, born in the year 1572. One morning Mary woke up to an 
 
 </sample-output>
 
-The story should change according to the input given by the user.
+Hikoya foydalanuvchi kiritgan ma'lumotga qarab o'zgarishi kerak.
 
 
 </in-browser-programming-exercise>

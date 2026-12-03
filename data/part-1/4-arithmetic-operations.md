@@ -1,41 +1,41 @@
 ---
 path: "/part-1/4-arithmetic-operations"
-title: "Arithmetic operations"
+title: "Arifmetik amallar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to use variables in various arithmetic operations
-- You will know how to deal with numbers in user input
-- You will know how to cast values into other fundamental data types
+- Siz variable (o'zgaruvchi)lardan turli arifmetik amallarda foydalana olasiz
+- Siz foydalanuvchi kiritgan ma'lumotdagi sonlar bilan qanday ishlashni bilib olasiz
+- Siz qiymatlarni boshqa asosiy ma'lumot turlariga qanday aylantirishni bilib olasiz
 
 </text-box>
 
-In the previous sections you've seen examples with basic arithmetics. In the following table you can see the most common arithmetic operators in Python, with examples:
+Oldingi bo'limlarda siz oddiy arifmetika bilan misollarni ko'rdingiz. Quyidagi jadvalda Python-dagi eng keng tarqalgan arifmetik operator (operator)lar misollar bilan ko'rsatilgan:
 
-| Operator      | Purpose       | Example      | Result |
+| Operator      | Vazifasi      | Misol        | Natija |
 |:-------------:|---------------|--------------|-------|
-| `+`           | Addition      | `2 + 4`      |`6`    |
-| `-`           | Subtraction   | `10 - 2.5`   |`7.5`  |
-| `*`           | Multiplication | `-2 * 123`  |`-246` |
-| `/`           | Division (floating point result) | `9 / 2`     | `4.5` |
-| `//`          | Division (integer result)              | `9 // 2`    | `4`   |
-| `%`           | Modulo        | `9 % 2`      |`1`    |
-| `**`          | Exponentiation | `2 ** 3`    |`8`    |
+| `+`           | Qo'shish      | `2 + 4`      |`6`    |
+| `-`           | Ayirish       | `10 - 2.5`   |`7.5`  |
+| `*`           | Ko'paytirish  | `-2 * 123`  |`-246` |
+| `/`           | Bo'lish (natija haqiqiy son) | `9 / 2`     | `4.5` |
+| `//`          | Bo'lish (natija butun son)              | `9 // 2`    | `4`   |
+| `%`           | Bo'lishdan qoldiq        | `9 % 2`      |`1`    |
+| `**`          | Darajaga ko'tarish | `2 ** 3`    |`8`    |
 
-The order of operations is familiar from mathematics: first calculate the exponents, then multiplication and division, and finally addition and subtraction. The order can be changed with parentheses.
+Amallar tartibi matematikadan tanish: avval darajaga ko'tarish, keyin ko'paytirish va bo'lish, oxirida qo'shish va ayirish hisoblanadi. Tartibni qavslar yordamida o'zgartirish mumkin.
 
-For example this bit of code
+Masalan, mana bu kod parchasi
 
 ```python
 print(2 + 3 * 3)
 print((2 + 3) * 3)
 ```
 
-prints out
+quyidagini chop etadi
 
 <sample-output>
 
@@ -44,17 +44,17 @@ prints out
 
 </sample-output>
 
-## Operands, operators and data types
+## Operand-lar, operator-lar va ma'lumot turlari
 
-A calculation usually consists of *operands* and *operators*:
+Hisob-kitob odatda *operand*lar va *operator*lardan iborat bo'ladi:
 
 <img src="1_4_1.png">
 
-The data type of an operand usually determines the data type of the result: if two integers are added together, the result will also be an integer. If a floating point number is subtracted from another floating point number, the result is a floating point number. In fact, if a single one of the operands in an expression is a floating point number, the result will also be a floating point number, regardless of the other operands.
+Operand-ning ma'lumot turi odatda natijaning ma'lumot turini belgilaydi: agar ikkita integer (butun son) qo'shilsa, natija ham integer bo'ladi. Agar bitta floating point number (haqiqiy son)dan boshqa floating point number ayirilsa, natija floating point number bo'ladi. Aslida, agar expression (ifoda)dagi operand-lardan bittasi ham floating point number bo'lsa, boshqa operand-lardan qat'i nazar, natija ham floating point number bo'ladi.
 
-Division `/` is an exception to this rule. Its result is a floating point number, even if the operands are integers. For example `1 / 5` will result in the floating point number `0.2`.
+Bo'lish `/` bu qoidadan istisno. Uning natijasi operand-lar integer bo'lsa ham floating point number bo'ladi. Masalan, `1 / 5` natijasi floating point number `0.2` bo'ladi.
 
-Example:
+Misol:
 
 ```python
 height = 172.5
@@ -67,7 +67,7 @@ bmi = weight / (height / 100) ** 2
 print(f"The BMI is {bmi}")
 ```
 
-This program prints out the following:
+Bu dastur quyidagini chop etadi:
 
 <sample-output>
 
@@ -75,7 +75,7 @@ The BMI is 23.037177063642087
 
 </sample-output>
 
-Notice Python also has an integer division operator `//`. If the operands are integers, it will produce an integer. The result is rounded down to the nearest integer. For example this program
+E'tibor bering, Python-da butun songa bo'lish operator-i `//` ham bor. Agar operand-lar integer bo'lsa, u integer hosil qiladi. Natija eng yaqin butun songa pastga yaxlitlanadi. Masalan, bu dastur
 
 ```python
 x = 3
@@ -85,7 +85,7 @@ print(f"/ operator {x/y}")
 print(f"// operator {x//y}")
 ```
 
-prints out
+quyidagini chop etadi
 
 <sample-output>
 
@@ -94,11 +94,11 @@ prints out
 
 </sample-output>
 
-## Numbers as input
+## Kiritish sifatida sonlar
 
-We have already used the `input` command to read in strings from the user. The same function can be used to read in numbers, but the string produced by the function must then be converted to a numeric data type in the program code. In the previous section we cast integers as strings with the `str` function. The same basic principle applies here, but the name of the casting function will be different.
+Biz foydalanuvchidan string (satr)larni o'qish uchun `input` buyrug'idan allaqachon foydalandik. Xuddi shu function (funksiya) sonlarni o'qish uchun ham ishlatilishi mumkin, lekin bunda funksiya hosil qilgan string dastur kodida sonli ma'lumot turiga aylantirilishi kerak. Oldingi bo'limda biz integer-larni `str` funksiyasi bilan string-ga aylantirgan edik. Bu yerda ham xuddi shu asosiy tamoyil amal qiladi, lekin aylantiruvchi funksiyaning nomi boshqacha bo'ladi.
 
-A string can be converted into an integer with the function `int`. The following program asks the user for their year of birth and stores it in the variable `input_str`. The program then creates another variable `year`, which contains the year converted into an integer. After this the calculation `2021-year` is possible, using the user-supplied value.
+String-ni integer-ga `int` funksiyasi yordamida aylantirish mumkin. Quyidagi dastur foydalanuvchidan tug'ilgan yilini so'raydi va uni `input_str` variable-ida saqlaydi. Keyin dastur yilni integer-ga aylantirilgan holda saqlaydigan boshqa `year` variable-ini yaratadi. Shundan so'ng foydalanuvchi bergan qiymatdan foydalanib `2021-year` hisob-kitobini bajarish mumkin.
 
 ```python
 input_str = input("Which year were you born? ")
@@ -112,14 +112,14 @@ Your age at the end of the year 2021: 26
 
 </sample-output>
 
-Usually you do not need to create two separate variables (like `input_str` and `year` above) to read a number value from the user. Instead, reading the input with the `input` function and converting it with the `int` function can be achieved in one go:
+Odatda foydalanuvchidan son qiymatini o'qish uchun ikkita alohida variable yaratish shart emas (yuqoridagi `input_str` va `year` kabi). Buning o'rniga, kiritishni `input` funksiyasi bilan o'qish va uni `int` funksiyasi bilan aylantirishni bir yo'la bajarish mumkin:
 
 ```python
 year = int(input("Which year were you born? "))
 print(f"Your age at the end of the year 2021: {2021 - year}" )
 ```
 
-Similarly, a string can be converted into a floating point number with the function `float`. This programs asks the user for their height and weight, and uses these to calculate their BMI:
+Xuddi shunday, string-ni floating point number-ga `float` funksiyasi yordamida aylantirish mumkin. Bu dastur foydalanuvchidan bo'yi va vaznini so'raydi va ulardan tana vazn indeksini (BMI) hisoblash uchun foydalanadi:
 
 ```python
 height = float(input("What is your height? "))
@@ -131,7 +131,7 @@ bmi = weight / height ** 2
 print(f"The BMI is {bmi}")
 ```
 
-An example printout from the program:
+Dasturning chop etgan natijasiga misol:
 
 <sample-output>
 
@@ -141,11 +141,11 @@ The BMI is 28.02137829801649
 
 </sample-output>
 
-<in-browser-programming-exercise name="Times five" tmcname="part01-13_times_five">
+<in-browser-programming-exercise name="Besh marta" tmcname="part01-13_times_five">
 
-Please write a program which asks the user for a number. The program then prints out the number multiplied by five.
+Iltimos, foydalanuvchidan son so'raydigan dastur yozing. Keyin dastur sonni beshga ko'paytirib chop etadi.
 
-The program should function as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -156,9 +156,9 @@ Please type in a number: **3**
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Name and age" tmcname="part01-14_name_and_age">
+<in-browser-programming-exercise name="Ism va yosh" tmcname="part01-14_name_and_age">
 
-Please write a program which asks the user for their name and year of birth. The program then prints out a message as follows:
+Iltimos, foydalanuvchidan ismi va tug'ilgan yilini so'raydigan dastur yozing. Keyin dastur quyidagicha xabar chop etadi:
 
 <sample-output>
 
@@ -170,9 +170,9 @@ Hi Frances Fictitious, you will be 31 years old at the end of the year 2021
 
 </in-browser-programming-exercise>
 
-## Using variables
+## O'zgaruvchilardan foydalanish
 
-Let's have a look at a program which calculates the sum of three numbers given by the user:
+Foydalanuvchi bergan uchta sonning yig'indisini hisoblaydigan dasturni ko'rib chiqamiz:
 
 ```python
 number1 = int(input("First number: "))
@@ -183,7 +183,7 @@ sum = number1 + number2 + number3
 print(f"The sum of the numbers: {sum}")
 ```
 
-An example execution of the program:
+Dasturning bajarilishiga misol:
 
 <sample-output>
 
@@ -194,7 +194,7 @@ The sum of the numbers: 33
 
 </sample-output>
 
-The program uses four different variables, but two would easily suffice in this case:
+Dastur to'rtta turli variable-dan foydalanadi, lekin bu holatda ikkitasi ham yetarli bo'lardi:
 
 ```python
 sum = 0
@@ -211,23 +211,23 @@ sum = sum + number
 print(f"The sum of the numbers: {sum}")
 ```
 
-Now all inputs from the user are read into the one and the same variable `number`. The value of the variable `sum` is _increased_ by the value of the variable `number` each time the user inputs a new number.
+Endi foydalanuvchining barcha kiritgan ma'lumotlari bitta va o'sha `number` variable-iga o'qiladi. Foydalanuvchi har safar yangi son kiritganda `sum` variable-ining qiymati `number` variable-ining qiymatiga _oshiriladi_.
 
-Let's take a closer look at this command:
+Keling, bu buyruqqa yaqinroq nazar tashlaymiz:
 
 ```python
 sum = sum + number
 ```
 
-Here, the value of the variable `sum` and the value of the variable `number` are added together, and the result is stored back in the variable `sum`. For example, if before the command the value of `sum` is 3 and the value of `number` is 2, after the command is executed, the value of `sum` is 5.
+Bu yerda `sum` variable-ining qiymati va `number` variable-ining qiymati qo'shiladi va natija yana `sum` variable-ida saqlanadi. Masalan, agar buyruqdan oldin `sum` qiymati 3 va `number` qiymati 2 bo'lsa, buyruq bajarilgandan keyin `sum` qiymati 5 bo'ladi.
 
-Increasing the value of a variable is a very common operation. As such, there is a commonly used shorthand notation which achieves the same result as the explicit summing up above:
+Variable qiymatini oshirish juda keng tarqalgan amaldir. Shuning uchun yuqoridagi aniq yig'ish bilan bir xil natijani beradigan, keng qo'llaniladigan qisqartirilgan yozuv mavjud:
 
 ```python
 sum += number
 ```
 
-This allows us to write the above program a little more concisely:
+Bu yuqoridagi dasturni biroz ixchamroq yozish imkonini beradi:
 
 ```python
 sum = 0
@@ -244,7 +244,7 @@ sum += number
 print(f"The sum of the numbers: {sum}")
 ```
 
-In fact, we don't necessarily need the variable `number` at all. The inputs from the user can also be processed like this:
+Aslida, bizga `number` variable-i umuman kerak bo'lmasligi ham mumkin. Foydalanuvchi kiritgan ma'lumotlarni mana bunday ham qayta ishlash mumkin:
 
 ```python
 sum = 0
@@ -256,7 +256,7 @@ sum += int(input("Third number: "))
 print(f"The sum of the numbers: {sum}")
 ```
 
-Of course, it will depend on the context how many variables are needed. If it is required to remember each value the user inputs, it will not be possible to "reuse" the same variable to read different values from the user. Consider the following:
+Albatta, nechta variable kerakligi kontekstga bog'liq. Agar foydalanuvchi kiritgan har bir qiymatni eslab qolish talab qilinsa, foydalanuvchidan turli qiymatlarni o'qish uchun bitta variable-ni "qayta ishlatish" mumkin bo'lmaydi. Quyidagini ko'rib chiqing:
 
 ```python
 number1 = int(input("First number: "))
@@ -273,11 +273,11 @@ Second number: **3**
 
 </sample-output>
 
-On the other hand, the above program does not have a named variable for storing the sum of the two values.
+Boshqa tomondan, yuqoridagi dasturda ikki qiymat yig'indisini saqlash uchun nomlangan variable yo'q.
 
-"Reusing" a variable only makes sense when there is a need to temporarily store things of a similar type and purpose, for example when summing numbers.
+Variable-ni "qayta ishlatish" faqat o'xshash tur va maqsaddagi narsalarni vaqtincha saqlash zarur bo'lganda, masalan sonlarni yig'ishda mantiqan to'g'ri keladi.
 
-In the following example the variable `data` is used to first store the name of the user, and then their age. This is not at all sensible.
+Quyidagi misolda `data` variable-i avval foydalanuvchining ismini, keyin esa yoshini saqlash uchun ishlatilgan. Bu umuman maqsadga muvofiq emas.
 
 ```python
 data = input("What is your name? ")
@@ -287,7 +287,7 @@ data = int(input("What is your age? "))
 # program continues...
 ```
 
-A better idea is to use separate variables, with _descriptive_ names:
+Yaxshiroq g'oya, _tavsiflovchi_ nomlarga ega alohida variable-lardan foydalanishdir:
 
 ```python
 name = input("What is your name? ")
@@ -297,11 +297,11 @@ age = int(input("What is your age? "))
 # program continues...
 ```
 
-<in-browser-programming-exercise name="Seconds in a day" tmcname="part01-15_seconds_in_a_day">
+<in-browser-programming-exercise name="Bir kundagi soniyalar" tmcname="part01-15_seconds_in_a_day">
 
-Please write a program which asks the user for a number of days. The program then prints out the number of seconds in the amount of days given.
+Iltimos, foydalanuvchidan kunlar sonini so'raydigan dastur yozing. Keyin dastur berilgan kunlar miqdoridagi soniyalar sonini chop etadi.
 
-The program should function as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -310,7 +310,7 @@ Seconds in that many days: 86400
 
 </sample-output>
 
-Another example:
+Yana bir misol:
 
 <sample-output>
 
@@ -322,11 +322,11 @@ Seconds in that many days: 604800
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="Fix the code: Product" tmcname="part01-16_product">
+<in-browser-programming-exercise name="Kodni tuzating: Ko'paytma" tmcname="part01-16_product">
 
-This program asks the user for three numbers. The program then prints out their product, that is, the numbers multiplied by each other. There is, however, something wrong with the program - it doesn't work quite right, as you can see if you run it. Please fix it.
+Bu dastur foydalanuvchidan uchta son so'raydi. Keyin dastur ularning ko'paytmasini, ya'ni sonlarni bir-biriga ko'paytirib chiqadi. Biroq, dasturda nimadir noto'g'ri - uni ishga tushirsangiz ko'rasiz, u to'liq to'g'ri ishlamaydi. Iltimos, uni tuzating.
 
-An example of the expected execution of the program:
+Dasturning kutilgan bajarilishiga misol:
 
 <sample-output>
 
@@ -339,11 +339,11 @@ The product is 30
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Sum and product" tmcname="part01-17_sum_and_product">
+<in-browser-programming-exercise name="Yig'indi va ko'paytma" tmcname="part01-17_sum_and_product">
 
-Please write a program which asks the user for two numbers. The program will then print out the sum and the product of the two numbers.
+Iltimos, foydalanuvchidan ikkita son so'raydigan dastur yozing. Keyin dastur ikki sonning yig'indisi va ko'paytmasini chop etadi.
 
-The program should function as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -357,11 +357,11 @@ The product of the numbers: 21
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="Sum and mean" tmcname="part01-18_sum_and_mean">
+<in-browser-programming-exercise name="Yig'indi va o'rtacha" tmcname="part01-18_sum_and_mean">
 
-Please write a program which asks the user for four numbers. The program then prints out the sum and the mean of the numbers.
+Iltimos, foydalanuvchidan to'rtta son so'raydigan dastur yozing. Keyin dastur sonlarning yig'indisi va o'rtachasini chop etadi.
 
-The program should function as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -377,15 +377,15 @@ The sum of the numbers is 16 and the mean is 4.0
 
 
 
-<in-browser-programming-exercise name="Food expenditure" tmcname="part01-19_food_expenditure">
+<in-browser-programming-exercise name="Oziq-ovqat xarajatlari" tmcname="part01-19_food_expenditure">
 
-Please write a program which estimates a user's typical food expenditure.
+Iltimos, foydalanuvchining odatiy oziq-ovqat xarajatlarini baholaydigan dastur yozing.
 
-The program asks the user how many times a week they eat at the student cafeteria. Then it asks for the price of a typical student lunch, and for money spent on groceries during the week.
+Dastur foydalanuvchidan haftada necha marta talabalar oshxonasida ovqatlanishini so'raydi. Keyin odatiy talabalar tushligining narxini va hafta davomida oziq-ovqat do'konlariga sarflangan pulni so'raydi.
 
-Based on this information the program calculates the user's typical food expenditure both weekly and daily.
+Shu ma'lumotga asoslanib, dastur foydalanuvchining odatiy oziq-ovqat xarajatlarini ham haftalik, ham kunlik hisoblab chiqadi.
 
-The program should function as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -401,11 +401,11 @@ Weekly: 38.5 euros
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Students in groups" tmcname="part01-20_students_in_groups">
+<in-browser-programming-exercise name="Guruhlardagi talabalar" tmcname="part01-20_students_in_groups">
 
-Please write a program which asks for the number of students on a course and the desired group size. The program will then print out the number of groups formed from the students on the course. If the division is not even, one of the groups may have fewer members than specified.
+Iltimos, kursdagi talabalar soni va kerakli guruh o'lchamini so'raydigan dastur yozing. Keyin dastur kursdagi talabalardan tuzilgan guruhlar sonini chop etadi. Agar bo'lish butun chiqmasa, guruhlardan birida belgilanganidan kamroq a'zo bo'lishi mumkin.
 
-If you can't get your code working as expected, it is absolutely okay to move on and come back to this exercise later. The topic of the next section is [conditional statements](/part-1/5-conditional-statements). This exercise can also be solved using a conditional construction.
+Agar kodingiz kutilganidek ishlamasa, bu mashqni keyinga qoldirib, keyinroq qaytib kelish mutlaqo mumkin. Keyingi bo'limning mavzusi [shartli operator (conditional statement)lar](/part-1/5-conditional-statements). Bu mashqni shartli konstruksiya yordamida ham yechish mumkin.
 
 <sample-output>
 
@@ -423,7 +423,7 @@ Number of groups formed: 4
 
 </sample-output>
 
-Hint: the integer division operator `//` could come in handy here.
+Maslahat: butun songa bo'lish operator-i `//` bu yerda qo'l kelishi mumkin.
 
 </in-browser-programming-exercise>
 
