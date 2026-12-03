@@ -1,19 +1,19 @@
 ---
 path: '/part-9/6-more-examples-with-classes'
-title: 'More examples with classes'
+title: "Class-lar bilan yana misollar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with some more examples of classes and objects
-- You will be able to use default values for parameters in your methods
+- Class (sinf) va object (obyekt)-larning yana bir nechta misollari bilan tanish bo'lasiz
+- Method (metod)-laringizda parameter (parametr)-lar uchun default value (standart qiymat)-lardan foydalana olasiz
 
 </text-box>
 
-The following example consists of two classes. The class `Point` is a model for a point in two-dimensional space. The class `Line` is a model for a line segment between two points. The code below is commented; please read the comments in order to understand how the classes work.
+Quyidagi misol ikkita class-dan iborat. `Point` class-i ikki o'lchovli fazodagi nuqtaning modeli. `Line` class-i ikki nuqta orasidagi kesmaning modeli. Quyidagi kod izohlangan, class-lar qanday ishlashini tushunish uchun izohlarni o'qing.
 
 ```python
 import math
@@ -100,15 +100,15 @@ print(line)
 
 </sample-output>
 
-## Default values of parameters
+## Parameter-larning default qiymatlari
 
-In Python programming you can generally set a default value for any parameter. Default values can be used in both functions and methods.
+Python dasturlashda odatda istalgan parameter uchun default value belgilash mumkin. Default value-lardan ham function (funksiya)-larda, ham method-larda foydalanish mumkin.
 
-If a parameter has a default value, you do not have to include a value as an argument when calling the function. If an argument is given, the default value is ignored. If not, the default value is used.
+Agar parameter-da default value bo'lsa, function chaqirilganda argument (argument) sifatida qiymat kiritish shart emas. Agar argument berilsa, default value e'tiborga olinmaydi. Aks holda default value ishlatiladi.
 
-Default values are often used in constructors. If it can be expected that not all information is available when an object is created, it is better to include a default value in the definition of the constructor method than to force the client to take care of the issue. This makes using the class easier from the client's point of view, but it also ensures the integrity of the object. For instance, with a set default value we can be sure that an "empty" value is always the same, unless the client specifically wants to supply something different. If a default value is not set, it is up to the client to provide an "empty" value. This could be, for example, an empty string `""`, the special empty object `None`, or the string `"not set"`.
+Default value-lar ko'pincha constructor (konstruktor)-larda ishlatiladi. Agar object yaratilganda barcha ma'lumotlar mavjud bo'lmasligi kutilsa, bu muammoni hal qilishni mijozga (client) yuklashdan ko'ra, constructor method ta'rifiga default value kiritgan ma'qul. Bu class-dan foydalanishni mijoz nuqtai nazaridan osonlashtiradi, shuningdek object yaxlitligini ham ta'minlaydi. Masalan, belgilangan default value bilan "bo'sh" qiymat doimo bir xil bo'lishiga ishonch hosil qilamiz, agar mijoz alohida boshqa narsa bermoqchi bo'lmasa. Agar default value belgilanmasa, "bo'sh" qiymatni berish mijozning zimmasiga tushadi. Bu, masalan, bo'sh string (satr) `""`, maxsus bo'sh object `None` yoki `"not set"` satri bo'lishi mumkin.
 
-Let's have a look at yet another class representing a student. When creating a new Student object the client must provide a name and a student number. The student number is private and should not be changed later. Additionally, a Student object has attributes for study credits and notes, which have default values set in the constructor. New values can be passed as arguments to the constructor, but they can also be left out so that the default values are used instead. Please have a look at the comments in the code to better understand what each method does.
+Keling, talabani ifodalovchi yana bir class-ni ko'rib chiqamiz. Yangi Student object-i yaratilganda mijoz ism va talaba raqamini berishi shart. Talaba raqami private bo'lib, keyinchalik o'zgartirilmasligi kerak. Bundan tashqari, Student object-ida o'quv kreditlari va izohlar uchun attribute (atribut)-lar bor, ularning default value-lari constructor-da belgilangan. Yangi qiymatlarni constructor-ga argument sifatida berish mumkin, lekin ularni tushirib qoldirish ham mumkin, shunda o'rniga default value-lar ishlatiladi. Har bir method nima qilishini yaxshiroq tushunish uchun koddagi izohlarga qarang.
 
 ```python
 class Student:
@@ -204,9 +204,9 @@ Student Sandy Student (98765):
 
 </sample-output>
 
-NB: there is no setter method for the attribute `student_number` as the student number is not supposed to change.
+Eslatma: `student_number` attribute-i uchun setter method yo'q, chunki talaba raqami o'zgarmasligi kerak.
 
-There is one rather significant snag when using default values for parameters. The following example modelling yet another kind of student will shed more light on this:
+Parameter-lar uchun default value-lardan foydalanishda bitta ancha jiddiy muammo bor. Talabaning yana bir turini modellashtiruvchi quyidagi misol bunga ko'proq oydinlik kiritadi:
 
 ```python
 class Student:
@@ -236,7 +236,7 @@ print(student2.completed_courses)
 
 </sample-output>
 
-Adding completed courses to Sally's list also adds those courses to Sassy's list. In fact, these two are the exact same list, as Python reuses the reference stored in the default value. Creating the two new Student objects in the above example is equivalent to the following:
+Sally ro'yxatiga tugallangan kurslarni qo'shish bu kurslarni Sassy ro'yxatiga ham qo'shadi. Aslida bu ikkalasi aynan bir xil list (ro'yxat), chunki Python default value-da saqlangan reference (havola)ni qayta ishlatadi. Yuqoridagi misolda ikkita yangi Student object-ini yaratish quyidagiga teng:
 
 ```python
 courses = []
@@ -244,7 +244,7 @@ student1 = Student("Sally Student", courses)
 student2 = Student("Sassy Student", courses)
 ```
 
-The default values of parameters should never be instances of more complicated, mutable data structures, such as lists. The problem can be circumvented by making the following changes to the constructor of the `Student` class:
+Parameter-larning default value-lari hech qachon list kabi murakkabroq, mutable data structure (o'zgaruvchan ma'lumotlar tuzilmasi) instance-lari bo'lmasligi kerak. Muammoni `Student` class-ining constructor-iga quyidagi o'zgartirishlarni kiritish orqali aylanib o'tish mumkin:
 
 ```python
 class Student:
@@ -277,23 +277,23 @@ print(student2.completed_courses)
 
 </sample-output>
 
-## The Grand Finale
+## Yakuniy mashq
 
-Even though the following exercise finishes off this part of the material, the techniques required to solve it were all covered already in the section named [objects as attributes](/part-9/2-objects-as-attributes). Specifically, you are not required to use the `@property` decorator or default values for parameters in this exercise. This exercise is very similar to the exercises [a box of presents](/part-9/2-objects-as-attributes#programming-exercise-a-box-of-presents) and [the shortest person in the room](/part-9/2-objects-as-attributes#programming-exercise-the-shortest-person-in-the-room).
+Quyidagi mashq materialning ushbu qismini yakunlasa-da, uni yechish uchun zarur texnikalarning barchasi [object-lar attribute sifatida](/part-9/2-objects-as-attributes) bo'limida allaqachon ko'rib chiqilgan. Xususan, bu mashqda `@property` decorator yoki parameter-lar uchun default value-lardan foydalanish talab etilmaydi. Bu mashq [sovg'alar qutisi](/part-9/2-objects-as-attributes#programming-exercise-a-box-of-presents) va [xonadagi eng past odam](/part-9/2-objects-as-attributes#programming-exercise-the-shortest-person-in-the-room) mashqlariga juda o'xshash.
 
 
-#### Important information regarding the next exercise
-Please note that there is an issue resulting from an update in Python, which conflicts with the inbuilt library and the original file name for this exercise. If you experience any issues, we recommend redownloading the exercise folder. Once you have obtained the new local test files, you can use either "code.py" or "code_1.py" as the file name. While using Visual Studio Code, you may receive notifications about problems in the test file. However, these notifications can be safely ignored, as they are caused by the test's inability to import from either the "code.py" or "code_1.py" files.
+#### Keyingi mashq haqida muhim ma'lumot
+Iltimos, e'tibor bering, Python yangilanishi natijasida yuzaga kelgan muammo mavjud bo'lib, u o'rnatilgan kutubxona va bu mashqning asl fayl nomi bilan to'qnashadi. Agar muammolarga duch kelsangiz, mashq papkasini qayta yuklab olishni tavsiya qilamiz. Yangi lokal test fayllarini olganingizdan so'ng, fayl nomi sifatida "code.py" yoki "code_1.py" dan foydalanishingiz mumkin. Visual Studio Code'dan foydalanayotganda test faylidagi muammolar haqida bildirishnomalar olishingiz mumkin. Biroq bu bildirishnomalarni xavfsiz tarzda e'tiborsiz qoldirish mumkin, chunki ular testning "code.py" yoki "code_1.py" fayllaridan import qila olmasligi sababli yuzaga keladi.
 
-<programming-exercise name='Item, Suitcase and Cargo hold' tmcname='part09-15_item_suitcase_hold'>
+<programming-exercise name="Buyum, Chamadon va Yuk bo'limi" tmcname='part09-15_item_suitcase_hold'>
 
-In this series of exercises you will create the classes `Item`, `Suitcase` and `Cargo Hold`, which will let you further practice working on objects which contain references to other objects.
+Ushbu mashqlar turkumida siz `Item`, `Suitcase` va `Cargo Hold` class-larini yaratasiz, bu sizga boshqa object-larga reference-lar saqlovchi object-lar bilan ishlashni yanada mashq qilish imkonini beradi.
 
 ## Item
 
-Please create a class named `Item` which is used to create items of different kinds. Each item has a name and a weight (in kilograms).
+Iltimos, turli xil buyumlarni yaratish uchun ishlatiladigan `Item` nomli class yarating. Har bir buyumning nomi va og'irligi (kilogrammda) bor.
 
-You can use the following code to test your class:
+Class-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 book = Item("ABC Book", 2)
@@ -306,7 +306,7 @@ print("Book:", book)
 print("Phone:", phone)
 ```
 
-Your program should print out this:
+Dasturingiz quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -317,9 +317,9 @@ Phone: Nokia 3210 (1 kg)
 
 </sample-output>
 
-An `Item` should provide the methods `weight` and `name`, which return the values stored in those attributes.
+`Item` `weight` va `name` method-larini taqdim etishi kerak, ular shu attribute-larda saqlangan qiymatlarni qaytaradi.
 
-The name and weight should be encapsulated within the class. The following code should not work:
+Nom va og'irlik class ichida inkapsulyatsiya (encapsulation) qilingan bo'lishi kerak. Quyidagi kod ishlamasligi kerak:
 
 ```python
 book = Item("ABC Book", 2)
@@ -328,17 +328,17 @@ book.weight = 10
 
 ## Suitcase
 
-Please write a class named `Suitcase`. You should be able to pack items into a suitcase. A suitcase also has a maximum combined weight for the items stored within.
+Iltimos, `Suitcase` nomli class yozing. Chamadonga buyumlarni joylash mumkin bo'lishi kerak. Chamadonning ichidagi buyumlar uchun maksimal umumiy og'irligi ham bor.
 
-Your class should contains the following members:
+Class-ingiz quyidagi a'zolarni o'z ichiga olishi kerak:
 
-- a constructor which takes the maximum weight as an argument
-- a method named `add_item` which adds the item given as an argument to the suitcase. The method has no return value.
-- a `__str__` method which returns a string in the format "x items (y kg)"
+- maksimal og'irlikni argument sifatida qabul qiluvchi constructor
+- argument sifatida berilgan buyumni chamadonga qo'shuvchi `add_item` nomli method. Method qaytariladigan qiymat (return value)ga ega emas.
+- "x items (y kg)" formatidagi string qaytaruvchi `__str__` method
 
-The class should make sure that the combined weight of the items stored within any `Suitcase` does not exceed the maximum weight set for that instance. If the maximum weight would be exceeded when the `add_item` method is called, the new item should not be added to the suitcase.
+Class har qanday `Suitcase` ichida saqlangan buyumlarning umumiy og'irligi o'sha instance (nusxa) uchun belgilangan maksimal og'irlikdan oshmasligini ta'minlashi kerak. Agar `add_item` method-i chaqirilganda maksimal og'irlik oshib ketadigan bo'lsa, yangi buyum chamadonga qo'shilmasligi kerak.
 
-Your class should work as follows:
+Class-ingiz quyidagicha ishlashi kerak:
 
 ```python
 book = Item("ABC Book", 2)
@@ -358,7 +358,7 @@ suitcase.add_item(brick)
 print(suitcase)
 ```
 
-Executing the above should print out
+Yuqoridagini bajarish quyidagini chop etishi kerak
 
 <sample-output>
 
@@ -369,11 +369,11 @@ Executing the above should print out
 
 </sample-output>
 
-## Mind your language
+## Tilingizga e'tibor bering
 
-The notification "1 items" is not very grammatical. Instead, it should say "1 item". Please make the required changes to your `__str__` method.
+"1 items" xabari grammatik jihatdan unchalik to'g'ri emas. Buning o'rniga "1 item" deyilishi kerak. Iltimos, `__str__` method-ingizga kerakli o'zgartirishlarni kiriting.
 
-The previous example should now print out
+Oldingi misol endi quyidagini chop etishi kerak
 
 <sample-output>
 
@@ -384,14 +384,14 @@ The previous example should now print out
 
 </sample-output>
 
-## All the items
+## Barcha buyumlar
 
-Please add the following methods to your `Suitcase` class definition:
+Iltimos, `Suitcase` class ta'rifingizga quyidagi method-larni qo'shing:
 
-- `print_items` prints out all the items stored in the suitcase
-- `weight` returns an integer number representing the combined weight of all the items stored in the suitcase
+- `print_items` chamadonda saqlangan barcha buyumlarni chop etadi
+- `weight` chamadonda saqlangan barcha buyumlarning umumiy og'irligini ifodalovchi butun son (integer) qaytaradi
 
-Your class should now work with the following program:
+Class-ingiz endi quyidagi dastur bilan ishlashi kerak:
 
 ```python
 book = Item("ABC Book", 2)
@@ -409,7 +409,7 @@ combined_weight = suitcase.weight()
 print(f"Combined weight: {combined_weight} kg")
 ```
 
-Executing the above program should print out this:
+Yuqoridagi dasturni bajarish quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -421,13 +421,13 @@ Combined weight: 7 kg
 
 </sample-output>
 
-If you have implemented your `Suitcase` class with more than two instance variables, please make the required changes so that each instance has only two data attributes: the maximum weight and a list of items within.
+Agar `Suitcase` class-ingizni ikkitadan ortiq instance variable (nusxa o'zgaruvchisi) bilan amalga oshirgan bo'lsangiz, iltimos, kerakli o'zgartirishlarni kiriting, shunda har bir instance faqat ikkita data attribute-ga ega bo'ladi: maksimal og'irlik va ichidagi buyumlar list-i.
 
-## The heaviest item
+## Eng og'ir buyum
 
-Please add a new method to your `Suitcase` class: `heaviest_item` should return the `Item` which is the heaviest. If there are two or more items with the same, heaviest weight, the method may return any one of these. The method should return a reference to an object. If the suitcase is empty, the method should return `None`.
+Iltimos, `Suitcase` class-ingizga yangi method qo'shing: `heaviest_item` eng og'ir bo'lgan `Item`ni qaytarishi kerak. Agar bir xil, eng og'ir vaznga ega ikki yoki undan ortiq buyum bo'lsa, method ulardan istalgan birini qaytarishi mumkin. Method object-ga reference qaytarishi kerak. Agar chamadon bo'sh bo'lsa, method `None` qaytarishi kerak.
 
-Your class should now work with the following program:
+Class-ingiz endi quyidagi dastur bilan ishlashi kerak:
 
 ```python
 book = Item("ABC Book", 2)
@@ -443,7 +443,7 @@ heaviest = suitcase.heaviest_item()
 print(f"The heaviest item: {heaviest}")
 ```
 
-Executing the above program should print out this:
+Yuqoridagi dasturni bajarish quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -451,17 +451,17 @@ The heaviest item: Brick (4 kg)
 
 </sample-output>
 
-## Cargo hold
+## Yuk bo'limi
 
-Please write a class named `CargoHold` with the following methods:
+Iltimos, quyidagi method-larga ega `CargoHold` nomli class yozing:
 
-- a constructor which takes the maximum weight as an argument
-- a method named `add_suitcase` which adds the suitcase given as an argument to the cargo hold
-- a `__str__` method which returns a string in the format "x suitcases, space for y kg"
+- maksimal og'irlikni argument sifatida qabul qiluvchi constructor
+- argument sifatida berilgan chamadonni yuk bo'limiga qo'shuvchi `add_suitcase` nomli method
+- "x suitcases, space for y kg" formatidagi string qaytaruvchi `__str__` method
 
-The class should make sure that the combined weight of the items stored within any `CargoHold` does not exceed the maximum weight set for that instance. If the maximum weight would be exceeded when the `add_suitcase` method is called, the new suitcase should not be added to the cargo hold.
+Class har qanday `CargoHold` ichida saqlangan buyumlarning umumiy og'irligi o'sha instance uchun belgilangan maksimal og'irlikdan oshmasligini ta'minlashi kerak. Agar `add_suitcase` method-i chaqirilganda maksimal og'irlik oshib ketadigan bo'lsa, yangi chamadon yuk bo'limiga qo'shilmasligi kerak.
 
-Your class should now work with the following program:
+Class-ingiz endi quyidagi dastur bilan ishlashi kerak:
 
 ```python
 cargo_hold = CargoHold(1000)
@@ -493,11 +493,11 @@ print(cargo_hold)
 
 </sample-output>
 
-## The contents of the cargo hold
+## Yuk bo'limining tarkibi
 
-Please add a method named `print_items` to your `CargoHold` class. It should print out all the items in all the suitcases within the cargo hold.
+Iltimos, `CargoHold` class-ingizga `print_items` nomli method qo'shing. U yuk bo'limidagi barcha chamadonlardagi barcha buyumlarni chop etishi kerak.
 
-Your class should now work with the following program:
+Class-ingiz endi quyidagi dastur bilan ishlashi kerak:
 
 ```python
 book = Item("ABC Book", 2)
@@ -519,7 +519,7 @@ print("The suitcases in the cargo hold contain the following items:")
 cargo_hold.print_items()
 ```
 
-Executing the above program should print out this:
+Yuqoridagi dasturni bajarish quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -532,7 +532,7 @@ Brick (4 kg)
 
 </programming-exercise>
 
-Please respond to a quick questionnaire on this week's materials.
+Iltimos, ushbu haftaning materiallari bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="42accf05-8328-5277-bf26-259a59852362"></quiz>
 
