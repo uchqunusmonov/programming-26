@@ -1,33 +1,33 @@
 ---
 path: '/part-4/2-more-functions'
-title: 'More functions'
+title: 'Funksiyalar haqida batafsilroq'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know more about the arguments and parameters of functions
-- You will know how to return values from functions, and how to use the values in your code
-- You will be able to add type hints for parameters and return values
+- Siz function (funksiya)-larning argument (argument) va parameter (parametr)-lari haqida ko'proq bilib olasiz
+- Siz function-lardan qiymatlarni qanday qaytarishni va bu qiymatlarni kodingizda qanday ishlatishni bilib olasiz
+- Siz parametr-lar va qaytariladigan qiymat (return value) uchun type hint (tur ko'rsatmasi)-lar qo'sha olasiz
 
 </text-box>
 
-Let's quickly recap Python functions. Functions are defined with the keyword `def`:
+Keling, Python funksiyalarini qisqacha takrorlab olaylik. Funksiyalar `def` kalit so'zi bilan aniqlanadi:
 
 ```python
 def message():
     print("This message was brought to you by a function")
 ```
 
-This function can be called in your program code like this:
+Bu funksiyani dastur kodingizda quyidagicha chaqirish mumkin:
 
 ```python
 message()
 ```
 
-Your program would then print out
+Shunda dasturingiz quyidagini chiqaradi
 
 <sample-output>
 
@@ -35,11 +35,11 @@ This message was brought to you by a function
 
 </sample-output>
 
-## The parameters and arguments of a function
+## Funksiyaning parametrlari va argumentlari
 
-A function can take one or more arguments. When the function is called, the arguments are assigned to variables, which are defined in the function definition. These variables are called parameters, and they are listed inside the parentheses after the function name.
+Funksiya bir yoki bir nechta argument qabul qilishi mumkin. Funksiya chaqirilganda argument-lar funksiya ta'rifida aniqlangan variable (o'zgaruvchi)-larga tayinlanadi. Bu o'zgaruvchilar parametr-lar deb ataladi va ular funksiya nomidan keyingi qavslar ichida sanab o'tiladi.
 
-In the following code the function `greet` has one parameter defined, while the function `sum` has two.
+Quyidagi kodda `greet` funksiyasida bitta parametr, `sum` funksiyasida esa ikkita parametr aniqlangan.
 
 ```python
 def greet(name):
@@ -61,46 +61,46 @@ The sum of the arguments is 5
 
 </sample-output>
 
-<text-box variant='hint' name='Formal vs actual, parameter vs argument'>
+<text-box variant='hint' name='Formal va haqiqiy, parametr va argument'>
 
-The terminology around data passed to functions can feel confusing. To make matters worse, some sources refer to what we have called parameters and arguments as _formal_ and _actual parameters_. Other sources call them _formal_ and _actual arguments_. [The Python documentation](https://docs.python.org/3/glossary.html#term-argument) specifies only the terms _argument_ and _parameter_, so that is what we will use as well.
+Funksiyalarga uzatiladigan ma'lumotlar bilan bog'liq terminologiya chalkash tuyulishi mumkin. Vaziyatni yanada murakkablashtirib, ba'zi manbalar biz parametr va argument deb atagan narsalarni _formal_ va _haqiqiy parametrlar_ deb ataydi. Boshqa manbalar ularni _formal_ va _haqiqiy argumentlar_ deb ataydi. [Python hujjatlari](https://docs.python.org/3/glossary.html#term-argument) faqat _argument_ va _parameter_ atamalarini belgilaydi, shuning uchun biz ham shularni ishlatamiz.
 
-What actually happens when the function call `greet("Emily")` is executed?
+`greet("Emily")` funksiya chaqiruvi bajarilganda aslida nima sodir bo'ladi?
 
-In the function definition `greet(name)` the parameter `name` behaves for all intents and purposes just like a normal variable. We can use it within the function just like we have used variables in the many main functions in our programs thus far.
+`greet(name)` funksiya ta'rifida `name` parametr-i har jihatdan oddiy variable kabi o'zini tutadi. Biz uni funksiya ichida, dasturlarimizdagi ko'plab asosiy funksiyalarda hozirgacha o'zgaruvchilardan foydalanganimiz kabi ishlatishimiz mumkin.
 
-In the function call `greet("Emily")` the argument `"Emily"` is just like any other string we have come across before. For example, we can assign it to a variable.
+`greet("Emily")` funksiya chaqiruvida `"Emily"` argument-i biz avval uchratgan har qanday boshqa satr (string) kabidir. Masalan, uni o'zgaruvchiga tayinlashimiz mumkin.
 
-So, when the function call is executed, the value of the argument, `"Emily"`, is assigned to the parameter variable `name`. For the duration of _this execution_ of the function, `name = "Emily"`. When the function is called with a different argument, the value of `name` will be different.
+Demak, funksiya chaqiruvi bajarilganda `"Emily"` argument qiymati `name` parametr o'zgaruvchisiga tayinlanadi. Funksiyaning _ushbu bajarilishi_ davomida `name = "Emily"`. Funksiya boshqa argument bilan chaqirilsa, `name` qiymati boshqacha bo'ladi.
 
-This terminology may all seem a bit superfluous, but computer science as a discipline does aim to be as exact a science as possible. Using well defined terminology helps.
+Bu terminologiya biroz ortiqcha tuyulishi mumkin, ammo informatika fan sifatida imkon qadar aniq fan bo'lishga intiladi. Aniq belgilangan terminologiyadan foydalanish yordam beradi.
 
 </text-box>
 
-## Error messages when running tests
+## Testlarni ishga tushirishdagi xato xabarlari
 
-Most exercises on this course have automatic tests attached to them. If your program doesn't work as specified in the task, the tests will show an error message, which may or may not be helpful. It is usually worth the trouble to read the error message carefully. 
+Ushbu kursdagi ko'pchilik mashqlarga avtomatik test (test)-lar biriktirilgan. Agar dasturingiz topshiriqda ko'rsatilganidek ishlamasa, testlar xato xabarini ko'rsatadi, u foydali bo'lishi ham, bo'lmasligi ham mumkin. Odatda xato xabarini diqqat bilan o'qishga arziydi.
 
-In some situations the error message might not tell you very much at all. In the next exercise below you may come across this error message:
+Ba'zi holatlarda xato xabari sizga deyarli hech narsa aytmasligi mumkin. Quyidagi keyingi mashqda siz ushbu xato xabariga duch kelishingiz mumkin:
 
 <img src="4_2_1.png">
 
-The message just states that you should be able to call the function `line` with the specified arguments:
+Xabar shunchaki `line` funksiyasini ko'rsatilgan argument-lar bilan chaqira olishingiz kerakligini bildiradi:
 ```python
 line(5, "")
 ```
 
-The actual issue becomes clear when we try executing the function call specified in the error message. You can do this by copying the function call into your program and clicking on the triangle:
+Haqiqiy muammo xato xabarida ko'rsatilgan funksiya chaqiruvini bajarib ko'rganimizda oydinlashadi. Buni funksiya chaqiruvini dasturingizga nusxalab, uchburchakni bosish orqali qilishingiz mumkin:
 
 <img src="4_2_2.png">
 
-The last lines produced by the execution, highlighted in the above image, tell us that line 4 of our code causes the error _IndexError: string index out of range_. In the [previous part](/part-3/2-working-with-strings) there was a similar example, where we tried to use an index that fell outside the scope of the string. This time the error appears because we are trying to access the first character of an empty string, that is, a string of length 0.
+Bajarilish natijasidagi yuqoridagi rasmda ajratib ko'rsatilgan oxirgi qatorlar kodimizning 4-qatori _IndexError: string index out of range_ xatosiga sabab bo'layotganini aytadi. [Oldingi qismda](/part-3/2-working-with-strings) shunga o'xshash misol bor edi, unda biz satr chegarasidan tashqariga chiqadigan index (indeks)dan foydalanishga uringanmiz. Bu safar xato bo'sh satrning, ya'ni uzunligi 0 bo'lgan satrning birinchi belgisiga murojaat qilishga urinayotganimiz uchun paydo bo'ladi.
 
-<programming-exercise name='Line' tmcname='part04-02_line'>
+<programming-exercise name='Chiziq' tmcname='part04-02_line'>
 
-Please write a function named `line`, which takes two arguments: an integer and a string. The function prints out a line of text, the length of which is specified by the first argument. The character used to draw the line should be the first character in the second argument. If the second argument is an empty string, the line should consist of stars.
+Iltimos, ikkita argument oladigan `line` nomli funksiya yozing: butun son (integer) va satr. Funksiya matn chizig'ini chiqaradi, uning uzunligi birinchi argument bilan belgilanadi. Chiziqni chizish uchun ishlatiladigan belgi ikkinchi argumentning birinchi belgisi bo'lishi kerak. Agar ikkinchi argument bo'sh satr bo'lsa, chiziq yulduzchalardan iborat bo'lishi kerak.
 
-An example of expected behaviour:
+Kutilayotgan natijaga misol:
 
 ```python
 line(7, "%")
@@ -120,9 +120,9 @@ LLLLLLLLLL
 
 </programming-exercise>
 
-## Function calls within function calls
+## Funksiya ichidagi funksiya chaqiruvlari
 
-You can call a function from within another function. In fact, we have done so many times before, when we called the `print` function within our own functions in the previous part. Our own functions are functionally no different. In the following example the function `greet_many_times` calls the function `greet` as many times as specified by the argument `times`:
+Bir funksiyani boshqa funksiya ichidan chaqirish mumkin. Aslida, biz buni avval ko'p marta qilganmiz: oldingi qismda o'z funksiyalarimiz ichida `print` funksiyasini chaqirganmiz. Bizning o'z funksiyalarimiz funksional jihatdan farq qilmaydi. Quyidagi misolda `greet_many_times` funksiyasi `greet` funksiyasini `times` argument-i bilan belgilangan marta chaqiradi:
 
 ```python
 def greet(name):
@@ -144,13 +144,13 @@ Hello there, Emily
 
 </sample-output>
 
-<programming-exercise name='A box of hashes' tmcname='part04-03_box_of_hashes'>
+<programming-exercise name='Panjara belgilari qutisi' tmcname='part04-03_box_of_hashes'>
 
-Please write a function named `box_of_hashes`, which prints out a rectangle of hash characters. The function takes one argument, which specifies the height of the rectangle. The rectangle should be ten characters wide.
+Iltimos, panjara (hash) belgilaridan iborat to'rtburchakni chiqaradigan `box_of_hashes` nomli funksiya yozing. Funksiya bitta argument oladi, u to'rtburchakning balandligini belgilaydi. To'rtburchak o'n belgi kengligida bo'lishi kerak.
 
-The function should call the function `line` from the exercise above for the actual printing out. Copy your solution to that exercise above the code for this exercise. Please don't change anything in your `line` function.
+Funksiya haqiqiy chiqarish uchun yuqoridagi mashqdagi `line` funksiyasini chaqirishi kerak. O'sha mashqdagi yechimingizni ushbu mashq kodi ustiga nusxalang. Iltimos, `line` funksiyangizda hech narsani o'zgartirmang.
 
-Some examples of how the function should work:
+Funksiya qanday ishlashi kerakligiga bir nechta misol:
 
 ```python
 box_of_hashes(5)
@@ -175,13 +175,13 @@ box_of_hashes(2)
 
 </programming-exercise>
 
-<programming-exercise name='A square of hashes' tmcname='part04-04_square_of_hashes'>
+<programming-exercise name='Panjara belgilaridan kvadrat' tmcname='part04-04_square_of_hashes'>
 
-Please write a function named `square_of_hashes`, which draws a square of hash characters. The function takes one argument, which determines the length of the side of the square.
+Iltimos, panjara belgilaridan kvadrat chizadigan `square_of_hashes` nomli funksiya yozing. Funksiya bitta argument oladi, u kvadrat tomonining uzunligini belgilaydi.
 
-The function should call the function `line` from the exercise above for the actual printing out. Copy your solution to that exercise above the code for this exercise. Please don't change anything in the `line` function.
+Funksiya haqiqiy chiqarish uchun yuqoridagi mashqdagi `line` funksiyasini chaqirishi kerak. O'sha mashqdagi yechimingizni ushbu mashq kodi ustiga nusxalang. Iltimos, `line` funksiyasida hech narsani o'zgartirmang.
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 square_of_hashes(5)
@@ -207,13 +207,13 @@ square_of_hashes(3)
 
 </programming-exercise>
 
-<programming-exercise name='A square' tmcname='part04-05_square'>
+<programming-exercise name='Kvadrat' tmcname='part04-05_square'>
 
-Please write a function named `square`, which prints out a square of characters, and takes two arguments. The first parameter specifies the length of the side of the square. The second parameter specifies the character used to draw the square.
+Iltimos, belgilardan kvadrat chiqaradigan va ikkita argument oladigan `square` nomli funksiya yozing. Birinchi parametr kvadrat tomonining uzunligini belgilaydi. Ikkinchi parametr kvadratni chizish uchun ishlatiladigan belgini belgilaydi.
 
-The function should call the function `line` from the exercise above for the actual printing out. Copy your solution to that exercise above the code for this exercise. Please don't change anything in the `line` function.
+Funksiya haqiqiy chiqarish uchun yuqoridagi mashqdagi `line` funksiyasini chaqirishi kerak. O'sha mashqdagi yechimingizni ushbu mashq kodi ustiga nusxalang. Iltimos, `line` funksiyasida hech narsani o'zgartirmang.
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 square(5, "*")
@@ -239,13 +239,13 @@ ooo
 
 </programming-exercise>
 
-<programming-exercise name='A triangle' tmcname='part04-06_triangle'>
+<programming-exercise name='Uchburchak' tmcname='part04-06_triangle'>
 
-Please write a function named `triangle`, which draws a triangle of hashes, and takes one argument. The triangle should be as tall and as wide as the value of the argument.
+Iltimos, panjara belgilaridan uchburchak chizadigan va bitta argument oladigan `triangle` nomli funksiya yozing. Uchburchak argument qiymati qadar baland va keng bo'lishi kerak.
 
-The function should call the function `line` from the exercise above for the actual printing out. Copy your solution to that exercise above the code for this exercise. Please don't change anything in the `line` function.
+Funksiya haqiqiy chiqarish uchun yuqoridagi mashqdagi `line` funksiyasini chaqirishi kerak. O'sha mashqdagi yechimingizni ushbu mashq kodi ustiga nusxalang. Iltimos, `line` funksiyasida hech narsani o'zgartirmang.
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 triangle(6)
@@ -272,13 +272,13 @@ triangle(3)
 
 </programming-exercise>
 
-<programming-exercise name='A shape' tmcname='part04-07_shape'>
+<programming-exercise name='Shakl' tmcname='part04-07_shape'>
 
-Please write a function named `shape`, which takes four arguments. The first two parameters specify a triangle, as above, and the character used to draw it. The first parameter also specifies the width of a rectangle, while the third parameter specifies its height. The fourth parameter specifies the filler character of the rectangle. The function prints first the triangle, and then the rectangle below it.
+Iltimos, to'rtta argument oladigan `shape` nomli funksiya yozing. Dastlabki ikkita parametr yuqoridagidek uchburchakni va uni chizish uchun ishlatiladigan belgini belgilaydi. Birinchi parametr shuningdek to'rtburchakning kengligini ham belgilaydi, uchinchi parametr esa uning balandligini belgilaydi. To'rtinchi parametr to'rtburchakning to'ldiruvchi belgisini belgilaydi. Funksiya avval uchburchakni, so'ng uning ostida to'rtburchakni chiqaradi.
 
-The function should call the function `line` from the exercise above for the actual printing out. Copy your solution to that exercise above the code for this exercise. Please don't change anything in the `line` function.
+Funksiya haqiqiy chiqarish uchun yuqoridagi mashqdagi `line` funksiyasini chaqirishi kerak. O'sha mashqdagi yechimingizni ushbu mashq kodi ustiga nusxalang. Iltimos, `line` funksiyasida hech narsani o'zgartirmang.
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 shape(5, "X", 3, "*")
@@ -314,19 +314,19 @@ oo
 
 </sample-output>
 
-**Hint**
+**Maslahat**
 
-Don't try and solve this exercise "all at once". A good first step would be to make sure you can print the triangle reliably. Then you can try adding the rectangle.
+Bu mashqni "bir yo'la" yechishga urinmang. Yaxshi birinchi qadam — uchburchakni ishonchli chiqara olishingizga ishonch hosil qilish bo'ladi. Shundan so'ng to'rtburchakni qo'shib ko'rishingiz mumkin.
 
-This is one of the most important skills of a programmer: **concentrate on small, tangible sections of the problem at a time**. Solve and verify partial solutions, and use them to build towards a complete solution.
+Bu dasturchining eng muhim ko'nikmalaridan biri: **bir vaqtda muammoning kichik, aniq qismlariga e'tibor qarating**. Qisman yechimlarni hal qiling va tekshiring, ulardan to'liq yechim sari qurish uchun foydalaning.
 
 </programming-exercise>
 
-<programming-exercise name='A spruce' tmcname='part04-08_spruce'>
+<programming-exercise name='Archa' tmcname='part04-08_spruce'>
 
-Please write a function named `spruce`, which takes one argument. The function prints out the text `a spruce!`, and the a spruce tree, the size of which is specified by the argument.
+Iltimos, bitta argument oladigan `spruce` nomli funksiya yozing. Funksiya `a spruce!` matnini va undan keyin argument bilan belgilangan o'lchamdagi archa daraxtini chiqaradi.
 
-Calling `spruce(3)` should print out
+`spruce(3)` chaqiruvi quyidagini chiqarishi kerak
 
 <sample-output>
 
@@ -340,7 +340,7 @@ a spruce!
 
 </sample-output>
 
-Calling `spruce(5)` should print out
+`spruce(5)` chaqiruvi quyidagini chiqarishi kerak
 
 <sample-output>
 
@@ -356,29 +356,29 @@ a spruce!
 
 </sample-output>
 
-**NB: to the left of the spruce there should be exactly the right amount of whitespace**. If the shape of the spruce looks correct, but the left edge of the tree is not touching the left edge of the text area in the terminal, the tests will not accept the solution.
+**Eslatma: archaning chap tomonida aynan to'g'ri miqdorda bo'sh joy bo'lishi kerak**. Agar archaning shakli to'g'ri ko'rinsa, lekin daraxtning chap cheti terminaldagi matn maydonining chap chetiga tegmasa, testlar yechimni qabul qilmaydi.
 
 </programming-exercise>
 
-## The return value of a function
+## Funksiyaning qaytariladigan qiymati
 
-Functions can also return values. For instance, the built-in Python function `input` _returns_ an input string typed in by the user. The value returned by a function can be stored in a variable:
+Funksiyalar qiymat ham qaytarishi mumkin. Masalan, Python-ning o'rnatilgan `input` funksiyasi foydalanuvchi kiritgan satrni _qaytaradi_. Funksiya qaytargan qiymatni o'zgaruvchida saqlash mumkin:
 
 ```python
 word = input("Please type in a word: ")
 ```
 
-When you want an integer value from the user, the input from the user has to be converted into an integer. The function we've used for this purpose is `int`, and it also returns a value:
+Foydalanuvchidan butun son qiymati kerak bo'lganda, foydalanuvchi kiritgan ma'lumotni butun songa aylantirish kerak. Buning uchun biz ishlatgan funksiya `int` bo'lib, u ham qiymat qaytaradi:
 
 ```python
 number = int(input("Please type in an integer: "))
 ```
 
-The function `int` takes the string returned by `input` as its argument, and returns an integer type value, if an integer can be parsed from the string.
+`int` funksiyasi `input` qaytargan satrni argument sifatida oladi va agar satrdan butun sonni ajratib olish mumkin bo'lsa, butun son turidagi qiymat qaytaradi.
 
-## The return statement
+## return operatori
 
-The functions you define yourself can also return values. To do this you need the `return` statement. For example, the following function `my_sum` returns the sum of its parameters:
+O'zingiz aniqlagan funksiyalar ham qiymat qaytarishi mumkin. Buning uchun `return` statement (operator)i kerak. Masalan, quyidagi `my_sum` funksiyasi o'z parametrlari yig'indisini qaytaradi:
 
 ```python
 def my_sum(a, b):
@@ -395,7 +395,7 @@ Sum: 5
 
 </sample-output>
 
-Here's another example of a return value. This function asks for the user's name and returns the string the user types in:
+Mana qaytariladigan qiymatga yana bir misol. Bu funksiya foydalanuvchining ismini so'raydi va foydalanuvchi kiritgan satrni qaytaradi:
 
 ```python
 def ask_for_name():
@@ -413,7 +413,7 @@ Hello there, Anna
 
 </sample-output>
 
-The `return` statement ends the execution of the function immediately. The following is a nifty way to create a comparison function:
+`return` operatori funksiya bajarilishini darhol tugatadi. Quyida taqqoslash funksiyasini yaratishning qulay usuli keltirilgan:
 
 ```python
 def smallest(a,b):
@@ -425,7 +425,7 @@ print(smallest(3, 7))
 print(smallest(5, 2))
 ```
 
-The idea here is that if `a` is smaller than `b`, the function returns `a` and exits immediately. If not, the execution continues to the next line, where the value `b` is returned. A function can never execute two separate `return` statements with a single function call.
+Bu yerdagi g'oya shuki, agar `a` `b` dan kichik bo'lsa, funksiya `a` ni qaytaradi va darhol chiqib ketadi. Aks holda bajarilish keyingi qatorga o'tadi, u yerda `b` qiymati qaytariladi. Funksiya bitta chaqiruvda hech qachon ikkita alohida `return` operatorini bajara olmaydi.
 
 <sample-output>
 
@@ -434,7 +434,7 @@ The idea here is that if `a` is smaller than `b`, the function returns `a` and e
 
 </sample-output>
 
-You can make use of the `return` statement even if the function doesn't return a value. Its purpose then is to end the execution of the function:
+Funksiya qiymat qaytarmasa ham `return` operatoridan foydalanishingiz mumkin. Bunda uning vazifasi funksiya bajarilishini tugatishdir:
 
 ```python
 def greet(name):
@@ -448,7 +448,7 @@ greet("")
 greet("Mark")
 ```
 
-If the argument (which gets stored in the variable `name`) is an empty string, the function prints out `???` and exits.
+Agar argument (u `name` o'zgaruvchisida saqlanadi) bo'sh satr bo'lsa, funksiya `???` ni chiqaradi va chiqib ketadi.
 
 <sample-output>
 
@@ -458,9 +458,9 @@ Hello there, Mark
 
 </sample-output>
 
-## Using return values from functions
+## Funksiyalarning qaytargan qiymatlaridan foydalanish
 
-We already know that the return values of functions can be stored in variables:
+Funksiyalarning qaytarilgan qiymatlarini o'zgaruvchilarda saqlash mumkinligini allaqachon bilamiz:
 
 ```python
 def my_sum(a, b):
@@ -476,13 +476,13 @@ The sum is 10
 
 </sample-output>
 
-The return value of a function is a value just like any other. It is not necessary to store it in a variable in order to give it as an argument to the `print` command:
+Funksiyaning qaytargan qiymati boshqa har qanday qiymat kabi qiymatdir. Uni `print` buyrug'iga argument sifatida berish uchun o'zgaruvchida saqlash shart emas:
 
 ```python
 print("The sum is", my_sum(4, 6))
 ```
 
-The return value of a function can become the argument of another function:
+Funksiyaning qaytargan qiymati boshqa funksiyaning argument-iga aylanishi mumkin:
 
 ```python
 def my_sum(a, b):
@@ -501,15 +501,15 @@ The result is 2
 
 </sample-output>
 
-In this case the inner function calls `my_sum(5, 2)` and `my_sum(2, 3)` are executed first. The values they return (7 and 5) are used as the arguments of the outer function call.
+Bu holda ichki funksiya chaqiruvlari `my_sum(5, 2)` va `my_sum(2, 3)` birinchi bajariladi. Ular qaytargan qiymatlar (7 va 5) tashqi funksiya chaqiruvining argument-lari sifatida ishlatiladi.
 
-The outer function call `difference(7, 5)` returns the value 2, which is stored in the variable `result` and printed out.
+Tashqi funksiya chaqiruvi `difference(7, 5)` 2 qiymatini qaytaradi, u `result` o'zgaruvchisida saqlanadi va chiqariladi.
 
-In summary, values returned by functions work exactly like any other value in Python. They can be printed out, stored in variables, used in expressions and used as arguments in other function calls.
+Xulosa qilib aytganda, funksiyalar qaytargan qiymatlar Python-dagi boshqa har qanday qiymat kabi ishlaydi. Ularni chiqarish, o'zgaruvchilarda saqlash, expression (ifoda)-larda ishlatish va boshqa funksiya chaqiruvlarida argument sifatida foydalanish mumkin.
 
-## The difference between return and print
+## return va print o'rtasidagi farq
 
-Sometimes the difference between a function _returning_ a value and a _print statement_ within a function can be confusing. Let's have a look at two different ways of implementing a function for working out which of two values is greater:
+Ba'zan funksiyaning qiymatni _qaytarishi_ va funksiya ichidagi _print operatori_ o'rtasidagi farq chalkash bo'lishi mumkin. Ikki qiymatdan qaysi biri kattaligini aniqlaydigan funksiyani amalga oshirishning ikki xil usulini ko'rib chiqaylik:
 
 ```python
 def max1(a, b):
@@ -537,32 +537,32 @@ max2(7, 2)
 
 </sample-output>
 
-Both versions seem to be working just fine, as the maximum values are printed correctly. There is a fundamental difference between the two, however. The first of the two functions, `max1`, does not print out anything on its own, but instead it _returns_ the value which is greater. If we execute the following line
+Ikkala variant ham yaxshi ishlayotganday ko'rinadi, chunki maksimal qiymatlar to'g'ri chiqarilmoqda. Biroq ikkalasi o'rtasida tub farq bor. Ikki funksiyadan birinchisi, `max1`, o'zi hech narsa chiqarmaydi, buning o'rniga kattaroq qiymatni _qaytaradi_. Agar quyidagi qatorni bajarsak
 
 ```python
 max1(3, 5)
 ```
 
-nothing seems to happen. The return value of the function has to be _used_ in some way in the code which called the function. For instance, it can be stored in a variable and printed out:
+hech narsa sodir bo'lmayotganday tuyuladi. Funksiyaning qaytargan qiymati funksiyani chaqirgan kodda qandaydir tarzda _ishlatilishi_ kerak. Masalan, uni o'zgaruvchida saqlab, chiqarish mumkin:
 
 ```python
 result = max1(3, 5)
 print(result)
 ```
 
-The second version, `max2`, uses the `print` command _within the function_ to print out the greater value. If we want to see the value, it is enough to call the function
+Ikkinchi variant, `max2`, kattaroq qiymatni chiqarish uchun `print` buyrug'idan _funksiya ichida_ foydalanadi. Agar qiymatni ko'rmoqchi bo'lsak, funksiyani chaqirishning o'zi yetarli
 
 ```python
 max2(7, 5)
 ```
 
-and the greater value is printed out. The downside of this handy function is that the value worked out by the function is not available for use in the program which called it. That is why functions which return values are often the better option.
+va kattaroq qiymat chiqariladi. Bu qulay funksiyaning kamchiligi shundaki, funksiya hisoblagan qiymat uni chaqirgan dasturda foydalanish uchun mavjud emas. Shuning uchun qiymat qaytaradigan funksiyalar ko'pincha yaxshiroq tanlov hisoblanadi.
 
-<programming-exercise name='The greatest number' tmcname='part04-09_greatest_number'>
+<programming-exercise name='Eng katta son' tmcname='part04-09_greatest_number'>
 
-Please write a function named  `greatest_number`, which takes three arguments. The function returns the greatest in value of the three.
+Iltimos, uchta argument oladigan `greatest_number` nomli funksiya yozing. Funksiya uchtasidan qiymati eng kattasini qaytaradi.
 
-An example of how the function is used:
+Funksiyadan qanday foydalanishga misol:
 
 ```python
 print(greatest_number(3, 4, 1)) # 4
@@ -572,11 +572,11 @@ print(greatest_number(0, 0, 0)) # 0
 
 </programming-exercise>
 
-<programming-exercise name='Same characters' tmcname='part04-10_same_characters'>
+<programming-exercise name='Bir xil belgilar' tmcname='part04-10_same_characters'>
 
-Please write a function named `same_chars`, which takes one string and two integers as arguments. The integers refer to indexes within the string. The function should return `True` if the two characters at the indexes specified are the same. Otherwise, and especially if either of the indexes falls outside the scope of the string, the function returns `False`.
+Iltimos, argument sifatida bitta satr va ikkita butun son oladigan `same_chars` nomli funksiya yozing. Butun sonlar satr ichidagi indeks-larga ishora qiladi. Agar ko'rsatilgan indekslardagi ikkita belgi bir xil bo'lsa, funksiya `True` qaytarishi kerak. Aks holda, ayniqsa indekslardan biri satr chegarasidan tashqarida bo'lsa, funksiya `False` qaytaradi.
 
-Some examples of how the function is used:
+Funksiyadan qanday foydalanishga ba'zi misollar:
 
 ```python
 # same characters m and m
@@ -591,13 +591,13 @@ print(same_chars("programmer", 0, 12)) # False
 
 </programming-exercise>
 
-<programming-exercise name='First, second and last words' tmcname='part04-11_first_second_last'>
+<programming-exercise name="Birinchi, ikkinchi va oxirgi so'zlar" tmcname='part04-11_first_second_last'>
 
-Please write three functions: `first_word`, `second_word` and `last_word`. Each function takes a string argument.
+Iltimos, uchta funksiya yozing: `first_word`, `second_word` va `last_word`. Har bir funksiya argument sifatida satr oladi.
 
-As their names imply, the functions return either the first, the second or the last word in the sentence they receive as their string argument.
+Nomlaridan ko'rinib turganidek, funksiyalar o'zlari satr argument-i sifatida olgan gapdagi birinchi, ikkinchi yoki oxirgi so'zni qaytaradi.
 
-In each case you may assume the argument string contains at least two separate words, and all words are separated by exactly one space character. There will be no spaces in the beginning or at the end of the argument strings.
+Har bir holatda argument satrida kamida ikkita alohida so'z bor va barcha so'zlar aynan bitta probel belgisi bilan ajratilgan deb faraz qilishingiz mumkin. Argument satrlarining boshida yoki oxirida probellar bo'lmaydi.
 
 ```python
 sentence = "it was a dark and stormy python"
@@ -624,18 +624,18 @@ print(last_word(sentence)) # was
 
 </programming-exercise>
 
-## The type of the argument
+## Argument turi
 
-A quick recap of the data types we've come across so far:
+Hozirgacha uchratgan ma'lumot turlarining qisqacha takrori:
 
-Type          | Python data type | Example
+Tur           | Python ma'lumot turi | Misol
 :-------------|:----------------:|------
-integer       | `int`            | `23`
-floating point number | `float`  | `-0.45`
-string        | `str`            | `"Peter Python"`
-Boolean value | `bool`           | `True`
+butun son (integer)       | `int`            | `23`
+haqiqiy son (floating point number) | `float`  | `-0.45`
+satr (string)        | `str`            | `"Peter Python"`
+mantiqiy qiymat (boolean) | `bool`           | `True`
 
-When you call a function, it will only work correctly if the arguments you give it are of the right type. Let's have a look at an example:
+Funksiyani chaqirganingizda, u faqat berilgan argument-lar to'g'ri turda bo'lgandagina to'g'ri ishlaydi. Keling, misolni ko'rib chiqaylik:
 
 ```python
 def print_many_times(message, times):
@@ -644,7 +644,7 @@ def print_many_times(message, times):
         times -= 1
 ```
 
-The function works as expected if we call it like this:
+Funksiyani quyidagicha chaqirsak, u kutilganidek ishlaydi:
 
 ```python
 print_many_times("Hello there", 5)
@@ -660,7 +660,7 @@ Hello there
 
 </sample-output>
 
-However, if we give the function an argument of the wrong type, it will not work:
+Biroq, agar funksiyaga noto'g'ri turdagi argument bersak, u ishlamaydi:
 
 ```python
 print_many_times("Hello there", "Emily")
@@ -672,9 +672,9 @@ TypeError: '>' not supported between instances of 'str' and 'int'
 
 </sample-output>
 
-The problem here is that the second parameter `times` is compared to an integer, `0`, on line 2 of the function definition. The argument given was `"Emily"`, which is a string, not an integer. Strings and integers cannot be compared so simply, so an error ensues.
+Muammo shundaki, ikkinchi parametr `times` funksiya ta'rifining 2-qatorida butun son `0` bilan solishtiriladi. Berilgan argument `"Emily"` bo'lib, bu butun son emas, satrdir. Satrlar va butun sonlarni bunchalik oddiy solishtirib bo'lmaydi, shuning uchun xato yuzaga keladi.
 
-To avoid issues like this you can include _type hints_ in your function definitions. The type hint specifies the type of the argument intended for the function:
+Bunday muammolarning oldini olish uchun funksiya ta'riflaringizga _type hints (tur ko'rsatmalari)_ kiritishingiz mumkin. Tur ko'rsatmasi funksiya uchun mo'ljallangan argument turini belgilaydi:
 
 ```python
 def print_many_times(message : str, times : int):
@@ -683,9 +683,9 @@ def print_many_times(message : str, times : int):
         times -= 1
 ```
 
-This tells anyone using the function that the argument stored in `message` is supposed to be a string, and the argument stored in `times` is supposed to be an integer.
+Bu funksiyadan foydalanayotgan har bir kishiga `message` da saqlanadigan argument satr, `times` da saqlanadigan argument esa butun son bo'lishi kerakligini bildiradi.
 
-Similarly, the return value of a function can be hinted at in the function definition:
+Xuddi shunday, funksiyaning qaytariladigan qiymatiga ham funksiya ta'rifida ishora qilish mumkin:
 
 ```python
 def ask_for_name() -> str:
@@ -693,9 +693,9 @@ def ask_for_name() -> str:
     return name
  ```
 
-This tells the user of the function that the function is supposed to return a string.
+Bu funksiyadan foydalanuvchiga funksiya satr qaytarishi kerakligini bildiradi.
 
-**NB:** Type hinting is literally just hinting about the type of the argument or the return value. It is not a guarantee of type, and definitely not a safeguard against type errors. If a function receives an argument or returns a value of the wrong type, the function is still executed, but it might not work correctly.
+**Eslatma:** Tur ko'rsatmasi (type hinting) so'zma-so'z faqat argument yoki qaytariladigan qiymat turi haqida ishoradir. Bu turning kafolati emas va tur xatolaridan himoya ham emas. Agar funksiya noto'g'ri turdagi argument olsa yoki noto'g'ri turdagi qiymat qaytarsa, funksiya baribir bajariladi, ammo to'g'ri ishlamasligi mumkin.
 
 <!---
 A quiz to review the contents of this section:
