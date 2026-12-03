@@ -1,27 +1,27 @@
 ---
 path: '/part-9/3-encapsulation'
-title: 'Encapsulation'
+title: 'Inkapsulyatsiya'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what encapsulation means
-- You will be able to create private attributes
-- You will know how to create getters and setters for your attributes
+- Encapsulation (inkapsulyatsiya) nimani anglatishini bilib olasiz
+- Private attribute (atribut)-larni yarata olasiz
+- Attribute-laringiz uchun getter va setter-larni yaratishni bilib olasiz
 
 </text-box>
 
-In object oriented programming the term _client_ refers to a program which uses a class, or instances of a class. A class offers the client _services_ through which the client can access the objects created based on the class. The goals here are that
+Object oriented programming (obyektga yo'naltirilgan dasturlash)da _mijoz_ (client) atamasi class (sinf) yoki class-ning instance (nusxa)-laridan foydalanadigan dasturni bildiradi. Class mijozga _xizmatlar_ ko'rsatadi, ular orqali mijoz class asosida yaratilgan object (obyekt)-larga murojaat qila oladi. Bunda maqsadlar quyidagilar:
 
-1) the use of a class and/or objects is as simple as possible from the client's point of view
-2) the _integrity_ of any object is preserved at all times
+1) class va/yoki object-lardan foydalanish mijoz nuqtai nazaridan imkon qadar sodda bo'lishi
+2) har qanday object-ning _yaxlitligi_ (integrity) doimo saqlanishi
 
-The integrity of an object means that the _state_ of an object always remains acceptable. In practice this means that the values of the object's attributes are always acceptable. For example, an object representing a date should never have 13 as the value of the month, an object modelling a student should never have a negative number as the value of study credits attained, and so forth.
+Object yaxlitligi object-ning _holati_ (state) doimo maqbul bo'lib qolishini anglatadi. Amalda bu object attribute-larining qiymatlari doimo maqbul bo'lishini bildiradi. Masalan, sanani ifodalovchi object-da oy qiymati hech qachon 13 bo'lmasligi kerak, talabani modellashtiruvchi object-da to'plangan o'quv kreditlari qiymati hech qachon manfiy son bo'lmasligi kerak va hokazo.
 
-Let's take a look at a class named Student:
+Keling, Student nomli class-ni ko'rib chiqamiz:
 
 ```python
 class Student:
@@ -35,7 +35,7 @@ class Student:
             self.study_credits += study_credits
 ```
 
-The `Student` object offers its clients the method `add_credits`, which allows the client to add a specified number of credits to the student's total. The method ensures the value passed as the argument is above zero. The following code adds study credits on three occasions:
+`Student` object-i o'z mijozlariga `add_credits` method (metod)-ini taqdim etadi, u mijozga talabaning umumiy kreditiga ma'lum miqdordagi kreditni qo'shish imkonini beradi. Method argument sifatida uzatilgan qiymat noldan katta ekanligini tekshiradi. Quyidagi kod o'quv kreditlarini uch marta qo'shadi:
 
 ```python
 sally = Student("Sally Student", "12345")
@@ -51,7 +51,7 @@ Study credits: 20
 
 </sample-output>
 
-Despite the method definition it is still possible to access the `study_credits` attribute directly. This could result in an erroneous state where the integrity of the object is lost:
+Method ta'rifiga qaramay, `study_credits` attribute-iga baribir to'g'ridan-to'g'ri murojaat qilish mumkin. Bu object yaxlitligi yo'qoladigan noto'g'ri holatga olib kelishi mumkin:
 
 ```python
 sally = Student("Sally Student", "12345")
@@ -65,9 +65,9 @@ Study credits: -100
 
 </sample-output>
 
-## Encapsulation
+## Inkapsulyatsiya {#encapsulation}
 
-A common feature in object oriented programming languages is that classes can usually hide their attributes from any prospective clients. Hidden attributes are usually called _private_. In Python this privacy is achieved by adding two underscores `__` to the beginning of the attribute name:
+Object oriented programming tillarining keng tarqalgan xususiyati shundaki, class-lar odatda o'z attribute-larini har qanday potentsial mijozlardan yashira oladi. Yashirilgan attribute-lar odatda _private_ deb ataladi. Python'da bu maxfiylik attribute nomining boshiga ikkita pastki chiziq `__` qo'shish orqali erishiladi:
 
 ```python
 class CreditCard:
@@ -77,7 +77,7 @@ class CreditCard:
         self.name = name
 ```
 
-A private attribute is not directly visible to the client. Trying to refer to it causes an error. In the above example the `name` attribute can be easily accessed and changed:
+Private attribute mijozga to'g'ridan-to'g'ri ko'rinmaydi. Unga murojaat qilishga urinish xatoga olib keladi. Yuqoridagi misolda `name` attribute-iga osongina murojaat qilish va uni o'zgartirish mumkin:
 
 ```python
 card = CreditCard("123456","Randy Riches")
@@ -93,7 +93,7 @@ Charlie Churchmouse
 
 </sample-output>
 
-Trying to print out the card number, however, causes and error:
+Karta raqamini chop etishga urinish esa xatoga olib keladi:
 
 ```python
 card = CreditCard("123456","Randy Riches")
@@ -106,9 +106,9 @@ AttributeError: 'CreditCard' object has no attribute '__number'
 
 </sample-output>
 
-Hiding attributes from clients is called _encapsulation_. As the name implies, the attribute is "enclosed in a capsule". The client is then offered a suitable interface for accessing and processing the data stored in the object.
+Attribute-larni mijozlardan yashirish _encapsulation_ deb ataladi. Nomidan ko'rinib turibdiki, attribute "kapsula ichiga yopiladi". Shunda mijozga object-da saqlangan ma'lumotlarga murojaat qilish va ularni qayta ishlash uchun mos interfeys taqdim etiladi.
 
-Let's add another encapsulated attribute: the balance on the credit card. This time we'll also add publicly visible methods which allow the client to access and change the balance:
+Keling, yana bitta inkapsulyatsiya qilingan attribute qo'shamiz: kredit kartadagi balans. Bu safar mijozga balansga murojaat qilish va uni o'zgartirish imkonini beruvchi ochiq (public) method-larni ham qo'shamiz:
 
 ```python
 class CreditCard:
@@ -150,19 +150,19 @@ print(card.retrieve_balance())
 
 </sample-output>
 
-The balance cannot be changed directly because the attribute is private, but we've included the methods `deposit_money` and `withdraw_money` for changing the value. The method `retrieve_balance` returns the value stored in balance. The methods include some rudimentary checks for retaining the integrity of the object: for instance, the card cannot be overdrawn.
+Balansni to'g'ridan-to'g'ri o'zgartirib bo'lmaydi, chunki attribute private, lekin qiymatni o'zgartirish uchun `deposit_money` va `withdraw_money` method-larini qo'shdik. `retrieve_balance` method-i balansda saqlangan qiymatni qaytaradi. Method-lar object yaxlitligini saqlash uchun ba'zi oddiy tekshiruvlarni o'z ichiga oladi: masalan, kartadan balansdan ortiq pul yechib bo'lmaydi.
 
-<programming-exercise name='Car' tmcname='part09-09_car'>
+<programming-exercise name='Avtomobil' tmcname='part09-09_car'>
 
-Please implement a class named `Car` which has two private, _encapsulated_ variables: the amount of petrol in the tank (0 to 60 litres) and odometer reading (in kilometres). The car consumes one litre of petrol per kilometre.
+Iltimos, ikkita private, _inkapsulyatsiya qilingan_ variable (o'zgaruvchi)ga ega `Car` nomli class yarating: bakdagi benzin miqdori (0 dan 60 litrgacha) va odometr ko'rsatkichi (kilometrlarda). Avtomobil har bir kilometrga bir litr benzin sarflaydi.
 
-The class should also contain the following methods:
+Class shuningdek quyidagi method-larni ham o'z ichiga olishi kerak:
 
-- `fill_up()` which fills up the tank
-- `drive(km:int)` which drives the car for the distance indicated, or for however long the petrol in the tank allows
-- `__str__` which returns a string representation of the car as per the examples below
+- `fill_up()` bakni to'ldiradi
+- `drive(km:int)` avtomobilni ko'rsatilgan masofaga yoki bakdagi benzin yetgancha haydaydi
+- `__str__` avtomobilning string (satr) ko'rinishini quyidagi misollarga muvofiq qaytaradi
 
-An example of how the class is used:
+Class qanday ishlatilishiga misol:
 
 ```python
 car = Car()
@@ -191,19 +191,19 @@ Car: odometer reading 60 km, petrol remaining 60 litres
 
 </sample-output>
 
-**NB:** you are asked to encapsulate the amount of petrol left and the odometer reading. It should not be possible to access them directly from outside the class's own methods.
+**Eslatma:** sizdan qolgan benzin miqdori va odometr ko'rsatkichini inkapsulyatsiya qilish talab etiladi. Ularga class-ning o'z method-laridan tashqaridan to'g'ridan-to'g'ri murojaat qilish imkoni bo'lmasligi kerak.
 
 </programming-exercise>
 
-## A brief note on private attributes, Python and object oriented programming
+## Private attribute-lar, Python va object oriented programming haqida qisqa eslatma
 
-There are ways around the underscore `__` notation for hiding attributes, which you may come across if you search for resources online. No Python attribute is truly private, and this is intentional on the part of the creators of Python. On the other hand, a Python programmer is generally expected to respect the visibility guidelines set in classes, and it takes a special effort to get around these. In other object oriented programming languages, such as Java, private variables are often truly hidden, and it is best if you think of private Python variables as such as well.
+Agar internetda manbalarni qidirsangiz, attribute-larni yashirish uchun pastki chiziq `__` belgisini aylanib o'tish yo'llariga duch kelishingiz mumkin. Hech bir Python attribute-i haqiqiy ma'noda private emas va bu Python yaratuvchilari tomonidan ataylab shunday qilingan. Boshqa tomondan, Python dasturchisidan odatda class-larda belgilangan ko'rinish qoidalariga rioya qilishi kutiladi, ularni aylanib o'tish esa alohida harakat talab qiladi. Java kabi boshqa object oriented programming tillarida private variable-lar ko'pincha haqiqatan yashirilgan bo'ladi va Python'dagi private variable-larni ham shunday deb tasavvur qilganingiz ma'qul.
 
-## Getters and setters
+## Getter va setter-lar {#getters-and-setters}
 
-In object oriented programming, methods which are dedicated to accessing and changing attributes are usually called _getters_ and _setters_. Not all Python programmers use the terms "getter" and "setter", but the concept of _properties_ outlined below is very similar, which is why we will use the generally accepted object oriented programming terminology here. 
+Object oriented programming'da attribute-larga murojaat qilish va ularni o'zgartirishga bag'ishlangan method-lar odatda _getter_ va _setter_ deb ataladi. Barcha Python dasturchilari "getter" va "setter" atamalarini ishlatavermaydi, lekin quyida bayon etilgan _property_ (xususiyat) tushunchasi juda o'xshash, shuning uchun biz bu yerda umume'tirof etilgan object oriented programming terminologiyasidan foydalanamiz.
 
-So, above we created some public methods for accessing private attributes, but there is a more straightforward, "pythonic" way of accessing attributes. Let's have a look at a simple class named `Wallet` with a single, private attribute `money`:
+Demak, yuqorida biz private attribute-larga murojaat qilish uchun ba'zi public method-lar yaratdik, lekin attribute-larga murojaat qilishning yanada sodda, "pythonic" usuli ham bor. Keling, bitta private `money` attribute-iga ega `Wallet` nomli oddiy class-ni ko'rib chiqamiz:
 
 ```python
 class Wallet:
@@ -211,7 +211,7 @@ class Wallet:
         self.__money = 0
 ```
 
-We can add getter and setter methods for accessing the private attribute using the `@property` decorator:
+Private attribute-ga murojaat qilish uchun `@property` decorator (dekorator) yordamida getter va setter method-larni qo'shishimiz mumkin:
 
 ```python
 class Wallet:
@@ -230,9 +230,9 @@ class Wallet:
             self.__money = money
 ```
 
-First, we define a getter method, which returns the amount of money currently in the wallet. Then we define a setter method, which sets a new value for the money attribute while making sure the new value is not negative.
+Avval hamyonda hozir mavjud pul miqdorini qaytaruvchi getter method-ni aniqlaymiz. Keyin yangi qiymat manfiy emasligini ta'minlagan holda money attribute-ining yangi qiymatini o'rnatuvchi setter method-ni aniqlaymiz.
 
-The new methods can be used like so:
+Yangi method-lardan quyidagicha foydalanish mumkin:
 
 ```python
 wallet = Wallet()
@@ -253,11 +253,11 @@ print(wallet.money)
 
 </sample-output>
 
-As far as the client is concerned, using these new methods is no different from directly accessing an attribute. Parentheses are not necessary; instead it is perfectly acceptable to state `wallet.money = 50`, as if we were simply assigning a value to a variable. Indeed, the purpose was to hide (i.e. encapsulate) the internal implementation of the attribute while offering an easy way of accessing and modifying the data stored in the object.
+Mijoz nuqtai nazaridan bu yangi method-lardan foydalanish attribute-ga to'g'ridan-to'g'ri murojaat qilishdan farq qilmaydi. Qavslar shart emas, aksincha, xuddi variable-ga qiymat berayotgandek `wallet.money = 50` deb yozish to'liq maqbul. Darhaqiqat, maqsad attribute-ning ichki amalga oshirilishini yashirish (ya'ni inkapsulyatsiya qilish) va object-da saqlangan ma'lumotlarga murojaat qilish va ularni o'zgartirishning oson usulini taklif qilish edi.
 
-The previous example has a small problem: the client is not notified of the failure to set a negative value for the money attribute. When a value supplied is clearly wrong, it is usually a good idea to raise an exception and thus let the client know. In this case the exception should probably be of type `ValueError` to signify that the value supplied was unacceptable.
+Oldingi misolda kichik muammo bor: mijozga money attribute-iga manfiy qiymat o'rnatish muvaffaqiyatsiz bo'lgani haqida xabar berilmaydi. Berilgan qiymat aniq noto'g'ri bo'lsa, odatda exception (istisno) ko'tarib, mijozga shu haqda bildirish yaxshi g'oya. Bu holda exception turi berilgan qiymat maqbul emasligini bildirish uchun ehtimol `ValueError` bo'lishi kerak.
 
-Here we have an improved version of the class, along with some code for testing it:
+Mana class-ning yaxshilangan versiyasi va uni sinash uchun ba'zi kod:
 
 ```python
 class Wallet:
@@ -289,19 +289,19 @@ ValueError: The amount must not be below zero
 
 </sample-output>
 
-**NB:** the getter method, i.e. the `@property` decorator, must be introduced before the setter method, or there will be an error when the class is executed. This is because the `@property` decorator defines the name of the "attribute" offerred to the client. The setter method, added with `.setter`, simply adds a new functionality to it.
+**Eslatma:** getter method, ya'ni `@property` decorator, setter method-dan oldin kiritilishi kerak, aks holda class bajarilganda xato yuzaga keladi. Buning sababi `@property` decorator mijozga taqdim etiladigan "attribute" nomini belgilaydi. `.setter` bilan qo'shilgan setter method esa unga shunchaki yangi funksionallik qo'shadi.
 
-<programming-exercise name='Recording' tmcname='part09-10_recording'>
+<programming-exercise name='Yozuv' tmcname='part09-10_recording'>
 
-Please create a class named `Recording` which models a single recording. The class should have one private variable: `__length` of type integer.
+Iltimos, bitta yozuvni modellashtiruvchi `Recording` nomli class yarating. Class-da bitta private variable bo'lishi kerak: integer (butun son) turidagi `__length`.
 
-Please implement the following:
+Iltimos, quyidagilarni amalga oshiring:
 
-* a constructor which takes the length as an argument
-* a getter method `length` which returns the length of the recording
-* a setter method which sets the length of the recording
+* uzunlikni argument sifatida qabul qiluvchi constructor (konstruktor)
+* yozuv uzunligini qaytaruvchi `length` getter method-i
+* yozuv uzunligini o'rnatuvchi setter method
 
-It should be possible to make use of the class as follows:
+Class-dan quyidagicha foydalanish mumkin bo'lishi kerak:
 
 ```python
 the_wall = Recording(43)
@@ -318,13 +318,13 @@ print(the_wall.length)
 </sample-output>
 
 
-If the argument for either the constructor or the setter method is below zero, this should raise a `ValueError`.
+Agar constructor yoki setter method uchun argument noldan kichik bo'lsa, bu `ValueError` ko'tarishi kerak.
 
-If you need a refresher on raising exceptions, please see [part 6](/part-6/3-errors#raising-exceptions) of the course materials.
+Agar exception-larni ko'tarish bo'yicha eslatma kerak bo'lsa, kurs materialining [6-qismiga](/part-6/3-errors#raising-exceptions) qarang.
 
 </programming-exercise>
 
-The following example has a class with two private attributes, along with getters and setters for both. Please try the program out with different values passed as arguments:
+Quyidagi misolda ikkita private attribute-ga ega class va ikkalasi uchun getter va setter-lar keltirilgan. Iltimos, dasturni argument sifatida turli qiymatlar berib sinab ko'ring:
 
 ```python
 class Player:
@@ -375,9 +375,9 @@ Buster Ballmer
 
 </sample-output>
 
-To finish off this section, let's take a look at a class which models a simple diary. All attributes are private, but they are handled through differing interfaces: the owner of the diary has getter and setter methods, but the diary entries are processed with "traditional" methods. In this case it makes sense to deny the client all access to the internal data structure of the diary. Only the public methods are directly visible to the client. 
+Ushbu bo'limni yakunlash uchun oddiy kundalikni modellashtiruvchi class-ni ko'rib chiqamiz. Barcha attribute-lar private, lekin ular turlicha interfeyslar orqali qayta ishlanadi: kundalik egasi uchun getter va setter method-lar bor, kundalik yozuvlari esa "an'anaviy" method-lar bilan qayta ishlanadi. Bu holda mijozga kundalikning ichki data structure (ma'lumotlar tuzilmasi)ga har qanday murojaatni taqiqlash mantiqan to'g'ri. Mijozga faqat public method-lar to'g'ridan-to'g'ri ko'rinadi.
 
-Encapsulation also ensures that the internal implementation of the class can be changed at will, provided that the public interface stays intact. The client does not have to know or care whether the internal data structure is based on lists, dictionaries, or something completely different.
+Encapsulation shuningdek, public interfeys o'zgarishsiz qolsa, class-ning ichki amalga oshirilishini xohlagancha o'zgartirish imkonini beradi. Mijozga ichki data structure list-larga, dictionary (lug'at)-larga yoki mutlaqo boshqa narsaga asoslanganligini bilish yoki bu haqda qayg'urish shart emas.
 
 ```python
 class Diary:
@@ -422,19 +422,19 @@ A total of 3 entries
 
 </sample-output>
 
-<programming-exercise name='Weather station' tmcname='part09-11_weather_station'>
+<programming-exercise name='Ob-havo stansiyasi' tmcname='part09-11_weather_station'>
 
-Please create a class named `WeatherStation` which is used to store observations about the weather. The class should have the following public attributes:
+Iltimos, ob-havo haqidagi kuzatuvlarni saqlash uchun ishlatiladigan `WeatherStation` nomli class yarating. Class quyidagi public a'zolarga ega bo'lishi kerak:
 
-* a constructor which takes the name of the station as its argument
-* a method named `add_observation(observation: str)` which adds an observation as the last entry in a list
-* a method named `latest_observation()` which returns the latest observation added to the list. If there are no observations yet, the method should return an _empty string_.
-* a method named `number_of_observations()` which returns the total number of observations added
-* a `__str__` method which returns the name of the station and the total number of observations added as per the example below.
+* stansiya nomini argument sifatida qabul qiluvchi constructor
+* kuzatuvni list-ning oxirgi elementi sifatida qo'shuvchi `add_observation(observation: str)` nomli method
+* list-ga qo'shilgan eng oxirgi kuzatuvni qaytaruvchi `latest_observation()` nomli method. Agar hali kuzatuvlar bo'lmasa, method _bo'sh satr_ qaytarishi kerak.
+* qo'shilgan kuzatuvlarning umumiy sonini qaytaruvchi `number_of_observations()` nomli method
+* stansiya nomini va qo'shilgan kuzatuvlarning umumiy sonini quyidagi misolga muvofiq qaytaruvchi `__str__` method-i.
 
-All attributes should be encapsulated, so they can't be directly accessed. It is up to you how you implement the class, as long as the public interface is exactly as described above.
+Barcha attribute-lar inkapsulyatsiya qilingan bo'lishi kerak, shuning uchun ularga to'g'ridan-to'g'ri murojaat qilib bo'lmaydi. Class-ni qanday amalga oshirishingiz o'zingizga bog'liq, faqat public interfeys yuqorida tasvirlanganidek bo'lsa bas.
 
-An example of how the class is used:
+Class qanday ishlatilishiga misol:
 
 ```python
 station = WeatherStation("Houston")

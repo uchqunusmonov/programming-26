@@ -1,23 +1,23 @@
 ---
 path: '/part-9/2-objects-as-attributes'
-title: 'Objects as attributes'
+title: "Obyektlar attribute sifatida"
 hidden: False
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to use objects as attributes in other objects
-- You will be familiar with the keyword `None`
+- Object (obyekt)-larni boshqa object-larda attribute (atribut) sifatida ishlatishni bilib olasiz
+- `None` kalit so'zi bilan tanishasiz
 
 </text-box>
 
-We have already seen examples of classes which have lists as attributes. As there is thus nothing stopping us from including mutable objects as attributes in our classes, we might as well use instances of our own classes as attributes in other classes we've defined ourselves. In the following examples we will define the classes `Course`, `Student` and `CompletedCourse`. A completed course makes use of the first two classes. The class definitions are very short and simple in order to better concentrate on the technique of using instances of our own classes as attributes.
+Biz list (ro'yxat)-larni attribute sifatida ishlatuvchi class (sinf)-lar misollarini allaqachon ko'rdik. Class-larimizga attribute sifatida mutable (o'zgaruvchan) object-larni kiritishga hech narsa to'sqinlik qilmagani uchun, o'zimiz aniqlagan boshqa class-larda attribute sifatida o'z class-larimizning instance (nusxa)-laridan ham foydalanishimiz mumkin. Quyidagi misollarda biz `Course`, `Student` va `CompletedCourse` class-larini aniqlaymiz. Tugallangan kurs birinchi ikkita class-dan foydalanadi. Class ta'riflari o'z class-larimiz instance-laridan attribute sifatida foydalanish texnikasiga yaxshiroq e'tibor qaratish uchun juda qisqa va sodda qilingan.
 
-We will assume each class is defined in a separate file.
+Har bir class alohida file (fayl)-da aniqlangan deb faraz qilamiz.
 
-First we define the class `Course` in a file named `course.py`:
+Avval `course.py` nomli file-da `Course` class-ini aniqlaymiz:
 
 ```python
 class Course:
@@ -27,7 +27,7 @@ class Course:
         self.credits = credits
 ```
 
-Next, the class `Student` in a file named `student.py`:
+Keyin `student.py` nomli file-da `Student` class-ini aniqlaymiz:
 
 ```python
 class Student:
@@ -37,7 +37,7 @@ class Student:
         self.credits = credits
 ```
 
-Finally, the class `CompletedCourse` is defined in a file named `completedcourse.py`. As it uses the other two classes, they have to be imported before they can be used:
+Nihoyat, `completedcourse.py` nomli file-da `CompletedCourse` class-i aniqlanadi. U qolgan ikkita class-dan foydalangani uchun, ularni ishlatishdan oldin import qilish kerak:
 
 ```python
 from course import Course
@@ -50,7 +50,7 @@ class CompletedCourse:
         self.grade = grade
 ```
 
-Here is an example of a main function which adds some completed courses to a list:
+Mana, ba'zi tugallangan kurslarni list-ga qo'shuvchi main function (asosiy funksiya) misoli:
 
 ```python
 from completedcourse import CompletedCourse
@@ -86,15 +86,15 @@ Tina
 
 </sample-output>
 
-What exactly is happening with all the dots on the line `print(course.student.name)`?
+`print(course.student.name)` qatoridagi barcha nuqtalarda aynan nima sodir bo'layotgan?
 
-* `course` is an instance of the class `CompletedCourse`
-* `student` refers to an attribute of the `CompletedCourse` object, which is an object of type `Student`
-* the attribute `name` in the `Student` object contains the name of the student
+* `course` bu `CompletedCourse` class-ining instance-i
+* `student` `CompletedCourse` object-ining attribute-iga ishora qiladi, u `Student` turidagi object
+* `Student` object-idagi `name` attribute-i talabaning ismini saqlaydi
 
-## When is an import necessary?
+## Import qachon kerak bo'ladi?
 
-In the examples above an `import` statement appeared quite a few times:
+Yuqoridagi misollarda `import` statement (operator) bir necha marta uchradi:
 
 ```python
 from completedcourse import CompletedCourse
@@ -104,7 +104,7 @@ from student import Student
 # rest of the main function
 ```
 
-An `import` statement is only necessary when using code which is defined somewhere outside the current file (or Python interpreter session). This includes situations where we want to use something defined in the Python standard library. For example, the `math` module contains some mathematical operations:
+`import` statement faqat joriy file (yoki Python interpreter sessiyasi) tashqarisida biror joyda aniqlangan koddan foydalanishda kerak bo'ladi. Bunga Python standard library (standart kutubxona)-da aniqlangan biror narsadan foydalanmoqchi bo'lgan holatlar ham kiradi. Masalan, `math` module (modul)-i ba'zi matematik amallarni o'z ichiga oladi:
 
 ```python
 import math
@@ -113,11 +113,11 @@ x = 10
 print(f"the square root of {x} is {math.sqrt(x)}")
 ```
 
-In the example above we assumed the three classes were each defined in a separate file, and the main function was run from yet another file. This is why the `import` statements were necessary.
+Yuqoridagi misolda biz uchala class har biri alohida file-da aniqlangan va main function yana boshqa file-dan ishga tushirilgan deb faraz qildik. Shu sababli `import` statement-lar kerak bo'lgan.
 
-If all program code is written in the same file, as most of the exercises on this course advise you to do, **you will not need** `import` statements to use the classes you have defined.
+Agar barcha dastur kodi bitta file-da yozilgan bo'lsa, bu kursdagi ko'pgina mashqlar sizga shunday qilishni maslahat berganidek, o'zingiz aniqlagan class-lardan foydalanish uchun `import` statement-lar **kerak bo'lmaydi**.
 
-If you find yourself writing something along the lines of 
+Agar siz taxminan quyidagicha narsa yozayotganingizni sezsangiz 
 
 ```python
 from person import Person
@@ -125,13 +125,13 @@ from person import Person
 # more code goes here
 ```
 
-it is likely you have gotten something wrong. If you need a refresher, the `import` statement was first introduced in [part 7](/part-7/1-modules) of this course material.
+demak, nimadir noto'g'ri qilgansiz. Agar eslatma kerak bo'lsa, `import` statement ushbu kurs materialining [7-qismida](/part-7/1-modules) birinchi marta kiritilgan.
 
-<programming-exercise name='Pets' tmcname='part09-06_pets'>
+<programming-exercise name='Uy hayvonlari' tmcname='part09-06_pets'>
 
-The exercise template contains the outlines of two classes: `Person` and `Pet`. Each person has one pet. Please change the `__str__` method in the class `Person` so that it also prints out information about the person's pet as shown in the example below.
+Mashq shablonida ikkita class konturi bor: `Person` va `Pet`. Har bir shaxsning bitta uy hayvoni bor. Iltimos, `Person` class-idagi `__str__` method (metod)-ini quyidagi misolda ko'rsatilganidek, shaxsning uy hayvoni haqidagi ma'lumotni ham chop etadigan qilib o'zgartiring.
 
-The string returned by the method _must follow the format specified below exactly_.
+Method qaytaradigan string (satr) _quyida ko'rsatilgan formatga aniq rioya qilishi kerak_.
 
 ```python
 hulda = Pet("Hulda", "mixed-breed dog")
@@ -146,15 +146,15 @@ Levi, whose pal is Hulda, a mixed-breed dog
 
 </sample-output>
 
-**NB:** all class definitions are in the same text file. You should not need to `import` anything.
+**Eslatma:** barcha class ta'riflari bitta matn file-ida. Hech narsani `import` qilishingiz shart emas.
 
 </programming-exercise>
 
-## A list of objects as an attribute of an object
+## Object-ning list-i object-ning attribute-i sifatida
 
-In the examples above we used single instances of other classes as attributes: a Person has a single Pet as an attribute, and a CompletedCourse has one Student and one Course as its attributes.
+Yuqoridagi misollarda biz boshqa class-larning yagona instance-laridan attribute sifatida foydalandik: Person-ning attribute-i sifatida bitta Pet bor, CompletedCourse-ning attribute-lari sifatida esa bitta Student va bitta Course bor.
 
-In object oriented programming it is often the case that we want to have a _collection_ of objects as an attribute. For example, the relationship between a sports team and its players follows this pattern:
+Object oriented programming (obyektga yo'naltirilgan dasturlash)da ko'pincha attribute sifatida object-lar _to'plami_ (collection) kerak bo'ladi. Masalan, sport jamoasi va uning o'yinchilari o'rtasidagi munosabat shu andozaga amal qiladi:
 
 ```python
 class Player:
@@ -182,7 +182,7 @@ class Team:
         print("Goals scored by each player:", goals)
 ```
 
-An example of our class in action:
+Class-imizning ishlashiga misol:
 
 ```python
 ca = Team("Campus Allstars")
@@ -200,13 +200,13 @@ Goals scored by each player: [10, 22, 1]
 
 </sample-output>
 
-<programming-exercise name='A box of presents' tmcname='part09-07_box_of_presents'>
+<programming-exercise name="Sovg'alar qutisi" tmcname='part09-07_box_of_presents'>
 
-In this exercise you will practice wrapping presents. You will write two classes: `Present` and `Box`. A present has a name and a weight, and a box contains presents.
+Ushbu mashqda siz sovg'alarni o'rashni mashq qilasiz. Siz ikkita class yozasiz: `Present` va `Box`. Sovg'aning nomi va og'irligi bor, quti esa sovg'alarni o'z ichiga oladi.
 
-## The Present class
+## Present class-i
 
-Please define the class `Present` which can be used to represent different kinds of presents. The class definition should contain attributes for the name and the weight (in kg) of the present. Instances of the class should work as follows:
+Iltimos, turli xil sovg'alarni ifodalash uchun ishlatiladigan `Present` class-ini aniqlang. Class ta'rifi sovg'aning nomi va og'irligi (kg hisobida) uchun attribute-larni o'z ichiga olishi kerak. Class instance-lari quyidagicha ishlashi kerak:
 
 ```python
 book = Present("ABC Book", 2)
@@ -216,7 +216,7 @@ print("The weight of the present:", book.weight)
 print("Present:", book)
 ```
 
-This should print out
+Bu quyidagini chop etishi kerak
 
 <sample-output>
 
@@ -226,14 +226,14 @@ Present: ABC Book (2 kg)
 
 </sample-output>
 
-## The Box class
+## Box class-i
 
-Please define the class `Box`. You should be able to add presents to the box, and the box should keep track of the combined weight of the presents within. The class definition should contain these methods:
+Iltimos, `Box` class-ini aniqlang. Qutiga sovg'alar qo'shish mumkin bo'lishi va quti ichidagi sovg'alarning umumiy og'irligini hisoblab borishi kerak. Class ta'rifi quyidagi method-larni o'z ichiga olishi kerak:
 
-- `add_present(self, present: Present)` which adds the present given as an argument to the box. The method has no return value.
-- `total_weight(self)` which returns the combined weight of the presents in the box.
+- `add_present(self, present: Present)` argument sifatida berilgan sovg'ani qutiga qo'shadi. Method qaytariladigan qiymatga ega emas.
+- `total_weight(self)` qutidagi sovg'alarning umumiy og'irligini qaytaradi.
 
-You may use the following code to test your class:
+Class-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 book = Present("ABC Book", 2)
@@ -256,11 +256,11 @@ print(box.total_weight())
 
 </programming-exercise>
 
-## None: a reference to nothing
+## None: hech narsaga havola
 
-In Python programming all initialised variables refer to an object. There are, however, inevitably situations where we need to refer to something which does not exist, without causing errors. The keyword `None` represents exactly such an "empty" object.
+Python dasturlashda barcha initsializatsiya qilingan variable (o'zgaruvchi)-lar biror object-ga ishora qiladi. Biroq, xatolarga olib kelmasdan mavjud bo'lmagan narsaga murojaat qilish kerak bo'ladigan holatlar muqarrar. `None` kalit so'zi aynan shunday "bo'sh" object-ni ifodalaydi.
 
-Continuing from the Team and Player example above, let's assume we want to add a method for searching for players on the team by the name of the player. If no such player is found, it might make sense to return `None`:
+Yuqoridagi Team va Player misolini davom ettirib, jamoadagi o'yinchilarni ismi bo'yicha qidirish method-ini qo'shmoqchimiz deylik. Agar bunday o'yinchi topilmasa, `None` qaytarish mantiqan to'g'ri bo'lishi mumkin:
 
 ```python
 class Player:
@@ -286,7 +286,7 @@ class Team:
         return None
 ```
 
-Let's test our function:
+Keling, function-ni sinab ko'ramiz:
 
 ```python
 ca = Team("Campus Allstars")
@@ -307,7 +307,7 @@ None
 
 </sample-output>
 
-Be careful with `None`, though. It can sometimes cause more trouble than it solves. It is a common programming error to try to access a method or an attribute through a reference which evaluates to `None`:
+Biroq `None` bilan ehtiyot bo'ling. U ba'zan hal qilganidan ko'ra ko'proq muammo keltirib chiqarishi mumkin. `None` ga baho beriladigan reference (havola) orqali method yoki attribute-ga murojaat qilishga urinish keng tarqalgan dasturlash xatosidir:
 
 ```python
 ca = Team("Campus Allstars")
@@ -317,7 +317,7 @@ player = ca.find_player("Charlie")
 print(f"Goals by Charlie: {player.goals}")
 ```
 
-Executing the above would cause an error:
+Yuqoridagini bajarish xatoga olib keladi:
 
 <sample-output>
 
@@ -327,7 +327,7 @@ AttributeError: 'NoneType' object has no attribute 'goals'
 
 </sample-output>
 
-It is a good idea to check for `None` before trying to access any attributes or methods of return values:
+Return value (qaytariladigan qiymat)ning attribute yoki method-lariga murojaat qilishdan oldin `None`ni tekshirish yaxshi g'oya:
 
 ```python
 ca = Team("Campus Allstars")
@@ -346,19 +346,19 @@ Charlie doesn't play in Campus Allstars :(
 
 </sample-output>
 
-<programming-exercise name='The shortest person in the room' tmcname='part09-08_shortest_in_room'>
+<programming-exercise name="Xonadagi eng past odam" tmcname='part09-08_shortest_in_room'>
 
-The exercise template contains the class `Person`. A person has a name and a height. In this exercise you will implement the class `Room`. You may add any number of persons to a room, and you may also search for and remove the shortest person in the room.
+Mashq shablonida `Person` class-i bor. Shaxsning ismi va bo'yi bor. Ushbu mashqda siz `Room` class-ini amalga oshirasiz. Xonaga istalgan sondagi odamlarni qo'shishingiz mumkin, shuningdek xonadagi eng past odamni qidirib topishingiz va olib tashlashingiz mumkin.
 
 ## Room
 
-Please define the class `Room`. It should have a list of persons as an attribute, and also contain the following methods:
+Iltimos, `Room` class-ini aniqlang. Unda attribute sifatida odamlar list-i bo'lishi va quyidagi method-lar mavjud bo'lishi kerak:
 
-- `add(person: Person)` adds the person given as an argument to the room.
-- `is_empty()` returns `True` or `False` depending on whether the room is empty.
-- `print_contents()` prints out the contents of the list of persons in the room.
+- `add(person: Person)` argument sifatida berilgan odamni xonaga qo'shadi.
+- `is_empty()` xona bo'sh yoki bo'sh emasligiga qarab `True` yoki `False` qaytaradi.
+- `print_contents()` xonadagi odamlar list-ining mazmunini chop etadi.
 
-Please have a look at the following usage example:
+Iltimos, quyidagi foydalanish misolini ko'rib chiqing:
 
 ```python
 room = Room()
@@ -385,9 +385,9 @@ Dorothy (155 cm)
 
 </sample-output>
 
-## The shortest person
+## Eng past odam
 
-Please define the method `shortest()` within the `Room` class definition. The method should return the shortest person in the room it is called on. If the room is empty, the method should return `None`. The method should _not_ remove the person fron the room.
+Iltimos, `Room` class ta'rifi ichida `shortest()` method-ini aniqlang. Method o'zi chaqirilgan xonadagi eng past odamni qaytarishi kerak. Agar xona bo'sh bo'lsa, method `None` qaytarishi kerak. Method odamni xonadan _olib tashlamasligi_ kerak.
 
 ```python
 room = Room()
@@ -426,9 +426,9 @@ Ally (166 cm)
 
 </sample-output>
 
-## Removing a person from the room
+## Odamni xonadan olib tashlash
 
-Please define the method `remove_shortest()` within the `Room` class definition. The method should remove the shortest `Person` object from the room and return the reference to the object. If the room is empty, the method should return `None`.
+Iltimos, `Room` class ta'rifi ichida `remove_shortest()` method-ini aniqlang. Method xonadagi eng past `Person` object-ini olib tashlashi va object-ga reference-ni qaytarishi kerak. Agar xona bo'sh bo'lsa, method `None` qaytarishi kerak.
 
 ```python
 room = Room()
@@ -466,9 +466,9 @@ Ally (166 cm)
 
 </sample-output>
 
-**Hint**: in [part 4](/part-4/3-lists#removing-items-from-a-list) you will find instructions for removing items from a list.
+**Maslahat**: list-dan elementlarni olib tashlash bo'yicha ko'rsatmalarni [4-qismda](/part-4/3-lists#removing-items-from-a-list) topasiz.
 
-**Hint2**: it is always possible to call another method of the same class from within a method. The following should work just fine:
+**Maslahat 2**: method ichidan har doim xuddi shu class-ning boshqa method-ini chaqirish mumkin. Quyidagi to'liq ishlashi kerak:
 
 ```python
 class Room:

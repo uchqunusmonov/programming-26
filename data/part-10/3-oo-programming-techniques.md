@@ -1,20 +1,20 @@
 ---
 path: '/part-10/3-oo-programming-techniques'
-title: 'Object oriented programming techniques'
+title: "Obyektga yo'naltirilgan dasturlash texnikalari"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with some of the different uses for the variable name `self`
-- You will know how to overload operators in your own classes
-- You will be able to create an iterable class
+- `self` variable (o'zgaruvchi) nomining turli qo'llanilishlaridan ba'zilari bilan tanish bo'lasiz
+- O'z class (sinf)-laringizda operator (operator)-larni qayta yuklashni (overloading) bilib olasiz
+- Iterable (takrorlanuvchi) class yarata olasiz
 
 </text-box>
 
-A class can contain a method which returns an object of the very same class. For example, below we have the class `Product`, whose method `product_on_sale` returns a new Product object with the same name as the original but with a price which is 25 % lower:
+Class aynan o'sha class-ning object (obyekt)-ini qaytaruvchi method (metod)ni o'z ichiga olishi mumkin. Masalan, quyida `Product` class-i bor, uning `product_on_sale` method-i asl nom bilan, lekin narxi 25 % past bo'lgan yangi Product object-ini qaytaradi:
 
 ```python
 class Product:
@@ -44,7 +44,7 @@ Apple (price 2.2425)
 
 </sample-output>
 
-Let's review the purpose of the variable `self`: within a class definition it refers to the object itself. Typically it is used to refer to the object's own traits, its attributes and methods. The variable can be used to refer to the entire object as well, for example if the object itself needs to be returned to the client code. In the example below we've added the method `cheaper` to the class definition. It takes another Product as its argument and returns the cheaper of the two:
+Keling, `self` variable-ning maqsadini takrorlaymiz: class ta'rifi ichida u object-ning o'ziga ishora qiladi. Odatda u object-ning o'z trait (xususiyat)-lariga, attribute (atribut) va method-lariga murojaat qilish uchun ishlatiladi. Variable butun object-ga murojaat qilish uchun ham ishlatilishi mumkin, masalan, agar object-ning o'zini mijoz kodiga qaytarish kerak bo'lsa. Quyidagi misolda biz class ta'rifiga `cheaper` method-ini qo'shdik. U argument (argument) sifatida boshqa Product-ni qabul qiladi va ikkalasidan arzonrog'ini qaytaradi:
 
 ```python
 class Product:
@@ -82,13 +82,13 @@ Orange (3.95)
 
 </sample-output>
 
-While this works just fine, it is a very specialised case of comparing two objects. It would be better if we could use the Python comparison operators directly on these `Product` objects.
+Bu yaxshi ishlasa-da, bu ikki object-ni solishtirishning juda maxsus holati. Python solishtirish operator-laridan to'g'ridan-to'g'ri shu `Product` object-larida foydalana olsak, yaxshiroq bo'lardi.
 
-## Overloading operators
+## Operator-larni qayta yuklash
 
-Python contains some specially named built-in methods for working with the standard arithmetic and comparison operators. The technique is called _operator overloading_. If you want to be able to use a certain operator on instances of self-defined classes, you can write a special method which returns the correct result of the operator. We have already used this technique with the `__str__` method: Python knows to look for a method named like this when a string representation of an object is called for.
+Python standart arifmetik va solishtirish operator-lari bilan ishlash uchun maxsus nomlangan ba'zi o'rnatilgan method-larni o'z ichiga oladi. Bu texnika _operator overloading_ deb ataladi. Agar o'zingiz aniqlagan class-larning instance (nusxa)-larida ma'lum bir operator-dan foydalana olishni istasangiz, operatorning to'g'ri natijasini qaytaruvchi maxsus method yozishingiz mumkin. Biz bu texnikadan `__str__` method-ida allaqachon foydalandik: object-ning string (satr) ko'rinishi talab qilinganda Python shunday nomli method-ni qidirishni biladi.
 
-Let's start with the operator `>` which tells us if the first operand is greater than the second. The `Product` class definition below contains the method `__gt__`, which is short for *g*reater *t*han. This specially named method should return the correct result of the comparison. Specifically, it should return `True` if and only if the current object is greater than the object passed as an argument. The criteria used can be determined by the programmer. By _current object_ we mean the object on which the method is called with the dot `.` notation.
+Keling, birinchi operand ikkinchisidan kattaligini bildiruvchi `>` operator-idan boshlaymiz. Quyidagi `Product` class ta'rifi `__gt__` method-ini o'z ichiga oladi, bu *g*reater *t*han (dan katta) so'zlarining qisqartmasi. Bu maxsus nomlangan method solishtirishning to'g'ri natijasini qaytarishi kerak. Xususan, u faqat va faqat joriy object argument sifatida uzatilgan object-dan katta bo'lsagina `True` qaytarishi kerak. Qo'llaniladigan mezonni dasturchi belgilashi mumkin. _Joriy object_ deganda biz method nuqta `.` notation (belgilash) bilan chaqirilgan object-ni nazarda tutamiz.
 
 ```python
 class Product:
@@ -107,9 +107,9 @@ class Product:
         return self.price > another_product.price
 ```
 
-In the implementation above, the method `__gt__` returns `True` if the price of the current product is greater than the price of the product passed as an argument. Otherwise the method returns `False`.
+Yuqoridagi amalga oshirishda `__gt__` method-i joriy mahsulot narxi argument sifatida uzatilgan mahsulot narxidan katta bo'lsa `True` qaytaradi. Aks holda method `False` qaytaradi.
 
-Now the comparison operator `>` is available for use with objects of type Product:
+Endi `>` solishtirish operator-i Product turidagi object-lar bilan ishlatish uchun mavjud:
 
 ```python
 orange = Product("Orange", 2.90)
@@ -127,7 +127,7 @@ Apple is greater
 
 </sample-output>
 
-As stated above, it is up to the programmer to determine the criteria by which it is decided which is greater and which is lesser. We could, for instance, decide that the order should not be based on price, but be alphabetical by name instead. This would mean that `orange` would now be "greater than" `apple`, as "orange" comes alphabetically last.
+Yuqorida aytilganidek, qaysi biri kattaroq va qaysi biri kichikroq ekanligi aniqlanadigan mezonni dasturchi belgilaydi. Masalan, tartib narxga emas, balki nom bo'yicha alifbo tartibiga asoslanishi kerak deb qaror qilishimiz mumkin. Bu `orange` endi `apple`dan "katta" bo'lishini anglatardi, chunki "orange" alifbo bo'yicha oxirgi o'rinda keladi.
 
 ```python
 class Product:
@@ -166,34 +166,34 @@ Orange is greater
 
 </sample-output>
 
-## More operators
+## Boshqa operator-lar
 
-Here we have a table containing the standard comparison operators, along with the methods which need to be implemented if we want to make them available for use on our objects:
+Mana standart solishtirish operator-lari, shuningdek ularni o'z object-larimizda ishlatish uchun amalga oshirilishi kerak bo'lgan method-lar jadvali:
 
-Operator | Traditional meaning | Name of method
+Operator | An'anaviy ma'nosi | Method nomi
 :--:|:--:|:--:
-`<` | Less than | `__lt__(self, another)`
-`>` | Greater than | `__gt__(self, another)`
-`==` | Equal to | `__eq__(self, another)`
-`!=` | Not equal to | `__ne__(self, another)`
-`<=` | Less than or equal to | `__le__(self, another)`
-`>=` | Greater than or equal to | `__ge__(self, another)`
+`<` | Kichik | `__lt__(self, another)`
+`>` | Katta | `__gt__(self, another)`
+`==` | Teng | `__eq__(self, another)`
+`!=` | Teng emas | `__ne__(self, another)`
+`<=` | Kichik yoki teng | `__le__(self, another)`
+`>=` | Katta yoki teng | `__ge__(self, another)`
 
-You can also implement some other operators, including the following arithmetic operators:
+Shuningdek, ba'zi boshqa operator-larni ham amalga oshirishingiz mumkin, jumladan quyidagi arifmetik operator-lar:
 
-Operator | Traditional meaning | Name of method
+Operator | An'anaviy ma'nosi | Method nomi
 :--:|:--:|:--:
-`+` | Addition | `__add__(self, another)`
-`-` | Subtraction | `__sub__(self, another)`
-`*` | Multiplication | `__mul__(self, another)`
-`/` | Division (floating point result) | `__truediv__(self, another)`
-`//` | Division (integer result) | `__floordiv__(self, another)`
+`+` | Qo'shish | `__add__(self, another)`
+`-` | Ayirish | `__sub__(self, another)`
+`*` | Ko'paytirish | `__mul__(self, another)`
+`/` | Bo'lish (haqiqiy son natijasi) | `__truediv__(self, another)`
+`//` | Bo'lish (butun son natijasi) | `__floordiv__(self, another)`
 
-More operators and method names are easily found online. Remember also the `dir` command for listing the methods available for use on a given object.
+Ko'proq operator-lar va method nomlarini internetdan osongina topish mumkin. Shuningdek, berilgan object uchun mavjud method-lar ro'yxatini chiqaruvchi `dir` buyrug'ini ham eslang.
 
-It is very rarely necessary to implement all the arithmetic and comparison operators in your own classes. For example, division is an operation which rarely makes sense outside numerical objects. What would be the result of dividing a Student object by three, or by another Student object? Nevertheless, some of these operators are often very useful with also your own classes. The selection of methods to implement depends on what makes sense, knowing the properties of your objects.
+O'z class-laringizda barcha arifmetik va solishtirish operator-larini amalga oshirish kamdan-kam hollarda zarur. Masalan, bo'lish raqamli object-lardan tashqarida kamdan-kam mantiqqa ega amal. Student object-ini uchga yoki boshqa Student object-iga bo'lish natijasi nima bo'lardi? Shunday bo'lsa-da, bu operator-larning ba'zilari o'z class-laringiz bilan ham ko'pincha juda foydali. Qaysi method-larni amalga oshirishni tanlash object-laringiz xususiyatlarini bilgan holda nima mantiqan to'g'ri ekaniga bog'liq.
 
-Let's have a look at a class which models a single note. If we implement the `__add__` method within our class definition, the addition operator `+` becomes available on our Note objects:
+Keling, bitta yozuvni modellashtiruvchi class-ni ko'rib chiqamiz. Agar class ta'rifimizda `__add__` method-ini amalga oshirsak, qo'shish `+` operator-i Note object-larida mavjud bo'ladi:
 
 ```python
 from datetime import datetime
@@ -229,11 +229,11 @@ print(both)
 
 </sample-output>
 
-## A string representation of an object
+## Object-ning string ko'rinishi
 
-You have already implemented quite a few `__str__` methods in your classes. As you know, the method returns a string representation of the object. Another quite similar method is `__repr__` which returns a _technical_ representation of the object. The method `__repr__` is often implemented so that it returns the program code which can be executed to return an object with _identical contents_ to the current object.
+Siz class-laringizda allaqachon ancha `__str__` method-larini amalga oshirgansiz. Ma'lumki, bu method object-ning string ko'rinishini qaytaradi. Yana bir o'xshash method `__repr__` bo'lib, u object-ning _texnik_ ko'rinishini qaytaradi. `__repr__` method-i ko'pincha joriy object bilan _bir xil mazmunli_ object-ni qaytaradigan bajarilishi mumkin bo'lgan dastur kodini qaytaradigan qilib amalga oshiriladi.
 
-The function `repr` returns this technical string representation of the object. The technical representation is used also whenever the `__str__` method has not been defined for the object. The example below will make this clearer:
+`repr` function-i object-ning shu texnik string ko'rinishini qaytaradi. Texnik ko'rinish object uchun `__str__` method-i aniqlanmagan hollarda ham ishlatiladi. Quyidagi misol buni aniqroq qiladi:
 
 ```python
 class Person:
@@ -259,9 +259,9 @@ Person('Peter', 99)
 
 </sample-output>
 
-Notice how the `__repr__`  method itself uses the `repr` function to retrieve the technical representation of the string. This is necessary to include the `'` characters in the result.
+Diqqat qiling, `__repr__` method-ining o'zi satrning texnik ko'rinishini olish uchun `repr` function-idan foydalanadi. Natijaga `'` belgilarini kiritish uchun bu zarur.
 
-The following class has definitions for both `__repr__` and `__str__`:
+Quyidagi class-da `__repr__` va `__str__` ikkalasi uchun ta'riflar bor:
 
 ```python
 class Person:
@@ -289,7 +289,7 @@ Person('Anna', 25)
 
 </sample-output>
 
-It is worth mentioning that with data structures, such as lists, Python always uses the `__repr__` method for the string representation of the contents. This can sometimes look a bit baffling:
+Shuni aytib o'tish kerakki, list (ro'yxat) kabi data structure (ma'lumotlar tuzilmasi)-larda Python mazmunning string ko'rinishi uchun doimo `__repr__` method-idan foydalanadi. Bu ba'zan biroz hayron qoldirishi mumkin:
 
 ```python3
 persons = []
@@ -305,13 +305,13 @@ print(persons)
 
 </sample-output>
 
-<programming-exercise name='Money' tmcname='part10-07_money'>
+<programming-exercise name='Pul' tmcname='part10-07_money'>
 
-The exercise template contains an outline for a class named `Money`. This exercise asks you to implement some additional methods and to fix some small problems in the template.
+Mashq shablonida `Money` nomli class uchun reja bor. Ushbu mashqda sizdan ba'zi qo'shimcha method-larni amalga oshirish va shablondagi ba'zi kichik muammolarni tuzatish so'raladi.
 
-## Fix the string representation
+## String ko'rinishini tuzatish
 
-The `__str__` method in the class definition doesn't work quite right. Given the following two Money objects, the latter is printed out wrong:
+Class ta'rifidagi `__str__` method-i to'liq to'g'ri ishlamaydi. Quyidagi ikkita Money object-i berilganda, ikkinchisi noto'g'ri chop etiladi:
 
 ```python
 e1 = Money(4, 10)
@@ -328,7 +328,7 @@ print(e2)
 
 </sample-output>
 
-Please fix the method so that it prints out 
+Iltimos, method-ni shunday tuzatingki, u quyidagini chop etsin
 
 <sample-output>
 
@@ -337,9 +337,9 @@ Please fix the method so that it prints out
 
 </sample-output>
 
-## Equal amounts
+## Teng miqdorlar
 
-Please define a new method named `__eq__(self, another)` which allows you to use the `==` comparison operator on Money objects. You can test your implementation with the following code:
+Iltimos, Money object-larida `==` solishtirish operator-idan foydalanish imkonini beruvchi `__eq__(self, another)` nomli yangi method aniqlang. Amalga oshirilishingizni quyidagi kod bilan sinab ko'rishingiz mumkin:
 
 ```python
 e1 = Money(4, 10)
@@ -363,9 +363,9 @@ True
 
 </sample-output>
 
-## Other comparison operators
+## Boshqa solishtirish operator-lari
 
-Please implement the appropriate methods for the comparison operators `<`, `>` and `!=`.
+Iltimos, `<`, `>` va `!=` solishtirish operator-lari uchun mos method-larni amalga oshiring.
 
 ```python
 e1 = Money(4, 10)
@@ -384,11 +384,11 @@ True
 
 </sample-output>
 
-## Addition and subtraction
+## Qo'shish va ayirish
 
-Please implement the addition and subtraction operators `+` and `-` for Money objects. Both should return a new object of type Money. Neither the object itself nor the object passed as an argument should be changed as a result.
+Iltimos, Money object-lari uchun `+` va `-` qo'shish va ayirish operator-larini amalga oshiring. Ikkalasi ham Money turidagi yangi object qaytarishi kerak. Natijada na object-ning o'zi, na argument sifatida uzatilgan object o'zgartirilmasligi kerak.
 
-NB: the value of a Money object cannot be negative. If an attempt to subtract would result in a negative result, the method should raise a `ValueError` exception.
+Eslatma: Money object-ining qiymati manfiy bo'lishi mumkin emas. Agar ayirishga urinish manfiy natijaga olib keladigan bo'lsa, method `ValueError` exception (istisno)ni ko'tarishi kerak.
 
 ```python
 e1 = Money(4, 5)
@@ -416,9 +416,9 @@ ValueError: a negative result is not allowed
 
 </sample-output>
 
-## The value must not be directly accessible
+## Qiymatga to'g'ridan-to'g'ri murojaat qilib bo'lmasligi kerak
 
-The class still has a small integrity issue. The user can "cheat" by accessing the attributes directly and changing the value stored in the Money object:
+Class-da hali ham kichik yaxlitlik muammosi bor. Foydalanuvchi attribute-larga to'g'ridan-to'g'ri murojaat qilib va Money object-ida saqlangan qiymatni o'zgartirib "aldashi" mumkin:
 
 ```python
 print(e1)
@@ -433,19 +433,19 @@ print(e1)
 
 </sample-output>
 
-Please [encapsulate](/part-9/3-encapsulation#encapsulation) the implementation of the attributes defined in the class so that the cheat used above is not possible. The class should have no public attributes, and no getter or setter methods for the euros or the cents.
+Iltimos, class-da aniqlangan attribute-larning amalga oshirilishini [inkapsulyatsiya qiling](/part-9/3-encapsulation#encapsulation), shunda yuqorida ishlatilgan aldov mumkin bo'lmasin. Class-da hech qanday public attribute-lar, shuningdek evro yoki sentlar uchun getter yoki setter method-lar bo'lmasligi kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Simple date' tmcname='part10-08_simple_date'>
+<programming-exercise name='Oddiy sana' tmcname='part10-08_simple_date'>
 
-In this exercise you are asked to implement the class `SimpleDate` which allows you to handle dates. For simplicity's sake we assume here that _each month has 30 days_.
+Ushbu mashqda sizdan sanalar bilan ishlash imkonini beruvchi `SimpleDate` class-ini amalga oshirish so'raladi. Soddalik uchun biz bu yerda _har bir oy 30 kundan iborat_ deb faraz qilamiz.
 
-Because of this simplification you should not use the `datetime` module from the Python standard library. You will implement similar functionality by yourself instead.
+Ushbu soddalashtirish tufayli Python standard library (standart kutubxona)dagi `datetime` module (modul)idan foydalanmasligingiz kerak. Buning o'rniga shunga o'xshash funksionallikni o'zingiz amalga oshirasiz.
 
-## Comparisons
+## Solishtirishlar
 
-Please implement the outline of the class, along with methods allowing for comparisons with the operators `<`, `>`, `==` and `!=`. You can use the following code to test your implementation:
+Iltimos, class rejasini, shuningdek `<`, `>`, `==` va `!=` operator-lari bilan solishtirishga imkon beruvchi method-larni amalga oshiring. Amalga oshirilishingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 d1 = SimpleDate(4, 10, 2020)
@@ -473,9 +473,9 @@ True
 
 </sample-output>
 
-## Increment
+## Oshirish
 
-Please implement the addition operator `+` which allows you to add a given number of days to a SimpleDate object. The operator should return a new SimpleDate object. The original object should not be changed.
+Iltimos, SimpleDate object-iga berilgan kunlar sonini qo'shish imkonini beruvchi `+` qo'shish operator-ini amalga oshiring. Operator yangi SimpleDate object-ini qaytarishi kerak. Asl object o'zgartirilmasligi kerak.
 
 ```python
 d1 = SimpleDate(4, 10, 2020)
@@ -499,11 +499,11 @@ print(d4)
 
 </sample-output>
 
-## Difference
+## Farq
 
-Please implement the subtraction operator `-` which allows you to find out the difference in days between two SimpleDate objects. As we assumed each month to have 30 days, a year within the confines of this exercise is 12*30 = 360 days long.
+Iltimos, ikkita SimpleDate object-i orasidagi kunlardagi farqni bilish imkonini beruvchi `-` ayirish operator-ini amalga oshiring. Biz har bir oyni 30 kun deb faraz qilganimiz uchun, ushbu mashq doirasida bir yil 12*30 = 360 kun uzunlikda.
 
-You can use the following code to test your program:
+Dasturingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 d1 = SimpleDate(4, 10, 2020)
@@ -525,9 +525,9 @@ print(d1-d3)
 
 </programming-exercise>
 
-## Iterators
+## Iterator-lar {#iterators}
 
-We know that the `for` statement can be used to _iterate_ through many different data structures, files and collections of items. A typical use case would be the following function:
+Ma'lumki, `for` statement (operator) turli data structure-lar, fayllar va elementlar to'plamlari bo'ylab _iteratsiya qilish_ uchun ishlatilishi mumkin. Odatiy qo'llanish holati quyidagi function (funksiya) bo'lardi:
 
 ```python
 
@@ -540,11 +540,11 @@ def count_positives(my_list: list):
 
 ```
 
-The function goes through the items in the list one by one, and keeps track of how many of the items were positive.
+Function list-dagi elementlarni birma-bir ko'rib chiqadi va elementlarning nechtasi musbat ekanligini hisoblab boradi.
 
-It is possible to make your own classes iterable, too. This is useful when the core purpose of the class involves storing a collection of items. The Bookshelf class from a previous example would be a good candidate, as it would make sense to use a `for` loop to go through the books on the shelf. The same applies to, say, a student register. Being able to iterate through the collection of students could be useful.
+O'z class-laringizni ham iterable qilish mumkin. Bu class-ning asosiy maqsadi elementlar to'plamini saqlashni o'z ichiga olganda foydali. Oldingi misoldagi Bookshelf class-i yaxshi nomzod bo'lardi, chunki javondagi kitoblarni ko'rib chiqish uchun `for` loop (sikl)dan foydalanish mantiqan to'g'ri bo'lardi. Xuddi shu narsa, aytaylik, talabalar ro'yxatiga ham tegishli. Talabalar to'plami bo'ylab iteratsiya qila olish foydali bo'lishi mumkin.
 
-To make a class iterable you must implement the iterator methods `__iter__` and  `__next__`. We will return to the specifics of these methods after the following example:
+Class-ni iterable qilish uchun `__iter__` va `__next__` iterator method-larini amalga oshirishingiz kerak. Bu method-larning xususiyatlariga quyidagi misoldan keyin qaytamiz:
 
 ```python
 class Book:
@@ -583,11 +583,11 @@ class Bookshelf:
             raise StopIteration
 ```
 
-The method `__iter__` initializes the iteration variable or variables. In this case it suffices to have a simple counter containing the index of the current item in the list. We also need the method `__next__`, which returns the next item in the iterator. In the example above the method returns the item at index `n` from the list within the Bookshelf object, and the iterator variable is also incremented. 
+`__iter__` method-i iteratsiya variable-ini yoki variable-larini initsializatsiya qiladi. Bu holda list-dagi joriy elementning indeks (index)ini saqlovchi oddiy hisoblagich yetarli. Bizga shuningdek iterator-dagi keyingi elementni qaytaruvchi `__next__` method-i ham kerak. Yuqoridagi misolda method Bookshelf object-i ichidagi list-dan `n` indeksdagi elementni qaytaradi va iterator variable-i ham oshiriladi.
 
-When all objects have been traversed, the `__next__` method raises the `StopIteration` exception. The process is no different from raising any other exceptions, but this exception is automatically handled by Python and its purpose is to signal to the code calling the iterator (e.g. a `for` loop) that the iteration is now over.
+Barcha object-lar bo'ylab o'tib bo'lingach, `__next__` method-i `StopIteration` exception-ini ko'taradi. Bu jarayon boshqa istalgan exception-larni ko'tarishdan farq qilmaydi, lekin bu exception Python tomonidan avtomatik qayta ishlanadi va uning maqsadi iterator-ni chaqiruvchi kodga (masalan, `for` loop-ga) iteratsiya endi tugaganini bildirishdir.
 
-Our Bookshelf is now ready for iteration, for example with a `for` loop:
+Bookshelf-imiz endi iteratsiyaga tayyor, masalan, `for` loop bilan:
 
 ```python
 if __name__ == "__main__":
@@ -614,9 +614,9 @@ A Good Cup of Java
 </sample-output>
 
 
-<programming-exercise name='An iterable shopping list' tmcname='part10-09_iterable_shopping_list'>
+<programming-exercise name="Iteratsiya qilinadigan xaridlar ro'yxati" tmcname='part10-09_iterable_shopping_list'>
 
-The exercise template contains the `ShoppingList` class from the [exercise in part 8](/part-8/2-classes-and-objects#programming-exercise-shopping-list). Please adjust the class so that it is iterable and can thus be used as follows:
+Mashq shablonida [8-qismdagi mashqdan](/part-8/2-classes-and-objects#programming-exercise-shopping-list) `ShoppingList` class-i bor. Iltimos, class-ni iterable va shu tariqa quyidagicha ishlatish mumkin bo'ladigan qilib moslashtiring:
 
 ```python
 shopping_list = ShoppingList()
@@ -636,6 +636,6 @@ pineapple: 1 units
 
 </sample-output>
 
-The `__next__` method of your iterator should return tuples, where the first item is the name of the product and the second item is the amount.
+Iterator-ingizning `__next__` method-i tuple (kortej)lar qaytarishi kerak, bunda birinchi element mahsulot nomi, ikkinchisi esa miqdor.
 
 </programming-exercise>
