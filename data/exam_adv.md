@@ -1,6 +1,6 @@
 ---
 path: "/exam-adv"
-title: "Advanced Course in Programming exam 20.10."
+title: "Advanced Course in Programming imtihoni 20.10."
 information_page: true
 sidebar_priority: 4800
 hide_in_sidebar: true
@@ -8,79 +8,79 @@ hide_in_sidebar: true
 
 <!--# Advanced Course in Programming-->
 
-* The exam questions, in the form of programming task instructions, will become available at courses.mooc.fi at 10:00 AM (UTC+3) on the day of the exam.
-* Links to the exam questions can be found from this page on section [Exam questions and starting the exam](#exam-questions-and-starting-the-exam)
+* Imtihon savollari programming (dasturlash) topshiriqlari ko'rsatmalari ko'rinishida imtihon kuni soat 10:00 da (UTC+3) courses.mooc.fi saytida e'lon qilinadi.
+* Imtihon savollariga havolalarni ushbu sahifaning [Imtihon savollari va imtihonni boshlash](#exam-questions-and-starting-the-exam) bo'limidan topishingiz mumkin
 
-#### Taking the programming exam
+#### Dasturlash imtihonini topshirish {#taking-the-programming-exam}
 
-* You do not need to enrol for the exam.
-* Taking the programming exam is a mandatory requirement for completing the course.
+* Imtihonga oldindan ro'yxatdan o'tishingiz shart emas.
+* Dasturlash imtihonini topshirish kursni tugatish uchun majburiy talabdir.
 
-#### Exam arrangements
+#### Imtihonni tashkil etish {#exam-arrangements}
 
-* Your solutions to the programming tasks in the exam will be submitted in the Visual Studio Code programming environment, in the same manner as the weekly exercises on the course.
-* The course exam can be taken on October 20th 2026 **between 10:00 (UTC+3) AM and 10:00 PM (UTC+3)**.
-* The exam ends at 10:00 PM (UTC+3) at the latest. If you want to be able to spend the maximum time allowed on the exam, you should **start at 6:00 PM (UTC+3) at the latest**.
-* You will have **four hours** to complete the exam. If you have been granted extra time through special arrangements, you will have five hours to complete the exam, and should start at 5:00 PM (UTC+3) at the latest.
+* Imtihondagi dasturlash topshiriqlariga yechimlaringiz kursdagi haftalik exercise-lar (mashqlar) kabi Visual Studio Code dasturlash muhitida yuboriladi.
+* Kurs imtihonini 2026-yil 20-oktyabrda **soat 10:00 (UTC+3) dan 22:00 (UTC+3) gacha** topshirish mumkin.
+* Imtihon eng kechi soat 22:00 (UTC+3) da tugaydi. Agar imtihonga ajratilgan maksimal vaqtdan to'liq foydalanmoqchi bo'lsangiz, **eng kechi soat 18:00 (UTC+3) da boshlashingiz** kerak.
+* Imtihonni bajarish uchun sizga **to'rt soat** beriladi. Agar sizga maxsus sharoitlar bo'yicha qo'shimcha vaqt berilgan bo'lsa, imtihonni bajarish uchun besh soatingiz bo'ladi va eng kechi soat 17:00 (UTC+3) da boshlashingiz kerak.
 
 
-#### Before the exam date
+#### Imtihon kunidan oldin {#before-the-exam-date}
 
-* Read these instructions carefully
-* Fetch the the programming task templates and test submitting the exercises [by following to the instructions below](#fetching-the-programming-task-templates)
-* If you encounter problems with fetching the templates or submitting the exercises, you have other technical problems or questions about exam arrangements, you can ask for help in the course's [Discord](https://study.cs.helsinki.fi/discord/join/ohjelmoinnin_mooc)
+* Ushbu ko'rsatmalarni diqqat bilan o'qing
+* Dasturlash topshiriqlari shablonlarini yuklab oling va exercise-larni yuborishni sinab ko'ring, [quyidagi ko'rsatmalarga amal qilib](#fetching-the-programming-task-templates)
+* Agar shablonlarni yuklab olishda yoki exercise-larni yuborishda muammolarga duch kelsangiz, boshqa texnik muammolaringiz yoki imtihonni tashkil etish haqida savollaringiz bo'lsa, kursning [Discord](https://study.cs.helsinki.fi/discord/join/ohjelmoinnin_mooc)-ida yordam so'rashingiz mumkin
 
-#### At the exam date
+#### Imtihon kuni {#at-the-exam-date}
 
-* In case of technical problems, the course instructor will be on standby **from 10:00 AM (UTC+3) to 02:00 PM (UTC+3)** on the [Discord](https://study.cs.helsinki.fi/discord/join/ohjelmoinnin_mooc) at channel `ohjelmoinnin_mooc_english`.
-* On the exam date **from 02:00 PM (UTC+3) to 10:00 PM (UTC+3)** discussion in the course's support channels is forbidden. The course's Discord is locked and messages cannot be sent to channels.
+* Texnik muammolar yuzaga kelsa, kurs o'qituvchisi **soat 10:00 (UTC+3) dan 14:00 (UTC+3) gacha** [Discord](https://study.cs.helsinki.fi/discord/join/ohjelmoinnin_mooc)-dagi `ohjelmoinnin_mooc_english` kanalida navbatchilik qiladi.
+* Imtihon kuni **soat 14:00 (UTC+3) dan 22:00 (UTC+3) gacha** kursning yordam kanallarida muhokama qilish taqiqlanadi. Kursning Discord-i yopiladi va kanallarga xabar yuborib bo'lmaydi.
 
-#### Fetching the programming task templates
+#### Dasturlash topshiriqlari shablonlarini yuklab olish {#fetching-the-programming-task-templates}
 
-**You will be able to fetch and test the programming task templates already on the day before the exam.**
+**Dasturlash topshiriqlari shablonlarini imtihondan bir kun oldin yuklab olib, sinab ko'rishingiz mumkin bo'ladi.**
 
-1. Launch Visual Studio Code.
-2. Select the `My courses` view in the TMC menu.
-3. Click the `Add new course` button.
-4. Select the organization `Helsingin yliopisto`.
-5. Select the course `Advanced Course in Programming, autumn 2026, Online Exam 1`.
-6. Fetch the programming task templates.
-7. Try submitting the programming tasks.
-8. If you are able to submit the tasks, you are ready to take the exam. If not, get in touch with course instructors. Don't panic, we will work it out.
+1. Visual Studio Code-ni ishga tushiring.
+2. TMC menyusida `My courses` ko'rinishini tanlang.
+3. `Add new course` tugmasini bosing.
+4. `Helsingin yliopisto` tashkilotini tanlang.
+5. `Advanced Course in Programming, autumn 2026, Online Exam 1` kursini tanlang.
+6. Dasturlash topshiriqlari shablonlarini yuklab oling.
+7. Dasturlash topshiriqlarini yuborib ko'ring.
+8. Agar topshiriqlarni yubora olsangiz, imtihonga tayyorsiz. Aks holda, kurs o'qituvchilari bilan bog'laning. Vahima qilmang, muammoni hal qilamiz.
 
-#### Exam questions and starting the exam
+#### Imtihon savollari va imtihonni boshlash {#exam-questions-and-starting-the-exam}
 <notice>
-Please do not ask any questions about specific programming tasks assigned to you on the public course support channels while the exam session is still ongoing. That is, you may only ask task-specific questions about the exam after 10 PM on the day of the exam. Complete the programming tasks to the best of your understanding, and please do indicate in your course feedback if the instructions were confusing.
+Imtihon davom etayotgan paytda kursning ommaviy yordam kanallarida sizga berilgan aniq dasturlash topshiriqlari haqida savol bermang. Ya'ni imtihon bo'yicha topshiriqqa oid savollarni faqat imtihon kuni soat 22:00 dan keyin berishingiz mumkin. Dasturlash topshiriqlarini o'zingiz tushunganingizcha eng yaxshi tarzda bajaring va agar ko'rsatmalar chalkash bo'lsa, buni kurs haqidagi fikr-mulohazangizda albatta ko'rsating.
 </notice>
 
-* The exam questions, in the form of programming task instructions, will become available at courses.mooc.fi at 10:00 AM on the day of the exam.
-* You should use your usual mooc.fi login details to log in at the exam page.
-* The exam questions can be found from here: <a href="https://courses.mooc.fi/org/uh-cs/exams/a6e1c904-5504-4f01-a87f-70ba3118f7c7">https://courses.mooc.fi/org/uh-cs/exams/a6e1c904-5504-4f01-a87f-70ba3118f7c7</a>
-* If you have been granted extra time through special arrangements, open the exam questions from this link: <a href="https://courses.mooc.fi/org/uh-cs/exams/6d92f232-ec35-43a4-a0a8-17663ba43228">https://courses.mooc.fi/org/uh-cs/exams/6d92f232-ec35-43a4-a0a8-17663ba43228</a>
-* Your allocated exam time will begin when you click on the button `START THE EXAM!`.
+* Imtihon savollari dasturlash topshiriqlari ko'rsatmalari ko'rinishida imtihon kuni soat 10:00 da courses.mooc.fi saytida e'lon qilinadi.
+* Imtihon sahifasiga kirish uchun odatdagi mooc.fi kirish ma'lumotlaringizdan foydalaning.
+* Imtihon savollarini shu yerdan topishingiz mumkin: <a href="https://courses.mooc.fi/org/uh-cs/exams/a6e1c904-5504-4f01-a87f-70ba3118f7c7">https://courses.mooc.fi/org/uh-cs/exams/a6e1c904-5504-4f01-a87f-70ba3118f7c7</a>
+* Agar sizga maxsus sharoitlar bo'yicha qo'shimcha vaqt berilgan bo'lsa, imtihon savollarini ushbu havoladan oching: <a href="https://courses.mooc.fi/org/uh-cs/exams/6d92f232-ec35-43a4-a0a8-17663ba43228">https://courses.mooc.fi/org/uh-cs/exams/6d92f232-ec35-43a4-a0a8-17663ba43228</a>
+* Sizga ajratilgan imtihon vaqti `START THE EXAM!` tugmasini bosganingizda boshlanadi.
 
-#### Submitting your solutions
+#### Yechimlaringizni yuborish {#submitting-your-solutions}
 
-* Your solutions to the programming tasks in the exam are submitted in the same manner as your solutions to the programming exercises on the course.
-* The programming tasks in the exam **will not have automated tests**.
-* Any attempt to submit tasks after the exam time allocated to you have ended will lead to an automatic fail.
+* Imtihondagi dasturlash topshiriqlariga yechimlaringiz kursdagi dasturlash exercise-lariga yechimlaringiz kabi yuboriladi.
+* Imtihondagi dasturlash topshiriqlarida **avtomatik test-lar (testlar) bo'lmaydi**.
+* Sizga ajratilgan imtihon vaqti tugaganidan keyin topshiriqlarni yuborishga har qanday urinish avtomatik ravishda imtihondan o'tmaslikka olib keladi.
 
-#### Finishing the exam
+#### Imtihonni yakunlash {#finishing-the-exam}
 
-* Please make sure you have submitted all your programming tasks before finishing.
-* You can check the arrival of the exercises you have submitted to the server by **logging in** to the page [https://tmc.mooc.fi/org/hy/courses/1738](https://tmc.mooc.fi/org/hy/courses/1738). The programming task has arrived on the server if you can see the name of the task template and the time when you submitted the task.
-* When you are done, you can close all Visual Studio Code tabs and windows, along with the exam question page. There is no need to do anything else.
+* Yakunlashdan oldin barcha dasturlash topshiriqlaringizni yuborganingizga ishonch hosil qiling.
+* Serverga yuborgan exercise-laringiz yetib kelganini [https://tmc.mooc.fi/org/hy/courses/1738](https://tmc.mooc.fi/org/hy/courses/1738) sahifasiga **tizimga kirib** tekshirishingiz mumkin. Agar topshiriq shablonining nomi va topshiriqni yuborgan vaqtingizni ko'ra olsangiz, dasturlash topshirig'i serverga yetib kelgan.
+* Ishni tugatgach, imtihon savollari sahifasi bilan birga barcha Visual Studio Code yorliqlari va oynalarini yopishingiz mumkin. Boshqa hech narsa qilish shart emas.
 
-#### Exam results
+#### Imtihon natijalari {#exam-results}
 
-* The results of the exam will be emailed to you when the course has been fully graded. The grading of exam will be completed within 4 weeks of the exam.
-* The email will also contain instructions for registering your course credits.
-* The credits are registered by enrolling in the course at the open university.
+* Kurs to'liq baholangach, imtihon natijalari elektron pochtangizga yuboriladi. Imtihonni baholash imtihondan keyin 4 hafta ichida yakunlanadi.
+* Xatda kurs kreditlaringizni qayd ettirish bo'yicha ko'rsatmalar ham bo'ladi.
+* Kreditlar ochiq universitetda kursga ro'yxatdan o'tish orqali qayd etiladi.
 
-#### Other information
+#### Boshqa ma'lumotlar {#other-information}
 
-* You are **not** allowed to collaborate with other students or copy ready solutions from anywhere during the exam. However, **this is an open book exam, so the usual resources, such as course materials, Python Tutor visualisation tool and Google, are allowed.**
-* You are **not** allowed to use Large Language Models, such as ChatGPT or similar, during the exam.
-* Your programming task submissions will be checked with a plagiarism detector. Any cheating detected leads to a failed exam at minimum, but may also lead to expulsion from the course.
-* The programming tasks in the exam will be similar to the programming tasks in the course material. The best way to prepare for the exam is to revisit the course material.
-* Your course results will be emailed to you after the exam, along with instructions for registering your course credits.
+* Imtihon davomida boshqa talabalar bilan hamkorlik qilish yoki biror joydan tayyor yechimlarni ko'chirish **taqiqlanadi**. Biroq **bu ochiq kitobli imtihon, shuning uchun kurs materiallari, Python Tutor vizualizatsiya vositasi va Google kabi odatiy manbalardan foydalanish mumkin.**
+* Imtihon davomida ChatGPT yoki shunga o'xshash Large Language Model-lardan (katta til modellaridan) foydalanish **taqiqlanadi**.
+* Dasturlash topshiriqlari bo'yicha yuborgan yechimlaringiz plagiatni aniqlash vositasi bilan tekshiriladi. Aniqlangan har qanday ko'chirish kamida imtihondan o'tmaslikka olib keladi, shuningdek kursdan chetlatilishga ham sabab bo'lishi mumkin.
+* Imtihondagi dasturlash topshiriqlari kurs materialidagi dasturlash topshiriqlariga o'xshash bo'ladi. Imtihonga tayyorlanishning eng yaxshi usuli kurs materialini qayta ko'rib chiqishdir.
+* Imtihondan so'ng kurs natijalaringiz kurs kreditlaringizni qayd ettirish bo'yicha ko'rsatmalar bilan birga elektron pochtangizga yuboriladi.

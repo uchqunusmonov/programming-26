@@ -1,17 +1,17 @@
 ---
 path: "/error_messages"
-title: "Common error messages"
+title: "Ko'p uchraydigan xato xabarlari"
 hidden: false
 information_page: true
 sidebar_priority: 2000
-separator_after: "Introduction to Programming"
+separator_after: "Dasturlashga kirish"
 ---
 
-This page contains information about the most common error messages you may come across when completing the programming exercises on this course.
+Bu sahifada ushbu kursdagi programming exercise-larni (dasturlash mashqlarini) bajarishda duch kelishingiz mumkin bo'lgan eng ko'p uchraydigan error (xato) xabarlari haqida ma'lumot berilgan.
 
-### My printout looks identical to the example in the instructions, but my submission still fails
+### Chiqarilgan natijam ko'rsatmadagi misol bilan bir xil ko'rinadi, lekin yechimim baribir testdan o'tmayapti
 
-Make sure your program doesn't print any extra whitespace, such as space characters. Notice that the default behaviour of the `print` function is to add a space between any strings separated with a comma.
+Program-ingiz (dasturingiz) ortiqcha bo'sh joy belgilarini, masalan, probel belgilarini chiqarmasligiga ishonch hosil qiling. E'tibor bering, `print` function-ining (funksiyasining) odatiy xatti-harakati vergul bilan ajratilgan string-lar (satrlar) orasiga probel qo'shishdir.
 
 ```python
     print("Hello","World!")    # This prints out: Hello World!
@@ -19,7 +19,7 @@ Make sure your program doesn't print any extra whitespace, such as space charact
 
 ### SyntaxError: bad input on line [line number]
 
-This error message usually appears when there is a typo in your code which the Python interpreter finds hard to classify more specifically. For example, there may be a colon character missing from the end of an `if` statement, or a keyword, such as `while`, may have been misspelled. The only way to fix this problem is to inspect the line indicated in the error message.
+Bu error xabari odatda kodingizda Python interpretatori aniqroq tasniflay olmaydigan yozuv xatosi bo'lganda paydo bo'ladi. Masalan, `if` statement-ining (operatorining) oxirida ikki nuqta belgisi tushib qolgan bo'lishi yoki `while` kabi kalit so'z noto'g'ri yozilgan bo'lishi mumkin. Bu muammoni tuzatishning yagona yo'li error xabarida ko'rsatilgan qatorni tekshirishdir.
 
 ```python
     number1 = 1
@@ -28,14 +28,14 @@ This error message usually appears when there is a typo in your code which the P
         print('number2 is greater')
 ```
 
-If the line indicated in the error message looks correct, the error may often be one line above or below the line indicated, so check around the issue, too.
+Agar error xabarida ko'rsatilgan qator to'g'ri ko'rinsa, xato ko'pincha ko'rsatilgan qatordan bir qator yuqorida yoki pastda bo'lishi mumkin, shuning uchun uning atrofini ham tekshiring.
 
-**NB: The programming exercises in the early parts of this course use a framework called Skulpt to run Python code in the browser.** Skulpt is quite limited compared to a regular Python interpreter, and thus the error messages printed out are often less informative. For example, the `bad input on line` error message may refer to many different programming errors, and it is difficult to find out the true cause of the error just based on this message.
+**Eslatma: ushbu kursning dastlabki qismlaridagi dasturlash exercise-lari Python kodini brauzerda ishga tushirish uchun Skulpt deb ataladigan freymvorkdan foydalanadi.** Skulpt oddiy Python interpretatoriga nisbatan ancha cheklangan, shuning uchun u chiqaradigan error xabarlari ko'pincha kamroq ma'lumot beradi. Masalan, `bad input on line` error xabari ko'plab turli dasturlash xatolariga ishora qilishi mumkin va faqat shu xabar asosida xatoning haqiqiy sababini topish qiyin.
 
 ### SyntaxError: unindent does not match any outer indentation level on line [line number]
 
-Your code is indented incorrectly at the line indicated in the error message. For example, all lines within an `if` block must be indented the same. To fix this error, indent all lines within a block of code with the exact same amount of whitespace.
-The following code would cause this error:
+Kodingiz error xabarida ko'rsatilgan qatorda noto'g'ri chekinish (indentation) bilan yozilgan. Masalan, `if` blokidagi barcha qatorlar bir xil chekinishga ega bo'lishi kerak. Bu xatoni tuzatish uchun kod blokidagi barcha qatorlarni aynan bir xil miqdordagi bo'sh joy bilan cheking.
+Quyidagi kod bu xatoga sabab bo'ladi:
 
 ```python
     if True:
@@ -45,7 +45,7 @@ The following code would cause this error:
 
 ### NameError: name [variable name] is not defined on line [line number]
 
-You are trying to refer to a variable or object which does not exist at that specific point in your program. It may be that the variable has not yet been assigned a value, or there is a typo in the variable name. It may also be the case that you have defined a variable inside a function, and are trying to refer to that same variable outside the function.
+Siz program-ingizning aynan shu nuqtasida mavjud bo'lmagan variable (o'zgaruvchi) yoki object-ga (obyektga) murojaat qilmoqchisiz. Ehtimol, variable-ga hali qiymat berilmagan yoki variable nomida yozuv xatosi bor. Shuningdek, siz variable-ni function ichida e'lon qilgan bo'lishingiz va o'sha variable-ga function tashqarisida murojaat qilmoqchi bo'lishingiz ham mumkin.
 
 ```python
     person = input('Please type in your name: ')
@@ -57,9 +57,9 @@ You are trying to refer to a variable or object which does not exist at that spe
 
 ### TypeError: unsupported operand type(s) for Add: 'int' and 'str' on line [line number]
 
-You may be trying to add an integer and a string together, without first converting the string into an integer value. Strings can be converted into integers with the `int()` function. A similar error message may appear if you try to perform other arithmetic operations, such as division or subtraction, on strings.
+Siz integer (butun son) va string-ni, avval string-ni butun son qiymatiga o'girmasdan, qo'shmoqchi bo'lishingiz mumkin. String-larni `int()` function-i yordamida integer-larga o'girish mumkin. Agar string-lar ustida bo'lish yoki ayirish kabi boshqa arifmetik amallarni bajarmoqchi bo'lsangiz ham, shunga o'xshash error xabari paydo bo'lishi mumkin.
 
-It may also be the case that you are trying to create a new string by combining a string and an integer. You should first convert the integer into a string with the `str()` function.
+Shuningdek, siz string va integer-ni birlashtirib yangi string yaratmoqchi bo'lishingiz ham mumkin. Avval integer-ni `str()` function-i yordamida string-ga o'girishingiz kerak.
 
 ```python
     my_age = input("Please type in your age: ")
@@ -70,10 +70,10 @@ It may also be the case that you are trying to create a new string by combining 
 
 ### TypeError: cannot concatenate 'str' and 'int' objects on line [line number]
 
-See above.
+Yuqoriga qarang.
 
-### Pylance is crashing
+### Pylance ishdan chiqyapti
 
-This is usually caused by the TMC plugin having too many exercises open at the same time. You can try closing unused exercises from the TMC menu in the VS code sidebar.
-Click the TMC menu open, under my courses open the courses you have, and click on "close all" on parts which you are no longer working on.
-You can always reopen the exercises if you decide to return to the part.
+Bunga odatda TMC plagini bir vaqtning o'zida juda ko'p exercise-larni ochiq ushlab turishi sabab bo'ladi. VS code yon panelidagi TMC menyusidan foydalanilmayotgan exercise-larni yopib ko'rishingiz mumkin.
+TMC menyusini oching, my courses ostida kurslaringizni oching va endi ustida ishlamayotgan qismlar uchun "close all" tugmasini bosing.
+Agar qismga qaytishga qaror qilsangiz, exercise-larni har doim qayta ochishingiz mumkin.

@@ -1,6 +1,6 @@
 ---
 path: "/faq"
-title: "Frequently asked questions"
+title: "Ko'p beriladigan savollar"
 hidden: false
 information_page: true
 sidebar_priority: 3000
@@ -8,71 +8,71 @@ sidebar_priority: 3000
 
 <table-of-contents></table-of-contents>
 
-### I found a mistake in the course material or in a programming exercise
+### Kurs materialida yoki programming exercise-da (dasturlash mashqida) xato topdim
 
-We would be very grateful if you'd let us know through the course support channels or via email to course maintainers at ohjelmoinnin-mooc@helsinki.fi. Thank you!
+Agar bu haqda kurs yordam kanallari orqali yoki kurs mas'ullariga ohjelmoinnin-mooc@helsinki.fi elektron pochtasi orqali xabar bersangiz, juda minnatdor bo'lamiz. Rahmat!
 
-### Why doesn't TMC show all parts of the course? How can I download the next part's exercises?
+### Nega TMC kursning barcha qismlarini ko'rsatmaydi? Keyingi qismning exercise-larini qanday yuklab olaman?
 
-Next part's exercises can be downloaded once you've gained 25% or more of the previous part's exercise points.
+Keyingi qismning exercise-larini oldingi qismning exercise ballaridan 25% yoki undan ko'pini olganingizdan so'ng yuklab olishingiz mumkin.
 
-<span class="h2">Participating from educational institutions in Finland</span>
+<span class="h2">Finlyandiyadagi ta'lim muassasalaridan qatnashish</span>
 
-<notice>The questions below are relevant mainly to participants who are enrolled in a Finnish university or other educational institution.</notice>
+<notice>Quyidagi savollar asosan Finlyandiya universiteti yoki boshqa ta'lim muassasasida o'qiyotgan ishtirokchilar uchun dolzarb.</notice>
 
-### I don't know how to enrol, can I still start the course?
+### Qanday ro'yxatdan o'tishni bilmayman, baribir kursni boshlay olamanmi?
 
-Yes you can! You do not need to enrol to start, or, in fact, even to complete the course. After the course is finished, you will be emailed instructions for receiving credits for the course.
+Ha, albatta! Kursni boshlash, hatto uni tugatish uchun ham ro'yxatdan o'tishingiz shart emas. Kurs tugagach, kurs uchun kredit olish bo'yicha ko'rsatmalar elektron pochtangizga yuboriladi.
 
-### Can I receive official study credits for this course?
+### Bu kurs uchun rasmiy o'quv kreditlarini ola olamanmi?
 
-At the end of the course you will need to take part in the course exam. If you receive a passing grade, you will be able to get study credits. See the [Grading and exams](/grading-and-exams) page for more details about grading. You can find detailed instructions for registering credits below.
+Kurs oxirida kurs imtihonida qatnashishingiz kerak. Agar o'tish bahosini olsangiz, o'quv kreditlarini olishingiz mumkin. Baholash haqida batafsil ma'lumot uchun [Baholash va imtihonlar](/grading-and-exams) sahifasini ko'ring. Kreditlarni qayd ettirish bo'yicha batafsil ko'rsatmalarni quyida topishingiz mumkin.
 
-To receive credits for the course, you must enroll on the course through the Open University after you have successfully completed the online exam and passed the course. Follow these instructions to enroll on the course:
+Kurs uchun kredit olish uchun onlayn imtihonni muvaffaqiyatli topshirib, kursdan o'tganingizdan so'ng Open University (Ochiq universitet) orqali kursga ro'yxatdan o'tishingiz kerak. Kursga ro'yxatdan o'tish uchun quyidagi ko'rsatmalarga amal qiling:
 
-1. Sign into the mooc.fi website through the following link: https://www.mooc.fi/fi/profile/completions
-2. Make sure you log in with the same email address that you have used on the course platform.
-3. After you have logged in, you will see a list of courses that you have completed. There is a Register Completion button on the right side of the course name.
-4. Clicking on the button will take you to the Open University enrollment form. Fill the form to receive credits. Be sure to enter the email address that you have used to complete the course in the enrolment form field 'Your email address on the MOOC course'.
+1. Quyidagi havola orqali mooc.fi veb-saytiga kiring: https://www.mooc.fi/fi/profile/completions
+2. Kurs platformasida ishlatgan elektron pochta manzilingiz bilan kirganingizga ishonch hosil qiling.
+3. Kirganingizdan so'ng, siz tugatgan kurslar ro'yxatini ko'rasiz. Kurs nomining o'ng tomonida Register Completion tugmasi bor.
+4. Tugmani bossangiz, Open University ro'yxatdan o'tish shakliga o'tasiz. Kredit olish uchun shaklni to'ldiring. Ro'yxatdan o'tish shaklidagi 'Your email address on the MOOC course' maydoniga kursni tugatishda ishlatgan elektron pochta manzilingizni kiritganingizga ishonch hosil qiling.
 
-You will receive credits for the course within a few days of the course enrollment. Please note that the credits will be registered to the University of Helsinki study register.
+Kursga ro'yxatdan o'tganingizdan keyin bir necha kun ichida kurs uchun kreditlarni olasiz. E'tibor bering, kreditlar University of Helsinki (Xelsinki universiteti) o'quv reyestrida qayd etiladi.
 
-### Can my study credits be transferred to my home institution?
+### O'quv kreditlarim o'z ta'lim muassasamga o'tkazilishi mumkinmi?
 
-If you obtain a passing grade for the course, you will receive study credits through the University of Helsinki. A transcript of your studies will likely suffice for credit transfer at your home institution, but please check this with the study counsellors at your home institution.
+Agar kursdan o'tish bahosini olsangiz, University of Helsinki orqali o'quv kreditlarini olasiz. Kreditlarni o'z ta'lim muassasangizga o'tkazish uchun o'qishlaringiz haqidagi ko'chirma (transcript) yetarli bo'lishi mumkin, lekin buni o'z ta'lim muassasangizdagi o'quv maslahatchilari bilan aniqlashtiring.
 
-If you are unable to receive study credits for the course (see the question above), you will still receive a certificate for completing the course. Please check with the study counsellors at your home institution if they have a process for awarding credits based on the certificate.
+Agar kurs uchun o'quv kreditlarini ola olmasangiz (yuqoridagi savolga qarang), baribir kursni tugatganingiz haqida sertifikat olasiz. O'z ta'lim muassasangizdagi o'quv maslahatchilaridan sertifikat asosida kredit berish tartibi bor-yo'qligini so'rang.
 
-### Where do I get the certificate?
+### Sertifikatni qayerdan olaman?
 
-If you obtain a passing grade for the course, you can get a certificate from here: https://www.mooc.fi/en/profile/completions. Just log in with your MOOC account.
+Agar kursdan o'tish bahosini olsangiz, sertifikatni shu yerdan olishingiz mumkin: https://www.mooc.fi/en/profile/completions. MOOC hisobingiz bilan kirish kifoya.
 
-### Do I need to have a University of Helsinki user account?
+### University of Helsinki foydalanuvchi hisobi kerakmi?
 
-No, you do not need a University of Helsinki user account to study on this course.
+Yo'q, bu kursda o'qish uchun University of Helsinki foydalanuvchi hisobi kerak emas.
 
-### How do I cancel my course enrolment?
+### Kursga ro'yxatdan o'tishni qanday bekor qilaman?
 
-There is no need to enrol on this course, so you do not have to unenrol either. All you have to do is stop participating in the course.
+Bu kursga ro'yxatdan o'tish shart emas, shuning uchun ro'yxatdan chiqishingiz ham shart emas. Kursda qatnashishni to'xtatishingiz kifoya.
 
-<span class="h2">Questions to do with the Finnish social welfare authorities</span>
+<span class="h2">Finlyandiya ijtimoiy ta'minot organlariga oid savollar</span>
 
-<notice>The questions below are relevant only to course participants dealing with the Finnish social welfare authorities.</notice>
+<notice>Quyidagi savollar faqat Finlyandiya ijtimoiy ta'minot organlari bilan ishlaydigan kurs ishtirokchilari uchun dolzarb.</notice>
 
-### Kela (Finland's Social Insurance Institution) or the jobseekers' services in Finland wants a statement about this course or a transcript of my studies
+### Kela (Finlyandiya Ijtimoiy sug'urta instituti) yoki Finlyandiyadagi ish izlovchilar xizmati bu kurs haqida ma'lumotnoma yoki o'qishlarim haqida ko'chirma so'rayapti
 
-Please guide them to this page:
+Iltimos, ularni ushbu sahifaga yo'naltiring:
 
 Ohjelmoinnin perusteet on kaikille avoin ja ilmainen verkkokurssi. Kurssin käymistä voi verrata kirjan lainaamiseen kirjastosta. Kirjastosta lainattava kirja saattaa liittyä johonkin yliopisto-opintoihin liittyvään kurssiin. Aivan samalla tavalla kuin kirjastosta lainattava kirja, verkkokurssimme on luettavissa huvin ja itsensä sivistämisen vuoksi tai yliopisto-opintojen edistämiseksi.
 
 Ohjelmoinnin perusteet vastaa Helsingin yliopiston 5 opintopisteen kurssia. Kurssin suorittajat eivät kuitenkaan automaattisesti ole Helsingin yliopiston opiskelijoita, emmekä pakota ketään suorittamaan kurssia opintopisteisiin johtavassa muodossa. Kurssin suorittamisesta voi kuitenkin halutessaan saada opintopisteitä. Kurssille osallistuminen ei oikeuta opintotukeen.
 
-English translation:
+O'zbekcha tarjimasi:
 
-Introduction to Programming is a massive open online course, free of charge and open to all. Taking the course is comparable to borrowing a book from the library. A book may be relevant to some university studies, but not all who borrow it are studying at a university. Similarly, this open online course can be taken just for fun and self improvement, or it can be a part of a university degree.
+Introduction to Programming - hamma uchun ochiq va bepul ommaviy onlayn kurs. Kursda o'qishni kutubxonadan kitob olishga qiyoslash mumkin. Kitob qandaydir universitet o'qishlariga aloqador bo'lishi mumkin, lekin uni olganlarning hammasi ham universitetda o'qimaydi. Xuddi shunday, bu ochiq onlayn kursni shunchaki qiziqish va o'z ustida ishlash uchun o'tish mumkin yoki u universitet darajasining bir qismi bo'lishi mumkin.
 
-The Introduction to Programming course translates to a course worth 5 study credits at the University of Helsinki. However, course participants are not automatically University of Helsinki students, and it is possible to participate in the course in a way that will not result in study credits. If the participant so wishes, they may receive credits for this course. Participating in this course does not entitle the participant to a governmental study grant.
+Introduction to Programming kursi University of Helsinki-dagi 5 o'quv kreditiga teng kursga mos keladi. Biroq kurs ishtirokchilari avtomatik ravishda University of Helsinki talabalari bo'lmaydi va kursda o'quv kreditlariga olib kelmaydigan tarzda qatnashish mumkin. Agar ishtirokchi xohlasa, bu kurs uchun kredit olishi mumkin. Bu kursda qatnashish ishtirokchiga davlat o'quv stipendiyasi olish huquqini bermaydi.
 
-### I'm currently receiving unemployment benefits in Finland. Can I still take this course?
+### Hozir Finlyandiyada ishsizlik nafaqasini olyapman. Baribir bu kursda o'qiy olamanmi?
 
-Please take this up with your employment services office (TE-toimisto). Unfortunately, not all employment services offices treat this course in the same way. Some offices have withdrawn benefits for simply participating in the course, even if the participant is not aiming for a right to study or official study credits. On the other hand, some offices have even recommended this course without withdrawing benefits.
+Iltimos, bu masalani bandlik xizmati idorangiz (TE-toimisto) bilan muhokama qiling. Afsuski, barcha bandlik xizmati idoralari bu kursga bir xil munosabatda bo'lmaydi. Ba'zi idoralar, hatto ishtirokchi o'qish huquqi yoki rasmiy o'quv kreditlarini maqsad qilmagan bo'lsa ham, shunchaki kursda qatnashgani uchun nafaqani to'xtatgan. Boshqa tomondan, ba'zi idoralar hatto nafaqani to'xtatmasdan bu kursni tavsiya qilgan.

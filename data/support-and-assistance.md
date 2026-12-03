@@ -1,21 +1,21 @@
 ---
 path: "/support-and-assistance"
-title: "Support and assistance"
+title: "Yordam va qo'llab-quvvatlash"
 hidden: false
 information_page: true
 sidebar_priority: 4000
 ---
 
-### Guidance during autumn
+### Kuzgi maslahat mashg'ulotlari
 
-**The guidance schedule will be updated in early September, with more guidance slots available**
+**Maslahat mashg'ulotlari jadvali sentyabr boshida yangilanadi va ko'proq vaqt oraliqlari qo'shiladi**
 
-The 2026 course will offer guidance at both the Kumpula campus and on Discord. The sessions on campus are held in Exactum BK107. The guidance sessions are at the following times (UPDATED on Sep 3th):
+2026-yilgi kursda maslahat mashg'ulotlari ham Kumpula kampusida, ham Discord-da o'tkaziladi. Kampusdagi mashg'ulotlar Exactum BK107 xonasida bo'lib o'tadi. Maslahat mashg'ulotlari quyidagi vaqtlarda (3-sentyabrda YANGILANGAN):
 
-* Mondays 16:00 to 19:00
-* Tuesdays 13:00 to 16:00
-* Thursdays 16:00 to 19:00
-* Fridays 13:00 to 16:00
+* Dushanba 16:00 dan 19:00 gacha
+* Seshanba 13:00 dan 16:00 gacha
+* Payshanba 16:00 dan 19:00 gacha
+* Juma 13:00 dan 16:00 gacha
 
 
 <!-- Kumpulan kampuksella Exactumin salissa BK107 keskiviikkoisin klo 12–16 sekä perjantaisin klo 12–16.
@@ -31,14 +31,14 @@ The 2026 course will offer guidance at both the Kumpula campus and on Discord. T
 | 16-17 | - | X | X | - | - |
 | 17-18 | - | X | - | - | - |-->
 
-During the on-campus sessions there might be help available also on Discord if the assistants have time to follow the course Discord. Naturally, you can still ask for assistance in Discord whenever needed.
+Kampusdagi mashg'ulotlar vaqtida, agar assistentlarning kurs Discord-ini kuzatishga vaqti bo'lsa, Discord-da ham yordam olish mumkin. Albatta, kerak bo'lganda istalgan vaqtda Discord-da yordam so'rashingiz mumkin.
 
-*The schedule is subject to change.*
+*Jadval o'zgarishi mumkin.*
 
 #### Discord
 
-Discord is a communication platform which allows both text-based and voice/video chats. You can find out more about the platform [on the Discord website](https://discord.com/).
+Discord - matnli hamda ovozli/video suhbatlar imkonini beradigan muloqot platformasi. Platforma haqida batafsil ma'lumotni [Discord veb-saytida](https://discord.com/) topishingiz mumkin.
 
-The course channels are available through [this link](https://study.cs.helsinki.fi/discord/join/ohjelmoinnin_mooc). See especially the `ohjelmoinnin_mooc_english` and the `ohjelmoinnin_mooc_voice` channels for support in English.
+Kurs kanallariga [ushbu havola](https://study.cs.helsinki.fi/discord/join/ohjelmoinnin_mooc) orqali kirish mumkin. Ingliz tilida yordam olish uchun ayniqsa `ohjelmoinnin_mooc_english` va `ohjelmoinnin_mooc_voice` kanallariga qarang.
 
-Instructor will be on standby on the course channels in Discord at guidance time. Instructor will also reply to questions sent via private messages. Discord also has a discussion about the course outside of the guidance hours, so it’s worth joining!
+Maslahat vaqtida o'qituvchi Discord-dagi kurs kanallarida navbatchilik qiladi. O'qituvchi shaxsiy xabarlar orqali yuborilgan savollarga ham javob beradi. Discord-da maslahat vaqtidan tashqari ham kurs haqida muhokamalar bo'ladi, shuning uchun qo'shilishga arziydi!

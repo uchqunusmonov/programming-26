@@ -1,114 +1,114 @@
 ---
 path: "/grading-and-exams"
-title: "Grading and exams"
+title: "Baholash va imtihonlar"
 hidden: false
 information_page: true
 sidebar_priority: 6000
 ---
 
-To pass the Python Programming MOOC courses, you are expected to both complete exercises and take part in an exam.
+Python Programming MOOC kurslarini muvaffaqiyatli tugatish uchun siz ham exercise-larni (mashqlarni) bajarishingiz, ham imtihonda qatnashishingiz kerak.
 
-### Upcoming exams
+### Yaqinlashib kelayotgan imtihonlar
 
-#### Introduction to Programming
+#### Introduction to Programming (Dasturlashga kirish)
 
-* ~~Saturday 07.03.2026~~
-* ~~Saturday 02.05.2026~~
-* ~~Saturday 06.06.2026~~
-* ~~Saturday 18.07.2026~~
-* ~~Saturday 05.09.2026~~
-* Tuesday 27.10.2026
-* Saturday 5.12.2026
-* Saturday 16.1.2027
+* ~~Shanba 07.03.2026~~
+* ~~Shanba 02.05.2026~~
+* ~~Shanba 06.06.2026~~
+* ~~Shanba 18.07.2026~~
+* ~~Shanba 05.09.2026~~
+* Seshanba 27.10.2026
+* Shanba 5.12.2026
+* Shanba 16.1.2027
 
-#### Advanced Course in Programming
+#### Advanced Course in Programming (Dasturlash bo'yicha davomiy kurs)
 
-* ~~Saturday 14.03.2026~~
-* ~~Saturday 09.05.2026~~
-* ~~Saturday 13.06.2026~~
-* ~~Saturday 15.08.2026~~
-* ~~Tuesday 20.10.2026~~
-* Tuesday 15.12.2026
-* Saturday 23.01.2027
-* Saturday 27.02.2027
+* ~~Shanba 14.03.2026~~
+* ~~Shanba 09.05.2026~~
+* ~~Shanba 13.06.2026~~
+* ~~Shanba 15.08.2026~~
+* ~~Seshanba 20.10.2026~~
+* Seshanba 15.12.2026
+* Shanba 23.01.2027
+* Shanba 27.02.2027
 
-## Taking a programming exam
+## Dasturlash imtihonini topshirish
 
-Once you have completed the required number of exercises for either of the courses, you may take the relevant course exam at any of the times listed above. Specifically, you must have received at least 25% of the exercise points for each of the seven parts of the course by 8 AM on the morning of the exam. If you are taking the advanced course exam, part 14 must be fully completed. If any of the seven point totals fall short of this limit, your exam submission will not be graded.
+Kurslardan biri uchun talab qilingan miqdordagi exercise-larni bajarganingizdan so'ng, tegishli kurs imtihonini yuqorida ko'rsatilgan istalgan sanada topshirishingiz mumkin. Aniqrog'i, imtihon kuni ertalab soat 8:00 ga qadar kursning yettita qismining har biridan exercise ballarining kamida 25% ini olgan bo'lishingiz kerak. Agar davomiy kurs imtihonini topshirayotgan bo'lsangiz, 14-qism to'liq bajarilgan bo'lishi kerak. Agar yettita ball yig'indisidan birortasi bu chegaraga yetmasa, imtihon javoblaringiz baholanmaydi.
 
-Submissions are assessed separately for the Introduction to Programming course (parts 1-7) and the Advanced Course in Programming (parts 8-14).
+Javoblar Introduction to Programming kursi (1-7-qismlar) va Advanced Course in Programming kursi (8-14-qismlar) uchun alohida baholanadi.
 
-You may take part in any number of the exams listed above. The highest grade achieved will be your final grade.
+Yuqorida ko'rsatilgan imtihonlarning istalgan sonida qatnashishingiz mumkin. Olingan eng yuqori baho yakuniy bahongiz bo'ladi.
 
-## Information about exam arrangements
+## Imtihonni tashkil etish haqida ma'lumot
 
-<notice>All times are local time in Helsinki, Finland</notice>
+<notice>Barcha vaqtlar Xelsinki (Finlyandiya) mahalliy vaqti bo'yicha</notice>
 
-* You do not need to enroll for the exam.
-* The course exam can be taken on exam date **between 10:00 AM and 10:00 PM**.
-* The exam ends at 10:00 PM at the latest. If you want to be able to spend the maximum time allowed on the exam, you should **start at 6:00 PM at the latest**.
-* You will have **four hours** to complete the exam. If you have been granted extra time through special arrangements, you will have five hours to complete the exam, and should start at 5:00 PM at the latest.
-* Your solutions to the programming tasks in the exam are submitted in the same manner as your solutions to the programming exercises on the course.
+* Imtihonga oldindan ro'yxatdan o'tishingiz shart emas.
+* Kurs imtihonini imtihon kuni **soat 10:00 dan 22:00 gacha** topshirish mumkin.
+* Imtihon eng kechi soat 22:00 da tugaydi. Agar imtihonga ajratilgan maksimal vaqtdan to'liq foydalanmoqchi bo'lsangiz, **eng kechi soat 18:00 da boshlashingiz** kerak.
+* Imtihonni bajarish uchun sizga **to'rt soat** beriladi. Agar sizga maxsus sharoitlar bo'yicha qo'shimcha vaqt berilgan bo'lsa, imtihonni bajarish uchun besh soatingiz bo'ladi va eng kechi soat 17:00 da boshlashingiz kerak.
+* Imtihondagi programming (dasturlash) topshiriqlariga yechimlaringiz kursdagi dasturlash exercise-lariga yechimlaringiz kabi yuboriladi.
 
-More detailed instructions will be published on these pages before the exam date.
+Batafsilroq ko'rsatmalar imtihon sanasidan oldin ushbu sahifalarda e'lon qilinadi.
 
-## Exercise points
+## Exercise ballari
 
-Each programming exercise and quiz in each part is worth a number of exercise points. You can find a list of all the exercises in a specific part by clicking the "List of exercises in this part" menu on the index page of that part. You can see your current exercise points total by clicking the blue blob in the bottom right corner of any page in the course material. The percentage in the "Total points" section for each part is the critical one for passing the course.
+Har bir qismdagi har bir dasturlash exercise-i va testi ma'lum miqdordagi exercise balliga ega. Muayyan qismdagi barcha exercise-lar ro'yxatini o'sha qismning bosh sahifasidagi "Ushbu qismdagi mashqlar ro'yxati" menyusini bosib topishingiz mumkin. Joriy exercise ballaringiz yig'indisini kurs materialining istalgan sahifasining pastki o'ng burchagidagi ko'k doirani bosib ko'rishingiz mumkin. Har bir qism uchun "Jami ballar" bo'limidagi foiz kursni muvaffaqiyatli tugatish uchun hal qiluvchi ahamiyatga ega.
 
-## Grading guidelines
+## Baholash qoidalari
 
-### Grading scale
+### Baholash shkalasi
 
-MOOC is divided into two courses: Introduction to Programming (parts 1 to 7) and Advanced Course in Programming (parts 8 to 14).
-Both courses are graded on the following scale:
+MOOC ikki kursga bo'lingan: Introduction to Programming (1-7-qismlar) va Advanced Course in Programming (8-14-qismlar).
+Ikkala kurs ham quyidagi shkala bo'yicha baholanadi:
 
 <table>
     <thead>
     <tr>
-        <th>Total points</th>
-        <th>Final grade</th>
+        <th>Jami ballar</th>
+        <th>Yakuniy baho</th>
     </tr>
     </thead>
     <tbody>
     <tr>
-        <td>90 % or more</td>
-        <td>5 (Excellent)</td>
+        <td>90 % yoki undan ko'p</td>
+        <td>5 (A'lo)</td>
     </tr>
     <tr>
-        <td>80 % or more, less than 90 %</td>
-        <td>4 (Very good)</td>
+        <td>80 % yoki undan ko'p, 90 % dan kam</td>
+        <td>4 (Juda yaxshi)</td>
     </tr>
     <tr>
-        <td>70 % or more, less than 80 %</td>
-        <td>3 (Good)</td>
+        <td>70 % yoki undan ko'p, 80 % dan kam</td>
+        <td>3 (Yaxshi)</td>
     </tr>
     <tr>
-        <td>60 % or more, less than 70 %</td>
-        <td>2 (Satisfactory)</td>
+        <td>60 % yoki undan ko'p, 70 % dan kam</td>
+        <td>2 (Qoniqarli)</td>
     </tr>
     <tr>
-        <td>50 % or more, less than 60 %</td>
-        <td>1 (Sufficient)</td>
+        <td>50 % yoki undan ko'p, 60 % dan kam</td>
+        <td>1 (Yetarli)</td>
     </tr>
     <tr>
-        <td>less than 50 %</td>
-        <td>Fail</td>
+        <td>50 % dan kam</td>
+        <td>O'tmadi</td>
     </tr>
     </tbody>
 </table>
 
-The final grade is calculated based on the number of exercise points received during the course (50 % of the final grade) and points received in the exam (50 % of the final grade). Your exercise points percentage equals `([all received exercise points] / [number of exercise points available on course]) * 100`. We are working on including this percentage in the visualization in the bottom right corner of each page.
+Yakuniy baho kurs davomida olingan exercise ballari (yakuniy bahoning 50 %) va imtihonda olingan ballar (yakuniy bahoning 50 %) asosida hisoblanadi. Exercise ballaringiz foizi `([all received exercise points] / [number of exercise points available on course]) * 100` ga teng. Biz bu foizni har bir sahifaning pastki o'ng burchagidagi vizualizatsiyaga qo'shish ustida ishlayapmiz.
 
-For example, if your total points percentage for the exercises for the whole course is 42 %, and you receive 79 % of the points in the exam, your final points percentage will be (42 % + 79 %) / 2 = 60.5 %, which equals grade 2 (Satisfactory).
+Masalan, agar butun kurs bo'yicha exercise-lar uchun umumiy ballaringiz foizi 42 % bo'lsa va imtihonda ballarning 79 % ini olsangiz, yakuniy ballaringiz foizi (42 % + 79 %) / 2 = 60.5 % bo'ladi, bu 2 (Qoniqarli) bahoga teng.
 
-To pass the course, you must have received at least 25% of the exercise points for each part of the course, regardless of the above calculation.
+Kursni muvaffaqiyatli tugatish uchun, yuqoridagi hisob-kitobdan qat'i nazar, kursning har bir qismidan exercise ballarining kamida 25% ini olgan bo'lishingiz kerak.
 
-#### Exam points cutoff
+#### Imtihon ballari chegarasi
 
-To pass the course, you must receive at least 50% of the total points available in the exam.
+Kursni muvaffaqiyatli tugatish uchun imtihondagi umumiy ballarning kamida 50% ini olishingiz kerak.
 
 
-#### Suspected cheating
+#### Ko'chirishda gumon qilish
 
-If, during the examination of exam papers, there is reason to suspect cheating based on either the exam answers or MOOC answers, the exam taker will be sent a request for a response. If the response is acceptable, a short remote interview will be arranged, during which the exam taker will explain their solutions to the tasks assigned by the teacher. If there is reason to believe that the solutions were made independently, the student will receive a normal grade for the course, and no suspicion will be noted anywhere. If the student is unable to provide an acceptable explanation or explain their solutions in an acceptable manner, the exam and course performance will be rejected and the matter will be referred for further consideration in accordance with the University of Helsinki's exam cheating rules.
+Agar imtihon ishlarini tekshirish jarayonida imtihon javoblari yoki MOOC javoblari asosida ko'chirishda gumon qilish uchun asos bo'lsa, imtihon topshiruvchiga tushuntirish berish so'rovi yuboriladi. Agar tushuntirish qoniqarli bo'lsa, qisqa masofaviy suhbat tashkil etiladi va unda imtihon topshiruvchi o'qituvchi bergan topshiriqlarga o'z yechimlarini tushuntirib beradi. Agar yechimlar mustaqil bajarilgan deb hisoblash uchun asos bo'lsa, talaba kurs uchun odatiy baho oladi va hech qayerda gumon qayd etilmaydi. Agar talaba qoniqarli tushuntirish bera olmasa yoki o'z yechimlarini qoniqarli tarzda tushuntira olmasa, imtihon va kurs natijalari bekor qilinadi va masala University of Helsinki (Xelsinki universiteti) imtihonda ko'chirish qoidalariga muvofiq qo'shimcha ko'rib chiqish uchun yuboriladi.
