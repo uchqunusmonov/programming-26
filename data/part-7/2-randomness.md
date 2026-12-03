@@ -1,25 +1,25 @@
 ---
 path: '/part-7/2-randomness'
-title: 'Randomness'
+title: 'Tasodifiylik'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with some of the functions in the module `random` 
-- You will be able to make use of random numbers in your programs
+- Siz `random` modulidagi ba'zi function (funksiya)lar bilan tanish bo'lasiz 
+- Siz dasturlaringizda tasodifiy sonlardan foydalana olasiz
 
 </text-box>
 
-This section concentrates on the module [random](https://docs.python.org/3/library/random.html?highlight=random#module-random) from the Python standard library. It contains tools for generating random numbers and other randomized functionality.
+Ushbu bo'lim Python standart kutubxonasidagi [random](https://docs.python.org/3/library/random.html?highlight=random#module-random) moduliga bag'ishlangan. U tasodifiy sonlar va boshqa tasodifiylashtirilgan funksionallikni yaratish vositalarini o'z ichiga oladi.
 
-The sections in this part of the material contain many links to the [documentation](https://docs.python.org/3/library/) of the Python standard library. We recommend following the links to familiarize yourself with how the documentation works.
+Materialning ushbu qismidagi bo'limlarda Python standart kutubxonasining [hujjatlariga](https://docs.python.org/3/library/) ko'plab havolalar bor. Hujjatlar qanday ishlashi bilan tanishish uchun havolalarga o'tib ko'rishni tavsiya qilamiz.
 
-## Generating a random number
+## Tasodifiy son yaratish
 
-The function [randint(a, b)](https://docs.python.org/3/library/random.html?highlight=random#random.randint) returns a random integer value between `a` and `b`, inclusive. For example, the following program works like a generic die:
+[randint(a, b)](https://docs.python.org/3/library/random.html?highlight=random#random.randint) funksiyasi `a` va `b` oralig'idagi (chegaralar ham kiradi) tasodifiy butun son qaytaradi. Masalan, quyidagi dastur oddiy o'yin kubigi kabi ishlaydi:
 
 ```python
 from random import randint
@@ -27,7 +27,7 @@ from random import randint
 print("The result of the throw:", randint(1, 6))
 ```
 
-Executing this could print out:
+Uni bajarish quyidagini chiqarishi mumkin:
 
 <sample-output>
 
@@ -35,7 +35,7 @@ The result of the throw: 4
 
 </sample-output>
 
-The following program throws the die ten times:
+Quyidagi dastur kubikni o'n marta tashlaydi:
 
 ```python
 from random import randint
@@ -44,7 +44,7 @@ for i in range(10):
     print("The result of the throw:", randint(1, 6))
 ```
 
-Running the above could print out
+Yuqoridagini ishga tushirish quyidagini chiqarishi mumkin
 
 <sample-output>
 
@@ -61,11 +61,11 @@ The result of the throw: 3
 
 </sample-output>
 
-NB: it is worth remembering that the function `randint` works a bit differently when compared to, for example, slices, or the function `range`, which we've come across previously. The function call `randint(1, 6)` results in a number between 1 and 6 inclusive, but the function call `range(1, 6)` results in a range of numbers from 1 to 5.
+Eslatma: `randint` funksiyasi, masalan, slice-lar yoki avval uchratgan `range` funksiyasiga nisbatan biroz boshqacha ishlashini unutmaslik kerak. `randint(1, 6)` chaqiruvi 1 dan 6 gacha (6 ham kiradi) bo'lgan sonni beradi, `range(1, 6)` chaqiruvi esa 1 dan 5 gacha bo'lgan sonlar oralig'ini beradi.
 
-## More randomizing functions
+## Qo'shimcha tasodifiylashtirish funksiyalari
 
-The function [shuffle](https://docs.python.org/3/library/random.html?highlight=random#random.shuffle) will shuffle any data structure passed as an argument, in place. For example, the following program shuffles a list of words:
+[shuffle](https://docs.python.org/3/library/random.html?highlight=random#random.shuffle) funksiyasi argument sifatida berilgan istalgan ma'lumotlar strukturasini joyida aralashtiradi. Masalan, quyidagi dastur so'zlar ro'yxatini aralashtiradi:
 
 ```python
 from random import shuffle
@@ -81,7 +81,7 @@ print(words)
 
 </sample-output>
 
-The function `choice` returns a randomly picked item from a data structure:
+`choice` funksiyasi ma'lumotlar strukturasidan tasodifiy tanlangan elementni qaytaradi:
 
 ```python
 from random import choice
@@ -96,11 +96,11 @@ print(choice(words))
 
 </sample-output>
 
-## Lottery numbers
+## Lotereya raqamlari
 
-A common example for studying randomness is the case of lottery numbers. Let's try and draw some lottery numbers. In Finland the national lottery consists of a pool of 40 numbers, 7 of which are chosen for each week's draw.
+Tasodifiylikni o'rganish uchun keng tarqalgan misol lotereya raqamlaridir. Keling, lotereya raqamlarini tortib ko'raylik. Finlyandiyada milliy lotereya 40 ta raqamdan iborat to'plamdan tashkil topgan bo'lib, har haftalik tortish uchun ulardan 7 tasi tanlanadi.
 
-A first attempt at drawing a set of numbers could look like this:
+Raqamlar to'plamini tortishning birinchi urinishi quyidagicha ko'rinishi mumkin:
 
 ```python
 from random import randint
@@ -109,9 +109,9 @@ for i in range(7):
     print(randint(1, 40))
 ```
 
-This would not work in the long run, however, as the same number may appear twice in a single weekly draw of seven numbers. We need a way to make sure the numbers drawn are all unique.
+Biroq bu uzoq muddatda ishlamaydi, chunki yetti raqamdan iborat bitta haftalik tortishda bir xil raqam ikki marta chiqishi mumkin. Tortilgan raqamlarning hammasi noyob ekanini ta'minlash usuli kerak.
 
-One possibility is to store the drawn numbers in a list, and only add a number if it is not already on the list. This can be repeated until the length of the list is seven:
+Bir imkoniyat tortilgan raqamlarni list (ro'yxat)da saqlash va raqamni faqat ro'yxatda hali bo'lmasa qo'shishdir. Buni ro'yxat uzunligi yettiga yetguncha takrorlash mumkin:
 
 ```python
 from random import randint
@@ -125,7 +125,7 @@ while len(weekly_draw) < 7:
 print(weekly_draw)
 ```
 
-A more compact approach would be to use the `shuffle` function:
+Ixchamroq yondashuv `shuffle` funksiyasidan foydalanishdir:
 
 ```python
 from random import shuffle
@@ -136,9 +136,9 @@ weekly_draw = number_pool[0:7]
 print(weekly_draw)
 ```
 
-Here the idea is that we first create a list containing the available numbers 1 to 40, rather like the balls in a lottery machine. The pool of numbers is then shuffled, and the first seven numbers chosen for the weekly draw. This saves us the trouble of writing a loop.
+Bu yerda g'oya shundan iboratki, avval 1 dan 40 gacha mavjud raqamlarni o'z ichiga olgan ro'yxat yaratamiz, xuddi lotereya mashinasidagi sharlar kabi. So'ng raqamlar to'plami aralashtiriladi va haftalik tortish uchun dastlabki yettita raqam tanlanadi. Bu bizni loop (sikl) yozish zahmatidan qutqaradi.
 
-In fact, the `random` module contains an even easier way to select lottery numbers: the [sample](https://docs.python.org/3/library/random.html?highlight=random#random.sample) function. It returns a random selection of a specified size from a given data structure:
+Aslida, `random` moduli lotereya raqamlarini tanlashning yanada osonroq usulini o'z ichiga oladi: [sample](https://docs.python.org/3/library/random.html?highlight=random#random.sample) funksiyasi. U berilgan ma'lumotlar strukturasidan belgilangan o'lchamdagi tasodifiy tanlovni qaytaradi:
 
 ```python
 from random import sample
@@ -150,11 +150,11 @@ print(weekly_draw)
 
 <programming-exercise name='Lottery numbers' tmcname='part07-04_lottery_numbers'>
 
-Please write a function named `lottery_numbers(amount: int, lower: int, upper: int)`, which generates as many random numbers as specified by the first argument. All numbers should fall within the bounds `lower` to `upper`. The numbers should be stored in a list and returned. The numbers should be in ascending order in the returned list.
+Iltimos, `lottery_numbers(amount: int, lower: int, upper: int)` nomli function yozing. U birinchi argument bilan belgilangan miqdorda tasodifiy sonlar yaratadi. Barcha sonlar `lower` dan `upper` gacha chegaralar ichida bo'lishi kerak. Sonlar ro'yxatda saqlanib, qaytarilishi kerak. Qaytarilgan ro'yxatda sonlar o'sish tartibida bo'lishi kerak.
 
-As these are lottery numbers, no number should appear twice in the list.
+Bular lotereya raqamlari bo'lgani uchun, ro'yxatda hech bir son ikki marta uchramasligi kerak.
 
-An example of how the function should work:
+Funksiya qanday ishlashi kerakligiga misol:
 
 ```python
 for number in lottery_numbers(7, 1, 40):
@@ -175,11 +175,11 @@ for number in lottery_numbers(7, 1, 40):
 
 </programming-exercise>
 
-## Where do these random numbers come from?
+## Bu tasodifiy sonlar qayerdan keladi?
 
-The features of the module [random](https://docs.python.org/3/library/random.html) are based on an algorithm which produces random numbers based on a specific initialization value and some arithmetic operations. The initialization value is often called a _seed value_.
+[random](https://docs.python.org/3/library/random.html) moduli imkoniyatlari ma'lum bir boshlang'ich qiymat va ba'zi arifmetik amallar asosida tasodifiy sonlar hosil qiladigan algorithm (algoritm)ga asoslangan. Boshlang'ich qiymat ko'pincha _seed value_ (urug' qiymat) deb ataladi.
 
-The seed value can be supplied by the user with the [seed](https://docs.python.org/3/library/random.html?highlight=random#random.seed) function:
+Seed value-ni foydalanuvchi [seed](https://docs.python.org/3/library/random.html?highlight=random#random.seed) funksiyasi yordamida berishi mumkin:
 
 ```python
 from random import randint, seed
@@ -189,21 +189,21 @@ seed(1337)
 print(randint(1, 100))
 ```
 
-If we have functions which rely on randomization, and we set seed value, the function will produce the same result each time it is executed. The result may be different with different Python versions, but in essence randomness is lost by setting a seed value. This can be a useful feature when testing a program, for example.
+Agar tasodifiylashtirishga tayanadigan funksiyalarimiz bo'lsa va seed value o'rnatsak, funksiya har safar bajarilganda bir xil natija beradi. Natija turli Python versiyalarida har xil bo'lishi mumkin, ammo seed value o'rnatish bilan tasodifiylik mohiyatan yo'qoladi. Bu, masalan, dasturni testlashda foydali xususiyat bo'lishi mumkin.
 
-<text-box variant="info" name="True randomness">
+<text-box variant="info" name="Haqiqiy tasodifiylik">
 
-To be specific, the numbers provided by the `random` module are not truly random. Instead, they are _pseudorandom_. Computers are, in essence, deterministic machines. In an ideal situation, it should be possible to foretell the way they function down to the last bit. Therefore it is very difficult to create truly random numbers with a computer. For many applications, however, pseudorandom numbers are good enough. When true random numbers are required, the seed value is usually generated by some source outside the computer, for example background radiation, noise levels, or [lava lamps](https://blog.cloudflare.com/randomness-101-lavarand-in-production/).
+Aniqroq aytganda, `random` moduli beradigan sonlar haqiqiy tasodifiy emas. Ular _pseudorandom_ (psevdotasodifiy)dir. Kompyuterlar mohiyatan deterministik mashinalardir. Ideal holatda ularning ishlashini oxirgi bitigacha oldindan aytib berish mumkin bo'lishi kerak. Shu sababli kompyuter yordamida haqiqiy tasodifiy sonlar yaratish juda qiyin. Biroq ko'pgina ilovalar uchun psevdotasodifiy sonlar yetarlicha yaxshi. Haqiqiy tasodifiy sonlar kerak bo'lganda, seed value odatda kompyuterdan tashqaridagi manbadan, masalan, fon radiatsiyasi, shovqin darajasi yoki [lava chiroqlari](https://blog.cloudflare.com/randomness-101-lavarand-in-production/) yordamida hosil qilinadi.
 
-For more information about randomness, please see <a href="https://www.random.org/randomness/">random.org</a>.
+Tasodifiylik haqida qo'shimcha ma'lumot uchun <a href="https://www.random.org/randomness/">random.org</a> saytiga qarang.
 
 </text-box>
 
 <programming-exercise name='Password generator, part 1' tmcname='part07-05_password_generator_part_1'>
 
-Please write a function which creates passwords of a desired length, consisting of lowercase characters a to z.
+Iltimos, a dan z gacha kichik harflardan iborat, kerakli uzunlikdagi parollar yaratadigan function yozing.
 
-An example of how the function should work:
+Funksiya qanday ishlashi kerakligiga misol:
 
 ```python
 for i in range(10):
@@ -229,14 +229,14 @@ rjkoacib
 
 <programming-exercise name='Password generator, part 2' tmcname='part07-06_password_generator_part_2'>
 
-Please write an improved version of your password generator. The function now takes three arguments:
+Iltimos, parol generatoringizning yaxshilangan versiyasini yozing. Funksiya endi uchta argument qabul qiladi:
 
-* If the second argument is `True`, the generated password should also contain one or more numbers.
-* If the third argument is `True`, the generated password should also contain one or more of these special characters: `!?=+-()#`.
+* Agar ikkinchi argument `True` bo'lsa, yaratilgan parol bir yoki bir nechta raqamni ham o'z ichiga olishi kerak.
+* Agar uchinchi argument `True` bo'lsa, yaratilgan parol ushbu maxsus belgilardan bir yoki bir nechtasini ham o'z ichiga olishi kerak: `!?=+-()#`.
 
-Despite these two additional arguments, the password should always contain at least one lowercase alphabet. You may assume the function will only be called with combinations of arguments that are possible to formulate into passwords following these rules. That is, the arguments will not specify e.g. a password of length 2 which contains both a number and a special characters, for then there would not be space for the mandatory lowercase letter.
+Ushbu ikkita qo'shimcha argumentga qaramay, parol har doim kamida bitta kichik harfni o'z ichiga olishi kerak. Funksiya faqat shu qoidalarga muvofiq parol tuzish mumkin bo'lgan argumentlar kombinatsiyalari bilan chaqiriladi deb hisoblashingiz mumkin. Ya'ni, argumentlar, masalan, ham raqam, ham maxsus belgi o'z ichiga olgan uzunligi 2 bo'lgan parolni belgilamaydi, chunki u holda majburiy kichik harf uchun joy qolmaydi.
 
-An example of how the function should work:
+Funksiya qanday ishlashi kerakligiga misol:
 
 ```python
 for i in range(10):
@@ -262,17 +262,17 @@ n?b0a7ey
 
 <programming-exercise name='Dice roller' tmcname='part07-07_dice_roller'>
 
-In this exercise you will write some functions which can be used in games that involve dice.
+Ushbu mashqda siz o'yin kubiklari ishtirok etadigan o'yinlarda ishlatilishi mumkin bo'lgan ba'zi funksiyalarni yozasiz.
 
-Instead of normal dice this exercise specifies _non-transitive dice_. You can read up on these [here](https://singingbanana.com/dice/article.htm) or [watch this video](https://www.youtube.com/watch?v=LrIp6CKUlH8).
+Oddiy kubiklar o'rniga bu mashq _non-transitive dice_ (tranzitiv bo'lmagan kubiklar)ni belgilaydi. Ular haqida [bu yerda](https://singingbanana.com/dice/article.htm) o'qishingiz yoki [bu videoni ko'rishingiz](https://www.youtube.com/watch?v=LrIp6CKUlH8) mumkin.
 
-You will use three dice:
+Siz uchta kubikdan foydalanasiz:
 
-- Die A has the sides 3, 3, 3, 3, 3, 6
-- Die B has the sides 2, 2, 2, 5, 5, 5
-- Die C has the sides 1, 4, 4, 4, 4, 4
+- A kubigining tomonlari: 3, 3, 3, 3, 3, 6
+- B kubigining tomonlari: 2, 2, 2, 5, 5, 5
+- C kubigining tomonlari: 1, 4, 4, 4, 4, 4
 
-Please write a function named `roll(die: str)`, which rolls the die specified by the argument. An example of how this should work:
+Iltimos, argument bilan belgilangan kubikni tashlaydigan `roll(die: str)` nomli function yozing. Bu qanday ishlashi kerakligiga misol:
 
 ```python
 for i in range(20):
@@ -293,7 +293,7 @@ for i in range(20):
 
 </sample-output>
 
-Also write a function named  `play(die1: str, die2: str, times: int)`, which throws both dice as many times as specified by the third argument. The function should return a tuple. The first item should be the number of times die 1 won, the second the number of times die 2 won, and the third item should be the number of ties.
+Shuningdek, uchinchi argument bilan belgilangan miqdorda ikkala kubikni tashlaydigan `play(die1: str, die2: str, times: int)` nomli function yozing. Funksiya tuple (kortej) qaytarishi kerak. Birinchi element 1-kubik necha marta yutganini, ikkinchisi 2-kubik necha marta yutganini, uchinchisi esa durranglar sonini ko'rsatishi kerak.
 
 ```python
 result = play("A", "C", 1000)
@@ -313,13 +313,13 @@ print(result)
 
 <programming-exercise name='Random words' tmcname='part07-08_random_words'>
 
-The exercise template contains the file `words.txt`, which contains some English language words, one on each line.
+Mashq shablonida ingliz tilidagi ba'zi so'zlarni, har bir qatorda bittadan, o'z ichiga olgan `words.txt` fayli bor.
 
-Please write a function named `words(n: int, beginning: str)`, which returns a list containing `n` random words from the `words.txt` file. All words should begin with the string specified by the second argument. 
+Iltimos, `words.txt` faylidan `n` ta tasodifiy so'z o'z ichiga olgan ro'yxatni qaytaradigan `words(n: int, beginning: str)` nomli function yozing. Barcha so'zlar ikkinchi argument bilan belgilangan satrdan boshlanishi kerak. 
 
-The same word should not appear twice in the list. If there are not enough words beginning with the specified string, the function should raise a `ValueError` exception.
+Bir xil so'z ro'yxatda ikki marta uchramasligi kerak. Agar belgilangan satrdan boshlanadigan so'zlar yetarli bo'lmasa, funksiya `ValueError` exception (istisno)ini chiqarishi kerak.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 word_list = words(3, "ca")

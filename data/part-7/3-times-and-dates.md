@@ -1,22 +1,22 @@
 ---
 path: '/part-7/3-times-and-dates'
-title: 'Times and dates'
+title: 'Vaqt va sanalar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to handle dates and times in Python code
-- You will be able to create and use `datetime` objects
-- You will know how to compare and calculate differences between two dates or times
+- Siz Python kodida sanalar va vaqt bilan ishlashni bilib olasiz
+- Siz `datetime` object (obyekt)larini yaratishni va ulardan foydalanishni o'rganasiz
+- Siz ikki sana yoki vaqtni solishtirishni va ular orasidagi farqni hisoblashni bilib olasiz
 
 </text-box>
 
-## The datetime object
+## datetime obyekti
 
-The Python [datetime](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) module includes the function [now](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime.now), which returns a datetime object containing the current date and time. The default printout of a datetime object looks like this:
+Python [datetime](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) moduli joriy sana va vaqtni o'z ichiga olgan datetime obyektini qaytaradigan [now](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime.now) funksiyasini o'z ichiga oladi. Datetime obyektining standart chiqishi quyidagicha ko'rinadi:
 
 ```python
 from datetime import datetime
@@ -31,7 +31,7 @@ print(my_time)
 
 </sample-output>
 
-You can also define the object yourself:
+Obyektni o'zingiz ham aniqlashingiz mumkin:
 
 ```python
 from datetime import datetime
@@ -46,9 +46,9 @@ print(my_time)
 
 </sample-output>
 
-By default, the time is set to midnight, as we did not give a time of day in the example above.
+Standart bo'yicha vaqt yarim tunga o'rnatiladi, chunki yuqoridagi misolda kun vaqtini bermadik.
 
-Different elements of the datetime object can be accessed in the following manner:
+Datetime obyektining turli elementlariga quyidagicha murojaat qilish mumkin:
 
 ```python
 from datetime import datetime
@@ -67,7 +67,7 @@ Year: 1952
 
 </sample-output>
 
-A time of day can also be specified. The precision can vary, as you can see below:
+Kun vaqtini ham ko'rsatish mumkin. Aniqlik quyida ko'rib turganingizdek turlicha bo'lishi mumkin:
 
 ```python
 from datetime import datetime
@@ -76,9 +76,9 @@ pv1 = datetime(2021, 6, 30, 13)     # 30.6.2021 at 1PM
 pv2 = datetime(2021, 6, 30, 18, 45) # 30.6.2021 at 6.45PM
 ```
 
-## Compare times and calculate differences between them
+## Vaqtlarni solishtirish va ular orasidagi farqni hisoblash
 
-The familiar comparison operators work also on datetime objects:
+Tanish taqqoslash operator-lari datetime obyektlarida ham ishlaydi:
 
 ```python
 from datetime import datetime
@@ -100,7 +100,7 @@ It is past Midsummer
 
 </sample-output>
 
-The difference between two datetime objects can be calculated simply with the subtraction operator:
+Ikki datetime obyekti orasidagi farqni oddiy ayirish operatori bilan hisoblash mumkin:
 
 ```python
 from datetime import datetime
@@ -118,9 +118,9 @@ Midsummer is -116 days away
 
 </sample-output>
 
-NB: the result of the datetime subtraction is a [timedelta](https://docs.python.org/3/library/datetime.html?highlight=datetime#timedelta-objects) object. It is less versatile than the `datetime` object. For instance, you can access the number of days in a `timedelta` object, but not the number of years, as the length of a year varies. A `timedelta` object contains the attributes `days`, `seconds` and `microseconds`. Other measures can be passed as arguments, but they will be converted internally.
+Eslatma: datetime ayirishning natijasi [timedelta](https://docs.python.org/3/library/datetime.html?highlight=datetime#timedelta-objects) obyektidir. U `datetime` obyektiga qaraganda kamroq imkoniyatlarga ega. Masalan, `timedelta` obyektida kunlar sonini olish mumkin, lekin yillar sonini olib bo'lmaydi, chunki yilning uzunligi turlicha bo'ladi. `timedelta` obyekti `days`, `seconds` va `microseconds` attribute (atribut)larini o'z ichiga oladi. Boshqa o'lchovlarni argument sifatida berish mumkin, ammo ular ichkarida o'zgartiriladi.
 
-Similarly, addition is available between `datetime` and `timedelta` objects. The result will be the `datetime` produced when the specified number of days (or weeks, seconds, etc) is added to a `datetime` object:
+Xuddi shunday, `datetime` va `timedelta` obyektlari orasida qo'shish ham mavjud. Natija `datetime` obyektiga belgilangan kunlar (yoki haftalar, soniyalar va hokazo) soni qo'shilganda hosil bo'ladigan `datetime` bo'ladi:
 
 ```python
 from datetime import datetime, timedelta
@@ -143,7 +143,7 @@ A week after Midsummer it will be 2021-07-03 00:00:00
 
 </sample-output>
 
-Let's see how a higher precision works:
+Keling, yuqoriroq aniqlik qanday ishlashini ko'raylik:
 
 ```python
 time_now = datetime.now()
@@ -160,7 +160,7 @@ Midnight is still 8188 seconds away
 
 <programming-exercise name='How old' tmcname='part07-09_how_old'>
 
-Please write a program which asks the user for their date of birth, and then prints out how old the user was on the eve of the new millennium. The program should ask for the day, month and year separately, and print out the age in days. Please have a look at the examples below:
+Iltimos, foydalanuvchidan tug'ilgan sanasini so'raydigan va keyin foydalanuvchi yangi ming yillik arafasida necha yoshda bo'lganini chiqaradigan dastur yozing. Dastur kun, oy va yilni alohida so'rashi hamda yoshni kunlarda chiqarishi kerak. Quyidagi misollarga qarang:
 
 <sample-output>
 
@@ -180,29 +180,29 @@ You weren't born yet on the eve of the new millennium.
 
 </sample-output>
 
-You may assume all day-month-year combinations given as an argument will be valid dates. That is, there will not be a date like February 31st. 
+Argument sifatida berilgan barcha kun-oy-yil kombinatsiyalari to'g'ri sanalar bo'ladi deb hisoblashingiz mumkin. Ya'ni, 31-fevral kabi sana bo'lmaydi. 
 
 </programming-exercise>
 
 <programming-exercise name='Valid PIC?' tmcname='part07-10_valid_pic'>
 
-In this exercise you will validate Finnish Personal Identity Codes (PIC). 
+Ushbu mashqda siz Finlyandiya shaxsiy identifikatsiya kodlarini (PIC) tekshirasiz. 
 
-Please write a function named `is_it_valid(pic: str)`, which returns `True` or `False` based on whether the PIC given as an argument is valid or not. Finnish PICs follow the format `ddmmyyXyyyz`, where `ddmmyy` contains the date of birth, `X` is the marker for century, `yyy` is the personal identifier and `z` is a control character.
+Iltimos, argument sifatida berilgan PIC to'g'ri yoki noto'g'riligiga qarab `True` yoki `False` qaytaradigan `is_it_valid(pic: str)` nomli function yozing. Finlyandiya PIC-lari `ddmmyyXyyyz` formatiga amal qiladi, bunda `ddmmyy` tug'ilgan sanani o'z ichiga oladi, `X` asr belgisi, `yyy` shaxsiy identifikator va `z` nazorat belgisi.
 
-The program should check the validity by these three criteria:
+Dastur to'g'riligini quyidagi uchta mezon bo'yicha tekshirishi kerak:
 
-* The first half of the code is a valid, existing date in the format `ddmmyy`.
-* The century marker is either `+` (1800s), `-` (1900s) or `A` (2000s).
-* The control character is valid.
+* Kodning birinchi yarmi `ddmmyy` formatidagi to'g'ri, mavjud sana bo'lishi kerak.
+* Asr belgisi `+` (1800-yillar), `-` (1900-yillar) yoki `A` (2000-yillar) bo'lishi kerak.
+* Nazorat belgisi to'g'ri bo'lishi kerak.
 
-The control character is calculated by taking the nine-digit number created by the date of birth and the personal identifier, dividing this by 31, and selecting the character at the index specified by the remainder from the string `0123456789ABCDEFHJKLMNPRSTUVWXY`. For example, if the remainder was 12, the control character would be `C`.
+Nazorat belgisi quyidagicha hisoblanadi: tug'ilgan sana va shaxsiy identifikatordan hosil bo'lgan to'qqiz xonali son 31 ga bo'linadi va qoldiq bilan ko'rsatilgan indeksdagi belgi `0123456789ABCDEFHJKLMNPRSTUVWXY` satridan tanlanadi. Masalan, qoldiq 12 bo'lsa, nazorat belgisi `C` bo'ladi.
 
-More examples and explanations of the uses of the PIC are available at the [Digital and Population Data Services Agency](https://dvv.fi/en/personal-identity-code).
+PIC-dan foydalanish bo'yicha ko'proq misollar va tushuntirishlar [Digital and Population Data Services Agency](https://dvv.fi/en/personal-identity-code) saytida mavjud.
 
-**NB!** Please make sure you do not share your own PIC, for example in the code you use for testing or through the course support channels.
+**Diqqat!** Iltimos, o'zingizning PIC-ingizni, masalan, testlash uchun ishlatadigan kodingizda yoki kurs yordam kanallari orqali hech kimga oshkor qilmang.
 
-Here are some valid PICs you can use for testing:
+Testlash uchun ishlatishingiz mumkin bo'lgan ba'zi to'g'ri PIC-lar:
 
 * 230827-906F
 * 120488+246L
@@ -210,9 +210,9 @@ Here are some valid PICs you can use for testing:
 
 </programming-exercise>
 
-## Formatting times and dates
+## Vaqt va sanalarni formatlash
 
-The `datetime` module contains a handy method [strftime](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.date.strftime) for formatting the string representation of a datetime object. For example, the following code will print the current date in the format `dd.mm.yyyy`, and then the date and time in a different format:
+`datetime` moduli datetime obyektining satr ko'rinishini formatlash uchun qulay [strftime](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.date.strftime) metodini o'z ichiga oladi. Masalan, quyidagi kod joriy sanani `dd.mm.yyyy` formatida, so'ng sana va vaqtni boshqa formatda chiqaradi:
 
 ```python
 from datetime import datetime
@@ -229,20 +229,20 @@ print(my_time.strftime("%d/%m/%Y %H:%M"))
 
 </sample-output>
 
-Time formatting uses specific characters to signify specific formats. The following is a list of a few of them (please see the Python [documentation](https://docs.python.org/3/library/time.html#time.strftime) for a complete list):
+Vaqtni formatlash muayyan formatlarni bildirish uchun maxsus belgilardan foydalanadi. Quyida ulardan bir nechtasining ro'yxati keltirilgan (to'liq ro'yxat uchun Python [hujjatlariga](https://docs.python.org/3/library/time.html#time.strftime) qarang):
 
-Notation | Significance
+Belgilash | Ma'nosi
 :--------|:--------
-`%d` | day (01–31)
-`%m` | month (01–12)
-`%Y` | year in 4 digit format
-`%H` | hours in 24 hour format
-`%M` | minutes (00–59)
-`%S` | seconds (00–59)
+`%d` | kun (01–31)
+`%m` | oy (01–12)
+`%Y` | yil 4 xonali formatda
+`%H` | soatlar 24 soatlik formatda
+`%M` | daqiqalar (00–59)
+`%S` | soniyalar (00–59)
 
-You can also specify the delimiter between the different elements, as seen in the examples above.
+Yuqoridagi misollarda ko'rinib turganidek, turli elementlar orasidagi ajratuvchini ham belgilashingiz mumkin.
 
-Datetime formatting works in the reverse direction as well, in case you need to parse a datetime object from a string given by the user. The method [strptime](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime.strptime) will do just that:
+Datetime formatlash teskari yo'nalishda ham ishlaydi, ya'ni foydalanuvchi bergan satrdan datetime obyektini olish kerak bo'lsa. [strptime](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime.strptime) metodi aynan shuni bajaradi:
 
 ```python
 from datetime import datetime
@@ -265,9 +265,9 @@ You were born in the previous millennium
 
 <programming-exercise name='Screen time' tmcname='part07-11_screen_time'>
 
-Please write a program for recording the amount of time the user has spent in front of a television, computer or mobile device screen over a specific period of time. 
+Iltimos, foydalanuvchi ma'lum bir davr mobaynida televizor, kompyuter yoki mobil qurilma ekrani oldida o'tkazgan vaqt miqdorini qayd etadigan dastur yozing. 
 
-The program should work as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -284,9 +284,9 @@ Data stored in file late_june.txt
 
 </sample-output>
 
-The user will input each day on a separate line, and the entries will contain three numbers separated by spaces, representing minutes.
+Foydalanuvchi har bir kunni alohida qatorda kiritadi va kiritilgan ma'lumotlar bo'shliqlar bilan ajratilgan, daqiqalarni ifodalovchi uchta sondan iborat bo'ladi.
 
-With the above input, the program should store the data in a file named `late_june.txt`. The contents should look like this:
+Yuqoridagi kiritish bilan dastur ma'lumotlarni `late_june.txt` nomli faylga saqlashi kerak. Mazmuni quyidagicha ko'rinishi kerak:
 
 <sample-data>
 

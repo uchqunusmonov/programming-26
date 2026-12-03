@@ -1,19 +1,19 @@
 ---
 path: '/part-7/5-creating-modules'
-title: 'Creating your own modules'
+title: "O'z modullaringizni yaratish"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to write your own modules
-- You will know what the Python variable `__name__` and the value `__main__` signify
+- Siz o'z modullaringizni yoza olasiz
+- Siz Python variable (o'zgaruvchi)si `__name__` va `__main__` qiymati nimani bildirishini bilib olasiz
 
 </text-box>
 
-Writing your own Python modules is easy. Any file containing valid Python code can be imported as a module. Let's assume we have a file named `words.py` with the following contents:
+O'z Python modullaringizni yozish oson. To'g'ri Python kodini o'z ichiga olgan har qanday fayl modul sifatida import qilinishi mumkin. Aytaylik, bizda quyidagi mazmundagi `words.py` nomli fayl bor:
 
 ```python
 def first_word(my_string: str):
@@ -29,7 +29,7 @@ def number_of_words(my_string: str):
     return len(parts)
 ```
 
-The functions defined in the file can be accessed by importing the file:
+Faylda aniqlangan funksiyalarga faylni import qilish orqali murojaat qilish mumkin:
 
 ```python
 import words
@@ -49,9 +49,9 @@ seashore
 
 </sample-output>
 
-NB: the file containing the Python module must be located either in the same directory with the program importing it, or in one of the default Python directories, or else the Python interpreter will not find it when the `import` statement is executed.
+Eslatma: Python modulini o'z ichiga olgan fayl uni import qiladigan dastur bilan bir papkada yoki Python'ning standart papkalaridan birida joylashgan bo'lishi kerak, aks holda `import` operatori bajarilganda Python interpretatori uni topa olmaydi.
 
-We can use our own modules just as we have learnt to use the modules from the Python standard library:
+O'z modullarimizdan xuddi Python standart kutubxonasidagi modullardan foydalanishni o'rganganimizdek foydalanishimiz mumkin:
 
 ```python
 from words import first_word, last_word
@@ -70,19 +70,19 @@ The last word was: language
 
 </sample-output>
 
-## Putting type hints to use
+## Type hint-lardan foydalanish
 
-When using modules, type hinting becomes especially useful. If you are using an editor which has built-in support for type hinting, using different modules becomes much easier.
+Modullardan foydalanganda type hinting (tur ko'rsatmalari) ayniqsa foydali bo'ladi. Agar type hinting uchun o'rnatilgan qo'llab-quvvatlashga ega muharrirdan foydalansangiz, turli modullardan foydalanish ancha osonlashadi.
 
-For example, Visual Studio Code will display the type hints when you are writing code:
+Masalan, Visual Studio Code kod yozayotganingizda type hint-larni ko'rsatadi:
 
 <img src="7_vihje.png">
 
-## Main function code in a module
+## Moduldagi asosiy funksiya kodi
 
-If a module contains any code which is not contained within a function definition (that is, if the module contains code in the main function of the module), this code is executed automatically whenever the module is imported.
+Agar modul funksiya ta'rifi ichida bo'lmagan biror kodni o'z ichiga olsa (ya'ni modul o'zining asosiy qismida kod o'z ichiga olsa), bu kod modul import qilinganda har safar avtomatik bajariladi.
 
-Let's assume our `words.py` file also contained some test cases:
+Aytaylik, `words.py` faylimiz ba'zi test holatlarini ham o'z ichiga olsin:
 
 ```python
 def first_word(my_string: str):
@@ -102,7 +102,7 @@ print(last_word("Here we are still testing"))
 print(number_of_words("One two three four five"))
 ```
 
-Now, if we import the module with an `import` statement, all the code in the module which is outside the defined functions is automatically executed:
+Endi modulni `import` operatori bilan import qilsak, moduldagi aniqlangan funksiyalardan tashqaridagi barcha kod avtomatik bajariladi:
 
 ```python
 import words
@@ -125,11 +125,11 @@ seashore
 
 </sample-output>
 
-As you can see above, this is not a good outcome, because the program we are trying to write is messed with by the test cases from the module itself.
+Yuqorida ko'rganingizdek, bu yaxshi natija emas, chunki biz yozmoqchi bo'lgan dasturga modulning o'zidagi test holatlari xalaqit bermoqda.
 
-Luckily, there is a solution, and it is one which you have used many times before in the exercises on this course. We just need to test if the program is being executed on its own, or if the code has been imported with an `import` statement. Python has a built-in variable `__name__`, which contains the name of the program being executed. If the program is being executed on its own, the value of the variable is `__main__`. If the program has been imported, the value of the variable is the name of the imported module (in this case, `words`).
+Yaxshiyamki, yechim bor va u shu kursdagi mashqlarda siz ko'p marta foydalangan yechimdir. Biz faqat dastur o'zi mustaqil bajarilayotganini yoki kod `import` operatori bilan import qilinganini tekshirishimiz kerak. Python'da bajarilayotgan dastur nomini o'z ichiga olgan o'rnatilgan `__name__` o'zgaruvchisi bor. Agar dastur mustaqil bajarilayotgan bo'lsa, o'zgaruvchining qiymati `__main__` bo'ladi. Agar dastur import qilingan bo'lsa, o'zgaruvchining qiymati import qilingan modulning nomi bo'ladi (bu holda `words`).
 
-Knowing this, we can add a conditional statement, which lets us only execute the text cases if the program is executed on its own. As you can see below, the structure looks familiar:
+Buni bilgan holda, biz conditional statement (shartli operator) qo'shishimiz mumkin, u test holatlarini faqat dastur mustaqil bajarilgandagina ishga tushiradi. Quyida ko'rib turganingizdek, tuzilma tanish ko'rinadi:
 
 ```python
 def first_word(my_string: str) -> str:
@@ -151,7 +151,7 @@ if __name__ == "__main__":
     print(number_of_words("One two three four five"))
 ```
 
-If you execute the module on its own, the test cases are printed out:
+Agar modulni mustaqil bajarsangiz, test holatlari chiqariladi:
 
 <sample-output>
 
@@ -161,7 +161,7 @@ testing
 
 </sample-output>
 
-When the module is imported into another program, the test cases are not executed:
+Modul boshqa dasturga import qilinganda test holatlari bajarilmaydi:
 
 ```python
 import words
@@ -181,19 +181,19 @@ seashore
 
 </sample-output>
 
-In the exercises on this course, whenever you were asked to write functions, you were usually also expected to wrap test cases in an `if __name__ == "__main__"` block exactly like the one above. Now you know why.
+Ushbu kursdagi mashqlarda funksiyalar yozish so'ralganda, odatda test holatlarini aynan yuqoridagi kabi `if __name__ == "__main__"` blokiga o'rash ham kutilgan edi. Endi buning sababini bilasiz.
 
 <programming-exercise name='String helper' tmcname='part07-17_string_helper'>
 
-Please write a module named `string_helper`, which contains the following functions:
+Iltimos, quyidagi funksiyalarni o'z ichiga olgan `string_helper` nomli modul yozing:
 
-The function `change_case(orig_string: str)` creates and returns a new version of the parameter string. The lowercase letters in the original should be uppercase, and uppercase letters should be lowercase.
+`change_case(orig_string: str)` funksiyasi parametr satrining yangi versiyasini yaratadi va qaytaradi. Asl satrdagi kichik harflar katta, katta harflar esa kichik bo'lishi kerak.
 
-The function `split_in_half(orig_string: str)` splits the parameter string in half, and returns the results in a tuple. If the original has an odd number of characters, the first half should be shorter.
+`split_in_half(orig_string: str)` funksiyasi parametr satrini ikkiga bo'ladi va natijalarni kortejda qaytaradi. Agar asl satrdagi belgilar soni toq bo'lsa, birinchi yarmi qisqaroq bo'lishi kerak.
 
-The function `remove_special_characters(orig_string: str)` returns a new version of the parameter string, with all special characters removed. Only lowercase and uppercase letters, numbers and spaces are allowed in the returned string.
+`remove_special_characters(orig_string: str)` funksiyasi parametr satrining barcha maxsus belgilar olib tashlangan yangi versiyasini qaytaradi. Qaytarilgan satrda faqat kichik va katta harflar, raqamlar va bo'sh joylarga ruxsat beriladi.
 
-Some examples of how the module would be used:
+Modulning ishlatilishiga ba'zi misollar:
 
 ```python
 import string_helper
@@ -226,6 +226,6 @@ This is a test lets see how it goes11
 <quiz id="2203412c-628c-54a3-bd77-edebd5ce4f67"></quiz>
 -->
 
-Please respond to a quick questionnaire on this week's materials.
+Iltimos, ushbu haftaning materiallari bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="953a13c1-b365-557e-b3f5-da39f8814f3e"></quiz>
