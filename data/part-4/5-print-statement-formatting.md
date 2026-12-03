@@ -64,7 +64,7 @@ years
 
 </sample-output>
 
-Odatiy holda `print` buyrug'i doim yangi qator belgisi bilan tugaydi, ammo buni ham o'zgartirish mumkin. `end` nomli argument qator oxiriga nima qo'yilishini belgilaydi. `end`-ni bo'sh satrga o'rnatish chiqarilgan matn oxirida yangi qator belgisi bo'lmasligini anglatadi:
+Odatiy holda print buyrug'i doim yangi qator belgisi bilan tugaydi, ammo buni ham o'zgartirish mumkin. `end` nomli argument qator oxiriga nima qo'yilishini belgilaydi. `end`-ni bo'sh satrga o'rnatish chiqarilgan matn oxirida yangi qator belgisi bo'lmasligini anglatadi:
 
 ```python
 print("Hi ", end="")

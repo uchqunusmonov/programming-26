@@ -239,7 +239,7 @@ Funksiyangiz bir yoki bir nechta argument olganda, uni turli xil argumentlar bil
 
 Ishlatayotgan argument turingizga xos "maxsus holatlar"ga alohida e'tibor bering. Agar argument nol yoki manfiy son bo'lsa, yoki butun son o'rniga haqiqiy son (floating point number) bo'lsa, funksiyangiz o'zini qanday tutadi? Argument bo'sh satr bo'lsa nima bo'ladi?
 
-Agar mashq topshirig'i funksiya chaqiruvlarini kiritishni aniq aytmasa, yuqorida tushuntirilganidek, o'zingizning chaqiruvlaringizni asosiy funksiyaning `if` bloki ichiga erkin kiritishingiz mumkin. Testlar `if` bloki ichidagi hamma narsani e'tiborsiz qoldiradi.
+Agar mashq topshirig'i funksiya chaqiruvlarini kiritishni aniq aytmasa, yuqorida tushuntirilganidek, o'zingizning chaqiruvlaringizni asosiy funksiyaning `if` bloki ichiga erkin kiritishingiz mumkin. Testlar if bloki ichidagi hamma narsani e'tiborsiz qoldiradi.
 
 </text-box>
 
