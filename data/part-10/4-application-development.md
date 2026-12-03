@@ -38,7 +38,7 @@ Kattaroq dasturlarni boshqarishning yana bir keng tarqalgan yondashuvi bu object
 
 ## Ishlangan misol: telefon daftari
 
-Dastur class va object-larga qanday bo'linishi kerak? Bu hech qanday yagona maqbul javobga ega oson savol emas, shuning uchun misol bilan davom etamiz. Beshinchi qismda siz [telefon daftari dasturini](/part-5/3-dictionary#programming-exercise-phone-book-version-2) bajargansiz, endi biz object oriented programming tamoyillaridan foydalanib shunga o'xshash narsani amalga oshiramiz.
+Dastur class va object-larga qanday bo'linishi kerak? Bu hech qanday yagona maqbul javobga ega oson savol emas, shuning uchun misol bilan davom etamiz. Beshinchi qismda siz [telefon daftari dasturini](/part-5/3-dictionary#programming-exercise-telefon-daftari-2-versiya) bajargansiz, endi biz object oriented programming tamoyillaridan foydalanib shunga o'xshash narsani amalga oshiramiz.
 
 Separation of concerns tamoyiliga ko'ra, dastur har biri o'z vazifasi bilan shug'ullanadigan bo'limlarga bo'linishi kerak. Object oriented programming'da bu [single-responsibility principle](https://en.wikipedia.org/wiki/Single-responsibility_principle) (yagona mas'uliyat tamoyili)ga aylanadi. Nozik tafsilotlarga kirmasdan, uning asosiy maqsadi nomidan ayon: _bitta class va uning asosida yaratilgan object-lar dasturda bitta mas'uliyatga ega bo'lishi kerak_.
 

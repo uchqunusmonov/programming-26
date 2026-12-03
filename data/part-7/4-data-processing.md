@@ -60,7 +60,7 @@ yuqoridagi kod quyidagini chiqaradi:
 
 `split` funksiyasidan foydalanish satrlar ichidan ham ajratib yuborgan bo'lardi. Bu esa ehtimol ma'lumotlarni va shu bilan birga dasturimizni buzgan bo'lardi.
 
-## JSON fayllarini o'qish
+## JSON fayllarini o'qish {#reading-json-files}
 
 CSV mashina o'qiy oladigan ko'plab ma'lumot formatlaridan biri xolos. [JSON](https://www.json.org/json-en.html) boshqasi bo'lib, ma'lumotlarni ilovalar orasida uzatish kerak bo'lganda tez-tez ishlatiladi.
 

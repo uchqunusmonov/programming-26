@@ -418,7 +418,7 @@ Pythonnen
 
 <programming-exercise name='Statistics on numbers' tmcname='part08-12_number_stats'>
 
-Ushbu mashqda sizdan sonlar bilan ishlash uchun dastur yaratish so'raladi, Dasturlashga kirish kursining [2-qismi oxirida](/part-2/4-simple-loops#programming-exercise-working-with-numbers) bajarilgan mashqqa o'xshash. Bu safar buning uchun sinf aniqlaysiz.
+Ushbu mashqda sizdan sonlar bilan ishlash uchun dastur yaratish so'raladi, Dasturlashga kirish kursining [2-qismi oxirida](/part-2/4-simple-loops#programming-exercise-sonlar-bilan-ishlash) bajarilgan mashqqa o'xshash. Bu safar buning uchun sinf aniqlaysiz.
 
 ### Sonlarni sanash
 

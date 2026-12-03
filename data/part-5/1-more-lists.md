@@ -378,7 +378,7 @@ a new row
 
 </sample-output>
 
-## List ichida list-lar bo'lgan kodni vizualizatsiya qilish
+## List ichida list-lar bo'lgan kodni vizualizatsiya qilish {#visualising-code-containing-lists-within-lists}
 
 List ichida list-lar bo'lgan dasturlarni dastlab tushunish qiyin tuyulishi mumkin. Python Tutor-ning [vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html) ularning qanday ishlashini tushunishda katta yordam beradi. Quyida yuqoridagi misolning vizualizatsiyasi keltirilgan:
 

@@ -155,7 +155,7 @@ SyntaxError: invalid syntax
 
 </sample-output>
 
-## Debugging (xatolarni tuzatish)
+## Debugging (xatolarni tuzatish) {#debugging}
 
 Agar dastur sintaksisi to'g'ri bo'lsa-yu, dastur baribir mo'ljallanganidek ishlamasa, dasturda _bug_ (xatolik) bor.
 

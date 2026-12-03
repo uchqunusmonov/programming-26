@@ -279,7 +279,7 @@ print(student2.completed_courses)
 
 ## Yakuniy mashq
 
-Quyidagi mashq materialning ushbu qismini yakunlasa-da, uni yechish uchun zarur texnikalarning barchasi [object-lar attribute sifatida](/part-9/2-objects-as-attributes) bo'limida allaqachon ko'rib chiqilgan. Xususan, bu mashqda `@property` decorator yoki parameter-lar uchun default value-lardan foydalanish talab etilmaydi. Bu mashq [sovg'alar qutisi](/part-9/2-objects-as-attributes#programming-exercise-a-box-of-presents) va [xonadagi eng past odam](/part-9/2-objects-as-attributes#programming-exercise-the-shortest-person-in-the-room) mashqlariga juda o'xshash.
+Quyidagi mashq materialning ushbu qismini yakunlasa-da, uni yechish uchun zarur texnikalarning barchasi [object-lar attribute sifatida](/part-9/2-objects-as-attributes) bo'limida allaqachon ko'rib chiqilgan. Xususan, bu mashqda `@property` decorator yoki parameter-lar uchun default value-lardan foydalanish talab etilmaydi. Bu mashq [sovg'alar qutisi](/part-9/2-objects-as-attributes#programming-exercise-sovgalar-qutisi) va [xonadagi eng past odam](/part-9/2-objects-as-attributes#programming-exercise-xonadagi-eng-past-odam) mashqlariga juda o'xshash.
 
 
 #### Keyingi mashq haqida muhim ma'lumot

@@ -183,7 +183,7 @@ print(new_list)
 
 </sample-output>
 
-## List-lardan function-larda parameter sifatida foydalanish
+## List-lardan function-larda parameter sifatida foydalanish {#using-lists-as-parameters-in-functions}
 
 List-ni function-ga argument (argument) sifatida uzatganingizda, siz shu list-ga reference uzatasiz. Bu function list-ni to'g'ridan-to'g'ri o'zgartira olishini anglatadi.
 

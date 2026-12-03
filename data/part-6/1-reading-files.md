@@ -123,7 +123,7 @@ E'tibor bering, function hech qanday argument (argument) olmaydi. Siz ishlayotga
 
 </programming-exercise>
 
-## Agar Visual Studio Code faylimni topa olmasa-chi?
+## Agar Visual Studio Code faylimni topa olmasa-chi? {#what-if-visual-studio-code-cannot-find-my-file}
 
 Kodingizni bajarganingizda, fayl nomi to'g'ri yozilganini va fayl mavjudligini qayta-qayta tekshirgan bo'lsangiz ham, Visual Studio Code faylni topa olmayotgani haqida shikoyat qilishi mumkin. Quyidagi sozlamani o'zgartirish muammoni hal qilishi mumkin:
 
@@ -144,7 +144,7 @@ to'g'ridan-to'g'ri mashq katalogining ildiziga nusxalashingiz mumkin
 
 <img src="6_1_3.png">
 
-## Fayllar bilan ishlaydigan kodni debugging (xatolarni tuzatish)
+## Fayllar bilan ishlaydigan kodni debugging (xatolarni tuzatish) {#debugging-code-which-handles-files}
 
 Fayllar bilan ishlaydigan dasturlarda Visual Studio Code [debugger](/part-4/1-vscode#the-built-in-debugger)-idan foydalanish ko'pincha yoqimsiz ko'rinishdagi xato xabariga olib keladi:
 
@@ -154,7 +154,7 @@ Sababi shundaki, debugger fayllarni doim mashq katalogining ildizidan qidiradi. 
 
 Barcha kerakli fayllarni nusxalaganingizdan keyin Visual Studio Code-ni qayta ishga tushirishingiz kerak bo'lishi mumkin.
 
-## CSV fayllarni o'qish
+## CSV fayllarni o'qish {#reading-csv-files}
 
 CSV fayl, _comma-separated values_ (vergul bilan ajratilgan qiymatlar) so'zlarining qisqartmasi, oldindan belgilangan belgi bilan ajratilgan ma'lumotlarni o'z ichiga olgan matnli fayldir. Bu maqsadda eng ko'p ishlatiladigan belgilar vergul `,` va nuqtali vergul `;`, lekin printsipial jihatdan istalgan belgi mumkin.
 

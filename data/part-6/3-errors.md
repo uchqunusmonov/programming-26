@@ -279,7 +279,7 @@ Something went wrong
 
 </sample-output>
 
-## Exception-larni ko'tarish (raise)
+## Exception-larni ko'tarish (raise) {#raising-exceptions}
 
 Exception-larni `raise` buyrug'i bilan ham ko'tarish mumkin. Dasturlaringizda ataylab xato keltirib chiqarish g'alati fikrdek tuyulishi mumkin, lekin aslida bu juda foydali mexanizm bo'la oladi.
 

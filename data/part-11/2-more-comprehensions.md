@@ -281,7 +281,7 @@ if __name__ == "__main__":
 
 <programming-exercise name="Xaridlar ro'yxatidagi mahsulotlar" tmcname='part11-09_products_in_shopping_list'>
 
-10-qismda siz [iteratsiya qilinadigan xaridlar ro'yxatini](/part-10/3-oo-programming-techniques#programming-exercise-an-iterable-shopping-list) yaratdingiz va biz hozirgina iteratsiya qilinadigan sinfdan yaratilgan obyektni list comprehension-lar bilan ishlatish mumkinligini o'rgandik. Mashq shablonida `ShoppingList` sinfining soddalashtirilgan versiyasi bor, u ushbu mashq talablarini bajarish uchun yetarli funksionallikka ega.
+10-qismda siz [iteratsiya qilinadigan xaridlar ro'yxatini](/part-10/3-oo-programming-techniques#programming-exercise-iteratsiya-qilinadigan-xaridlar-royxati) yaratdingiz va biz hozirgina iteratsiya qilinadigan sinfdan yaratilgan obyektni list comprehension-lar bilan ishlatish mumkinligini o'rgandik. Mashq shablonida `ShoppingList` sinfining soddalashtirilgan versiyasi bor, u ushbu mashq talablarini bajarish uchun yetarli funksionallikka ega.
 
 Iltimos, ShoppingList obyekti va butun sonni argument sifatida qabul qiladigan `products_in_shopping_list(shopping_list, amount: int)` nomli funksiya yozing. Funksiya mahsulot nomlari ro'yxatini qaytaradi. Ro'yxatga faqat `amount` parametrida ko'rsatilgan miqdordan kam bo'lmagan mahsulotlar kiritilishi kerak.
 
@@ -313,7 +313,7 @@ alcohol free beer
 
 <programming-exercise name="Arzonroq ko'chmas mulklarning narx farqi" tmcname='part11-10_cheaper_properties'>
 
-Bu mashq 9-qismdagi [Mulklarni solishtirish](/part-9/1-objects-and-references#programming-exercise-comparing-properties) mashqining ozgina o'zgartirilgan versiyasi.
+Bu mashq 9-qismdagi [Mulklarni solishtirish](/part-9/1-objects-and-references#programming-exercise-mulklarni-solishtirish) mashqining ozgina o'zgartirilgan versiyasi.
 
 Iltimos, mulklar ro'yxatini va bitta RealProperty obyektini argument sifatida qabul qiladigan `cheaper_properties(properties: list, reference: RealProperty)` nomli funksiya yozing. Funksiya asl ro'yxatdagi faqat andoza mulkdan (reference) arzonroq bo'lgan mulklarni, narx farqi bilan birga o'z ichiga olgan ro'yxatni qaytarishi kerak. Qaytariladigan ro'yxatdagi elementlar tuple (kortej) bo'lishi kerak, ularning birinchi elementi mulkning o'zi, ikkinchisi esa narx farqi.
 

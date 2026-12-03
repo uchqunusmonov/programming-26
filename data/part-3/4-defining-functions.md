@@ -128,7 +128,7 @@ Bunday qilishdan maqsad — yechimingiz toza sahifadan boshlab sinalishini ta'mi
 
 <in-browser-programming-exercise name="Yetti aka-uka" tmcname="part03-28_seven_brothers">
 
-Iltimos, `seven_brothers` nomli funksiya yozing. Funksiya chaqirilganda, u quyidagi misoldagidek yetti aka-ukaning ismlarini alifbo tartibida chiqarishi kerak. Aka-ukalar haqida batafsil ma'lumot uchun [1-qismdagi shunga o'xshash nomli mashq](/part-1/1-getting-started#programming-exercise-fix-the-code-seven-brothers)ga qarang.
+Iltimos, `seven_brothers` nomli funksiya yozing. Funksiya chaqirilganda, u quyidagi misoldagidek yetti aka-ukaning ismlarini alifbo tartibida chiqarishi kerak. Aka-ukalar haqida batafsil ma'lumot uchun [1-qismdagi shunga o'xshash nomli mashq](/part-1/1-getting-started#programming-exercise-kodni-tuzating-yetti-aka-uka)ga qarang.
 
 
 <sample-output>

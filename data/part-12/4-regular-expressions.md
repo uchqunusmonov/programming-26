@@ -381,7 +381,7 @@ Yuqoridagi namunadagi oxirgi qator chiqishdagi turli maydonlar kengligini hisobl
 
 Jamoa qisqartmasi 22-belgidan boshlab chop etiladi. `+` belgisi 30-belgi, `=` belgisi esa 35-belgi. Barcha maydonlar o'ng chetga tekislanishi kerak. Barcha bo'sh joylar probel belgilaridir.
 
-F-satrlar (f-strings) talab qilinadigan chop etishga erishishning, ehtimol, eng oson usuli. Jarayon 6-qismdagi [ushbu mashqqa](/part-6/1-reading-files#programming-exercise-course-grading-part-3) o'xshaydi.
+F-satrlar (f-strings) talab qilinadigan chop etishga erishishning, ehtimol, eng oson usuli. Jarayon 6-qismdagi [ushbu mashqqa](/part-6/1-reading-files#programming-exercise-kurs-baholash-3-qism) o'xshaydi.
 
 ## O'yinchilarni ochkolar bo'yicha ro'yxatga olish
 
