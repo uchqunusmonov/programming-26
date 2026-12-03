@@ -65,7 +65,7 @@ Study credits: -100
 
 </sample-output>
 
-## Inkapsulyatsiya
+## Inkapsulyatsiya {#encapsulation}
 
 Object oriented programming tillarining keng tarqalgan xususiyati shundaki, class-lar odatda o'z attribute-larini har qanday potentsial mijozlardan yashira oladi. Yashirilgan attribute-lar odatda _private_ deb ataladi. Python'da bu maxfiylik attribute nomining boshiga ikkita pastki chiziq `__` qo'shish orqali erishiladi:
 
@@ -199,7 +199,7 @@ Car: odometer reading 60 km, petrol remaining 60 litres
 
 Agar internetda manbalarni qidirsangiz, attribute-larni yashirish uchun pastki chiziq `__` belgisini aylanib o'tish yo'llariga duch kelishingiz mumkin. Hech bir Python attribute-i haqiqiy ma'noda private emas va bu Python yaratuvchilari tomonidan ataylab shunday qilingan. Boshqa tomondan, Python dasturchisidan odatda class-larda belgilangan ko'rinish qoidalariga rioya qilishi kutiladi, ularni aylanib o'tish esa alohida harakat talab qiladi. Java kabi boshqa object oriented programming tillarida private variable-lar ko'pincha haqiqatan yashirilgan bo'ladi va Python'dagi private variable-larni ham shunday deb tasavvur qilganingiz ma'qul.
 
-## Getter va setter-lar
+## Getter va setter-lar {#getters-and-setters}
 
 Object oriented programming'da attribute-larga murojaat qilish va ularni o'zgartirishga bag'ishlangan method-lar odatda _getter_ va _setter_ deb ataladi. Barcha Python dasturchilari "getter" va "setter" atamalarini ishlatavermaydi, lekin quyida bayon etilgan _property_ (xususiyat) tushunchasi juda o'xshash, shuning uchun biz bu yerda umume'tirof etilgan object oriented programming terminologiyasidan foydalanamiz.
 

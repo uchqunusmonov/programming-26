@@ -525,7 +525,7 @@ print(d1-d3)
 
 </programming-exercise>
 
-## Iterator-lar
+## Iterator-lar {#iterators}
 
 Ma'lumki, `for` statement (operator) turli data structure-lar, fayllar va elementlar to'plamlari bo'ylab _iteratsiya qilish_ uchun ishlatilishi mumkin. Odatiy qo'llanish holati quyidagi function (funksiya) bo'lardi:
 

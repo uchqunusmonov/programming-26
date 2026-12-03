@@ -18,7 +18,7 @@ Object (obyekt)-larning _trait_ (xususiyat)-lari object oriented programming (ob
 
 Hozirgacha biz asosan _object-larning trait-lari_ bilan ishladik. Ularga class-ning istalgan instance (nusxa)-ida mavjud bo'lgan method va attribute (atribut)-lar kiradi. Aslida class-larning _o'zlari_ ham trait-larga ega bo'lishi mumkin, ularni ba'zan _static trait-lar_, aniqrog'i _class variable-lar_ va _class method-lar_ deb ataladi.
 
-## Class variable-lar
+## Class variable-lar {#class-variables}
 
 Class-ning har bir instance-i, oldingi bo'limlardagi misollarda ko'rganimizdek, class-da aniqlangan har bir attribute uchun o'ziga xos qiymatlarga ega. Lekin turli instance-lar o'rtasida umumiy bo'lgan ma'lumot kerak bo'lsa-chi? Bunda _class variable-lar_, ya'ni static variable-lar yordamga keladi. Class variable bu class asosida yaratilgan instance-lar orqali emas, balki class-ning o'zi orqali murojaat qilinadigan variable. Dastur bajarilishining istalgan paytida class variable class-ning nechta instance-i yaratilganidan qat'i nazar, bitta yagona qiymatga ega bo'ladi.
 
