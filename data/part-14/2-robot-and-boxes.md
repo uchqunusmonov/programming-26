@@ -1,14 +1,14 @@
 ---
 path: '/part-14/2-robot-and-boxes'
-title: 'Robot and boxes'
+title: "Robot va qutilar"
 hidden: false
 ---
 
-The most difficult thing to implement in a Sokoban style game tends to be moving the robot so that it can push boxes in the desired direction. The game should be able to tell when the robot can move in a direction specified, and be able to handle any situation where a box should move also. Let's tackle this challenge now.
+Sokoban uslubidagi o'yinda amalga oshirish eng qiyin narsa odatda robotni qutilarni kerakli yo'nalishda itara oladigan qilib harakatlantirishdir. O'yin robot ko'rsatilgan yo'nalishda harakatlana olishini aniqlay bilishi va quti ham harakatlanishi kerak bo'lgan har qanday holatni qayta ishlay olishi kerak. Keling, endi shu vazifani hal qilamiz.
 
-## Handling key events
+## Tugma event-larini qayta ishlash
 
-The player guides the robot with the four arrow keys, so our event handler should also be able to react to the appropriate key events:
+O'yinchi robotni to'rtta strelka tugmasi bilan boshqaradi, shuning uchun bizning event handler-imiz (hodisa ishlovchisi) ham tegishli tugma event-lariga javob bera olishi kerak:
 
 ```python
     def check_events(self):
@@ -27,11 +27,11 @@ The player guides the robot with the four arrow keys, so our event handler shoul
                 exit()
 ```
 
-Now whenever the player presses an arrow key, the method `move` is called with an appropriate pair of arguments. The first argument contains the movement in the vertical direction, while the second contains the movement in the horizontal direction.
+Endi o'yinchi strelka tugmasini bosganda, `move` method-i (metod) mos argument (argument) juftligi bilan chaqiriladi. Birinchi argument vertikal yo'nalishdagi harakatni, ikkinchisi esa gorizontal yo'nalishdagi harakatni o'z ichiga oladi.
 
-## Searching for the robot
+## Robotni qidirish
 
-The game has to know the location of the robot in order to move it correctly. Let's add the method `find_robot` which figures out the location of the robot:
+Robotni to'g'ri harakatlantirish uchun o'yin uning joylashuvini bilishi kerak. Keling, robot joylashuvini aniqlaydigan `find_robot` method-ini qo'shamiz:
 
 ```python
     def find_robot(self ):
@@ -41,15 +41,15 @@ The game has to know the location of the robot in order to move it correctly. Le
                     return (y, x)
 ```
 
-The method goes through all the squares in the game grid and returns the coordinates of the square which contains either the number 4 (the robot on its own) or the number 6 (the robot on a target square).
+Method o'yin maydonidagi barcha kataklarni ko'rib chiqadi va 4 raqamini (robotning o'zi) yoki 6 raqamini (nishon katagidagi robot) o'z ichiga olgan katakning koordinatalarini qaytaradi.
 
-The idea is that whenever the player presses an arrow key, first the location of the robot is established by going through the squares of the grid. This may seem a bit slow and superfluous, as we could just as well keep the location of the robot in a separate variable or two. The advantage of this search approach is that we are not storing the location of the robot in two different locations (in the game grid _and_ separate variables), but instead we just have to worry about the one location (the game grid), which means that the state of the game in computer memory is simpler to handle.
+G'oya shundaki, o'yinchi strelka tugmasini bosganda, avval maydon kataklarini ko'rib chiqish orqali robotning joylashuvi aniqlanadi. Bu biroz sekin va ortiqcha tuyulishi mumkin, chunki robotning joylashuvini bir-ikkita alohida variable-da (o'zgaruvchi) ham saqlashimiz mumkin edi. Bu qidiruv yondashuvining afzalligi shundaki, biz robotning joylashuvini ikki xil joyda (o'yin maydonida _va_ alohida variable-larda) saqlamaymiz, buning o'rniga faqat bitta joy (o'yin maydoni) haqida qayg'urishimiz kerak, bu esa o'yinning kompyuter xotirasidagi holatini boshqarishni osonlashtiradi.
 
-## Changes to the game grid
+## O'yin maydonidagi o'zgarishlar
 
-We already called the method `move` above, but we haven't actually defined it yet. Let's do that now.
+Yuqorida biz `move` method-ini chaqirdik, lekin uni hali aslida aniqlamadik. Keling, endi buni qilamiz.
 
-The `move` method takes the direction the player wants to move to as its arguments. It then updates the game grid accordingly, or determines the move is not allowed and leaves the grid unchanged.
+`move` method-i o'yinchi borishni istagan yo'nalishni argument sifatida qabul qiladi. Keyin u o'yin maydonini shunga mos ravishda yangilaydi yoki yurish ruxsat etilmaganini aniqlaydi va maydonni o'zgartirmasdan qoldiradi.
 
 ```python
     def move(self, move_y, move_x):
@@ -74,9 +74,9 @@ The `move` method takes the direction the player wants to move to as its argumen
         self.map[robot_new_y][robot_new_x] += 4
 ```
 
-The method has quite a lot of different stages, so let's take a look at each one in turn:
+Method ancha ko'p turli bosqichlarga ega, shuning uchun har birini navbatma-navbat ko'rib chiqamiz:
 
-### The old and new location of the robot
+### Robotning eski va yangi joylashuvi
 
 ```python
         robot_old_y, robot_old_x = self.find_robot() 
@@ -84,20 +84,20 @@ The method has quite a lot of different stages, so let's take a look at each one
         robot_new_x = robot_old_x + move_x
 ```
 
-First, the method calls the `find_robot` in order to find the current location of the robot, before the move. This is stored in the variables `robot_old_y` and `robot_old_x`.
+Avval method yurishdan oldingi robotning joriy joylashuvini topish uchun `find_robot`-ni chaqiradi. Bu `robot_old_y` va `robot_old_x` variable-larida saqlanadi.
 
-Then the new location of the robot after the prospective move is stored in the variables `robot_new_y` and `robot_new_x`. The new coordinates can be easily calculated by adding the values passed as arguments to the old location of the robot, as both contained vertical and horizontal values.
+Keyin mumkin bo'lgan yurishdan keyingi robotning yangi joylashuvi `robot_new_y` va `robot_new_x` variable-larida saqlanadi. Yangi koordinatalarni argument sifatida berilgan qiymatlarni robotning eski joylashuviga qo'shib osongina hisoblash mumkin, chunki ikkalasi ham vertikal va gorizontal qiymatlarni o'z ichiga olgan.
 
-### Did the robot hit a wall?
+### Robot devorga urildimi?
 
 ```python
         if self.map[robot_new_y][robot_new_x] == 1:
             return
 ```
 
-The `if` statement above takes care of the situation where the robot would hit a wall as a result of the move. Remember, 1 was the position of a wall square in the list of images. This is not allowed, so the method simply returns without any further ado.
+Yuqoridagi `if` operatori (statement) robot yurish natijasida devorga urilishi mumkin bo'lgan holatni hal qiladi. Esda tuting, 1 rasmlar list-idagi (ro'yxat) devor katagining o'rni edi. Bu ruxsat etilmaydi, shuning uchun method ortiqcha gapsiz shunchaki qaytadi.
 
-### Moving a box
+### Qutini harakatlantirish
 
 ```python
         if self.map[robot_new_y][robot_new_x] in [3, 5]:
@@ -111,43 +111,43 @@ The `if` statement above takes care of the situation where the robot would hit a
             self.map[box_new_y][box_new_x] += 3
 ```
 
-If the new prospective location of the robot contains a number 3 (a box on its own) or a number 5 (a box in a target square), the robot attempts to move the box to the next square along. For this purpose we need two new variables: `box_new_y` and `box_new_x`, which contain the location of the box after the move.
+Agar robotning mumkin bo'lgan yangi joylashuvida 3 raqami (qutining o'zi) yoki 5 raqami (nishon katagidagi quti) bo'lsa, robot qutini keyingi katakka o'tkazishga harakat qiladi. Buning uchun bizga ikkita yangi variable kerak: `box_new_y` va `box_new_x`, ular qutining yurishdan keyingi joylashuvini o'z ichiga oladi.
 
-Similarly to the robot, the box cannot be moved to a wall square, with the identifier 1. Neither can the box move onto another box, or a target square with a box on it. If this would happen as a result of the move, the method again simply returns without making any changes to the grid.
+Robotga o'xshab, quti ham 1 identifikatorli devor katagiga o'tkazilishi mumkin emas. Quti boshqa qutiga yoki ustida quti turgan nishon katagiga ham o'ta olmaydi. Agar yurish natijasida shunday bo'lsa, method yana hech qanday o'zgartirishsiz shunchaki qaytadi.
 
-In any other case the box can move. The value in the box's current grid location is decreased by 3, and the value in its new grid location is increased by 3. Because of the clever ordering of the items in the `images` list, this works out correctly both when the squares involved are floor squares and target squares.
+Boshqa har qanday holatda quti harakatlanishi mumkin. Qutining joriy maydon joylashuvidagi qiymat 3 ga kamaytiriladi, yangi joylashuvidagi qiymat esa 3 ga oshiriladi. `images` list-idagi elementlarning aqlli tartibi tufayli, bu ishtirok etayotgan kataklar pol katagi bo'lganda ham, nishon katagi bo'lganda ham to'g'ri ishlaydi.
 
-### Moving the robot
+### Robotni harakatlantirish
 
 ```python
         self.map[robot_old_y][robot_old_x] -= 4
         self.map[robot_new_y][robot_new_x] += 4
 ```
 
-If the execution of the method has reached this point without returning, it is time to move the robot as well. The procedure is similar to moving the box, but the value subtracted from and added to the appropriate locations in the grid is 4 this time around. This ensures, again through the clever ordering of the items in the `images` list, that the final result on the grid is correct both when floor and target squares are involved in the move.
+Agar method bajarilishi qaytmasdan shu nuqtaga yetgan bo'lsa, robotni ham harakatlantirish vaqti keldi. Tartib qutini harakatlantirishga o'xshaydi, lekin bu safar maydonning tegishli joylaridan ayiriladigan va qo'shiladigan qiymat 4 bo'ladi. Bu yana `images` list-idagi elementlarning aqlli tartibi orqali, yurishda pol katagi ham, nishon katagi ham ishtirok etganda maydondagi yakuniy natija to'g'ri bo'lishini ta'minlaydi.
 
 ## Refactoring?
 
-Using only the grid to store the state of the game at all times is very handy in the sense that only one variable is permanently invlved in the whole process, and it is relatively easy to update the state of the grid through simple additions and subtractions.
+O'yin holatini doimo faqat maydonning o'zida saqlash shu ma'noda juda qulayki, butun jarayonda doimiy ravishda faqat bitta variable ishtirok etadi, va maydon holatini oddiy qo'shish va ayirish orqali yangilash nisbatan oson.
 
-The downside is that it can be a tad difficult to understand the program code of the game. If someone unfamiliar with the logic used saw this following line of code, they would likely be a bit perplexed:
+Salbiy tomoni shundaki, o'yinning dastur kodini tushunish biroz qiyin bo'lishi mumkin. Agar ishlatilgan mantiq bilan tanish bo'lmagan kishi quyidagi kod qatorini ko'rsa, u ehtimol biroz hayron bo'lardi:
 
 ```python
             if self.map[box_new_y][box_new_x] in [1, 3, 5]:
 ```
 
-The code snippet above makes use of _magic numbers_ to represent the squares in the grid. ANyone reading the code would have to know that 1 means wall, 3 means a box and 5 means a box in a target square.
+Yuqoridagi kod parchasi maydondagi kataklarni ifodalash uchun _magic numbers_-dan (sehrli sonlar) foydalanadi. Kodni o'qigan har kim 1 devorni, 3 qutini va 5 nishon katagidagi qutini bildirishini bilishi kerak.
 
-The lines involving the clever subtractions and additions would look even more baffling:
+Aqlli ayirish va qo'shishni o'z ichiga olgan qatorlar yanada hayratlanarli ko'rinardi:
 
 ```python
             self.map[robot_new_y][robot_new_x] -= 3
 ```
 
-The number 3 meant a box just previously, but now it is subtracted from the value of a square on the grid. This works in the context of our numbering scheme, as it changes a box (3) into a normal floor square (0), or a target square with a box (5) into an empty target square (2), but understanding this requiares a primer in the numbering scheme used.
+3 raqami hozirgina qutini bildirgan edi, endi esa u maydondagi katak qiymatidan ayirilmoqda. Bu bizning raqamlash sxemamiz kontekstida ishlaydi, chunki u qutini (3) oddiy pol katagiga (0), yoki qutili nishon katagini (5) bo'sh nishon katagiga (2) aylantiradi, lekin buni tushunish uchun ishlatilgan raqamlash sxemasi bilan dastlabki tanishuv kerak.
 
-We could make it easier for anyone reading the code by _refactoring_ our implementation. That means improving the structure and readability of the code. One way to achieve this would be to use the names of the squares instead of the numbers 0 to 6, even though this would still not explain how and why numbers can be added and subtracted while maintaining the integrity of the grid. 
+Biz amalga oshirishimizni _refactoring_ (kodni qayta tuzish) qilib, kodni o'qigan har bir kishiga osonlashtirishimiz mumkin edi. Bu kodning tuzilishi va o'qilishini yaxshilashni anglatadi. Buning bir usuli 0 dan 6 gacha bo'lgan raqamlar o'rniga kataklarning nomlaridan foydalanish bo'lardi, garchi bu hali ham maydonning yaxlitligini saqlagan holda raqamlarni nima uchun va qanday qo'shish va ayirish mumkinligini tushuntirmasa ham. 
 
-Making the program code truly accessible would likely require much more fundamentally transformative refactoring. For example, we could keep the structure of the game map in one location, and store the locations of the robot and the boxes in some separate data structure. The downside of _this_ would be that this would likely result in a lot more code, and the internal structure of the game would become much more complicated.
+Dastur kodini haqiqatan tushunarli qilish uchun ehtimol ancha chuqurroq o'zgartiruvchi refactoring kerak bo'lardi. Masalan, biz o'yin xaritasining tuzilishini bir joyda saqlab, robot va qutilarning joylashuvini boshqa alohida ma'lumotlar tuzilmasida saqlashimiz mumkin edi. _Bunisining_ salbiy tomoni shundaki, bu ehtimol ancha ko'proq kodga olib kelardi va o'yinning ichki tuzilishi ancha murakkablashardi.
 
-Refactoring and code quality is a subject for some subsequent courses, such as _Software Development Methods_ and _Software Engineering_.
+Refactoring va kod sifati keyingi ba'zi kurslarning mavzusi, masalan, _Software Development Methods_ va _Software Engineering_ kurslari.

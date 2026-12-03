@@ -1,16 +1,16 @@
 ---
 path: '/part-14/3-finishing-the-game'
-title: 'Finishing the game'
+title: "O'yinni yakunlash"
 hidden: false
 ---
 
-Our game is already quite functional, so it is time to add some finishing touches to it. We will add a counter for displaying the moves taken, an option to start a new game and close the game with keyboard input, and a notification for when the player succeeds in solving the game.
+O'yinimiz allaqachon ancha ishlaydigan holatda, shuning uchun unga yakuniy shtrixlarni qo'shish vaqti keldi. Biz bajarilgan yurishlarni ko'rsatuvchi hisoblagich, klaviatura orqali yangi o'yin boshlash va o'yinni yopish imkoniyati hamda o'yinchi o'yinni muvaffaqiyatli yechganda xabar qo'shamiz.
 
-## Move counter
+## Yurishlar hisoblagichi
 
-The move counter near the bottom edge of the game window displaye the number of moves taken by the player so far. This can be used to find the solution with the least number of moves.
+O'yin oynasining pastki chetiga yaqin joylashgan yurishlar hisoblagichi o'yinchi hozirgacha bajargan yurishlar sonini ko'rsatadi. Undan eng kam yurishli yechimni topish uchun foydalanish mumkin.
 
-The counter requires some shanges to the code. First, let's change the constructor so that there is adequate space for the counter, and that we have an appropriate font at our disposal in order to draw the text:
+Hisoblagich kodga ba'zi o'zgartirishlarni talab qiladi. Birinchi navbatda, constructor-ni (konstruktor) hisoblagich uchun yetarli joy bo'ladigan va matnni chizish uchun mos shrift qo'limizda bo'ladigan qilib o'zgartiramiz:
 
 ```python
     def __init__(self):
@@ -21,7 +21,7 @@ The counter requires some shanges to the code. First, let's change the construct
         ...
 ```
 
-The move counter is initialized to zero at the beginning of the game. Each move increases it by one:
+Yurishlar hisoblagichi o'yin boshida nolga o'rnatiladi. Har bir yurish uni bittaga oshiradi:
 
 ```python
     def new_game(self):
@@ -36,7 +36,7 @@ The move counter is initialized to zero at the beginning of the game. Each move 
 
 ```
 
-Each time the window contents are updated, the number of moves taken shown on the screen should also be updated:
+Oyna mazmuni har safar yangilanganda, ekranda ko'rsatilgan bajarilgan yurishlar soni ham yangilanishi kerak:
 
 ```python
     def draw_window(self):
@@ -46,9 +46,9 @@ Each time the window contents are updated, the number of moves taken shown on th
         ...
 ```
 
-## New game and exiting the game
+## Yangi o'yin va o'yindan chiqish
 
-Next, let's add keyboard commands for starting a new game with F2 and exiting the game with Esc. Both are rather easy to implement:
+Keyin F2 bilan yangi o'yin boshlash va Esc bilan o'yindan chiqish uchun klaviatura buyruqlarini qo'shamiz. Ikkalasini ham amalga oshirish ancha oson:
 
 ```python
     def check_events(self):
@@ -60,7 +60,7 @@ Next, let's add keyboard commands for starting a new game with F2 and exiting th
         ...
 ```
 
-We should also add information about this functionality for the player to see:
+O'yinchi ko'rishi uchun bu imkoniyatlar haqida ma'lumot ham qo'shishimiz kerak:
 
 ```python
     def draw_window(self):
@@ -73,9 +73,9 @@ We should also add information about this functionality for the player to see:
         ...
 ```
 
-## Solving the game
+## O'yinni yechish
 
-The player has solved the game when each box is in one of the target squares. The following method takes care of checking this:
+O'yinchi har bir quti nishon kataklaridan birida bo'lganda o'yinni yechgan bo'ladi. Buni tekshirishni quyidagi method (metod) bajaradi:
 
 ```python
     def game_solved(self):
@@ -86,9 +86,9 @@ The player has solved the game when each box is in one of the target squares. Th
         return True
 ```
 
-The method goes through all the squares in the game grid. If any of the squares is a 2 (an empty target square) or a 6 (a robot in a target square) the game is not yet solved, so the method returns `False`. If no such square is present in the grid, all target squares must be occupied by boxes, the game is solved, and the method returns `True`.
+Method o'yin maydonidagi barcha kataklarni ko'rib chiqadi. Agar kataklardan birortasi 2 (bo'sh nishon katagi) yoki 6 (nishon katagidagi robot) bo'lsa, o'yin hali yechilmagan, shuning uchun method `False` qaytaradi. Agar maydonda bunday katak bo'lmasa, barcha nishon kataklarini qutilar egallagan bo'lishi kerak, o'yin yechilgan va method `True` qaytaradi.
 
-If the player solves the game, we should display an appropriate message with the `draw_window` method:
+Agar o'yinchi o'yinni yechsa, `draw_window` method-i yordamida tegishli xabarni ko'rsatishimiz kerak:
 
 ```python
     def draw_window(self):
@@ -102,7 +102,7 @@ If the player solves the game, we should display an appropriate message with the
         ...
 ```
 
-For completeness' sake, let's also change the `move` method so that the player can no longer move when they have solved the game:
+To'liqlik uchun `move` method-ini ham o'yinchi o'yinni yechgandan keyin endi harakatlana olmaydigan qilib o'zgartiramiz:
 
 ```python
     def move(self, move_y, move_x):
@@ -111,31 +111,31 @@ For completeness' sake, let's also change the `move` method so that the player c
         ...
 ```
 
-The player can still see the game grid and the final state of the game, however.
+Biroq o'yinchi o'yin maydonini va o'yinning yakuniy holatini ko'rishda davom etadi.
 
-## A hint for testing
+## Test qilish uchun maslahat
 
-When developing games it often happens that you'd want to check what happens in some later situation in the game. For example, in this game the moment where the game is solved is one such situation.
+O'yinlarni ishlab chiqishda ko'pincha o'yinning keyingi bosqichidagi biror vaziyatda nima bo'lishini tekshirishni xohlab qolasiz. Masalan, bu o'yinda o'yin yechilgan payt shunday vaziyatlardan biri.
 
-It can be difficult to test the correct functioning of a situation like that, as you'd normally ahve to solve the game to reach that point in the game. As programmers we can make some temporary alleviations in our games, to make it easier to test them. For example, we could add the following to make it temporarily easier to solve the game:
+Bunday vaziyatning to'g'ri ishlashini test qilish qiyin bo'lishi mumkin, chunki o'yinning bu nuqtasiga yetish uchun odatda o'yinni yechishingiz kerak bo'ladi. Dasturchilar sifatida biz o'yinlarimizni test qilishni osonlashtirish uchun ba'zi vaqtinchalik yengillashtirishlarni qilishimiz mumkin. Masalan, o'yinni yechishni vaqtincha osonlashtirish uchun quyidagini qo'shishimiz mumkin:
 
 ```python
     def game_solved(self):
         return True
 ```
 
-Now the method always returns `True`, which means that the game is "solved" to begin with. This makes it easy to check that the noification at the end looks good and the player can no longer move on the grid after solving. When this functionality is thoroughly tested, we can revoke the changes.
+Endi method doim `True` qaytaradi, ya'ni o'yin boshidanoq "yechilgan". Bu oxirgi xabar yaxshi ko'rinishini va o'yinchi yechgandan keyin maydonda endi harakatlana olmasligini tekshirishni osonlashtiradi. Bu funksionallik puxta test qilinganidan so'ng, o'zgartirishlarni bekor qilishimiz mumkin.
 
-## Your game on GitHub?
+## O'yiningiz GitHub-dami?
 
-The game is now finished. If you want an easy way to play around with the code and images, you can retrieve the source code from GitHub:
+O'yin endi tayyor. Agar kod va rasmlar bilan o'ynab ko'rishning oson yo'lini xohlasangiz, manba kodini GitHub-dan olishingiz mumkin:
 
 * [https://github.com/moocfi/sokoban](https://github.com/moocfi/sokoban)
 
-GitHub is a popular place for many kinds of programming projects. It can be used to store the source code and other materials of all your own programming projects as well, and your program will then be maintained through git version control, and it can be easily shared with others. You will become very familiar with git and GitHub if you continue on to other mooc.fi programming courses.
+GitHub ko'plab turdagi dasturlash loyihalari uchun mashhur joy. U o'zingizning barcha dasturlash loyihalaringizning manba kodi va boshqa materiallarini saqlash uchun ham ishlatilishi mumkin, va dasturingiz git versiyalarni boshqarish tizimi orqali yuritiladi hamda uni boshqalar bilan osongina ulashish mumkin. Agar mooc.fi-ning boshqa dasturlash kurslarida davom etsangiz, git va GitHub bilan juda yaxshi tanishib olasiz.
 
-## How many moves are required?
+## Qancha yurish kerak?
 
-The grid in this game is quite small, but the game is not all that easy. The first challenge is simply passing the game, but the next stage is trying to do so with as few moves as possible. How short is the shortest path to a solution?
+Bu o'yindagi maydon ancha kichik, lekin o'yin unchalik oson emas. Birinchi vazifa o'yinni shunchaki yechish, keyingi bosqich esa buni imkon qadar kam yurish bilan bajarishga urinish. Yechimga eng qisqa yo'l qanchalik qisqa?
 
-Looking for the shortest possible solution is not an easy task at all, but there are computational solutions to this as well. They are one of the subjects of the _Data Structures and Algorithms_ course.
+Eng qisqa mumkin bo'lgan yechimni izlash umuman oson vazifa emas, lekin buning uchun ham hisoblash yechimlari mavjud. Ular _Data Structures and Algorithms_ kursining mavzularidan biri.
