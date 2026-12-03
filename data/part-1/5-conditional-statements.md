@@ -1,22 +1,22 @@
 ---
 path: "/part-1/5-conditional-statements"
-title: "Conditional statements"
+title: "Shartli operatorlar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to use a simple conditional statement in programming
-- You will know what a Boolean value is
-- You will be able to express conditionals with comparison operators
+- Siz dasturlashda oddiy conditional statement (shartli operator)dan foydalana olasiz
+- Siz Boolean qiymati (mantiqiy qiymat) nima ekanini bilib olasiz
+- Siz shartlarni taqqoslash operator-lari yordamida ifodalay olasiz
 
 </text-box>
 
-Thus far, every program we have written has been executed line by line in order. Instead of executing every line of code every single time a program is run, it is often useful to create sections of the program which are only executed in certain situations.
+Hozirgacha biz yozgan har bir dastur qatorma-qator, tartib bilan bajarildi. Dastur har safar ishga tushirilganda kodning har bir qatorini bajarish o'rniga, dasturning faqat ma'lum vaziyatlardagina bajariladigan qismlarini yaratish ko'pincha foydali bo'ladi.
 
-For example, the following code checks whether the user is of age:
+Masalan, quyidagi kod foydalanuvchi voyaga yetgan yoki yetmaganini tekshiradi:
 
 ```python
 age = int(input("How old are you? "))
@@ -28,7 +28,7 @@ if age > 17:
 print("Next customer, please!")
 ```
 
-When the user is over the age of 17, the execution of the program should look like this:
+Foydalanuvchi 17 yoshdan katta bo'lganda, dasturning bajarilishi mana bunday ko'rinadi:
 
 <sample-output>
 
@@ -39,7 +39,7 @@ Next customer, please!
 
 </sample-output>
 
-If the user is 17 or under, only this is printed out:
+Agar foydalanuvchi 17 yoshda yoki undan kichik bo'lsa, faqat mana bu chop etiladi:
 
 <sample-output>
 
@@ -48,13 +48,13 @@ Next customer, please!
 
 </sample-output>
 
-These examples show us that the value given as input affects which parts of the program are executed. The program contains a _conditional statement_ with a block of code which is executed only if the condition in the statement is true.
+Bu misollar kiritilgan qiymat dasturning qaysi qismlari bajarilishiga ta'sir qilishini ko'rsatadi. Dasturda _shartli operator_ (conditional statement) bor, uning kod bloki faqat operator-dagi shart (condition) rost bo'lgandagina bajariladi.
 
 <img src="1_5_1.png">
 
-In a conditional statement the keyword `if` is followed by a _condition_, such as a comparison of two values. The code block following this header line is only executed if the condition is true.
+Shartli operator-da `if` kalit so'zidan keyin _shart_ keladi, masalan ikki qiymatni taqqoslash. Shu sarlavha qatoridan keyingi kod bloki faqat shart rost bo'lgandagina bajariladi.
 
-Notice the colon character following the `if` header. In the following code there is no colon:
+`if` sarlavhasidan keyingi ikki nuqta belgisiga e'tibor bering. Quyidagi kodda ikki nuqta yo'q:
 
 ```python
 age = 10
@@ -64,7 +64,7 @@ if age > 17
     print("You are of age.")
 ```
 
-Upon execution this causes an error:
+Bajarilganda bu xatoga (error) olib keladi:
 
 <sample-output>
 <pre>
@@ -75,20 +75,20 @@ SyntaxError: invalid syntax
 </pre>
 </sample-output>
 
-## Comparison operators
+## Taqqoslash operatorlari
 
-Very typically conditions consist of comparing two values. Here is a table with the most common comparison operators used in Python:
+Shartlar odatda ikki qiymatni taqqoslashdan iborat bo'ladi. Mana Python-da ishlatiladigan eng keng tarqalgan taqqoslash operator-lari jadvali:
 
-| Operator | Purpose        | Example  |
+| Operator | Vazifasi        | Misol    |
 |:--------:|----------------|----------|
-| `==`     | Equal to       | `a == b` |
-| `!=`     | Not equal to   | `a != b` |
-| `>`      | Greater than   | `a > b`  |
-| `>=`     | Greater than or equal to | `a >= b` |
-| `<`      | Less than      | `a < b`  |
-| `<=`     | Less than or equal to    | `a <= b` |
+| `==`     | Teng           | `a == b` |
+| `!=`     | Teng emas      | `a != b` |
+| `>`      | Katta          | `a > b`  |
+| `>=`     | Katta yoki teng | `a >= b` |
+| `<`      | Kichik         | `a < b`  |
+| `<=`     | Kichik yoki teng    | `a <= b` |
 
-Let's have a look at a program which prints out different things based on whether the number the user inputs is negative, positive, or equal to zero:
+Keling, foydalanuvchi kiritgan son manfiy, musbat yoki nolga tengligiga qarab turli narsalarni chop etadigan dasturni ko'rib chiqamiz:
 
 ```python
 number = int(input("Please type in a number: "))
@@ -103,7 +103,7 @@ if number == 0:
     print("The number is zero.")
 ```
 
-Examples of how the program functions with three different inputs:
+Dasturning uchta turli kiritishda qanday ishlashiga misollar:
 
 <sample-output>
 
@@ -126,11 +126,11 @@ The number is zero.
 
 </sample-output>
 
-## Indentation
+## Indentatsiya (chekinish)
 
-Python recognises that a block of code is part of a conditional statement if each line of code in the block is _indented_ the same. That is, there should be a bit of whitespace at the beginning of every line of code within the code block. Each line should have the same amount of whitespace.
+Agar blokdagi kodning har bir qatori bir xil _chekinish_ (indentation) bilan yozilgan bo'lsa, Python kod bloki shartli operator-ning bir qismi ekanini taniydi. Ya'ni, kod blokidagi har bir qator boshida ozgina bo'sh joy bo'lishi kerak. Har bir qatorda bo'sh joy miqdori bir xil bo'lishi kerak.
 
-For example:
+Masalan:
 
 ````python
 password = input("Please type in a password: ")
@@ -143,21 +143,21 @@ if password == "kittycat":
 print("The program has finished its execution. Thanks and bye!")
 ````
 
-You can use the Tab key, short for _tabulator_ key, to insert a set amount of whitespace.
+Belgilangan miqdordagi bo'sh joy qo'yish uchun _tabulator_ so'zining qisqartmasi bo'lgan Tab tugmasidan foydalanishingiz mumkin.
 
 <img src="1_5_keyboard.png">
 
-Many text editors will automatically indent the following line when the Enter key is pressed after a colon character. When you want to end an indented code block you can use the `Backspace` key to return to the beginning of the line.
+Ko'plab matn muharrirlari ikki nuqta belgisidan keyin Enter tugmasi bosilganda keyingi qatorni avtomatik ravishda chekintiradi. Chekintirilgan kod blokini tugatmoqchi bo'lsangiz, qator boshiga qaytish uchun `Backspace` tugmasidan foydalanishingiz mumkin.
 
 <img src="1_5_keyboard2.png">
 <small><center>
-The source of the keyboard pictures:
- <a href="https://pixabay.com/users/Clker-Free-Vector-Images-3736/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=311803">Clker-Free-Vector-Images</a> from <a href="https://pixabay.com/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=311803">Pixabay</a>
+Klaviatura rasmlari manbasi:
+ <a href="https://pixabay.com/users/Clker-Free-Vector-Images-3736/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=311803">Clker-Free-Vector-Images</a>, <a href="https://pixabay.com/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=311803">Pixabay</a>
 </center></small>
 
 <in-browser-programming-exercise name="Orwell" tmcname="part01-21_orwell">
 
-Please write a program which asks the user for an integer number. The program should print out "Orwell" if the number is exactly 1984, and otherwise do nothing.
+Iltimos, foydalanuvchidan butun son so'raydigan dastur yozing. Agar son aynan 1984 bo'lsa, dastur "Orwell" chop etishi kerak, aks holda hech narsa qilmasligi kerak.
 
 <sample-output>
 
@@ -174,9 +174,9 @@ Orwell
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Absolute value" tmcname="part01-22_absolute_value">
+<in-browser-programming-exercise name="Absolyut qiymat" tmcname="part01-22_absolute_value">
 
-Please write a program which asks the user for an integer number. If the number is less than zero, the program should print out the number multiplied by -1. Otherwise the program prints out the number as is. Please have a look at the examples of expected behaviour below.
+Iltimos, foydalanuvchidan butun son so'raydigan dastur yozing. Agar son noldan kichik bo'lsa, dastur sonni -1 ga ko'paytirib chop etishi kerak. Aks holda dastur sonni o'zgarishsiz chop etadi. Iltimos, quyida kutilgan xatti-harakat misollarini ko'rib chiqing.
 
 <sample-output>
 
@@ -202,11 +202,11 @@ The absolute value of this number is 99
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="Soup or no soup" tmcname="part01-23_soup_or_no_soup">
+<in-browser-programming-exercise name="Sho'rva bormi yoki yo'qmi" tmcname="part01-23_soup_or_no_soup">
 
-Please write a program which asks for the user's name. If the name is anything but "Jerry", the program then asks for the number of portions and prints out the total cost. The price of a single portion is 5.90.
+Iltimos, foydalanuvchining ismini so'raydigan dastur yozing. Agar ism "Jerry" dan boshqa har qanday ism bo'lsa, dastur porsiyalar sonini so'raydi va umumiy narxni chop etadi. Bitta porsiyaning narxi 5.90.
 
-Two examples of the program's execution:
+Dasturning bajarilishiga ikkita misol:
 
 <sample-output>
 
@@ -227,9 +227,9 @@ Next please!
 </in-browser-programming-exercise>
 
 
-<in-browser-programming-exercise name="Order of magnitude" tmcname="part01-24_order_of_magnitude">
+<in-browser-programming-exercise name="Kattalik tartibi" tmcname="part01-24_order_of_magnitude">
 
-Please write a program which asks the user for an integer number. The program should then print out the magnitude of the number according to the following examples.
+Iltimos, foydalanuvchidan butun son so'raydigan dastur yozing. Keyin dastur quyidagi misollarga muvofiq sonning kattalik tartibini chop etishi kerak.
 
 <sample-output>
 
@@ -269,15 +269,15 @@ Thank you!
 </in-browser-programming-exercise>
 
 
-## Boolean values and Boolean expressions
+## Mantiqiy qiymatlar va mantiqiy ifodalar
 
-Any condition used in a conditional statement will result in a truth value, that is, either true or false. For example, the condition `a < 5` is true if `a` is less than 5, and false if `a` is equal to or greater than 5.
+Shartli operator-da ishlatiladigan har qanday shart haqiqiylik qiymatiga, ya'ni rost yoki yolg'onga olib keladi. Masalan, `a < 5` sharti `a` 5 dan kichik bo'lsa rost, `a` 5 ga teng yoki undan katta bo'lsa yolg'on bo'ladi.
 
-These types of values are often called _Boolean_ values, named after the English mathematician George Boole. In Python they are handled by the `bool` data type. Variables of type `bool` can only have two values: `True` or `False`.
+Bunday qiymatlar ko'pincha ingliz matematigi Jorj Bul sharafiga _Boolean_ qiymatlar deb ataladi. Python-da ular `bool` ma'lumot turi bilan ishlanadi. `bool` turidagi variable (o'zgaruvchi)lar faqat ikki qiymatga ega bo'lishi mumkin: `True` yoki `False`.
 
-Any bit of code that results in a Boolean value is called a _Boolean expression_. For example, the condition in a conditional statement is always a Boolean expression, and the words _condition_ and _Boolean expression_ can often be used interchangeably.
+Boolean qiymatga olib keladigan har qanday kod parchasi _Boolean expression_ (mantiqiy ifoda) deb ataladi. Masalan, shartli operator-dagi shart har doim Boolean expression hisoblanadi va _shart_ hamda _Boolean expression_ so'zlari ko'pincha bir-birining o'rnida ishlatilishi mumkin.
 
-The result of a Boolean expression can be stored in a variable just like the result of any numerical calculation:
+Boolean expression natijasini har qanday sonli hisob-kitob natijasi kabi variable-da saqlash mumkin:
 
 ```python
 a = 3
@@ -294,7 +294,7 @@ a is less than 5
 
 </sample-output>
 
-The Python keywords `True` and `False` can also be used directly. In the following example the `print` command is executed every time, because the value of the condition is `True`:
+Python-ning `True` va `False` kalit so'zlaridan to'g'ridan-to'g'ri ham foydalanish mumkin. Quyidagi misolda `print` buyrug'i har safar bajariladi, chunki shartning qiymati `True`:
 
 ```python
 condition = True
@@ -308,13 +308,13 @@ This is printed every time.
 
 </sample-output>
 
-A program like this is not very useful, but later on during the course you will see examples of Boolean variables coming in very handy.
+Bunday dastur unchalik foydali emas, lekin kursning keyingi qismida Boolean variable-lar juda qo'l kelgan misollarni ko'rasiz.
 
-<in-browser-programming-exercise name="Calculator" tmcname="part01-25_calculator">
+<in-browser-programming-exercise name="Kalkulyator" tmcname="part01-25_calculator">
 
-Please write a program which asks the user for two numbers and an operation. If the operation is _add_, _multiply_ or _subtract_, the program should calculate and print out the result of the operation with the given numbers. If the user types in anything else, the program should print out nothing.
+Iltimos, foydalanuvchidan ikkita son va amalni so'raydigan dastur yozing. Agar amal _add_, _multiply_ yoki _subtract_ bo'lsa, dastur berilgan sonlar bilan amal natijasini hisoblab chop etishi kerak. Agar foydalanuvchi boshqa narsa kiritsa, dastur hech narsa chop etmasligi kerak.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -348,13 +348,13 @@ Operation: **subtract**
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Temperatures" tmcname="part01-26_temperatures">
+<in-browser-programming-exercise name="Haroratlar" tmcname="part01-26_temperatures">
 
-Please write a program which asks the user for a temperature in degrees Fahrenheit, and then prints out the same in degrees Celsius. If the converted temperature falls below zero degrees Celsius, the program should also print out "Brr! It's cold in here!".
+Iltimos, foydalanuvchidan Farengeyt gradusida haroratni so'raydigan, keyin uni Selsiy gradusida chop etadigan dastur yozing. Agar aylantirilgan harorat nol Selsiy gradusidan pastga tushsa, dastur "Brr! It's cold in here!" ham chop etishi kerak.
 
-The formula for converting degrees Fahrenheit to degrees Celsius can be found easily by any search engine of your choice.
+Farengeyt gradusini Selsiy gradusiga aylantirish formulasini istalgan qidiruv tizimi yordamida osongina topish mumkin.
 
-Two examples of expected behaviour:
+Kutilgan xatti-harakatning ikkita misoli:
 
 <sample-output>
 
@@ -369,9 +369,9 @@ Brr! It's cold in here!
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Daily wages" tmcname="part01-27_daily_wages">
+<in-browser-programming-exercise name="Kunlik ish haqi" tmcname="part01-27_daily_wages">
 
-Please write a program which asks for the hourly wage, hours worked, and the day of the week. The program should then print out the daily wages, which equal hourly wage multiplied by hours worked, except on Sundays when the hourly wage is doubled.
+Iltimos, soatbay ish haqi, ishlangan soatlar va hafta kunini so'raydigan dastur yozing. Keyin dastur kunlik ish haqini chop etishi kerak, u soatbay ish haqini ishlangan soatlarga ko'paytirishga teng, faqat yakshanba kunlari soatbay ish haqi ikki baravar bo'ladi.
 
 <sample-output>
 
@@ -393,14 +393,14 @@ Daily wages: 250.0 euros
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Loyalty bonus" tmcname="part01-28_loyalty_bonus">
+<in-browser-programming-exercise name="Sodiqlik bonusi" tmcname="part01-28_loyalty_bonus">
 
-This program calculates the end of year bonus a customer receives on their loyalty card. The bonus is calculated with the following formula:
+Bu dastur mijozning sodiqlik kartasida olinadigan yil oxiri bonusini hisoblaydi. Bonus quyidagi formula bilan hisoblanadi:
 
-* If there are less than a hundred points on the card, the bonus is 10 %
-* In any other case the bonus is 15 %
+* Agar kartada yuz balldan kam bo'lsa, bonus 10 % bo'ladi
+* Boshqa har qanday holatda bonus 15 % bo'ladi
 
-The program should work like this:
+Dastur mana bunday ishlashi kerak:
 
 <sample-output>
 
@@ -410,7 +410,7 @@ You now have 60.5 points
 
 </sample-output>
 
-But there is a problem with the program, so with some inputs it doesn't work quite right:
+Lekin dasturda muammo bor, shuning uchun ba'zi kiritishlarda u to'liq to'g'ri ishlamaydi:
 
 <sample-output>
 
@@ -421,17 +421,17 @@ You now have 120.175 points
 
 </sample-output>
 
-Please fix the program so that there is always either a 10 % or a 15 % bonus, but never both.
+Iltimos, dasturni shunday tuzatingki, har doim yo 10 %, yo 15 % bonus bo'lsin, lekin hech qachon ikkalasi birga bo'lmasin.
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="What to wear tomorrow" tmcname="part01-29_what_to_wear_tomorrow">
+<in-browser-programming-exercise name="Ertaga nima kiyish kerak" tmcname="part01-29_what_to_wear_tomorrow">
 
-Please write a program which asks for tomorrow's weather forecast and then suggests weather-appropriate clothing.
+Iltimos, ertangi ob-havo prognozini so'raydigan va keyin ob-havoga mos kiyimni taklif qiladigan dastur yozing.
 
-The suggestion should change if the temperature (measured in degrees Celsius) is over 20, 10 or 5 degrees, and also if there is rain on the radar.
+Agar harorat (Selsiy gradusida o'lchanadi) 20, 10 yoki 5 darajadan yuqori bo'lsa, shuningdek radarda yomg'ir bo'lsa, taklif o'zgarishi kerak.
 
-Some examples of expected behaviour:
+Kutilgan xatti-harakatning ba'zi misollari:
 
 <sample-output>
 
@@ -479,9 +479,9 @@ Don't forget your umbrella!
 
 </in-browser-programming-exercise>
 
-<in-browser-programming-exercise name="Solving a quadratic equation" tmcname="part01-30_quadratic_formula">
+<in-browser-programming-exercise name="Kvadrat tenglamani yechish" tmcname="part01-30_quadratic_formula">
 
-In the Python `math` module there is the function `sqrt`, which calculates the square root of a number. You can use it like so:
+Python-ning `math` module (modul)ida sonning kvadrat ildizini hisoblaydigan `sqrt` funksiyasi bor. Undan mana bunday foydalanishingiz mumkin:
 
 ```python
 from math import sqrt
@@ -489,7 +489,7 @@ from math import sqrt
 print(sqrt(9))
 ```
 
-This should print out
+Bu quyidagini chop etishi kerak
 
 <sample-output>
 
@@ -497,15 +497,15 @@ This should print out
 
 </sample-output>
 
-We will return to the concept of a _module_ and the `import` statement later. For now, it is sufficient to understand that the line `from math import sqrt` allows us to use the `sqrt` function in our program.
+_Modul_ tushunchasiga va `import` operator-iga keyinroq qaytamiz. Hozircha `from math import sqrt` qatori dasturimizda `sqrt` funksiyasidan foydalanish imkonini berishini tushunish yetarli.
 
-Please write a program for solving a quadratic equation of the form ax²+bx+c. The program asks for values a, b and c. It should then use the quadratic formula to solve the equation. The quadratic formula expressed with the Python `sqrt` function is as follows:
+Iltimos, ax²+bx+c ko'rinishidagi kvadrat tenglamani yechadigan dastur yozing. Dastur a, b va c qiymatlarini so'raydi. Keyin u tenglamani yechish uchun kvadrat formuladan foydalanishi kerak. Python-ning `sqrt` funksiyasi bilan ifodalangan kvadrat formula quyidagicha:
 
 x = (-b ± sqrt(b²-4ac))/(2a).
 
-You can assume the equation will always have two real roots, so the above formula will always work.
+Tenglama har doim ikkita haqiqiy ildizga ega deb hisoblashingiz mumkin, shuning uchun yuqoridagi formula har doim ishlaydi.
 
-An example of expected behaviour:
+Kutilgan xatti-harakatga misol:
 
 <sample-output>
 
@@ -527,6 +527,6 @@ A quiz to review the contents of this section:
 
 -->
 
-Please respond to a quick questionnaire on this week's materials. The questionnaire is worth one exercise point.
+Iltimos, ushbu hafta materiallari bo'yicha qisqa so'rovnomaga javob bering. So'rovnoma bitta mashq balliga teng.
 
 <quiz id="9d55d599-eaf4-58c9-933f-7fc1b1f6962b"></quiz>
