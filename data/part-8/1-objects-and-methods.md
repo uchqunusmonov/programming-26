@@ -1,24 +1,24 @@
 ---
 path: '/part-8/1-objects-and-methods'
-title: 'Objects and methods'
+title: "Obyektlar va metodlar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what an object is in programming
-- You will understand what is meant by the independence of individual objects
-- You will be able to create and access objects
+- Siz dasturlashda object (obyekt) nima ekanini bilib olasiz
+- Siz alohida obyektlarning mustaqilligi nimani anglatishini tushunasiz
+- Siz obyektlarni yaratishni va ularga murojaat qilishni o'rganasiz
 
 </text-box>
 
-This is the first part of the Advanced Course in Programming. The material is designed to be used with the Visual Studio Code editor, just like the preceding Introduction to Programming course was. If you haven't use Visual Studio Code before, you will find the installation instructions [here](https://www.mooc.fi/en/installation/vscode), and an introduction to the programming environment from the previous course [here](/part-4/1-vscode).
+Bu Dasturlash bo'yicha ilg'or kursning birinchi qismi. Material Visual Studio Code muharriri bilan foydalanish uchun mo'ljallangan, xuddi oldingi Dasturlashga kirish kursi kabi. Agar Visual Studio Code'dan hali foydalanmagan bo'lsangiz, o'rnatish ko'rsatmalarini [bu yerda](https://www.mooc.fi/en/installation/vscode), oldingi kursdagi dasturlash muhiti bilan tanishtiruvni esa [bu yerda](/part-4/1-vscode) topasiz.
 
-In the Introduction to Programming course we noticed that it often makes sense to group related data together in our programs. For example, if we are trying to store information about a book, it might make sense to use a tuple or a dictionary to organize the data into a single data structure.
+Dasturlashga kirish kursida biz dasturlarimizda o'zaro bog'liq ma'lumotlarni birga guruhlash ko'pincha mantiqli ekanini payqadik. Masalan, kitob haqida ma'lumotni saqlamoqchi bo'lsak, ma'lumotlarni bitta ma'lumotlar strukturasiga uyushtirish uchun tuple (kortej) yoki dictionary (lug'at)dan foydalanish mantiqli bo'lishi mumkin.
 
-The solution could look like this when using a tuple:
+Kortej ishlatilganda yechim quyidagicha ko'rinishi mumkin:
 
 ```python
 name = "In Search of Lost Typing"
@@ -32,7 +32,7 @@ book = (name, author, year)
 print(book[0])
 ```
 
-In a case like this, the advantage of using a dictionary is that we can use strings instead of indexes as the keys. That is, we can give descriptive names to the items stored in the data structure:
+Bunday holatda lug'atdan foydalanishning afzalligi shundaki, kalit sifatida index (indeks)lar o'rniga satrlardan foydalanishimiz mumkin. Ya'ni, ma'lumotlar strukturasida saqlanadigan elementlarga tavsiflovchi nomlar berishimiz mumkin:
 
 ```python
 name = "In Search of Lost Typing"
@@ -46,9 +46,9 @@ book = {"name": name, "author": author, "year": year}
 print(book["name"])
 ```
 
-In both cases we are creating a new _object_. In programming, the term has the specific meaning of an independent whole, in this case containing some bits of data which are somehow related. Being independent means that any changes made to one object will not affect other objects.
+Ikkala holatda ham biz yangi _obyekt_ yaratmoqdamiz. Dasturlashda bu termin mustaqil butunlik degan aniq ma'noga ega, bu holatda u qandaydir tarzda o'zaro bog'liq bo'lgan ma'lumot bo'laklarini o'z ichiga oladi. Mustaqil bo'lish bitta obyektga kiritilgan har qanday o'zgarish boshqa obyektlarga ta'sir qilmasligini bildiradi.
 
-If we were to create two structurally identical representations of books, using dictionaries with identical keys, any changes made to one of them would not have any effect on the other:
+Agar kitoblarning tuzilishi jihatidan bir xil ikkita tasvirini bir xil kalitli lug'atlar yordamida yaratsak, ularning biriga kiritilgan har qanday o'zgarish ikkinchisiga hech qanday ta'sir ko'rsatmaydi:
 
 ```python
 book1 = {"name": "The Old Man and the Pythons", "author": "Ernest Pythons", "year": 1952}
@@ -74,17 +74,17 @@ Seven Pythons
 
 <img src="8_1_1.png">
 
-<text-box variant="info" name="Python objects">
+<text-box variant="info" name="Python obyektlari">
 
-You may remember from the Introduction to Programming course that any value in Python is internally handled as an object. This means that the value stored in a variable is a _reference to an object_. The data itself is stored within the object in computer memory. If you assign a value to a new variable with the command `a = 3`, the value stored in the variable is _not_ 3, but a _reference to an object which contains the value 3_.
+Dasturlashga kirish kursidan eslayotgan bo'lishingiz mumkin, Python'dagi har qanday qiymat ichkarida obyekt sifatida qayta ishlanadi. Bu o'zgaruvchida saqlangan qiymat _obyektga havola_ (reference) ekanini anglatadi. Ma'lumotlarning o'zi kompyuter xotirasida obyekt ichida saqlanadi. Agar `a = 3` buyrug'i bilan yangi o'zgaruvchiga qiymat tayinlasangiz, o'zgaruvchida saqlangan qiymat 3 _emas_, balki _3 qiymatini o'z ichiga olgan obyektga havola_ bo'ladi.
 
-Most other programming languages (at least those which support object-oriented programming) include some specially defined _primitive data types_. These usually include at least integer numbers, floating point numbers and Boolean truth values. Primitives are processed directly, meaning that they are stored directly in variables, not as references. Python has no such primitives, but working with the basic data types in Python is practically very similar. Objects of these basic data types (such as numbers, Boolean values and strings) are _immutable_, meaning that they cannot be changed in memory. If the value stored in a variable of a basic data type needs to be changed, the entire reference is replaced, but the object itself remains intact in memory.
+Boshqa ko'pgina dasturlash tillari (hech bo'lmaganda obyektga yo'naltirilgan dasturlashni qo'llab-quvvatlaydiganlari) maxsus aniqlangan _primitive data types_ (primitiv ma'lumot turlari)ni o'z ichiga oladi. Ular odatda hech bo'lmaganda butun sonlar, haqiqiy sonlar va mantiqiy qiymatlarni o'z ichiga oladi. Primitivlar to'g'ridan-to'g'ri qayta ishlanadi, ya'ni ular havola sifatida emas, balki bevosita o'zgaruvchilarda saqlanadi. Python'da bunday primitivlar yo'q, ammo Python'dagi asosiy ma'lumot turlari bilan ishlash amalda juda o'xshash. Bu asosiy ma'lumot turlarining obyektlari (masalan, sonlar, mantiqiy qiymatlar va satrlar) _immutable_ (o'zgarmas) bo'lib, ya'ni ularni xotirada o'zgartirib bo'lmaydi. Agar asosiy ma'lumot turidagi o'zgaruvchida saqlangan qiymatni o'zgartirish kerak bo'lsa, butun havola almashtiriladi, ammo obyektning o'zi xotirada o'zgarishsiz qoladi.
 
 </text-box>
 
-## Objects and methods
+## Obyektlar va metodlar
 
-The data stored in an object can be accessed through _methods_. A method is a function which operates on the specific object it is attached to. The way to distinguish methods from other functions is the way in which they are called: first you write the name of the object targeted, followed by a dot, and then the name of the method, with arguments if any. For example, the method `values` returns all the values stored in an object of type dictionary, or `dict`:
+Obyektda saqlangan ma'lumotlarga _metodlar_ orqali murojaat qilish mumkin. Method (metod) bu o'zi biriktirilgan aniq obyekt ustida ishlaydigan function (funksiya). Metodlarni boshqa funksiyalardan ajratib turadigan narsa ularning chaqirilish usulidir: avval maqsad qilingan obyektning nomi yoziladi, so'ng nuqta, keyin metod nomi, agar bo'lsa argumentlar bilan. Masalan, `values` metodi lug'at yoki `dict` turidagi obyektda saqlangan barcha qiymatlarni qaytaradi:
 
 ```python
 # this creates an object of type dictionary with the name book
@@ -105,7 +105,7 @@ Ernest Pythons
 
 </sample-output>
 
-Similarly, string methods target the string object which they are called on. Some examples of string methods include `count` and `find`:
+Xuddi shunday, satr metodlari o'zi chaqirilgan satr obyektiga qaratilgan bo'ladi. Satr metodlariga ba'zi misollar: `count` va `find`:
 
 ```python
 name = "Imaginary Irene"
@@ -132,7 +132,7 @@ print("A completely different string".find("Irene"))
 
 </sample-output>
 
-String methods return values, but they will not change the contents of a string. As stated above, strings in Python are immutable. This does not apply to all methods, however. Python lists are mutable, so Python list methods may change the contents of the list they are called on:
+Satr metodlari qiymat qaytaradi, lekin satr mazmunini o'zgartirmaydi. Yuqorida aytilganidek, Python'dagi satrlar o'zgarmasdir. Biroq bu barcha metodlarga tegishli emas. Python ro'yxatlari o'zgaruvchan (mutable), shuning uchun Python ro'yxat metodlari o'zi chaqirilgan ro'yxat mazmunini o'zgartirishi mumkin:
 
 ```python
 my_list = [1,2,3]
@@ -158,20 +158,20 @@ print(my_list)
 
 <programming-exercise name='The smallest average result' tmcname='part08-01_smallest_average'>
 
-Please write a function named `smallest_average(person1: dict, person2: dict, person3: dict)`, which takes three dictionary objects as its arguments.
+Iltimos, argument sifatida uchta lug'at obyektini qabul qiladigan `smallest_average(person1: dict, person2: dict, person3: dict)` nomli function yozing.
 
-Each dictionary object contains values mapped to the following keys:
+Har bir lug'at obyekti quyidagi kalitlarga moslashtirilgan qiymatlarni o'z ichiga oladi:
 
-* `"name"`: The name of the contestant
-* `"result1"`: the first result of the contestant (an integer between 1 and 10)
-* `"result2"`: the second result of the contestant (as above)
-* `"result3"`: the third result of the contestant (as above)
+* `"name"`: ishtirokchining ismi
+* `"result1"`: ishtirokchining birinchi natijasi (1 dan 10 gacha butun son)
+* `"result2"`: ishtirokchining ikkinchi natijasi (yuqoridagidek)
+* `"result3"`: ishtirokchining uchinchi natijasi (yuqoridagidek)
 
-The function should calculate the average of the three results for each contestant, and then return the contestant whose average result was the smallest. The return value should be the entire dictionary object containing the contestant's information.
+Funksiya har bir ishtirokchi uchun uchta natijaning o'rtachasini hisoblashi va so'ng o'rtacha natijasi eng kichik bo'lgan ishtirokchini qaytarishi kerak. Qaytariladigan qiymat ishtirokchi haqidagi ma'lumotlarni o'z ichiga olgan butun lug'at obyekti bo'lishi kerak.
 
-You may assume there will be no ties, i.e. a single contestant will have the smallest average result.
+Durang bo'lmaydi deb hisoblashingiz mumkin, ya'ni faqat bitta ishtirokchi eng kichik o'rtacha natijaga ega bo'ladi.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 person1 = {"name": "Mary", "result1": 2, "result2": 3, "result3": 3}
@@ -191,13 +191,13 @@ print(smallest_average(person1, person2, person3))
 
 <programming-exercise name='Row sums' tmcname='part08-02_row_sums '>
 
-In Python, every value stored in a variable is a reference to an object, so any value stored in a list is also a reference to an object. This is also true when modelling a matrix data structure: each value in the top level list is a reference to another list, which in turn contains references to the objects representing the elements of the matrix.
+Python'da o'zgaruvchida saqlangan har bir qiymat obyektga havoladir, shuning uchun ro'yxatda saqlangan har qanday qiymat ham obyektga havoladir. Bu matritsa ma'lumotlar strukturasini modellashtirishda ham to'g'ri: yuqori darajadagi ro'yxatdagi har bir qiymat boshqa ro'yxatga havola bo'lib, u o'z navbatida matritsa elementlarini ifodalovchi obyektlarga havolalarni o'z ichiga oladi.
 
-Please write a function named `row_sums(my_matrix: list)`, which takes an integer matrix as its argument.
+Iltimos, argument sifatida butun sonlar matritsasini qabul qiladigan `row_sums(my_matrix: list)` nomli function yozing.
 
-The function should add a new element on each row in the matrix. This element contains the sum of the other elements on that row. The function does not have a return value. It should modify the parameter matrix in place.
+Funksiya matritsadagi har bir qatorga yangi element qo'shishi kerak. Bu element o'sha qatordagi boshqa elementlarning yig'indisini o'z ichiga oladi. Funksiyaning qaytariladigan qiymati yo'q. U parametr sifatida berilgan matritsani joyida o'zgartirishi kerak.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 my_matrix = [[1, 2], [3, 4]]

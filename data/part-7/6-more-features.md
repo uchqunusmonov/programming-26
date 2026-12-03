@@ -1,22 +1,22 @@
 ---
 path: '/part-7/6-more-features'
-title: 'More Python features'
+title: "Python'ning qo'shimcha imkoniyatlari"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with some more Python features
+- Siz Python'ning yana ba'zi imkoniyatlari bilan tanish bo'lasiz
 
 </text-box>
 
-To finish off this course, here you will find various useful Python features.
+Ushbu kursni yakunlash uchun bu yerda turli foydali Python imkoniyatlarini topasiz.
 
-## Single line conditionals
+## Bir qatorli shartlar
 
-The following two statements produce the exact same results:
+Quyidagi ikkita statement (operator) aynan bir xil natija beradi:
 
 ```python
 if x%2 == 0:
@@ -29,9 +29,9 @@ else:
 print("even" if x%2 == 0 else "odd")
 ```
 
-In the latter example we have a conditional expression on a single line: `a if [condition] else b`. The value of this expression evaluates to `a` if the condition is true, and `b` if it is false. This structure is sometimes referred to as a _ternary operator_.
+Ikkinchi misolda bizda bir qatorli conditional expression (shartli ifoda) bor: `a if [condition] else b`. Bu ifodaning qiymati shart rost bo'lsa `a` ga, yolg'on bo'lsa `b` ga teng bo'ladi. Bu tuzilma ba'zan _ternary operator_ (uchlik operator) deb ataladi.
 
-Conditional expressions can be very useful when you need to assign something _conditionally_. For example, if you had the variables `x` and `y`, and you wanted to either increment or set the value of `y` depending on the parity of `x`, you could write it in a normal `if else` statement, like so:
+Shartli ifodalar biror narsani _shartli_ ravishda tayinlash kerak bo'lganda juda foydali bo'lishi mumkin. Masalan, sizda `x` va `y` variable (o'zgaruvchi)lari bo'lsa va `x` ning juft-toqligiga qarab `y` qiymatini oshirmoqchi yoki o'rnatmoqchi bo'lsangiz, buni oddiy `if else` operatori bilan quyidagicha yozishingiz mumkin:
 
 ```python
 if x%2 == 0:
@@ -40,32 +40,32 @@ else:
     y = 0
 ```
 
-The same could be achieved with a nifty one-liner:
+Xuddi shuni chiroyli bir qatorli yozuv bilan ham bajarish mumkin:
 
 ```python
 y = y + 1 if x%2 == 0 else 0
 ```
 
-## An "empty" block
+## "Bo'sh" blok
 
-You may remember from the previous part that you are not allowed to have an empty block in a Python program. If you need to have a block of code which does nothing, for example when testing some other functionality, the `pass` command will let you do this. You could, for instance, write a function which does nothing:
+Oldingi qismdan eslayotgan bo'lishingiz mumkin, Python dasturida bo'sh blokka ruxsat yo'q. Agar hech narsa qilmaydigan kod blokiga ehtiyoj bo'lsa, masalan, boshqa funksionallikni testlashda, `pass` buyrug'i buni qilish imkonini beradi. Masalan, hech narsa qilmaydigan funksiya yozishingiz mumkin:
 
 ```python
 def testing():
     pass
 ```
 
-This function would simply return immediately. Leaving the `pass` command out, i.e. having a completely empty block, would produce an error.
+Bu function darhol qaytadi. `pass` buyrug'ini tushirib qoldirish, ya'ni butunlay bo'sh blokka ega bo'lish, error (xato) beradi.
 
 ```python
 def testing():  # this causes an error!
 ```
 
-## Loops with else blocks
+## else bloklari bilan sikllar
 
-In Python, loops can have `else` blocks, too. This section of code is executed if the loop finishes normally.
+Python'da loop (sikl)larda ham `else` bloklari bo'lishi mumkin. Kodning bu qismi sikl odatdagidek tugagan taqdirda bajariladi.
 
-For example, in the following example we are looking through a list of numbers. If there is an even number on the list, the program prints out a message and the loop is broken. If there are no even numbers, the loop finishes normally, but a different message is then printed out.
+Masalan, quyidagi misolda biz sonlar ro'yxatini ko'rib chiqamiz. Agar ro'yxatda juft son bo'lsa, dastur xabar chiqaradi va sikl uziladi. Agar juft sonlar bo'lmasa, sikl odatdagidek tugaydi, ammo keyin boshqa xabar chiqariladi.
 
 ```python
 my_list = [3,5,2,8,1]
@@ -77,7 +77,7 @@ else:
     print("there were no even numbers")
 ```
 
-A more traditional way to achieve this would be to use a helper variable to remember whether the desired item was found:
+Buni amalga oshirishning an'anaviyroq usuli kerakli element topilgan-topilmaganini eslab qolish uchun yordamchi o'zgaruvchidan foydalanishdir:
 
 ```python
 my_list = [3,5,2,8,1]
@@ -91,11 +91,11 @@ if not found:
     print("there were no even numbers")
 ```
 
-Using a `for else` statement saves us the trouble of writing a separate variable.
+`for else` operatoridan foydalanish alohida o'zgaruvchi yozish zahmatidan qutqaradi.
 
-## Default parameter value
+## Standart parametr qiymati
 
-A Python function can have a default parameter value. It is used whenever no argument is passed to the function. See the following example:
+Python funksiyasi default parameter value (standart parametr qiymati)ga ega bo'lishi mumkin. U funksiyaga hech qanday argument berilmaganda ishlatiladi. Quyidagi misolga qarang:
 
 ```python
 def say_hello(name="Emily"):
@@ -116,13 +116,13 @@ Hi there,
 
 </sample-output>
 
-NB: an empty string is still a string, so the default parameter is not used if an empty string is passed to the function.
+Eslatma: bo'sh satr ham baribir satr hisoblanadi, shuning uchun funksiyaga bo'sh satr berilsa, standart parametr ishlatilmaydi.
 
-## A variable number of parameters
+## O'zgaruvchan sondagi parametrlar
 
-You can also define a function with a variable number of parameters, by adding a star before the parameter name. All the remaining arguments passed to the function are contained in a tuple, and can be accessed through the named parameter.
+Parametr nomi oldiga yulduzcha qo'yish orqali o'zgaruvchan sondagi parametrlarga ega funksiyani ham aniqlashingiz mumkin. Funksiyaga berilgan barcha qolgan argumentlar tuple (kortej) ichida saqlanadi va nomlangan parametr orqali murojaat qilish mumkin.
 
-The following function counts the number and sum of its arguments:
+Quyidagi funksiya o'z argumentlarining sonini va yig'indisini hisoblaydi:
 
 ```python
 def testing(*my_args):
@@ -141,39 +141,39 @@ The sum of the arguments is 15
 
 <programming-exercise name='Your own programming language' tmcname='part07-18_own_programming_language'>
 
-In this exercise you will write your own programming language executor. You can use any techniques and skills you have learnt on this course thus far.
+Ushbu mashqda siz o'z dasturlash tilingiz ijrochisini yozasiz. Shu kursda hozirgacha o'rgangan barcha usul va ko'nikmalardan foydalanishingiz mumkin.
 
-The programs will consist of rows, and each row will be in one of the following formats:
+Dasturlar qatorlardan iborat bo'ladi va har bir qator quyidagi formatlardan birida bo'ladi:
 
-* `PRINT [value]`: prints the value
-* `MOV [variable] [value]`: assigns the value to the variable
-* `ADD [variable] [value]`: adds the value to the variable
-* `SUB [variable] [value]`: subtracts the value from the variable
-* `MUL [variable] [value]`: multiplies the variable by the value
-* `[location]:`: names a line of code, so it can be jumped to from elsewhere
-* `JUMP [location]`: jumps to the location specified
-* `IF [condition] JUMP [location]`: if the condition is true, jump to the location specified
-* `END`: finish execution
+* `PRINT [value]`: qiymatni chiqaradi
+* `MOV [variable] [value]`: qiymatni o'zgaruvchiga tayinlaydi
+* `ADD [variable] [value]`: qiymatni o'zgaruvchiga qo'shadi
+* `SUB [variable] [value]`: qiymatni o'zgaruvchidan ayiradi
+* `MUL [variable] [value]`: o'zgaruvchini qiymatga ko'paytiradi
+* `[location]:`: kod qatoriga nom beradi, shunda unga boshqa joydan sakrash mumkin bo'ladi
+* `JUMP [location]`: ko'rsatilgan joyga sakraydi
+* `IF [condition] JUMP [location]`: agar shart rost bo'lsa, ko'rsatilgan joyga sakraydi
+* `END`: bajarilishni tugatadi
 
-The square brackets above are just a notation to signify operands; see below for usage examples.
+Yuqoridagi kvadrat qavslar operandlarni bildirish uchun belgilash xolos. Foydalanish misollarini quyida ko'ring.
 
-The program is executed line by line from the first line onwards. The execution ends when the executor comes across the command `END`, or when there are no more lines to execute.
+Dastur birinchi qatordan boshlab qatorma-qator bajariladi. Bajarilish ijrochi `END` buyrug'iga duch kelganda yoki bajariladigan qatorlar qolmaganda tugaydi.
 
-Each program has 26 pre-defined variables, named `A` to `Z`. Each variable has the value 0 when the program begins. The notation `[variable]` refers to one of these 26 variables.
+Har bir dasturda `A` dan `Z` gacha nomlangan 26 ta oldindan aniqlangan o'zgaruvchi bor. Dastur boshlanganda har bir o'zgaruvchi 0 qiymatiga ega. `[variable]` belgisi shu 26 ta o'zgaruvchidan biriga ishora qiladi.
 
-All the values processed by the program are integer numbers. The notation `[value]` refers either to a value stored in a variable, or an integer number typed in directly.
+Dastur qayta ishlaydigan barcha qiymatlar butun sonlardir. `[value]` belgisi o'zgaruvchida saqlangan qiymatga yoki to'g'ridan-to'g'ri yozilgan butun songa ishora qiladi.
 
-The notation `[location]` refers to any name of a location which consists of lowercase letters `a` to `z` and/or numbers `0` to `9`. Two different locations may not have the same name.
+`[location]` belgisi `a` dan `z` gacha kichik harflar va/yoki `0` dan `9` gacha raqamlardan iborat har qanday joy nomiga ishora qiladi. Ikki xil joy bir xil nomga ega bo'lishi mumkin emas.
 
-The notation `[condition]` refers to any expression in the format `[value] [comparison] [value]`, where `[comparison]` is one of the following operators: `==`, `!=`, `<`, `<=`, `>` and `>=`.
+`[condition]` belgisi `[value] [comparison] [value]` formatidagi har qanday ifodaga ishora qiladi, bunda `[comparison]` quyidagi operatorlardan biri: `==`, `!=`, `<`, `<=`, `>` va `>=`.
 
-Please write a function named `run(program)`, which takes a list containing the program commands as its argument. Each item on the list is a line of code in the program. The function should return a new list, which contains the results of the `PRINT` commands executed during the program's run.
+Iltimos, argument sifatida dastur buyruqlarini o'z ichiga olgan ro'yxatni qabul qiladigan `run(program)` nomli function yozing. Ro'yxatdagi har bir element dasturdagi bitta kod qatoridir. Funksiya dastur ishlashi davomida bajarilgan `PRINT` buyruqlarining natijalarini o'z ichiga olgan yangi ro'yxatni qaytarishi kerak.
 
-You may assume the function will only be given programs which are entirely in the correct format. You do not have to implement any input validation or error handling.
+Funksiyaga faqat butunlay to'g'ri formatdagi dasturlar beriladi deb hisoblashingiz mumkin. Kiritishni tekshirish yoki xatolarni qayta ishlashni amalga oshirish shart emas.
 
-This exercise is worth two points. You will receive one point if the commands `PRINT`, `MOV`, `ADD`, `SUB`, `MUL` and `END` are working correctly. You will receice another point if the rest of the commands, which are used to implement loops, also work.
+Ushbu mashq ikki ball turadi. `PRINT`, `MOV`, `ADD`, `SUB`, `MUL` va `END` buyruqlari to'g'ri ishlasa, bir ball olasiz. Sikllarni amalga oshirish uchun ishlatiladigan qolgan buyruqlar ham ishlasa, yana bir ball olasiz.
 
-Below are some examples, which you may also use for testing. Example 1:
+Quyida ba'zi misollar keltirilgan, ulardan testlash uchun ham foydalanishingiz mumkin. 1-misol:
 
 ```python
 program1 = []
@@ -194,7 +194,7 @@ print(result)
 
 </sample-output>
 
-Example 2:
+2-misol:
 
 ```python
 program2 = []
@@ -219,7 +219,7 @@ print(result)
 
 </sample-output>
 
-Example 3 (factorial):
+3-misol (faktorial):
 
 ```python
 program3 = []
@@ -241,7 +241,7 @@ print(result)
 
 </sample-output>
 
-Example 4 (prime numbers):
+4-misol (tub sonlar):
 
 ```python
 program4 = []
@@ -282,7 +282,7 @@ print(result)
 
 </programming-exercise>
 
-Please respond to the course feedback questionnaire. The questionnaire results help us improve the course.
+Iltimos, kurs bo'yicha fikr-mulohaza so'rovnomasiga javob bering. So'rovnoma natijalari kursni yaxshilashga yordam beradi.
 
 <quiz id="8675c2f0-2d0d-54b2-9ce2-7ba7692e95f0"></quiz>
 
