@@ -1,49 +1,49 @@
 ---
 path: '/part-8/3-defining-classes'
-title: 'Defining classes'
+title: "Sinflarni aniqlash"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to define your own classes
-- You will be able to create objects based on classes you've defined yourself
-- You will know how to write a constructor
-- You are familiar with the parameter name `self`
-- You will know what attributes are and how they are used
+- Siz o'z class (sinf)laringizni aniqlashni bilib olasiz
+- Siz o'zingiz aniqlagan sinflar asosida obyektlar yarata olasiz
+- Siz constructor (konstruktor) yozishni bilib olasiz
+- Siz `self` parametr nomi bilan tanish bo'lasiz
+- Siz atribut (attribute)lar nima ekanini va ulardan qanday foydalanilishini bilib olasiz
 
 </text-box>
 
-A class is defined with the keyword `class`. The syntax is as follows:
+Sinf `class` kalit so'zi bilan aniqlanadi. Sintaksis quyidagicha:
 
 ```python
 class NameOfClass:
     # class defition goes here
 ```
 
-Classes are usually named in _PascalCase_, also known as _UpperCamelCase_. This means that all the words in the class name are written together, without spaces, and each word is capitalised. The following class names follow this convention:
+Sinflar odatda _PascalCase_ uslubida, ya'ni _UpperCamelCase_ nomi bilan ham tanilgan uslubda nomlanadi. Bu sinf nomidagi barcha so'zlar bo'shliqsiz birga yoziladi va har bir so'z bosh harf bilan boshlanadi degani. Quyidagi sinf nomlari ushbu qoidaga amal qiladi:
 
 * `Weekday`
 * `BankAccount`
 * `LibraryDatabase`
 * `PythonCourseGrades`
 
-A single class definition should represent a single whole, the contents of which should be atomically linked together in some way. In more complicated programs classes can contain members of other classes. For example, the class `Course` could contain objects of class `Lecture`, `ExerciseSession` etc.
+Bitta sinf ta'rifi bitta butunlikni ifodalashi kerak, uning mazmuni qandaydir tarzda atomik tarzda bog'langan bo'lishi lozim. Murakkabroq dasturlarda sinflar boshqa sinflarning a'zolarini o'z ichiga olishi mumkin. Masalan, `Course` sinfi `Lecture`, `ExerciseSession` va hokazo sinflarning obyektlarini o'z ichiga olishi mumkin.
 
-Lets have a look at a skeleton of a class definition. The functionalities are still missing at this point.
+Keling, sinf ta'rifining skeletini ko'raylik. Hozircha funksionallik yetishmaydi.
 
 ```python
 class BankAccount:
     pass
 ```
 
-The above piece of code tells Python that here we are defining a class named `BankAccount`. The class does not contain any functionality yet, but we can still create an object based on the class.
+Yuqoridagi kod bo'lagi Python'ga bu yerda `BankAccount` nomli sinf aniqlanayotganini bildiradi. Sinf hozircha hech qanday funksionallikni o'z ichiga olmaydi, ammo shunga qaramay sinf asosida obyekt yaratishimiz mumkin.
 
-Lets have a look at a program where two variables are added to a `BankAccount` object: `balance` and `owner`. Any variables attached to an object are called its _attributes_, or more specifically, _data attributes_, or sometimes _instance variables_. 
+Keling, `BankAccount` obyektiga ikkita o'zgaruvchi qo'shiladigan dasturni ko'raylik: `balance` va `owner`. Obyektga biriktirilgan har qanday o'zgaruvchilar uning _atributlari_ (attributes) yoki aniqroq aytganda, _ma'lumot atributlari_ (data attributes), ba'zan esa _nusxa o'zgaruvchilari_ (instance variables) deb ataladi. 
 
-The attributes attached to an object can be accessed through the object:
+Obyektga biriktirilgan atributlarga obyekt orqali murojaat qilish mumkin:
 
 ```python
 class BankAccount:
@@ -64,7 +64,7 @@ Peter Python
 
 </sample-output>
 
-The data attributes are available only through the object they are attached to. Each `BankAccount` object created based on the `BankAccount` class has its own values attached to the data attributes. Those values can be accessed by referring to the object in question:
+Ma'lumot atributlariga faqat ular biriktirilgan obyekt orqali murojaat qilish mumkin. `BankAccount` sinfi asosida yaratilgan har bir `BankAccount` obyekti ma'lumot atributlariga biriktirilgan o'z qiymatlariga ega. Bu qiymatlarga tegishli obyektga murojaat qilish orqali erishish mumkin:
 
 ```python
 account = BankAccount()
@@ -74,11 +74,11 @@ print(account.balance) # This refers to the data attribute balance attached to t
 print(balance) # THIS CAUSES AN ERROR, as there is no such independent variable available, and the object reference is missing
 ```
 
-## Adding a constructor
+## Konstruktor qo'shish
 
-In the above example we saw that a new instance of a class can be created by calling the constructor method of the class like so: `NameOfClass()`. Above we then attached data attributes to the object separately, but it is often more convenient to pass these initial values of attributes directly as the object is created. In the above example we first had a `BankAccount` object without these attributes, and the attributes only existed after they were explicitly declared.
+Yuqoridagi misolda biz sinfning yangi instance (nusxa)sini sinfning konstruktor metodini `NameOfClass()` tarzida chaqirish orqali yaratish mumkinligini ko'rdik. Yuqorida biz ma'lumot atributlarini obyektga alohida biriktirdik, ammo atributlarning bu boshlang'ich qiymatlarini obyekt yaratilayotganda to'g'ridan-to'g'ri berish ko'pincha qulayroq. Yuqoridagi misolda avval bizda bu atributlarsiz `BankAccount` obyekti bor edi va atributlar faqat ular aniq e'lon qilingandan keyingina mavjud bo'ldi.
 
-Declaring attributes outside the constructor results in a situation where different instances of the same class can have different attributes. The following code produces an error because we now have another `BankAccount` object, `paulas_account`, which does not contain the same attributes:
+Atributlarni konstruktordan tashqarida e'lon qilish bir sinfning turli nusxalari turli atributlarga ega bo'lishi mumkin bo'lgan holatga olib keladi. Quyidagi kod xato beradi, chunki endi bizda boshqa `BankAccount` obyekti, `paulas_account`, bor va u bir xil atributlarni o'z ichiga olmaydi:
 
 ```python
 class BankAccount:
@@ -95,11 +95,11 @@ print(peters_account.balance)
 print(paulas_account.balance) # THIS CAUSES AN ERROR
 ```
 
-So, instead of declaring attributes after each instance of the class is created, it is usually a better idea to initialize the values of the attributes as the class constructor is called. As the `BankAccount` class definition is currently just a skeleton, the constructor method is implicitly assumed by the Python interpreter, but it is possible to define your own constructor methods, and that is exactly what we will do now.
+Shunday qilib, sinfning har bir nusxasi yaratilgandan keyin atributlarni e'lon qilish o'rniga, odatda sinf konstruktori chaqirilganda atributlarning qiymatlarini initsializatsiya qilish yaxshiroq g'oyadir. `BankAccount` sinfi ta'rifi hozircha faqat skelet bo'lgani uchun, konstruktor metodi Python interpretatori tomonidan bevosita nazarda tutiladi, ammo o'z konstruktor metodlaringizni aniqlash mumkin va biz hozir aynan shuni qilamiz.
 
-A constructor method is a method declaration with the special name `__init__`, usually included at the very beginning of a class definition.
+Konstruktor metodi `__init__` maxsus nomli metod e'loni bo'lib, odatda sinf ta'rifining eng boshiga kiritiladi.
 
-Lets have a look at a `BankAccount` class with a constructor method added in:
+Keling, konstruktor metodi qo'shilgan `BankAccount` sinfini ko'raylik:
 
 ```python
 class BankAccount:
@@ -110,19 +110,19 @@ class BankAccount:
         self.owner = owner
 ```
 
-The name of the constructor method is always `__init__`. Notice the _two underscores on both sides_ of the word `init`.
+Konstruktor metodining nomi har doim `__init__` bo'ladi. `init` so'zining _ikkala tomonidagi ikkitadan pastki chiziq_ ga e'tibor bering.
 
-The first parameter in a constructor definition is always named `self`. This refers to the object itself, and is necessary for declaring any attributes attached to the object. The assignment
+Konstruktor ta'rifidagi birinchi parameter (parametr) har doim `self` deb nomlanadi. Bu obyektning o'ziga ishora qiladi va obyektga biriktirilgan har qanday atributlarni e'lon qilish uchun zarur. Quyidagi tayinlash
 
 `self.balance = balance`
 
-assigns the balance received as an argument to the balance attribute of the object. It is a common convention to use the same variable names for the parameters and the data attributes defined in a constructor, but the variable names `self.balance` and `balance` above refer to _two different variables_:
+argument sifatida olingan balansni obyektning balance atributiga tayinlaydi. Konstruktorda aniqlangan parametrlar va ma'lumot atributlari uchun bir xil o'zgaruvchi nomlaridan foydalanish keng tarqalgan qoida, ammo yuqoridagi `self.balance` va `balance` o'zgaruvchi nomlari _ikki xil o'zgaruvchiga_ ishora qiladi:
 
-* The variable `self.balance` is an attribute of the object. Each `BankAccount` object has its own balance.
+* `self.balance` o'zgaruvchisi obyektning atributidir. Har bir `BankAccount` obyekti o'z balansiga ega.
 
-* The variable `balance` is a parameter in the constructor method `__init__`. Its value is set to the value passed as an argument to the method as the constructor is called (that is, when a new instance of the class is created).
+* `balance` o'zgaruvchisi `__init__` konstruktor metodidagi parametrdir. Uning qiymati konstruktor chaqirilganda (ya'ni sinfning yangi nusxasi yaratilganda) metodga argument sifatida berilgan qiymatga o'rnatiladi.
 
-Now that we have defined the parameters of the constructor method, we can pass the desired initial values of the data attributes as arguments as a new object is created:
+Endi konstruktor metodining parametrlarini aniqlaganimizdan so'ng, yangi obyekt yaratilayotganda ma'lumot atributlarining kerakli boshlang'ich qiymatlarini argument sifatida berishimiz mumkin:
 
 ```python
 class BankAccount:
@@ -148,9 +148,9 @@ print(paulas_account.balance)
 
 </sample-output>
 
-It is now much easier to work with the `BankAccount` objects, as the values can be passed at object creation, and the resulting two separate instances can be handled more predictably and uniformly. Declaring data attributes in the constructor also ensures the attributes are actually declared, and the desired initial values are always given by the programmer using the class.
+Endi `BankAccount` obyektlari bilan ishlash ancha osonroq, chunki qiymatlarni obyekt yaratilishida berish mumkin va hosil bo'lgan ikkita alohida nusxani ko'proq bashorat qilinadigan va bir xil tarzda qayta ishlash mumkin. Ma'lumot atributlarini konstruktorda e'lon qilish atributlar haqiqatan e'lon qilinishini va sinfdan foydalanayotgan dasturchi tomonidan kerakli boshlang'ich qiymatlar doim berilishini ham ta'minlaydi.
 
-It is still possible to change the initial values of the data attributes later in the program:
+Ma'lumot atributlarining boshlang'ich qiymatlarini dasturda keyinroq o'zgartirish hamon mumkin:
 
 ```python
 class BankAccount:
@@ -180,7 +180,7 @@ print(peters_account.balance)
 
 </sample-output>
 
-Let's have a look at another example of classes and objects. We'll write a class which models a single draw of lottery numbers:
+Keling, sinflar va obyektlarga yana bir misolni ko'raylik. Lotereya raqamlarining bitta tortilishini modellashtiradigan sinf yozamiz:
 
 ```python
 from datetime import date
@@ -218,25 +218,25 @@ for number in round1.numbers:
 
 </sample-output>
 
-As you can see above, the attributes can be of any type. Here, each LotteryDraw object has attributes of type `list` and `date`.
+Yuqorida ko'rganingizdek, atributlar istalgan turda bo'lishi mumkin. Bu yerda har bir LotteryDraw obyekti `list` va `date` turidagi atributlarga ega.
 
 <programming-exercise name='Book' tmcname='part08-05_book'>
 
-Please write a class named `Book` with the attributes `name`, `author`, `genre` and `year`, along with a constructor which assigns initial values to these attributes.
+Iltimos, `name`, `author`, `genre` va `year` atributlariga ega `Book` nomli sinf hamda bu atributlarga boshlang'ich qiymatlarni tayinlaydigan konstruktor yozing.
 
-Your class should work like this:
+Sinfingiz quyidagicha ishlashi kerak:
 
 ```python
 python = Book("Fluent Python", "Luciano Ramalho", "programming", 2015)
 everest = Book("High Adventure", "Edmund Hillary", "autobiography", 1956)
 
-print(f"{python.author}: {python.name} ({python.year})")
+print(f"{python.author}: {python.name} ({python.year})")
 print(f"The genre of the book {everest.name} is {everest.genre}")
 ```
 
 <sample-output>
 
-Luciano Ramalho: Fluent Python (2015)
+Luciano Ramalho: Fluent Python (2015)
 The genre of the book High Adventure is autobiography
 
 </sample-output>
@@ -245,30 +245,30 @@ The genre of the book High Adventure is autobiography
 
 <programming-exercise name='Three classes' tmcname='part08-06_three_classes'>
 
-Please write the three classes specified below. Each class should have exactly the same names and types of attributes as listed.
+Iltimos, quyida ko'rsatilgan uchta sinfni yozing. Har bir sinf ro'yxatda keltirilgan atributlarning aynan o'sha nomlari va turlariga ega bo'lishi kerak.
 
-Please also include a constructor in each class. The constructor should take the initial values of the attributes as its arguments, in the order listed below.
+Shuningdek, har bir sinfga konstruktor kiriting. Konstruktor atributlarning boshlang'ich qiymatlarini argument sifatida, quyida keltirilgan tartibda qabul qilishi kerak.
 
-1. Class Checklist
-- attribute header (string)
-- attribute entries (list)
+1. Checklist sinfi
+- header atributi (satr)
+- entries atributi (ro'yxat)
 
-2. Class Customer
-- attribute id (string)
-- attribute balance (float)
-- attribute discount (integer)
+2. Customer sinfi
+- id atributi (satr)
+- balance atributi (haqiqiy son)
+- discount atributi (butun son)
 
-3. Class Cable
-- attribute model (string)
-- attribute length (float)
-- attribute max_speed (integer)
-- attribute bidirectional (Boolean)
+3. Cable sinfi
+- model atributi (satr)
+- length atributi (haqiqiy son)
+- max_speed atributi (butun son)
+- bidirectional atributi (mantiqiy qiymat)
 
 </programming-exercise>
 
-## Using objecs formed from your own classes
+## O'z sinflaringizdan hosil qilingan obyektlardan foydalanish
 
-Objects formed from your own class definitions are no different from any other Python objects. They can be passed as arguments and return values just like any other object. We could, for example, write some helper functions for working with bank accounts:
+O'z sinf ta'riflaringizdan hosil qilingan obyektlar boshqa Python obyektlaridan farq qilmaydi. Ularni xuddi boshqa obyektlar kabi argument sifatida berish va qaytariladigan qiymat sifatida ishlatish mumkin. Masalan, bank hisoblari bilan ishlash uchun ba'zi yordamchi funksiyalar yozishimiz mumkin:
 
 ```python
 # this function creates a new bank account object and returns it
@@ -297,11 +297,11 @@ print(peters_account.balance)
 
 <programming-exercise name='Define class: Pet' tmcname='part08-07_pet'>
 
-Please define the class `Pet`. The class should include a constructor, which takes the initial values of the attributes `name`, `species` and `year_of_birth` as its arguments, in that specific order.
+Iltimos, `Pet` sinfini aniqlang. Sinf `name`, `species` va `year_of_birth` atributlarining boshlang'ich qiymatlarini aynan shu tartibda argument sifatida qabul qiladigan konstruktorni o'z ichiga olishi kerak.
 
-Please also write a function named `new_pet(name: str, species: str, year_of_birth: int)` _outside the class definition_. The function should create and return a new object of type `Pet`, as defined in the class `Pet`.
+Shuningdek, _sinf ta'rifidan tashqarida_ `new_pet(name: str, species: str, year_of_birth: int)` nomli function yozing. Funksiya `Pet` sinfida aniqlangan `Pet` turidagi yangi obyektni yaratishi va qaytarishi kerak.
 
-An example of how the function is used:
+Funksiyadan foydalanishga misol:
 
 ```python
 fluffy = new_pet("Fluffy", "dog", 2017)
@@ -322,7 +322,7 @@ dog
 
 <programming-exercise name='The older book' tmcname='part08-08_older_book'>
 
-Please write a function named `older_book(book1: Book, book2: Book)` which takes two objects of type `Book` as its arguments. The function should print out a message with the details of whichever is the older. It should print out a different message if the two books were written in the same year. Please see the examples below.
+Iltimos, argument sifatida `Book` turidagi ikkita obyektni qabul qiladigan `older_book(book1: Book, book2: Book)` nomli function yozing. Funksiya qaysi biri eskiroq bo'lsa, o'sha haqidagi ma'lumotlar bilan xabar chiqarishi kerak. Agar ikkala kitob bir yilda yozilgan bo'lsa, boshqa xabar chiqarishi kerak. Quyidagi misollarga qarang.
 
 ```python
 python = Book("Fluent Python", "Luciano Ramalho", "programming", 2015)
@@ -344,9 +344,9 @@ Fluent Python and Norma were published in 2015
 
 <programming-exercise name='Books of a genre' tmcname='part08-09_books_of_genre'>
 
-Please write a function named `books_of_genre(books: list, genre: str)` which takes a list of objects of type `Book` and a string representing a genre as its arguments.
+Iltimos, argument sifatida `Book` turidagi obyektlar ro'yxatini va janrni ifodalovchi satrni qabul qiladigan `books_of_genre(books: list, genre: str)` nomli function yozing.
 
-The function should return a _new_ list, which contains the books with the desired genre from the original list. Please see the examples below.
+Funksiya asl ro'yxatdan kerakli janrdagi kitoblarni o'z ichiga olgan _yangi_ ro'yxatni qaytarishi kerak. Quyidagi misollarga qarang.
 
 ```python
 python = Book("Fluent Python", "Luciano Ramalho", "programming", 2015)
@@ -357,7 +357,7 @@ books = [python, everest, norma, Book("The Snowman", "Jo Nesbø", "crime", 2007)
 
 print("Books in the crime genre:")
 for book in books_of_genre(books, "crime"):
-    print(f"{book.author}: {book.name}")
+    print(f"{book.author}: {book.name}")
 ```
 
 <sample-output>

@@ -1,20 +1,20 @@
 ---
 path: '/part-8/2-classes-and-objects'
-title: 'Classes and objects'
+title: 'Sinflar va obyektlar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what a class is
-- You will understand what the connection between a class and an object is
-- You will know what is meant by object oriented programming
+- Siz class (sinf) nima ekanini bilib olasiz
+- Siz sinf va obyekt orasidagi bog'liqlikni tushunasiz
+- Siz obyektga yo'naltirilgan dasturlash nimani anglatishini bilib olasiz
 
 </text-box>
 
-In the previous section we worked with lists, tuples, dictionaries and strings. These are all rather special cases in Python programming. Python syntax features a unique, pre-defined method of declaring an object belonging to each of these types:
+Oldingi bo'limda biz ro'yxatlar, kortejlar, lug'atlar va satrlar bilan ishladik. Bularning barchasi Python dasturlashida ancha o'ziga xos holatlardir. Python sintaksisi bu turlarning har biriga tegishli obyektni e'lon qilishning noyob, oldindan aniqlangan usulini taqdim etadi:
 
 ```python
 # Lists are declared with square brackets
@@ -30,7 +30,7 @@ my_dict = {"one": 1, "two:": 2}
 my_tuple = (1,2,3)
 ```
 
-When some other type of object is declared, we need to call a special initialization function called a _constructor_. Let's have a look at working with fractions through the `Fraction` class.
+Boshqa turdagi obyekt e'lon qilinganda, biz _constructor_ (konstruktor) deb ataladigan maxsus initsializatsiya funksiyasini chaqirishimiz kerak. Keling, `Fraction` sinfi orqali kasrlar bilan ishlashni ko'rib chiqaylik.
 
 ```python
 # we are using the class Fraction from the module fractions
@@ -61,20 +61,20 @@ print(half + third)
 
 </sample-output>
 
-As you can see above, constructor method calls look a little different than the normal method calls we have come across before. For one, they are not attached to any object with the dot notation (as the constructor call is needed to create an object in the first place). The constructor method is also capitalized: `half = Fraction(1,2)`. Let's have a closer look at how objects are constructed by getting familiar with the concept of the _class_.
+Yuqorida ko'rganingizdek, konstruktor metodi chaqiruvlari biz avval uchratgan oddiy metod chaqiruvlaridan biroz farq qiladi. Birinchidan, ular nuqta yozuvi bilan hech qanday obyektga biriktirilmagan (chunki obyektni birinchi navbatda yaratish uchun aynan konstruktor chaqiruvi kerak). Konstruktor metodi shuningdek bosh harf bilan yoziladi: `half = Fraction(1,2)`. Keling, _sinf_ tushunchasi bilan tanishib, obyektlar qanday qurilishini batafsilroq ko'rib chiqaylik.
 
-## A class is the blueprint of an object
+## Sinf obyektning chizmasidir
 
-We have already used the term _class_ in the material many times. For instance, in the example above we imported the `Fraction` class from the module `fractions`. New fraction objects were created by calling the _constructor_ method of the `Fraction` class.
+Biz materialda _sinf_ terminidan allaqachon ko'p marta foydalanganmiz. Masalan, yuqoridagi misolda `fractions` modulidan `Fraction` sinfini import qildik. Yangi kasr obyektlari `Fraction` sinfining _konstruktor_ metodini chaqirish orqali yaratildi.
 
-A class definition contains the structure and functionalities of any object which represents it. That is why classes are sometimes referred to as the blueprints of objects. So, a class definition tells you what kind of data an object contains, and defines also the methods which can be used on the object. _Object oriented programming_ refers to a programming paradigm where the functionality of the program is tied into the use of classes and objects created based on them.
+Sinf ta'rifi uni ifodalovchi har qanday obyektning tuzilishi va funksionalligini o'z ichiga oladi. Shuning uchun sinflar ba'zan obyektlarning chizmalari deb ataladi. Demak, sinf ta'rifi obyekt qanday ma'lumotlarni o'z ichiga olishini aytadi va obyektda ishlatilishi mumkin bo'lgan metodlarni ham belgilaydi. _Object oriented programming_ (obyektga yo'naltirilgan dasturlash) dastur funksionalligi sinflardan va ular asosida yaratilgan obyektlardan foydalanishga bog'langan dasturlash paradigmasiga ishora qiladi.
 
-A single class definition can be used to create multiple objects. As mentioned before, objects are independent. Changes made to one object generally do not affect the other objects representing the same class. Each object has its own unique set of data attributes. It might be helpful to consider this simplification of the class-object relationship:
+Bitta sinf ta'rifi yordamida bir nechta obyekt yaratish mumkin. Avval aytib o'tilganidek, obyektlar mustaqildir. Bitta obyektga kiritilgan o'zgarishlar odatda xuddi shu sinfni ifodalovchi boshqa obyektlarga ta'sir qilmaydi. Har bir obyekt o'zining noyob ma'lumot attribute (atribut)lari to'plamiga ega. Sinf va obyekt munosabatining quyidagi soddalashtirilgan ko'rinishini ko'rib chiqish foydali bo'lishi mumkin:
 
-* a class defines the variables
-* when an object is created, those variables are assigned values
+* sinf o'zgaruvchilarni aniqlaydi
+* obyekt yaratilganda, bu o'zgaruvchilarga qiymatlar tayinlanadi
 
-So, we can use an object of type `Fraction` to access the numerator and denominator of a fractional number:
+Shunday qilib, kasr sonning suratiga va maxrajiga murojaat qilish uchun `Fraction` turidagi obyektdan foydalanishimiz mumkin:
 
 ```python
 from fractions import Fraction
@@ -95,9 +95,9 @@ print(number.denominator)
 
 </sample-output>
 
-The `Fraction` class definition contains declarations for the variables `numerator` and `denominator`. Each object created based on the class has its own specific values assigned to these variables.
+`Fraction` sinfi ta'rifi `numerator` va `denominator` o'zgaruvchilarining e'lonlarini o'z ichiga oladi. Sinf asosida yaratilgan har bir obyekt bu o'zgaruvchilarga tayinlangan o'ziga xos qiymatlarga ega.
 
-Similarly, objects created based on the `date` class each contain their own unique values for the year, month and day of the date:
+Xuddi shunday, `date` sinfi asosida yaratilgan obyektlarning har biri sananing yili, oyi va kuni uchun o'zining noyob qiymatlarini o'z ichiga oladi:
 
 ```python
 from datetime import date
@@ -117,11 +117,11 @@ print(midsummer.month)
 
 </sample-output>
 
-The `date` class definition contains declarations of the `year`, `month` and `day` variables. When a new `date` object is created based on the class, these variables are assigned values. Each object has its own unique values assigned to these variables.
+`date` sinfi ta'rifi `year`, `month` va `day` o'zgaruvchilarining e'lonlarini o'z ichiga oladi. Sinf asosida yangi `date` obyekti yaratilganda, bu o'zgaruvchilarga qiymatlar tayinlanadi. Har bir obyekt bu o'zgaruvchilarga tayinlangan o'zining noyob qiymatlariga ega.
 
-## Functions which work with objects
+## Obyektlar bilan ishlaydigan funksiyalar
 
-Passing an object as an argument to a function should be familiar to you by now, as we have done so many times on this course so far. Let's have a look at the following example. Here we have a function which checks if the `date` object passed as an argument falls on a weekend:
+Obyektni funksiyaga argument sifatida berish sizga endi tanish bo'lishi kerak, chunki biz buni shu kursda hozirgacha ko'p marta qilganmiz. Keling, quyidagi misolni ko'rib chiqaylik. Bu yerda argument sifatida berilgan `date` obyekti dam olish kuniga to'g'ri kelishini tekshiradigan funksiya bor:
 
 ```python
 def is_it_weekend(my_date: date):
@@ -129,9 +129,9 @@ def is_it_weekend(my_date: date):
     return weekday == 6 or weekday == 7
 ```
 
-This function uses the method [isoweekday](https://docs.python.org/3/library/datetime.html#datetime.date.isoweekday), which is defined in the `date` class definition, and returns an integer value so that if the date given is a Monday, it returns 1, and if it is a Tuesday, it returns 2, and so forth.
+Bu funksiya `date` sinfi ta'rifida aniqlangan [isoweekday](https://docs.python.org/3/library/datetime.html#datetime.date.isoweekday) metodidan foydalanadi va butun son qaytaradi: berilgan sana dushanba bo'lsa 1, seshanba bo'lsa 2 va hokazo.
 
-You can use the above function like this:
+Yuqoridagi funksiyadan quyidagicha foydalanishingiz mumkin:
 
 ```python
 xmas_eve = date(2020, 12, 24)
@@ -148,9 +148,9 @@ True
 
 </sample-output>
 
-## Methods vs variables
+## Metodlar va o'zgaruvchilar
 
-When working with an object of type `date` you may notice there is a slight difference between how the variables contained in the object are accessed, as opposed to how the methods attached to the objects are used:
+`date` turidagi obyekt bilan ishlaganda, obyekt ichidagi o'zgaruvchilarga murojaat qilish usuli obyektlarga biriktirilgan metodlardan foydalanish usulidan biroz farq qilishini sezishingiz mumkin:
 
 ```python
 my_date = date(2020, 12, 24)
@@ -172,13 +172,13 @@ The month: 12
 
 </sample-output>
 
-The day of the week the date falls on is available through the _method_ `isoweekday`:
+Sana to'g'ri keladigan hafta kuniga `isoweekday` _metodi_ orqali erishish mumkin:
 
 ```python
 weekday = my_date.isoweekday()
 ```
 
-This is a method call, so there are parentheses after the name of the method. Leaving the parentheses out does not cause an error, but the results are weird:
+Bu metod chaqiruvi, shuning uchun metod nomidan keyin qavslar bor. Qavslarni tushirib qoldirish xatoga olib kelmaydi, ammo natijalar g'alati bo'ladi:
 
 ```python
 weekday =  my_date.isoweekday
@@ -191,13 +191,13 @@ The day of the week: <built-in method isoweekday of datetime.date object at 0x10
 
 </sample-output>
 
-The month of a `date` object is a variable, so the value attached can be accessed with a _reference_.
+`date` obyektining oyi o'zgaruvchi, shuning uchun biriktirilgan qiymatga _havola_ orqali murojaat qilish mumkin.
 
 ```python
 my_month = my_date.month
 ```
 
-Notice there are _no parentheses_ here. Adding parentheses _would_ cause an error:
+E'tibor bering, bu yerda _qavslar yo'q_. Qavslarni qo'shish xatoga _olib keladi_:
 
 ```python
 my_month = my_date.month()
@@ -213,9 +213,9 @@ TypeError: 'int' object is not callable
 
 <programming-exercise name='List of years' tmcname='part08-03_list_years'>
 
-Please write a function named `list_years(dates: list)` which takes a list of `date` type objects as its argument. The function should return a new list, which contains the _years in the original list in chronological order_, from earliest to latest.
+Iltimos, argument sifatida `date` turidagi obyektlar ro'yxatini qabul qiladigan `list_years(dates: list)` nomli function yozing. Funksiya asl ro'yxatdagi _yillarni xronologik tartibda_, eng erta yildan eng kechgacha o'z ichiga olgan yangi ro'yxatni qaytarishi kerak.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 date1 = date(2019, 2, 3)
@@ -237,9 +237,9 @@ print(years)
 
 <programming-exercise name='Shopping list' tmcname='part08-04_shopping_list'>
 
-The exercise template contains a pre-defined `ShoppingList` class, which can be used to model a shopping list. Your task is to add a method to the class definition. You do not need to change any methods already defined.
+Mashq shablonida xaridlar ro'yxatini modellashtirish uchun ishlatilishi mumkin bo'lgan oldindan aniqlangan `ShoppingList` sinfi bor. Vazifangiz sinf ta'rifiga metod qo'shishdir. Allaqachon aniqlangan metodlarni o'zgartirish shart emas.
 
-Assuming we have a `ShoppingList` object referenced in a variable named `shopping_list`, the object can be handled with the following methods:
+Aytaylik, bizda `shopping_list` nomli o'zgaruvchida havola qilingan `ShoppingList` obyekti bor, bu obyekt bilan quyidagi metodlar yordamida ishlash mumkin:
 
 ```python
 
@@ -261,7 +261,7 @@ Milk
 
 </sample-output>
 
-We can also do this:
+Buni ham qilishimiz mumkin:
 
 ```python
 # the items on the shopping list are indexed from 1
@@ -279,11 +279,11 @@ Milk 1 units
 
 </sample-output>
 
-As you can see, a `ShoppingList` works a bit like a normal list, but it is accessed via the methods provided by the ShoppingList class. Unlike normal Python lists, indexing starts from 1, not 0.
+Ko'rib turganingizdek, `ShoppingList` oddiy ro'yxatga biroz o'xshab ishlaydi, ammo unga ShoppingList sinfi taqdim etgan metodlar orqali murojaat qilinadi. Oddiy Python ro'yxatlaridan farqli o'laroq, indekslash 0 dan emas, 1 dan boshlanadi.
 
-Please write a function named `total_units(my_list: ShoppingList)`, which takes a `ShoppingList` type object as its argument. The function should calculate the total number of units listed, and return the value.
+Iltimos, argument sifatida `ShoppingList` turidagi obyektni qabul qiladigan `total_units(my_list: ShoppingList)` nomli function yozing. Funksiya keltirilgan birliklarning umumiy sonini hisoblashi va qiymatni qaytarishi kerak.
 
-You can use the following code to test your function:
+Funksiyangizni testlash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -301,6 +301,6 @@ if __name__ == "__main__":
 
 </sample-output>
 
-**NB:** the definition of the `ShoppingList` class is already included in the exercise template. You do not need to use an `import` statement to import it, unlike in the examples above with the Python standard library classes `Fraction` and `date`.
+**Diqqat:** `ShoppingList` sinfining ta'rifi mashq shablonida allaqachon mavjud. Uni import qilish uchun `import` operatoridan foydalanish shart emas, yuqoridagi Python standart kutubxonasi sinflari `Fraction` va `date` misollaridan farqli o'laroq.
 
 </programming-exercise>
