@@ -1,6 +1,6 @@
 ---
 path: "/glossary"
-title: "Glossary"
+title: "Lug'at"
 hidden: true
 information_page: true
 banner: false
@@ -9,6 +9,6 @@ hide_in_sidebar: true
 sidebar_priority: 1000
 ---
 
-This page will be filled in as the course progresses.
+Bu sahifa kurs davomida to'ldirib boriladi.
 
 <vocabulary />
