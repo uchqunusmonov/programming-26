@@ -1,42 +1,42 @@
 ---
 path: '/part-6/2-writing-files'
-title: 'Writing files'
+title: "Fayllarga yozish"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to create files with Python code
-- You will be able to write text based data to a file
-- You will know how to create a CSV file
+- Python kodi yordamida file (fayl)lar yaratishni bilib olasiz
+- Matnli ma'lumotlarni faylga yoza olasiz
+- CSV fayl yaratishni bilib olasiz
 
 </text-box>
 
-So far we have read data from files, but it is naturally also possible to write data to files. Typically a program processes data and stores the results in a file, so they can be used later or processed further by some other program.
+Hozirgacha biz fayllardan ma'lumot o'qidik, lekin ma'lumotlarni fayllarga yozish ham tabiiyki mumkin. Odatda dastur ma'lumotlarni qayta ishlaydi va natijalarni faylga saqlaydi, shunda ulardan keyinroq foydalanish yoki boshqa dastur tomonidan yanada qayta ishlash mumkin bo'ladi.
 
-We can create a new file every time we want to write data to a file, but we can also append new data to the end of an existing file. In both cases we use the `open` function from the previous section. For writing files the function requires a second argument.
+Faylga ma'lumot yozmoqchi bo'lganimizda har safar yangi fayl yaratishimiz mumkin, shuningdek mavjud faylning oxiriga yangi ma'lumot qo'shishimiz ham mumkin. Ikkala holatda ham oldingi bo'limdagi `open` function (funksiya)-idan foydalanamiz. Fayllarga yozish uchun function ikkinchi argument (argument)ni talab qiladi.
 
-## Creating a new file
+## Yangi fayl yaratish
 
-If you want to create a new file, you would call the `open` function with the additional argument `w`, to signify that the file should be opened in write mode. So, the function call could look like this:
+Agar yangi fayl yaratmoqchi bo'lsangiz, `open` function-ini fayl yozish rejimida ochilishi kerakligini bildiruvchi qo'shimcha `w` argumenti bilan chaqirasiz. Function chaqiruvi quyidagicha ko'rinishi mumkin:
 
 ```python
 with open("new_file.txt", "w") as my_file:
     # code to write something to the file
 ```
 
-**NB: if the file already exists, all the contents will be overwritten**. It pays to be very careful when creating new files.
+**Eslatma: agar fayl allaqachon mavjud bo'lsa, uning butun mazmuni ustiga yoziladi**. Yangi fayllar yaratishda juda ehtiyotkor bo'lish kerak.
 
-With the file open you can write data to it. You can use the method `write`, which takes the string that is to be written as its argument.
+Fayl ochiq bo'lganda unga ma'lumot yozishingiz mumkin. Yozilishi kerak bo'lgan string (satr)ni argument sifatida oladigan `write` method (metod)-idan foydalanishingiz mumkin.
 
 ```python
 with open("new_file.txt", "w") as my_file:
     my_file.write("Hello there!")
 ```
 
-When you execute the program, a new file named `new_file.txt` appears in the directory. The contents would look like this:
+Dasturni bajarganingizda, katalogda `new_file.txt` nomli yangi fayl paydo bo'ladi. Uning mazmuni quyidagicha bo'ladi:
 
 <sample-data>
 
@@ -44,7 +44,7 @@ Hello there!
 
 </sample-data>
 
-If you want line breaks in the file, you will have to add them by hand - the `write` function doesn't work exactly like the more familiar `print` function, though they are similar. So, the following program
+Agar faylda qator uzilishlari kerak bo'lsa, ularni qo'lda qo'shishingiz kerak - `write` function-i ancha tanish `print` function-iga o'xshash bo'lsa-da, aynan u kabi ishlamaydi. Shunday qilib, quyidagi dastur
 
 ```python
 with open("new_file.txt", "w") as my_file:
@@ -53,7 +53,7 @@ with open("new_file.txt", "w") as my_file:
     my_file.write("This is the last line")
 ```
 
-would result in a file with these contents:
+quyidagi mazmundagi faylni hosil qiladi:
 
 <sample-data>
 
@@ -61,7 +61,7 @@ Hello there!This is the second lineThis is the last line
 
 </sample-data>
 
-Line breaks are achieved by adding new line characters `\n` to the argument strings:
+Qator uzilishlari argument satrlariga yangi qator belgisi `\n` qo'shish orqali hosil qilinadi:
 
 ```python
 with open("new_file.txt", "w") as my_file:
@@ -70,7 +70,7 @@ with open("new_file.txt", "w") as my_file:
     my_file.write("This is the last line\n")
 ```
 
-Now the contents of `new_file.txt` would look like this:
+Endi `new_file.txt` mazmuni quyidagicha ko'rinadi:
 
 <sample-data>
 
@@ -80,9 +80,9 @@ This is the last line
 
 </sample-data>
 
-<programming-exercise name='Inscription' tmcname='part06-10_inscription'>
+<programming-exercise name='Yozuv' tmcname='part06-10_inscription'>
 
-Please write a program which asks for the name of the user and then creates an "inscription" in a file specified by the user. Please see the example below.
+Iltimos, foydalanuvchining ismini so'raydigan va so'ngra foydalanuvchi ko'rsatgan faylda "yozuv" yaratadigan dastur yozing. Iltimos, quyidagi misolga qarang.
 
 <sample-output>
 
@@ -91,7 +91,7 @@ Where shall I save it: **inscribed.txt**
 
 </sample-output>
 
-The contents of the file `inscribed.txt` would be
+`inscribed.txt` faylining mazmuni quyidagicha bo'ladi
 
 <sample-data>
 
@@ -99,17 +99,17 @@ Hi Ada, we hope you enjoy learning Python with us! Best, Mooc.fi Team
 
 </sample-data>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
-## Appending data to an existing file
+## Mavjud faylga ma'lumot qo'shish
 
-If you want to append data to the end of a file, instead of overwriting the entire file, you should open the file in append mode with the argument `a`.
+Agar butun faylni qayta yozish o'rniga, fayl oxiriga ma'lumot qo'shmoqchi bo'lsangiz, faylni `a` argumenti bilan qo'shish (append) rejimida ochishingiz kerak.
 
-If the file doesn't yet exist, append mode works exatly like write mode.
+Agar fayl hali mavjud bo'lmasa, qo'shish rejimi xuddi yozish rejimi kabi ishlaydi.
 
-The following program opens the file `new_file.txt` and appends a couple of lines of text to the end:
+Quyidagi dastur `new_file.txt` faylini ochadi va uning oxiriga bir nechta matn qatorini qo'shadi:
 
 ```python
 with open("new_file.txt", "a") as my_file:
@@ -117,7 +117,7 @@ with open("new_file.txt", "a") as my_file:
     my_file.write("And yet another line.\n")
 ```
 
-After this program is executed the contents of the file would look like this:
+Bu dastur bajarilgandan keyin fayl mazmuni quyidagicha bo'ladi:
 
 <sample-output>
 
@@ -129,17 +129,17 @@ And yet another line.
 
 </sample-output>
 
-In programming practice, appending data to files is not a very common task.
+Dasturlash amaliyotida fayllarga ma'lumot qo'shish juda keng tarqalgan vazifa emas.
 
-More often a file is read, processed and overwritten in its entirety. For example, when the contents should change in the _middle_ of the file, it is usually easiest to overwrite the entire file.
+Ko'pincha fayl o'qiladi, qayta ishlanadi va butunlay qayta yoziladi. Masalan, mazmun faylning _o'rtasida_ o'zgarishi kerak bo'lganda, odatda butun faylni qayta yozish eng oson yo'ldir.
 
-<programming-exercise name='Diary' tmcname='part06-11_diary'>
+<programming-exercise name='Kundalik' tmcname='part06-11_diary'>
 
-Please write a program which works as a simply diary. The diary entries should be saved in the file `diary.txt`. When the program is executed, it should first read any entries already in the file.
+Iltimos, oddiy kundalik sifatida ishlaydigan dastur yozing. Kundalik yozuvlari `diary.txt` fayliga saqlanishi kerak. Dastur bajarilganda, u avval fayldagi mavjud yozuvlarni o'qishi kerak.
 
-NB: the automatic tests for this exercise will change the contents of the file. If you want to keep its contents, first make a copy of the file under a different name.
+Eslatma: bu mashq uchun avtomatik testlar fayl mazmunini o'zgartiradi. Agar uning mazmunini saqlab qolmoqchi bo'lsangiz, avval faylning boshqa nom ostida nusxasini oling.
 
-The program should work as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -168,7 +168,7 @@ Bye now!
 
 </sample-output>
 
-When the program is executed for the second time, this should happen:
+Dastur ikkinchi marta bajarilganda, quyidagi sodir bo'lishi kerak:
 
 <sample-output>
 
@@ -183,13 +183,13 @@ Bye now!
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
-## Writing CSV files
+## CSV fayllarga yozish
 
-CSV files can be written line by line with the `write` method just like any other file. The following example creates the file `coders.csv`, with each line containing the name, working environment, favourite language and years of experience of a single programmer. The fields are separated by a semicolon.
+CSV fayllarni boshqa har qanday fayl kabi `write` metod-i yordamida qatorma-qator yozish mumkin. Quyidagi misol `coders.csv` faylini yaratadi, uning har bir qatorida bitta dasturchining ismi, ish muhiti, sevimli tili va tajriba yillari bor. Maydonlar nuqtali vergul bilan ajratilgan.
 
 ```python
 with open("coders.csv", "w") as my_file:
@@ -199,7 +199,7 @@ with open("coders.csv", "w") as my_file:
     my_file.write("Emily;Mac;Cobol;9\n")
 ```
 
-Executing this program would result in the following file:
+Bu dasturni bajarish quyidagi faylni hosil qiladi:
 
 <sample-output>
 
@@ -210,7 +210,7 @@ Emily;Mac;Cobol;9
 
 </sample-output>
 
-What if the data to be written is stored in computer memory in a list?
+Agar yoziladigan ma'lumot kompyuter xotirasida list (ro'yxat)da saqlangan bo'lsa-chi?
 
 ```python
 coders = []
@@ -220,7 +220,7 @@ coders.append(["Alan", "Linux", "Java", 17])
 coders.append(["Emily", "Mac", "Cobol", 9])
 ```
 
-We can build the string we want to write as an f-string, and write the ready line to the file like so:
+Biz yozmoqchi bo'lgan satrni f-string sifatida tuzib, tayyor qatorni faylga quyidagicha yozishimiz mumkin:
 
 ```python
 with open("coders.csv", "w") as my_file:
@@ -229,7 +229,7 @@ with open("coders.csv", "w") as my_file:
         my_file.write(line+"\n")
 ```
 
-If each list of coder data was very long, with many more items, building the string by hand would be quite cumbersome. We can use a `for` loop to build the string instead:
+Agar har bir dasturchi ma'lumotlari list-i juda uzun bo'lsa, ko'plab elementlarga ega bo'lsa, satrni qo'lda tuzish ancha noqulay bo'lardi. Buning o'rniga satrni tuzish uchun `for` loop (sikl)idan foydalanishimiz mumkin:
 
 ```python
 with open("coders.csv", "w") as my_file:
@@ -241,26 +241,26 @@ with open("coders.csv", "w") as my_file:
         my_file.write(line+"\n")
 ```
 
-## Clearing file contents and deleting files
+## Fayl mazmunini tozalash va fayllarni o'chirish
 
-Sometimes it is necessary to clear the contents of an existing file. Opening the file in write mode and closing the file immediately will achieve just this:
+Ba'zan mavjud faylning mazmunini tozalash zarur bo'ladi. Faylni yozish rejimida ochib, darhol yopish aynan shuni amalga oshiradi:
 
 ```python
 with open("file_to_be_cleared.txt", "w") as my_file:
     pass
 ```
 
-Now the `with` block only contains the command `pass`, which doesn't actually do anything. Python does not allow empty blocks, so the command is necessary here.
+Endi `with` bloki faqat aslida hech narsa qilmaydigan `pass` buyrug'ini o'z ichiga oladi. Python bo'sh bloklarga ruxsat bermaydi, shuning uchun bu yerda buyruq zarur.
 
-It is possible to also bypass the `with` block by using the following oneliner:
+Quyidagi bir qatorli yozuv yordamida `with` blokini chetlab o'tish ham mumkin:
 
 ```python
 open('file_to_be_cleared.txt', 'w').close()
 ```
 
-<text-box variant='hint' name='Deleting files'>
+<text-box variant='hint' name="Fayllarni o'chirish">
 
-You can also delete a file entirely. We will have to ask for help from the operating system to achieve this:
+Faylni butunlay o'chirish ham mumkin. Buning uchun operatsion tizimdan yordam so'rashimiz kerak:
 
 ```python
 # the command to delete files is in the os module
@@ -269,14 +269,14 @@ import os
 os.remove("unnecessary_file.csv")
 ```
 
-NB: this will not work when running the automatic tests on the course servers due to technical limitations in the testing environment. If you are asked to clear the contents of a file, use the methods described above.
+Eslatma: test muhitidagi texnik cheklovlar tufayli bu kurs serverlarida avtomatik testlarni bajarishda ishlamaydi. Agar sizdan fayl mazmunini tozalash so'ralsa, yuqorida tasvirlangan usullardan foydalaning.
 
 </text-box>
 
 
-<programming-exercise name='Filtering the contents of a file' tmcname='part06-12_filtering_file_contents'>
+<programming-exercise name='Fayl mazmunini filtrlash' tmcname='part06-12_filtering_file_contents'>
 
-The file `solutions.csv` contains some solutions to mathematics problems:
+`solutions.csv` fayli matematika masalalarining ba'zi yechimlarini o'z ichiga oladi:
 
 ```csv
 Arto;2+5;7
@@ -287,15 +287,15 @@ Pekka;5+5;10
 ...jne...
 ```
 
-As you can see above, on each line the format is `name_of_student;problem;result`. All the operations are either addition or subtraction, and each has exactly two operands.
+Yuqorida ko'rganingizdek, har bir qatorda format `name_of_student;problem;result` ko'rinishida. Barcha amallar qo'shish yoki ayirish bo'lib, har birida aniq ikkita operand bor.
 
-Please write a function named `filter_solutions()` which
+Iltimos, quyidagilarni bajaradigan `filter_solutions()` nomli function yozing
 
-* Reads the contents of the file `solutions.csv`
-* writes those lines which have a _correct_ result into the file `correct.csv`
-* writes those lines which have an _incorrect_ result into the file `incorrect.csv`
+* `solutions.csv` faylining mazmunini o'qiydi
+* _to'g'ri_ natijaga ega qatorlarni `correct.csv` fayliga yozadi
+* _noto'g'ri_ natijaga ega qatorlarni `incorrect.csv` fayliga yozadi
 
-Using the example above, the file `correct.csv` would contain the lines 
+Yuqoridagi misoldan foydalansak, `correct.csv` fayli quyidagi qatorlarni o'z ichiga oladi 
 
 ```sh
 Arto;2+5;7
@@ -303,17 +303,17 @@ Pekka;3-2;1
 Pekka;5+5;10
 ```
 
-The other two would be in the file `incorrect.csv`.
+Qolgan ikkitasi `incorrect.csv` faylida bo'ladi.
 
-Please write the lines in the same order as they appear in the original file. Do not change the original file.
+Iltimos, qatorlarni asl fayldagi tartibda yozing. Asl faylni o'zgartirmang.
 
-NB: the function should have the exact same result, no matter how many times it is called. That is, it shouldn't matter if the function is called once
+Eslatma: function necha marta chaqirilishidan qat'i nazar, aynan bir xil natija berishi kerak. Ya'ni, function bir marta chaqirilsa
 
 ```python
 filter_solutions()
 ```
 
-or multiple times in a row
+yoki ketma-ket bir necha marta chaqirilsa
 
 ```python
 filter_solutions()
@@ -322,35 +322,35 @@ filter_solutions()
 filter_solutions()
 ```
 
-After the execution, the contents of the files `correct.csv` and `incorrect.csv` should be exactly the same in either case.
+farqi bo'lmasligi kerak. Bajarilgandan keyin `correct.csv` va `incorrect.csv` fayllarining mazmuni ikkala holatda ham aynan bir xil bo'lishi kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Store personal data' tmcname='part06-13_store_personal_data'>
+<programming-exercise name="Shaxsiy ma'lumotlarni saqlash" tmcname='part06-13_store_personal_data'>
 
-Please write a function named `store_personal_data(person: tuple)`, which takes a tuple containing some identifying information as its argument.
+Iltimos, argument sifatida ba'zi identifikatsiya ma'lumotlarini o'z ichiga olgan tuple (kortej)ni oladigan `store_personal_data(person: tuple)` nomli function yozing.
 
-The tuple contains the following elements:
+Tuple quyidagi elementlarni o'z ichiga oladi:
 
-* Name (string)
-* Age (integer)
-* Height (float)
+* Ism (satr)
+* Yosh (butun son)
+* Bo'y (haqiqiy son)
 
-This should be processed and written into the file `people.csv`. The file may already contain some data; the new entry goes to the end of the file. The data should be written in the format
+Bu ma'lumot qayta ishlanib, `people.csv` fayliga yozilishi kerak. Fayl allaqachon ba'zi ma'lumotlarni o'z ichiga olgan bo'lishi mumkin; yangi yozuv fayl oxiriga qo'shiladi. Ma'lumot quyidagi formatda yozilishi kerak
 
 name;age;height
 
-Each entry should be on a separate line. If we call the function with the argument `("Paul Paulson", 37, 175.5)`, the function should write this line to the end of the file:
+Har bir yozuv alohida qatorda bo'lishi kerak. Agar function-ni `("Paul Paulson", 37, 175.5)` argumenti bilan chaqirsak, function fayl oxiriga quyidagi qatorni yozishi kerak:
 
 `Paul Paulson;37;175.5`
 
 </programming-exercise>
 
-## Handling data in a CSV format
+## CSV formatidagi ma'lumotlar bilan ishlash
 
-Let's write a program which assesses students' performance on a course. The program reads a CSV file, which contains weekly exercise points received by the students. The program then calculates the points total and determines the grade attained by each student. Finally, the program creates a CSV file containing the points total and grade for each student.
+Keling, talabalarning kursdagi natijalarini baholaydigan dastur yozamiz. Dastur talabalar olgan haftalik mashq ballarini o'z ichiga olgan CSV faylni o'qiydi. So'ngra dastur ballar yig'indisini hisoblaydi va har bir talaba erishgan bahoni aniqlaydi. Nihoyat, dastur har bir talaba uchun ballar yig'indisi va bahoni o'z ichiga olgan CSV fayl yaratadi.
 
-The CSV file given as input to the program looks like this:
+Dasturga kiritish sifatida berilgan CSV fayl quyidagicha ko'rinadi:
 
 <sample-data>
 
@@ -361,9 +361,9 @@ Emily;6;6;5;5;0;4;8
 
 </sample-data>
 
-The program logic is divided into three functions: reading the file and processing the contents into an accessible format, determining the grade, and writing the file. 
+Dastur mantig'i uchta function-ga bo'lingan: faylni o'qish va mazmunni qulay formatga qayta ishlash, bahoni aniqlash va faylga yozish. 
 
-The file is read following the principles covered in the previous section. The data is stored in a dictionary, where the key is the student's name, and the value is a list of the points received by the student, in integer format:
+Fayl oldingi bo'limda ko'rib chiqilgan tamoyillarga muvofiq o'qiladi. Ma'lumotlar dictionary (lug'at)da saqlanadi, unda kalit talabaning ismi, qiymat esa talaba olgan ballar list-i, butun son formatida:
 
 ```python
 def read_weekly_points(filename):
@@ -379,7 +379,7 @@ def read_weekly_points(filename):
     return weekly_points
 ```
 
-The second function is for determining the grade based on the points received. This function is in turn used by the third function, which writes the results to the file.
+Ikkinchi function olingan ballar asosida bahoni aniqlash uchun. Bu function o'z navbatida natijalarni faylga yozadigan uchinchi function tomonidan ishlatiladi.
 
 ```python
 def grade(points):
@@ -403,14 +403,14 @@ def save_results(filename, weekly_points):
             my_file.write(f"{name};{point_sum};{grade(point_sum)}\n")
 ```
 
-This structure lets us write a very simple main function. Notice how the filenames for the files whch are read and written are given as arguments in the main function:
+Bu tuzilma bizga juda oddiy main function yozish imkonini beradi. E'tibor bering, o'qiladigan va yoziladigan fayllarning nomlari main function-da argument sifatida berilgan:
 
 ```python
 weekly_points = read_weekly_points("weekly_points.csv")
 save_results("results.csv", weekly_points)
 ```
 
-When the main function is executed, the contents of the file `results.csv` created as a result looks like this:
+Main function bajarilganda, natijada yaratilgan `results.csv` faylining mazmuni quyidagicha ko'rinadi:
 
 <sample-data>
 
@@ -421,9 +421,9 @@ Emily;41;5
 
 </sample-data>
 
-Notice how each function defined above is relatively simple, and they all have a single responsibility. This is a common and advisable approach when programming larger wholes. The single reponsibility principle makes verifying functionality easier. It also makes it easier to make changes to the program later, and to add new features.
+E'tibor bering, yuqorida aniqlangan har bir function nisbatan sodda va ularning barchasi bitta mas'uliyatga ega. Bu kattaroq butunliklarni dasturlashda keng tarqalgan va tavsiya etiladigan yondashuv. Yagona mas'uliyat tamoyili funksionallikni tekshirishni osonlashtiradi. Shuningdek, dasturga keyinroq o'zgartirishlar kiritish va yangi imkoniyatlar qo'shishni ham osonlashtiradi.
 
-Say we wanted to add a function for printing out the grade for a single student. We already have a function which determines the student's grade, so we can use this in our new function:
+Faraz qilaylik, bitta talaba bahosini chiqarish uchun function qo'shmoqchimiz. Bizda talaba bahosini aniqlaydigan function allaqachon bor, shuning uchun uni yangi function-da ishlatishimiz mumkin:
 
 ```python
 def get_grade(student_name, weekly_points):
@@ -443,13 +443,13 @@ print(get_grade("Paula", weekly_points))
 
 </sample-data>
 
-If we determine a certain functionality in the program needs fixing, in a well designed program the change will affect only some select sections of code, and it will be easier to determine where the changes should be made. For example, if we wanted to change the grade boundaries, we'd only need to implement the change in the function for determining the grade, and it would work also in all the other functions utilizing this function. If the code for this single functionality was implemented in multiple places, there would be a definite risk that we would not remember to change all the instances when changing the functionality.
+Agar dasturdagi biror funksionallikni tuzatish kerakligini aniqlasak, yaxshi loyihalangan dasturda o'zgarish faqat kodning ayrim tanlangan qismlariga ta'sir qiladi va o'zgarishlarni qayerda kiritish kerakligini aniqlash osonroq bo'ladi. Masalan, agar baho chegaralarini o'zgartirmoqchi bo'lsak, o'zgarishni faqat bahoni aniqlash function-ida amalga oshirishimiz kerak bo'ladi va u bu function-dan foydalanadigan barcha boshqa function-larda ham ishlaydi. Agar bu yagona funksionallik kodi bir nechta joyda amalga oshirilgan bo'lsa, funksionallikni o'zgartirishda barcha nusxalarni o'zgartirishni unutib qo'yish xavfi aniq mavjud bo'lardi.
 
-<programming-exercise name='Course grading, part 4' tmcname='part06-14_course_grading_part_4'>
+<programming-exercise name='Kurs baholash, 4-qism' tmcname='part06-14_course_grading_part_4'>
 
-Let's revisit the course grading project from the previous section. 
+Keling, oldingi bo'limdagi kurs baholash loyihasiga qaytaylik. 
 
-As we left if last time, the program read and processed files containing student information, completed exercises and exam results. We'll add a file containing information about the course. An example of the format of the file:
+Oxirgi marta qoldirganimizdek, dastur talabalar ma'lumotlari, bajarilgan mashqlar va imtihon natijalarini o'z ichiga olgan fayllarni o'qib, qayta ishlagan edi. Biz kurs haqidagi ma'lumotni o'z ichiga olgan fayl qo'shamiz. Fayl formatiga misol:
 
 <sample-data>
 
@@ -461,7 +461,7 @@ study credits: 5
 
 </sample-data>
 
-The program should then create two files. There should be a file called `results.txt` with the following contents:
+Keyin dastur ikkita fayl yaratishi kerak. Quyidagi mazmundagi `results.txt` nomli fayl bo'lishi kerak:
 
 <sample-data>
 
@@ -476,9 +476,9 @@ liisa virtanen                35        8         14        22        3
 
 </sample-data>
 
-The statistics section is identical to the results printed out in part 3 of the project. The only addition here is the header section. 
+Statistika bo'limi loyihaning 3-qismida chiqarilgan natijalar bilan bir xil. Bu yerdagi yagona qo'shimcha - sarlavha bo'limi. 
 
-Additionally, there should be a file called `results.csv` with the following format:
+Bundan tashqari, quyidagi formatdagi `results.csv` nomli fayl bo'lishi kerak:
 
 <sample-data>
 
@@ -490,7 +490,7 @@ Additionally, there should be a file called `results.csv` with the following for
 
 </sample-data>
 
-When the program is executed, it should look like this:
+Dastur bajarilganda, u quyidagicha ko'rinishi kerak:
 
 <sample-output>
 
@@ -502,35 +502,35 @@ Results written to files results.txt and results.csv
 
 </sample-output>
 
-That is, the program only asks for the names of the input files. All output should be written to the files. The user will only see a message confirming this.
+Ya'ni, dastur faqat kirish fayllarining nomlarini so'raydi. Barcha chiqish fayllarga yozilishi kerak. Foydalanuvchi faqat buni tasdiqlovchi xabarni ko'radi.
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
 
 
-<programming-exercise name='Word search' tmcname='part06-15_word_search'>
+<programming-exercise name="So'z qidirish" tmcname='part06-15_word_search'>
 
-The exercise template includes the file `words.txt`, which contains words in English.
+Mashq shablonida inglizcha so'zlarni o'z ichiga olgan `words.txt` fayli bor.
 
-Please write a function named `find_words(search_term: str)`. It should return a list containing all the words in the file which match the search term.
+Iltimos, `find_words(search_term: str)` nomli function yozing. U fayldagi qidiruv so'ziga mos keladigan barcha so'zlarni o'z ichiga olgan list qaytarishi kerak.
 
-The search term may include lowercase letters and the following wildcard characters:
+Qidiruv so'zi kichik harflarni va quyidagi joker belgilarni (wildcard) o'z ichiga olishi mumkin:
 
-* A dot `.` means that any single character is acceptable in its place. For example, `ca.` would yield words like _cat_ and _car_, `p.ng` would yield words like _ping_ and _pong_, and `.a.e` would yield words like _sane_, _care_ and _late_.
-* An asterisk `*` at the _end_ of the search term means that any word which _begins_ with the search term is acceptable. An asterisk at the _beginning_ of the search term means that any word which _ends_ with the search term is acceptable. For example, `ca*` would yield words like _california_, _cat_, _caring_ and _catapult_, while `*ane` would yield words like _crane_, _insane_ and _aeroplane_. There can only ever be a single asterisk in the search term.
-* If there are no wildcard characters in the search term, only words which match the search term exactly are returned. 
+* Nuqta `.` uning o'rnida istalgan bitta belgi maqbul ekanligini bildiradi. Masalan, `ca.` _cat_ va _car_ kabi so'zlarni, `p.ng` _ping_ va _pong_ kabi so'zlarni, `.a.e` esa _sane_, _care_ va _late_ kabi so'zlarni beradi.
+* Qidiruv so'zining _oxiridagi_ yulduzcha `*` qidiruv so'zi bilan _boshlanadigan_ istalgan so'z maqbul ekanligini bildiradi. Qidiruv so'zining _boshidagi_ yulduzcha qidiruv so'zi bilan _tugaydigan_ istalgan so'z maqbul ekanligini bildiradi. Masalan, `ca*` _california_, _cat_, _caring_ va _catapult_ kabi so'zlarni, `*ane` esa _crane_, _insane_ va _aeroplane_ kabi so'zlarni beradi. Qidiruv so'zida doim faqat bitta yulduzcha bo'lishi mumkin.
+* Agar qidiruv so'zida joker belgilar bo'lmasa, faqat qidiruv so'ziga aynan mos keladigan so'zlar qaytariladi. 
 
-You may assume both wildcards are never used in the same search term.
+Ikkala joker belgi bir qidiruv so'zida hech qachon birga ishlatilmaydi deb hisoblashingiz mumkin.
 
-The words in the file are all written in lowercase. You may also assume the argument to the function will be in lowercase entirely.
+Fayldagi barcha so'zlar kichik harflar bilan yozilgan. Function argumenti ham to'liq kichik harflarda bo'ladi deb hisoblashingiz mumkin.
 
-If no matching words are found, the function should return an empty list.
+Agar mos so'zlar topilmasa, function bo'sh list qaytarishi kerak.
 
-Hint: the Pythons string methods `startswith()` and `endswith()` may be useful here. You can search for more information about them online.
+Maslahat: Python-ning `startswith()` va `endswith()` satr metodlari bu yerda foydali bo'lishi mumkin. Ular haqida ko'proq ma'lumotni internetda qidirib topishingiz mumkin.
 
-An example of the function in action:
+Function ishlashiga misol:
 
 ```python
 print(find_words("*vokes"))
@@ -544,11 +544,11 @@ print(find_words("*vokes"))
 
 </programming-exercise>
 
-<programming-exercise name='Dictionary stored in a file' tmcname='part06-16_dictionary_file'>
+<programming-exercise name="Faylda saqlanadigan lug'at" tmcname='part06-16_dictionary_file'>
 
-Please write a program which functions as a dictionary. The user can type in new entries or look for existing entries.
+Iltimos, lug'at sifatida ishlaydigan dastur yozing. Foydalanuvchi yangi yozuvlar kiritishi yoki mavjud yozuvlarni qidirishi mumkin.
 
-The program should work as follows:
+Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -586,13 +586,13 @@ Bye!
 
 </sample-output>
 
-The dictionary entries should be written to a file called `dictionary.txt`. The program should first read the contents of the file. New entries are written to the end of the file whenever they are added to the dictionary.
+Lug'at yozuvlari `dictionary.txt` nomli faylga yozilishi kerak. Dastur avval fayl mazmunini o'qishi kerak. Yangi yozuvlar lug'atga qo'shilganda fayl oxiriga yoziladi.
 
-The format of the data stored in the dictionary is up to you.
+Lug'atda saqlanadigan ma'lumotlar formatini o'zingiz tanlaysiz.
 
-**NB:** the automatic tests for this exercise may change the contents of the file. If you want to keep its contents, first make a copy of the file under a different name.
+**Eslatma:** bu mashq uchun avtomatik testlar fayl mazmunini o'zgartirishi mumkin. Agar uning mazmunini saqlab qolmoqchi bo'lsangiz, avval faylning boshqa nom ostida nusxasini oling.
 
-**NB2:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma 2:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 
 </programming-exercise>
