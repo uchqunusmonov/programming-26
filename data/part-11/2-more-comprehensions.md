@@ -1,20 +1,20 @@
 ---
 path: '/part-11/2-more-comprehensions'
-title: 'More comprehensions'
+title: "Comprehension-lar haqida yana"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to use comprehensions with strings
-- You will know how to use comprehensions with your own classes
-- You will be able to create dictionary comprehensions
+- Siz comprehension-larni satrlar (string) bilan ishlata olasiz
+- Siz comprehension-larni o'z sinflaringiz (class) bilan qanday ishlatishni bilib olasiz
+- Siz dictionary comprehension-lar (lug'at comprehension-lari) yarata olasiz
 
 </text-box>
 
-Lists are perhaps the most common target for comprehensions, but comprehensions work on any series of items, including strings. Just like in the list examples in the previous section, if a list comprehension is performed on a string, the items (i.e. the characters) in the string are plucked one by one, processed according to the expression given, and stored in a list.
+Ro'yxatlar (list) comprehension-lar uchun ehtimol eng keng tarqalgan obyekt, ammo comprehension-lar istalgan elementlar ketma-ketligi, shu jumladan satrlar bilan ham ishlaydi. Xuddi oldingi bo'limdagi ro'yxat misollaridagi kabi, agar satr ustida list comprehension bajarilsa, satrdagi elementlar (ya'ni belgilar) birma-bir olinadi, berilgan ifoda (expression) bo'yicha qayta ishlanadi va ro'yxatda saqlanadi.
 
 ```python
 name = "Peter Python"
@@ -29,7 +29,7 @@ print(uppercased)
 
 </sample-output>
 
-The result is indeed a list, as dictated by the bracket notation around the comprehension statement. If we wanted a string instead, we could use the string method `join` to parse the list into a string. Remember, the method is called on the string we want to use as the "glue" between the characters. Let's take a look at some examples:
+Natija haqiqatan ham ro'yxat, buni comprehension atrofidagi qavs yozuvi belgilaydi. Agar buning o'rniga satr kerak bo'lsa, ro'yxatni satrga aylantirish uchun satr metodi (method) `join` dan foydalanishimiz mumkin. Esingizda bo'lsin, metod belgilar orasida "yelim" sifatida ishlatmoqchi bo'lgan satrimiz ustida chaqiriladi. Keling, bir nechta misolni ko'rib chiqaylik:
 
 ```python
 name = "Peter"
@@ -52,7 +52,7 @@ P and e and t and e and r
 
 </sample-output>
 
-List comprehensions and the `join` method make it easy to create new strings based on other strings. We could, for example, make a string which contains only the vowels from another string:
+List comprehension-lar va `join` metodi boshqa satrlar asosida yangi satrlar yaratishni osonlashtiradi. Masalan, boshqa satrdagi faqat unli harflarni o'z ichiga olgan satr yaratishimiz mumkin:
 
 ```python
 test_string = "Hello there, this is a test!"
@@ -69,7 +69,7 @@ eoeeiiae
 
 </sample-output>
 
-In the example above the list comprehension and the `join` method are on separate lines, but they could be combined into a single expression:
+Yuqoridagi misolda list comprehension va `join` metodi alohida qatorlarda, lekin ularni bitta ifodaga birlashtirish mumkin:
 
 ```python
 test_string = "Hello there, this is a test!"
@@ -79,7 +79,7 @@ vowel_string = "".join([character for character in test_string if character in "
 print(vowel_string)
 ```
 
-Many Python programmers swear by these oneliners, so it is well worth your while to learn to read them. We could even add the `split` method to the mix, so that we can process entire sentences efficiently with a single statement. In the example below the first character from each word in a sentence is removed:
+Ko'plab Python dasturchilari bunday bir qatorli yechimlarga qasam ichadi, shuning uchun ularni o'qishni o'rganishga arziydi. Hatto `split` metodini ham qo'shishimiz mumkin, shunda butun gaplarni bitta operator (statement) bilan samarali qayta ishlay olamiz. Quyidagi misolda gapdagi har bir so'zning birinchi harfi olib tashlanadi:
 
 ```python
 sentence = "Sheila keeps on selling seashells on the seashore"
@@ -94,13 +94,13 @@ heila eeps n elling eashells n he eashore
 
 </sample-output>
 
-Let's go through this step by step:
+Keling, buni bosqichma-bosqich ko'rib chiqaylik:
 
-- `word[1:]` extracts a substring from the second character (at index 1) onwards 
-- `sentence.split()` splits the sentence into sections at the given character. In this case there is no argument given to the method, so the sentence is split at space characters by default
-- `" ".join()` combines the items in the list into a new string using a space character between the items
+- `word[1:]` ikkinchi belgidan (indeks 1 dan) boshlab qism satrni ajratib oladi 
+- `sentence.split()` gapni berilgan belgi bo'yicha bo'limlarga ajratadi. Bu holda metodga argument berilmagan, shuning uchun gap odatiy bo'yicha bo'sh joy belgilarida ajratiladi
+- `" ".join()` ro'yxatdagi elementlarni orasiga bo'sh joy belgisi qo'yib, yangi satrga birlashtiradi
 
-A more traditional iterative approach could look like this
+Yanada an'anaviy iterativ yondashuv quyidagicha ko'rinishi mumkin
 
 ```python
 sentence = "Sheila keeps on selling seashells on the seashore"
@@ -116,13 +116,13 @@ sentence_no_initials = " ".join(word_list)
 print(sentence_no_initials)
 ```
 
-<programming-exercise name='Filter forbidden' tmcname='part11-08_filter_forbidden'>
+<programming-exercise name='Taqiqlanganlarni filtrlash' tmcname='part11-08_filter_forbidden'>
 
-Please write a function named `filter_forbidden(string: str, forbidden: str)` which takes two strings as its arguments. The function should return a new version of the first string. It should not contain any characters from the second string.
+Iltimos, ikkita satrni argument sifatida qabul qiladigan `filter_forbidden(string: str, forbidden: str)` nomli funksiya yozing. Funksiya birinchi satrning yangi versiyasini qaytarishi kerak. U ikkinchi satrdagi hech qanday belgini o'z ichiga olmasligi kerak.
 
-The function should be implemented using list comprehensions. The maximum length of the function is three lines of code, including the header line beginning with the `def` keyword.
+Funksiya list comprehension-lar yordamida amalga oshirilishi kerak. Funksiyaning maksimal uzunligi uch qator kod, `def` kalit so'zi bilan boshlanuvchi sarlavha qatori ham shunga kiradi.
 
-Please have a look at the example below.
+Iltimos, quyidagi misolga qarang.
 
 ```python
 sentence = "Once! upon, a time: there was a python!??!?!"
@@ -138,11 +138,11 @@ Once upon a time there was a python
 
 </programming-exercise>
 
-## Own classes and comprehensions
+## O'z sinflarimiz va comprehension-lar
 
-Comprehensions can be a useful tool for processing or formulating instances of your own classes, as we'll see in the following examples.
+Comprehension-lar o'z sinflaringiz nusxalarini (instance) qayta ishlash yoki hosil qilish uchun foydali vosita bo'lishi mumkin, buni quyidagi misollarda ko'ramiz.
 
-First, let's have a look at the class `Country` which is a simple model for a single country, with attributes for the name and the population. In the main function below we first create some Country objects, and then use a list comprehension to select only those whose population is greater than five million.
+Avval `Country` sinfini ko'rib chiqaylik. Bu bitta mamlakatning oddiy modeli bo'lib, nom va aholi soni atributlariga (attribute) ega. Quyidagi asosiy funksiyada biz avval bir nechta Country obyektini (object) yaratamiz, so'ng list comprehension yordamida faqat aholisi besh milliondan ko'p bo'lganlarini tanlaymiz.
 
 ```python
 class Country:
@@ -172,7 +172,7 @@ Sweden
 
 </sample-output>
 
-In the list comprehension above we selected only the name attribute from the Country objects, so the contents of the list could be printed directly. We could also create a new list of the countries themselves and access the name attribute in the `for` loop. This would be useful if the same list of countries was used also later in the program, or if we needed the population attribute in the `for` loop as well:
+Yuqoridagi list comprehension-da biz Country obyektlaridan faqat name atributini tanladik, shuning uchun ro'yxat mazmunini to'g'ridan-to'g'ri chop etish mumkin edi. Biz mamlakatlarning o'zlaridan iborat yangi ro'yxat yaratib, name atributiga `for` loop (sikl) ichida murojaat qilishimiz ham mumkin edi. Bu mamlakatlar ro'yxati dasturda keyinroq ham ishlatilsa yoki `for` siklida population atributi ham kerak bo'lsa foydali bo'ladi:
 
 ```python
 if __name__ == "__main__":
@@ -188,9 +188,9 @@ if __name__ == "__main__":
         print(country.name, country.population)
 ```
 
-In the next example we have a class named `RunningEvent` which models a single foot race event with attributes for the length and the name of the race. We will use list comprehensions to create `RunningEvent` objects based on a list of race lengths.
+Keyingi misolda bizda `RunningEvent` nomli sinf bor. U bitta yugurish musobaqasini modellashtiradi va masofa uzunligi hamda musobaqa nomi atributlariga ega. Biz list comprehension-lardan yugurish masofalari ro'yxati asosida `RunningEvent` obyektlarini yaratish uchun foydalanamiz.
 
-The parameter `name` has a default value in the constructor of the `RunningEvent` class, whIch is why we do not need to pass the name as an argument.
+`RunningEvent` sinfining konstruktorida (constructor) `name` parametri (parameter) standart qiymatga ega, shuning uchun nomni argument sifatida uzatishimiz shart emas.
 
 ```python
 class RunningEvent:
@@ -224,7 +224,7 @@ if __name__ == "__main__":
 
 </sample-output>
 
-Now, let's find out what makes a series of items "comprehendible". In the previous part we learnt how to make our own classes iterable. It is exactly this same feature which also allows for list comprehensions. If your own class is iterable, it can be used as the basis of a list comprehension statement. The following class definitions are copied directly from [part 10](/part-10/3-oo-programming-techniques#iterators):
+Endi elementlar ketma-ketligini nima "comprehension uchun yaroqli" qilishini aniqlaymiz. Oldingi qismda biz o'z sinflarimizni iteratsiya qilinadigan qilishni o'rgandik. Aynan shu xususiyat list comprehension-larga ham imkon beradi. Agar sizning sinfingiz iteratsiya qilinadigan bo'lsa, u list comprehension ifodasi uchun asos bo'la oladi. Quyidagi sinf ta'riflari to'g'ridan-to'g'ri [10-qismdan](/part-10/3-oo-programming-techniques#iterators) ko'chirilgan:
 
 ```python
 class Book:
@@ -279,15 +279,15 @@ if __name__ == "__main__":
 
 ```
 
-<programming-exercise name='Products in shopping list' tmcname='part11-09_products_in_shopping_list'>
+<programming-exercise name="Xaridlar ro'yxatidagi mahsulotlar" tmcname='part11-09_products_in_shopping_list'>
 
-In part 10 you created an [iterable shopping list](/part-10/3-oo-programming-techniques#programming-exercise-an-iterable-shopping-list), and we just learnt that an object created from an iterable class can be used with list comprehensions. The exercise template contains a stripped down version of the `ShoppingList` with just enough functionality to fulfil the requirements of this exercise.
+10-qismda siz [iteratsiya qilinadigan xaridlar ro'yxatini](/part-10/3-oo-programming-techniques#programming-exercise-an-iterable-shopping-list) yaratdingiz va biz hozirgina iteratsiya qilinadigan sinfdan yaratilgan obyektni list comprehension-lar bilan ishlatish mumkinligini o'rgandik. Mashq shablonida `ShoppingList` sinfining soddalashtirilgan versiyasi bor, u ushbu mashq talablarini bajarish uchun yetarli funksionallikka ega.
 
-Please write a function named `products_in_shopping_list(shopping_list, amount: int)` which takes a ShoppingList object and an integer value as its arguments. The function returns a list of product names. The list should include only the products with at least the number of items specified by the `amount` parameter.
+Iltimos, ShoppingList obyekti va butun sonni argument sifatida qabul qiladigan `products_in_shopping_list(shopping_list, amount: int)` nomli funksiya yozing. Funksiya mahsulot nomlari ro'yxatini qaytaradi. Ro'yxatga faqat `amount` parametrida ko'rsatilgan miqdordan kam bo'lmagan mahsulotlar kiritilishi kerak.
 
-The function should be implemented using list comprehensions. The maximum length of the function is two lines of code, including the header line beginning with the `def` keyword. The `ShoppingList` class definition should _not_ be modified.
+Funksiya list comprehension-lar yordamida amalga oshirilishi kerak. Funksiyaning maksimal uzunligi ikki qator kod, `def` kalit so'zi bilan boshlanuvchi sarlavha qatori ham shunga kiradi. `ShoppingList` sinf ta'rifini o'zgartirish _mumkin emas_.
 
-The function should work as follows:
+Funksiya quyidagicha ishlashi kerak:
 
 ```python
 my_list = ShoppingList()
@@ -311,17 +311,17 @@ alcohol free beer
 
 </programming-exercise>
 
-<programming-exercise name='Price difference of cheaper properties' tmcname='part11-10_cheaper_properties'>
+<programming-exercise name="Arzonroq ko'chmas mulklarning narx farqi" tmcname='part11-10_cheaper_properties'>
 
-This exercise is a slightly modified version of the exercise [Comparing properties](/part-9/1-objects-and-references#programming-exercise-comparing-properties) from part 9.
+Bu mashq 9-qismdagi [Mulklarni solishtirish](/part-9/1-objects-and-references#programming-exercise-comparing-properties) mashqining ozgina o'zgartirilgan versiyasi.
 
-Please write a function named `cheaper_properties(properties: list, reference: RealProperty)` which takes a list of properties and a single RealProperty object as its arguments. The function should return a list containing only those properties in the original list which are cheaper than the reference property, along with the price difference. The items in the returned list should be tuples, where the first item is the property itself and the second is the difference in price.
+Iltimos, mulklar ro'yxatini va bitta RealProperty obyektini argument sifatida qabul qiladigan `cheaper_properties(properties: list, reference: RealProperty)` nomli funksiya yozing. Funksiya asl ro'yxatdagi faqat andoza mulkdan (reference) arzonroq bo'lgan mulklarni, narx farqi bilan birga o'z ichiga olgan ro'yxatni qaytarishi kerak. Qaytariladigan ro'yxatdagi elementlar tuple (kortej) bo'lishi kerak, ularning birinchi elementi mulkning o'zi, ikkinchisi esa narx farqi.
 
-The function should be implemented using list comprehensions. The maximum length of the function is two lines of code, including the header line beginning with the `def` keyword.
+Funksiya list comprehension-lar yordamida amalga oshirilishi kerak. Funksiyaning maksimal uzunligi ikki qator kod, `def` kalit so'zi bilan boshlanuvchi sarlavha qatori ham shunga kiradi.
 
-The code for the `RealProperty` class is included in the exercise template and should not be changed.
+`RealProperty` sinfining kodi mashq shablonida mavjud va uni o'zgartirmaslik kerak.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 a1 = RealProperty(1, 16, 5500, "Central studio")
@@ -350,13 +350,13 @@ Loft in a small town                           price difference 16500 euros
 
 </programming-exercise>
 
-## Comprehensions and dictionaries
+## Comprehension-lar va lug'atlar
 
-There is nothing intrinsically "listey" about comprehensions. The result is a list because the comprehension statement is encased in square brackets, which indicate a Python list. Comprehensions work just as well with Python dictionaries if you use curly brackets instead. Remember, though, that dictionaries require key-value pairs. Both must be specified when a dictionary is created, also with comprehensions.
+Comprehension-larda tabiatan "ro'yxatga xos" hech narsa yo'q. Natija ro'yxat bo'ladi, chunki comprehension ifodasi Python ro'yxatini bildiruvchi kvadrat qavslar ichiga olingan. Agar buning o'rniga figurali qavslardan foydalansangiz, comprehension-lar Python lug'atlari (dictionary) bilan ham xuddi shunday yaxshi ishlaydi. Shuni esdan chiqarmangki, lug'atlar kalit-qiymat juftliklarini talab qiladi. Lug'at yaratilganda, comprehension-lar bilan ham, ikkalasi ham ko'rsatilishi kerak.
 
-The basis of a comprehension can be any iterable series, be it a list, a string, a tuple, a dictionary, any of your own iterable classes, and so forth.
+Comprehension asosi istalgan iteratsiya qilinadigan ketma-ketlik bo'lishi mumkin: ro'yxat, satr, tuple, lug'at, o'zingizning istalgan iteratsiya qilinadigan sinfingiz va hokazo.
 
-In the following example we use a string as the basis of a dictionary. The dictionary contains all the unique characters in the string, along with the number of times they occurred:
+Quyidagi misolda biz satrni lug'at uchun asos sifatida ishlatamiz. Lug'at satrdagi barcha noyob belgilarni va ularning necha marta uchraganini o'z ichiga oladi:
 
 ```python
 sentence = "hello there"
@@ -371,11 +371,11 @@ print(char_counts)
 
 </sample-output>
 
-The principle of the comprehension statement is exactly the same as with lists, but instead of a single value, the expression now consists of a key and a value. The general syntax looks like this:
+Comprehension ifodasining tamoyili ro'yxatlardagi bilan aynan bir xil, ammo endi ifoda bitta qiymat o'rniga kalit va qiymatdan iborat. Umumiy sintaksis quyidagicha ko'rinadi:
 
 `{<key expression> : <value expression> for <item> in <series>}`
 
-To finish off this section, lets take a look at factorials again. This time we store the results in a dictionary. The number itself is the key, while the value is the result of the factorial from our function:
+Ushbu bo'limni yakunlash uchun faktoriallarga yana bir nazar tashlaymiz. Bu safar natijalarni lug'atda saqlaymiz. Sonning o'zi kalit, qiymat esa funksiyamiz hisoblagan faktorial natijasi:
 
 ```python
 def factorial(n: int):
@@ -398,13 +398,13 @@ if __name__ == "__main__":
 
 </sample-output>
 
-<programming-exercise name='Lengths of strings' tmcname='part11-11_lengths_of_strings'>
+<programming-exercise name='Satrlar uzunliklari' tmcname='part11-11_lengths_of_strings'>
 
-Please write a function named `lengths(strings: list)` which takes a list of strings as its argument. The function should return a _dictionary_ with the strings in the list as the keys and their lengths as the values.
+Iltimos, satrlar ro'yxatini argument sifatida qabul qiladigan `lengths(strings: list)` nomli funksiya yozing. Funksiya ro'yxatdagi satrlarni kalit, ularning uzunliklarini qiymat sifatida o'z ichiga olgan _lug'atni_ qaytarishi kerak.
 
-The function should be implemented with a dictionary comprehension. The maximum length of the function is two lines of code, including the header line beginning with the `def` keyword.
+Funksiya dictionary comprehension yordamida amalga oshirilishi kerak. Funksiyaning maksimal uzunligi ikki qator kod, `def` kalit so'zi bilan boshlanuvchi sarlavha qatori ham shunga kiradi.
 
-The function should work as follows:
+Funksiya quyidagicha ishlashi kerak:
 
 ```python
 word_list = ["once", "upon" , "a", "time", "in"]
@@ -422,11 +422,11 @@ print(word_lengths)
 
 </programming-exercise>
 
-<programming-exercise name='Most common words' tmcname='part11-12_most_common_words'>
+<programming-exercise name="Eng ko'p uchraydigan so'zlar" tmcname='part11-12_most_common_words'>
 
-Please write a function named `most_common_words(filename: str, lower_limit: int)` which takes a filename and an integer value for a lower limit as its arguments. The function should return a dictionary containing the occurrences of the words which appear at least the number of times specified in the `lower_limit` parameter.
+Iltimos, fayl nomini va quyi chegara uchun butun qiymatni argument sifatida qabul qiladigan `most_common_words(filename: str, lower_limit: int)` nomli funksiya yozing. Funksiya `lower_limit` parametrida ko'rsatilgan martadan kam bo'lmagan holda uchraydigan so'zlarning uchrashlar sonini o'z ichiga olgan lug'atni qaytarishi kerak.
 
-For example, say the function was used to process a file named _comprehensions.txt_ with the following contents:
+Masalan, funksiya quyidagi mazmunga ega _comprehensions.txt_ nomli faylni qayta ishlash uchun ishlatilgan deylik:
 
 ```txt
 List comprehension is an elegant way to define and create lists based on existing lists.
@@ -435,7 +435,7 @@ However, we should avoid writing very long list comprehensions in one line to en
 Remember, every list comprehension can be rewritten in for loop, but every for loop can’t be rewritten in the form of list comprehension.
 ```
 
-When the function is called with the arguments `most_common_words("comprehensions.txt", 3)` it should return
+Funksiya `most_common_words("comprehensions.txt", 3)` argumentlari bilan chaqirilganda u quyidagini qaytarishi kerak
 
 <sample-output>
 
@@ -443,8 +443,8 @@ When the function is called with the arguments `most_common_words("comprehension
 
 </sample-output>
 
-NB: the case of letters affects the results, and all inflected forms are unique words in this exercise. That is, the words `List`, `lists` and `list` are each separate words here, and only `list` has enough occurrences to make it to the returned list. All punctutation should be removed before counting up the occurrences.
+Eslatma: harflar registri natijalarga ta'sir qiladi va ushbu mashqda so'zning barcha shakllari alohida so'z hisoblanadi. Ya'ni `List`, `lists` va `list` so'zlari bu yerda alohida so'zlar, va faqat `list` qaytariladigan lug'atga kirish uchun yetarli marta uchraydi. Uchrashlarni sanashdan oldin barcha tinish belgilarini olib tashlash kerak.
 
-It is up to you to decide how to implement this. The easiest way would likely be to make use of list and dictionary comprehensions.
+Buni qanday amalga oshirishni o'zingiz hal qilasiz. Eng oson yo'li, ehtimol, list va dictionary comprehension-lardan foydalanish bo'ladi.
 
 </programming-exercise>

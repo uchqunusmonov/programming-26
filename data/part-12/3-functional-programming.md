@@ -1,39 +1,39 @@
 ---
 path: '/part-12/3-functional-programming'
-title: 'Functional programming'
+title: "Funksional dasturlash"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what functional programming means
-- You will be able to make use of the functions `map`, `reduce` and `filter` in your own programs
+- Siz funksional dasturlash (functional programming) nimani anglatishini bilib olasiz
+- Siz `map`, `reduce` va `filter` funksiyalaridan (function) o'z dasturlaringizda foydalana olasiz
 
 </text-box>
 
-Functional programming refers to a _programming paradigm_ which avoids changes in program state as much as possible. Variables are generally avoided. Instead, chains of function calls form the backbone of the program.
+Funksional dasturlash _dasturlash paradigmasi_ (programming paradigm) bo'lib, u dastur holatidagi o'zgarishlardan iloji boricha qochadi. O'zgaruvchilardan (variable) odatda qochiladi. Buning o'rniga dasturning asosini funksiya chaqiruvlari zanjirlari tashkil qiladi.
 
-Lambda expressions and different types of comprehensions are common techniques in the functional programming style, as they let you process data without storing it in variables, so that the state of the program does not change. For example, a lambda expression is for all intents and purposes a function, but we do not need to store a named reference to it anywhere.
+Lambda ifodalari (lambda expression) va turli xil comprehension-lar funksional dasturlash uslubida keng tarqalgan texnikalar hisoblanadi, chunki ular ma'lumotlarni o'zgaruvchilarda saqlamasdan qayta ishlashga imkon beradi, shunda dastur holati o'zgarmaydi. Masalan, lambda ifodasi barcha maqsadlarda funksiyaning o'zi, lekin biz unga nomlangan havolani biror joyda saqlashimiz shart emas.
 
-As mentioned above, functional programming is a programming paradigm, or a style of programming. There are many different programming paradigms, and we've already come across some of them:
+Yuqorida aytilganidek, funksional dasturlash dasturlash paradigmasi, ya'ni dasturlash uslubidir. Turli dasturlash paradigmalari ko'p, va ularning ba'zilariga biz allaqachon duch kelganmiz:
 
-* imperative programming, where the program consists of a sequence of commands which is executed in order
-* procedural programming, where the program is grouped into procedures or sub-programs
-* object-oriented programming, where the program and its state is stored in objects defined in classes.
+* imperativ dasturlash (imperative programming), bunda dastur tartib bilan bajariladigan buyruqlar ketma-ketligidan iborat
+* protsedurali dasturlash (procedural programming), bunda dastur protseduralar yoki quyi dasturlarga guruhlanadi
+* obyektga yo'naltirilgan dasturlash (object-oriented programming), bunda dastur va uning holati sinflarda (class) ta'riflangan obyektlarda (object) saqlanadi.
 
-There are differing opinions on the divisions between the different paradigms; for example, some maintain that imperative and procedural programming mean the same thing, while others place imperative programming as an umbrella term which covers both procedural and object-oriented programming. Th terminology and divisions are not that important, and neither is strictly sticking to one or the other paradigm, but it is important to understand that such different approaches exist, as they affect the choices programmers make.
+Turli paradigmalar orasidagi chegaralar haqida turlicha fikrlar bor, masalan, ba'zilar imperativ va protsedurali dasturlash bir xil narsani anglatadi deb hisoblasa, boshqalar imperativ dasturlashni protsedurali va obyektga yo'naltirilgan dasturlashni qamrab oladigan umumiy atama deb biladi. Atamalar va bo'linishlar unchalik muhim emas, shuningdek, qat'iy ravishda bir paradigmaga yopishib olish ham muhim emas, lekin bunday turli yondashuvlar mavjudligini tushunish muhim, chunki ular dasturchilar qiladigan tanlovlarga ta'sir qiladi.
 
-Many programming languages are designed with one or the other programming paradigm in mind, but Python is a rather versatile programming language, and allows for following several different programming paradigms, even within a single program. This lets us choose the most efficient and clear method for solving each problem.
+Ko'plab dasturlash tillari u yoki bu dasturlash paradigmasini hisobga olib yaratilgan, lekin Python ancha ko'p qirrali dasturlash tili bo'lib, hatto bitta dastur ichida ham bir nechta turli dasturlash paradigmalariga amal qilishga imkon beradi. Bu bizga har bir muammoni hal qilish uchun eng samarali va tushunarli usulni tanlash imkonini beradi.
 
-Let's have a look at some functional programming tools provided by Python.
+Keling, Python taqdim etadigan ba'zi funksional dasturlash vositalarini ko'rib chiqaylik.
 
 ## map
 
-The `map` function executes some operation on each item in an iterable series. This sounds a lot like the effect a comprehension has, but the syntax is different.
+`map` funksiyasi iteratsiya qilinadigan ketma-ketlikdagi har bir element ustida qandaydir amalni bajaradi. Bu comprehension-ning ta'siriga juda o'xshab eshitiladi, lekin sintaksis boshqacha.
 
-Let's assume we have list of strings which we want to convert into a list of integers:
+Faraz qilaylik, bizda satrlar (string) ro'yxati (list) bor va uni butun sonlar (integer) ro'yxatiga aylantirmoqchimiz:
 
 ```python
 str_list = ["123","-10", "23", "98", "0", "-110"]
@@ -58,13 +58,13 @@ for number in integers:
 
 </sample-output>
 
-The general syntax for the `map` function is
+`map` funksiyasining umumiy sintaksisi
 
 `map(<function>, <series>)`
 
-where `function` is the operation we want to execute on each item in the `series`.
+bu yerda `function` biz `series` dagi har bir element ustida bajarmoqchi bo'lgan amal.
 
-The `map` function returns an object of type `map`, which is iterable, and can be converted into a list:
+`map` funksiyasi `map` turidagi obyektni qaytaradi, u iteratsiya qilinadigan va ro'yxatga aylantirilishi mumkin:
 
 ```python
 def capitalize(my_string: str):
@@ -86,9 +86,9 @@ print(capitalized_list)
 
 </sample-output>
 
-As you can see from the examples above, the `map` function accepts both an anonymous lambda function and a named function defined with the `def` keyword.
+Yuqoridagi misollardan ko'rinib turibdiki, `map` funksiyasi ham anonim lambda funksiyasini, ham `def` kalit so'zi bilan ta'riflangan nomlangan funksiyani qabul qiladi.
 
-We could achieve the same result with a list comprehension:
+Xuddi shu natijaga list comprehension bilan ham erishishimiz mumkin edi:
 
 ```python
 def capitalize(my_string: str):
@@ -102,9 +102,9 @@ capitalized_list = [capitalize(item) for item in test_list]
 print(capitalized_list)
 ```
 
-...or we could go through the original list with a `for` loop and save the processed items in a new list with the `append` method. Typically, in programming there are many different solutions to each problem. There are rarely any absolutely right or wrong answers. Knowing many different approaches helps you choose the most appropriate one for each situation, or one that best suits your own tastes.
+...yoki asl ro'yxat bo'ylab `for` loop (sikl) bilan o'tib, qayta ishlangan elementlarni `append` metodi (method) bilan yangi ro'yxatda saqlashimiz mumkin edi. Odatda dasturlashda har bir muammoning ko'plab turli yechimlari bor. Mutlaqo to'g'ri yoki noto'g'ri javoblar kamdan-kam bo'ladi. Ko'plab turli yondashuvlarni bilish har bir vaziyat uchun eng mosini yoki o'z didingizga eng ko'p mos keladiganini tanlashga yordam beradi.
 
-It is worth pointing out that the `map` function does not return a list, but an _iterator_ object of type map. An iterator behaves in many ways like a list, but there are exceptions, as can be seen in the following example:
+Shuni ta'kidlash joizki, `map` funksiyasi ro'yxatni emas, balki map turidagi _iterator_ obyektini qaytaradi. Iterator ko'p jihatdan ro'yxatga o'xshab ishlaydi, lekin istisnolar bor, buni quyidagi misolda ko'rish mumkin:
 
 ```python
 def capitalize(my_string: str):
@@ -125,7 +125,7 @@ for word in capitalized:
   print(word)
 ```
 
-This would print out the following:
+Bu quyidagini chop etadi:
 
 <sample-output>
 
@@ -137,9 +137,9 @@ print the same again:
 
 </sample-output>
 
-Above we tried to print out the contents of the `map` iterator twice, but the second attempt produced no printout. The reason is that `map` is an iterator; passing through it with a `for` loop "depletes" it, much like a generator is depleted once its maximum value is reached. Once the items in the iterator have been traversed with a `for` loop, there is nothing left to go through.
+Yuqorida biz `map` iterator-ining mazmunini ikki marta chop etishga urindik, lekin ikkinchi urinish hech narsa chop etmadi. Sababi shuki, `map` iterator, uni `for` siklida bir marta o'tib chiqish uni "tugatadi", xuddi generator maksimal qiymatiga yetgandan keyin tugagani kabi. Iterator-dagi elementlar `for` sikli bilan aylanib chiqilgandan keyin, o'tish uchun hech narsa qolmaydi.
 
-If you need to go through the contents of a `map` iterator more than once, you could, for example, convert the map into a list:
+Agar `map` iterator-ining mazmunini bir martadan ko'proq aylanib chiqish kerak bo'lsa, masalan, map-ni ro'yxatga aylantirishingiz mumkin:
 
 ```python
 test_list = ["first", "second", "third", "fourth"]
@@ -169,9 +169,9 @@ Fourth
 
 </sample-output>
 
-## The map function and your own classes
+## map funksiyasi va o'z sinflaringiz
 
-You can naturally also process instances of your own classes with the `map` function. There are no special gimmicks involved, as you can see in the example below:
+Tabiiyki, o'z sinflaringiz nusxalarini (instance) ham `map` funksiyasi bilan qayta ishlashingiz mumkin. Hech qanday maxsus hiyla yo'q, buni quyidagi misolda ko'rishingiz mumkin:
 
 ```python
 class BankAccount:
@@ -213,21 +213,21 @@ Mary Millionaire
 
 </sample-output>
 
-Here we first collect the names of the account holders with the `map` function. An anonymous lambda function is used to retrieve the value of the `name` attribute from each BankAccount object:
+Bu yerda avval hisob egalarining ismlarini `map` funksiyasi bilan to'playmiz. Har bir BankAccount obyektidan `name` atributining (attribute) qiymatini olish uchun anonim lambda funksiyasidan foydalaniladi:
 
 ```python
 clients = map(lambda t: t.name, accounts)
 ```
 
-Similarly, the balance of each BankAccount is collected. The lambda function looks a bit different, because the balance is retrieved with a method call, not from the attribute directly:
+Xuddi shunday, har bir BankAccount balansi ham to'planadi. Lambda funksiyasi biroz boshqacha ko'rinadi, chunki balans to'g'ridan-to'g'ri atributdan emas, metod chaqiruvi orqali olinadi:
 
 ```python
 balances = map(lambda t: t.get_balance(), accounts)
 ```
 
-<programming-exercise name='Attempted courses' tmcname='part12-11_attempted_courses'>
+<programming-exercise name="Urinilgan kurslar" tmcname='part12-11_attempted_courses'>
 
-The exercise template contains the class definition for a `CourseAttempt`. It works like this:
+Mashq shablonida `CourseAttempt` sinfining ta'rifi bor. U quyidagicha ishlaydi:
 
 ```python
 attempt = CourseAttempt("Peter Python", "Introduction to Programming", 5)
@@ -246,9 +246,9 @@ Peter Python, grade for the course Introduction to Programming 5
 
 </sample-output>
 
-## Names of students
+## Talabalar ismlari
 
-Please write a function named `names_of_students(attempts: list)` which takes a list of CourseAttempt objects as its argument. The function should return a new list with the names of the students who have attempted the course.
+Iltimos, CourseAttempt obyektlari ro'yxatini argument sifatida qabul qiladigan `names_of_students(attempts: list)` nomli funksiya yozing. Funksiya kursga urinib ko'rgan talabalarning ismlaridan iborat yangi ro'yxatni qaytarishi kerak.
 
 ```python
 s1 = CourseAttempt("Peter Python", "Introduction to Programming", 3)
@@ -267,11 +267,11 @@ Peter Python
 
 </sample-output>
 
-Please implement the function using the `map` function.
+Iltimos, funksiyani `map` funksiyasi yordamida amalga oshiring.
 
-## Courses
+## Kurslar
 
-Please write a function named `course_names(attempts: list)` which takes a list of CourseAttempt objects as its argument. The function should return a new list containing the names of the courses on the original list in alphabetical order. Each course name should appear only once on the list.
+Iltimos, CourseAttempt obyektlari ro'yxatini argument sifatida qabul qiladigan `course_names(attempts: list)` nomli funksiya yozing. Funksiya asl ro'yxatdagi kurs nomlarini alifbo tartibida o'z ichiga olgan yangi ro'yxatni qaytarishi kerak. Har bir kurs nomi ro'yxatda faqat bir marta uchrashi kerak.
 
 ```python
 s1 = CourseAttempt("Peter Python", "Introduction to Programming", 3)
@@ -288,15 +288,15 @@ Introduction to Programming
 
 </sample-output>
 
-Please implement the function using the `map` function. That alone will likely not be enough, however. You will need something else, too, to make sure the course names are unique.
+Iltimos, funksiyani `map` funksiyasi yordamida amalga oshiring. Biroq buning o'zi, ehtimol, yetarli bo'lmaydi. Kurs nomlari noyob bo'lishini ta'minlash uchun sizga yana boshqa narsa ham kerak bo'ladi.
 
 </programming-exercise>
 
 ## filter
 
-The built-in Python function `filter` is similar to the `map` function, but, as the name implies, it doesn't take all the items from the source. Instead, it filters them with a criterion function, which is passed as an argument. If the criterion function returns `True`, the item is selected.
+Python-ning o'rnatilgan `filter` funksiyasi `map` funksiyasiga o'xshaydi, lekin nomidan ko'rinib turibdiki, u manbadagi barcha elementlarni olmaydi. Buning o'rniga u elementlarni argument sifatida uzatilgan mezon funksiyasi bilan filtrlaydi. Agar mezon funksiyasi `True` qaytarsa, element tanlanadi.
 
-Let's look at an example using `filter`:
+Keling, `filter` ishlatilgan misolni ko'raylik:
 
 ```python
 integers = [1, 2, 3, 5, 6, 4, 9, 10, 14, 15]
@@ -317,7 +317,7 @@ for number in even_numbers:
 
 </sample-output>
 
-It might make the above example a bit clearer if we used a named function instead:
+Agar buning o'rniga nomlangan funksiyadan foydalansak, yuqoridagi misol biroz tushunarliroq bo'lishi mumkin:
 
 ```python
 def is_it_even(number: int):
@@ -333,9 +333,9 @@ for number in even_numbers:
     print(number)
 ```
 
-These two programs are functionally completely identical. It is mostly a matter of opinion which you consider the better approach.
+Bu ikkala dastur funksional jihatdan mutlaqo bir xil. Qaysi birini yaxshiroq yondashuv deb hisoblash ko'proq fikr masalasi.
 
-Let's have a look at another filtering example. This program models fishes, and selects only those which weigh at least 1000 grams:
+Keling, filtrlashning yana bir misolini ko'raylik. Bu dastur baliqlarni modellashtiradi va faqat kamida 1000 gramm og'irlikdagilarini tanlaydi:
 
 ```python
 class Fish:
@@ -370,15 +370,15 @@ Cod (2449 g.)
 
 </sample-output>
 
-We could just as well use a list comprehension and achieve the same result:
+Xuddi shunday list comprehension-dan foydalanib, bir xil natijaga erishishimiz mumkin edi:
 
 ```python
 over_a_kilo = [fish for fish in fishes if fish.weight >= 1000]
 ```
 
-## The return value of filter is an iterator
+## filter-ning qaytariladigan qiymati iterator hisoblanadi {#the-return-value-of-filter-is-an-iterator}
 
-The `filter` function resembles the `map` function in also that it returns an _iterator_. There are situations where you should be especially careful with `filter` as iterators can only be traversed once. So, trying to print out the collection of large fishes twice will not work quite as straightforwardly as you might think:
+`filter` funksiyasi `map` funksiyasiga _iterator_ qaytarishi bilan ham o'xshaydi. `filter` bilan ayniqsa ehtiyot bo'lish kerak bo'lgan holatlar bor, chunki iterator-larni faqat bir marta aylanib chiqish mumkin. Shunday ekan, katta baliqlar to'plamini ikki marta chop etishga urinish siz o'ylagandek oddiy ishlamaydi:
 
 ```python
 f1 = Fish("Pike", 1870)
@@ -400,7 +400,7 @@ for Fish in over_a_kilo:
     print(Fish)
 ```
 
-This would print out the following:
+Bu quyidagini chop etadi:
 
 <sample-output>
 
@@ -411,7 +411,7 @@ print the same again:
 
 </sample-output>
 
-If you need to go through the contents of a `filter` iterator more than once, you could convert the result into a list:
+Agar `filter` iterator-ining mazmunini bir martadan ko'proq aylanib chiqish kerak bo'lsa, natijani ro'yxatga aylantirishingiz mumkin:
 
 ```python
 fishes = [f1, f2, f3, f4, f5]
@@ -420,13 +420,13 @@ fishes = [f1, f2, f3, f4, f5]
 over_a_kilo = list(filter(lambda fish : fish.weight >= 1000, fishes))
 ```
 
-<programming-exercise name='Filtering attempts' tmcname='part12-12_filtering_attempts'>
+<programming-exercise name='Urinishlarni filtrlash' tmcname='part12-12_filtering_attempts'>
 
-In this exercise we will continue with the `CourseAttempt` class.
+Ushbu mashqda biz `CourseAttempt` sinfi bilan davom etamiz.
 
-## Accepted attempts
+## Qabul qilingan urinishlar
 
-Please write a function named `accepted(attempts: list)` which takes a list of CourseAttempt objects as its argument. The function should return a new list of CourseAttempt objects, including only those items from the original list whose grade is at least 1.
+Iltimos, CourseAttempt obyektlari ro'yxatini argument sifatida qabul qiladigan `accepted(attempts: list)` nomli funksiya yozing. Funksiya asl ro'yxatdan faqat bahosi kamida 1 bo'lgan elementlarni o'z ichiga olgan CourseAttempt obyektlarining yangi ro'yxatini qaytarishi kerak.
 
 ```python
 s1 = CourseAttempt("Peter Python", "Introduction to Programming", 3)
@@ -444,11 +444,11 @@ Olivia C. Objective grade for the course Introduction to Programming 5
 
 </sample-output>
 
-Please implement the function using the `filter` function.
+Iltimos, funksiyani `filter` funksiyasi yordamida amalga oshiring.
 
-## Attempts with grade
+## Baho bo'yicha urinishlar
 
-Please write a function named `attempts_with_grade(attempts: list, grade: int)` which takes a list of CourseAttempt objects and an integer as its arguments. The function should return a new list containing only those CourseAttempt objects from the original list whose grade matches the second argument.
+Iltimos, CourseAttempt obyektlari ro'yxatini va butun sonni argument sifatida qabul qiladigan `attempts_with_grade(attempts: list, grade: int)` nomli funksiya yozing. Funksiya asl ro'yxatdan faqat bahosi ikkinchi argumentga mos keladigan CourseAttempt obyektlarini o'z ichiga olgan yangi ro'yxatni qaytarishi kerak.
 
 ```python
 s1 = CourseAttempt("Peter Python", "Introduction to Programming", 3)
@@ -468,11 +468,11 @@ Olivia C. Objective, grade for the course Data Structures and Algorithms 3
 
 </sample-output>
 
-Please implement the function using the `filter` function.
+Iltimos, funksiyani `filter` funksiyasi yordamida amalga oshiring.
 
-## Students who passed the course
+## Kursdan o'tgan talabalar
 
-Please write a function named `passed_students(attempts: list, course: str)` which takes a list of CourseAttempt objects and a course name as its arguments. The function should return an _alphabetically ordered_ list of names of those students who passed the course, i.e. their grade for the given course was higher than 0.
+Iltimos, CourseAttempt obyektlari ro'yxatini va kurs nomini argument sifatida qabul qiladigan `passed_students(attempts: list, course: str)` nomli funksiya yozing. Funksiya kursdan o'tgan, ya'ni berilgan kurs bo'yicha bahosi 0 dan yuqori bo'lgan talabalarning ismlaridan iborat _alifbo tartibida saralangan_ ro'yxatni qaytarishi kerak.
 
 ```python
 s1 = CourseAttempt("Peter Python", "Introduction to Programming", 3)
@@ -491,17 +491,17 @@ Olivia C. Objective
 
 </sample-output>
 
-Please implement the function using the `filter` and `map` functions.
+Iltimos, funksiyani `filter` va `map` funksiyalari yordamida amalga oshiring.
 
 </programming-exercise>
 
 ## reduce
 
-A third cornerstone function in this introduction to functional programming principles is `reduce`, from the `functools` module. As the name implies, its purpose is to _reduce_ the items in a series into a single value.
+Funksional dasturlash tamoyillari bilan ushbu tanishuvdagi uchinchi asosiy funksiya `functools` modulidagi (module) `reduce` funksiyasidir. Nomidan ko'rinib turibdiki, uning maqsadi ketma-ketlikdagi elementlarni bitta qiymatga _kamaytirish_ (reduce) dir.
 
-The `reduce` function starts with an operation and an initial value. It performs the given operation on each item in the series in turn, so that the value changes at each step. Once all items have been processed, the resulting value is returned.
+`reduce` funksiyasi amal va boshlang'ich qiymatdan boshlanadi. U berilgan amalni ketma-ketlikdagi har bir element ustida navbat bilan bajaradi, shunda qiymat har bir qadamda o'zgaradi. Barcha elementlar qayta ishlangandan so'ng, hosil bo'lgan qiymat qaytariladi.
 
-We have done summation of lists of integers in different ways before, but here we have an example with the help of the `reduce` function. Notice the `import` statement; in Python versions 3 and higher it is necessary to access the `reduce` function. In older Python versions the `import` statement was not needed, so you may come across examples without it online.
+Biz butun sonlar ro'yxatlarini yig'ishni avval turli usullar bilan bajarganmiz, lekin bu yerda `reduce` funksiyasi yordamidagi misol bor. `import` operatoriga (statement) e'tibor bering; Python 3 va undan yuqori versiyalarda `reduce` funksiyasiga kirish uchun bu zarur. Eski Python versiyalarida `import` operatori kerak emas edi, shuning uchun internetda uning o'rnisiz misollarga duch kelishingiz mumkin.
 
 ```python
 from functools import reduce
@@ -519,17 +519,17 @@ print(sum_of_numbers)
 
 </sample-output>
 
-Let's take a closer look at what's happening here. The `reduce` function takes three arguments: a function, a series of items, and an initial value. In this case, the series is a list of integers, and as we are calculating a sum, a suitable initial value is zero.
+Keling, bu yerda nima sodir bo'layotganini batafsilroq ko'rib chiqaylik. `reduce` funksiyasi uchta argument qabul qiladi: funksiya, elementlar ketma-ketligi va boshlang'ich qiymat. Bu holda ketma-ketlik butun sonlar ro'yxati, va biz yig'indini hisoblayotganimiz uchun mos boshlang'ich qiymat nol.
 
-The first argument is a function, which represents the operation we want to perform on each item. Here the function is an anonymous lambda function:
+Birinchi argument funksiya bo'lib, u har bir element ustida bajarmoqchi bo'lgan amalimizni ifodalaydi. Bu yerda funksiya anonim lambda funksiyasi:
 
 ```python
 lambda reduced_sum, item: reduced_sum + item
 ```
 
-This function takes two arguments: the current reduced value and the item whose turn it is to be processed. These are used to calculate a new value for the reduced value. In this case the new value is the sum of the old value and the current item.
+Bu funksiya ikkita argument qabul qiladi: joriy kamaytirilgan qiymat va qayta ishlanish navbati kelgan element. Ular kamaytirilgan qiymat uchun yangi qiymatni hisoblashda ishlatiladi. Bu holda yangi qiymat eski qiymat va joriy elementning yig'indisi.
 
-It may be easier to comprehend what the `reduce` function actually does if we use a normal named function instead of a lambda function. That way we can also include helpful printouts:
+Agar lambda funksiyasi o'rniga oddiy nomlangan funksiyadan foydalansak, `reduce` funksiyasi aslida nima qilayotganini tushunish osonroq bo'lishi mumkin. Shunday qilib, foydali chop etishlarni ham qo'shishimiz mumkin:
 
 ```python
 from functools import reduce
@@ -547,7 +547,7 @@ sum_of_numbers = reduce(sum_helper, my_list, 0)
 print(sum_of_numbers)
 ```
 
-The program prints out:
+Dastur quyidagini chop etadi:
 
 <sample-output>
 
@@ -559,11 +559,11 @@ the reduced sum is now 6, next item is 5
 
 </sample-output>
 
-First, the function takes care of the item with value 2. To begin with, the reduced sum is 0, which is the initial value passed to the `reduce` function. The function calculates and returns the sum of these two: `0 + 2 = 2`.
+Avval funksiya qiymati 2 bo'lgan elementni qayta ishlaydi. Boshida kamaytirilgan yig'indi 0, bu `reduce` funksiyasiga uzatilgan boshlang'ich qiymat. Funksiya bu ikkalasining yig'indisini hisoblab qaytaradi: `0 + 2 = 2`.
 
-This is the value stored in `reduced_sum` as the `reduce` function processes the next item on the list, with value 3. The function calculates and returns the sum of these two: `2 + 3 = 5`. This result is then used when processing the next item, and so forth, and so forth.
+Bu `reduce` funksiyasi ro'yxatdagi qiymati 3 bo'lgan keyingi elementni qayta ishlaganda `reduced_sum` da saqlanadigan qiymat. Funksiya bu ikkalasining yig'indisini hisoblab qaytaradi: `2 + 3 = 5`. Keyin bu natija navbatdagi elementni qayta ishlashda ishlatiladi va hokazo, va hokazo.
 
-Now, summation is simple, as there is even the built-in `sum` function for this purpose. But how about multiplication? Only minor changes are needed to create a reduced product:
+Yig'ish oddiy, chunki bu maqsad uchun hatto o'rnatilgan `sum` funksiyasi ham bor. Lekin ko'paytirish-chi? Kamaytirilgan ko'paytma yaratish uchun faqat kichik o'zgarishlar kerak:
 
 ```python
 from functools import reduce
@@ -581,11 +581,11 @@ print(product_of_list)
 
 </sample-output>
 
-As we are dealing with multiplication the initial value is not zero. Instead, we use 1. What would happen if we used 0 as the initial value?
+Biz ko'paytirish bilan ishlayotganimiz uchun boshlang'ich qiymat nol emas. Buning o'rniga 1 dan foydalanamiz. Agar boshlang'ich qiymat sifatida 0 dan foydalansak nima bo'lardi?
 
-Above we have dealt largely with integers, but `map`, `filter` and `reduce` can all handle a collection of objects of any type.
+Yuqorida biz asosan butun sonlar bilan ishladik, lekin `map`, `filter` va `reduce` ning hammasi har qanday turdagi obyektlar to'plamini qayta ishlay oladi.
 
-As an example, let's generate a sum total of the balances of all accounts in a bank, with the help of `reduce`:
+Misol tariqasida, `reduce` yordamida bankdagi barcha hisoblar balanslarining umumiy yig'indisini hosil qilaylik:
 
 ```python
 class BankAccount:
@@ -618,7 +618,7 @@ print("The total of the bank's balances:")
 print(balances_total)
 ```
 
-This program would print out:
+Bu dastur quyidagini chop etadi:
 
 <sample-output>
 
@@ -627,16 +627,16 @@ The total of the bank's balances:
 
 </sample-output>
 
-The `balance_sum_helper` function grabs the balance of each bank account, with the method dedicated for the purpose in the `BankAccount` class definition:
+`balance_sum_helper` funksiyasi har bir bank hisobining balansini `BankAccount` sinf ta'rifidagi shu maqsadga bag'ishlangan metod yordamida oladi:
 
 ```python
 def balance_sum_helper(balance_sum, account):
   return balance_sum + account.get_balance()
 ```
 
-<text-box variant='hint' name='Reduce without an initial value'>
+<text-box variant='hint' name="Boshlang'ich qiymatsiz reduce">
 
-You do not need to always pass a third argument to the `reduce` function. For instance, summation would work just as well _without_ the initial value:
+`reduce` funksiyasiga har doim ham uchinchi argument uzatish shart emas. Masalan, yig'ish boshlang'ich qiymatsiz _ham_ xuddi shunday yaxshi ishlaydi:
 
 ```python
 my_list = [2, 3, 1, 5]
@@ -646,27 +646,27 @@ sum_of_numbers = reduce(lambda reduced_sum, item: reduced_sum + item, my_list)
 print(sum_of_numbers)
 ```
 
-If the initial value is left out, `reduce` takes the first item in the list as the initial value and starts reducing from the second item onwards.
+Agar boshlang'ich qiymat qoldirilsa, `reduce` ro'yxatdagi birinchi elementni boshlang'ich qiymat sifatida oladi va kamaytirishni ikkinchi elementdan boshlab davom ettiradi.
 
 </text-box>
 
-**NB:** if the items in the series are of a different type than the intended reduced result, the thrd argument is mandatory. The example with the bank accounts would not work without the initial value. That is, trying this
+**Eslatma:** agar ketma-ketlikdagi elementlar mo'ljallangan kamaytirilgan natijadan boshqa turda bo'lsa, uchinchi argument majburiy. Bank hisoblari misoli boshlang'ich qiymatsiz ishlamaydi. Ya'ni, buni sinab ko'rish
 
 ```python
 balances_total = reduce(balance_sum_helper, accounts)
 ```
 
-would produce an error:
+xatoga (error) olib keladi:
 
 ```python
 TypeError: unsupported operand type(s) for +: 'BankAccount' and 'int'
 ```
 
-In the above case, when `reduce` tries to execute the `balance_sum_helper` function for the first time, the arguments it uses are the _two first items in the list_, which are both of type BankAccount. Specifically, the value assigned to the parameter `balance_sum` is the first item in the list.  The `balance_sum_helper` function tries to add an integer value to it, but adding an integer directly to a BankAccount object is not a supported operation.
+Yuqoridagi holatda `reduce` `balance_sum_helper` funksiyasini birinchi marta bajarishga urinayotganda, u ishlatadigan argumentlar _ro'yxatdagi dastlabki ikkita element_ bo'ladi, ularning ikkalasi ham BankAccount turida. Xususan, `balance_sum` parametriga (parameter) berilgan qiymat ro'yxatdagi birinchi element. `balance_sum_helper` funksiyasi unga butun son qiymatini qo'shishga urinadi, lekin BankAccount obyektiga to'g'ridan-to'g'ri butun son qo'shish qo'llab-quvvatlanmaydigan amal.
 
-<programming-exercise name='Study credits' tmcname='part12-13_credits'>
+<programming-exercise name="O'quv kreditlari" tmcname='part12-13_credits'>
 
-In this exercise we will work with a slightly modified version of the `CourseAttempt` class. The name of the student is omitted, but the number of credits is included. The class works as follows:
+Ushbu mashqda biz `CourseAttempt` sinfining biroz o'zgartirilgan versiyasi bilan ishlaymiz. Talabaning ismi tushirib qoldirilgan, lekin kreditlar soni qo'shilgan. Sinf quyidagicha ishlaydi:
 
 ```python
 attempt = CourseAttempt("Data Structures and Algorithms", 3, 10)
@@ -685,9 +685,9 @@ Data Structures and Algorithms
 
 </sample-output>
 
-## The sum of all credits
+## Barcha kreditlar yig'indisi
 
-Please implement a function named `sum_of_all_credits` which takes a list of course attempts as its argument. The function sums up the total number of study credits covered by the courses. It should work like this:
+Iltimos, kurs urinishlari ro'yxatini argument sifatida qabul qiladigan `sum_of_all_credits` nomli funksiyani amalga oshiring. Funksiya kurslar qamrab oladigan o'quv kreditlarining umumiy sonini yig'adi. U quyidagicha ishlashi kerak:
 
 ```python
 s1 = CourseAttempt("Introduction to Programming", 5, 5)
@@ -703,11 +703,11 @@ print(credit_sum)
 
 </sample-output>
 
-Please implement the function using the `reduce` function.
+Iltimos, funksiyani `reduce` funksiyasi yordamida amalga oshiring.
 
-## The sum of passed credits
+## O'tilgan kreditlar yig'indisi
 
-Please implement a function named `sum_of_passed_credits` which takes a list of course attempts as its argument. The function sums up the credits for the course attempts with grade 1 or above. It should work like this:
+Iltimos, kurs urinishlari ro'yxatini argument sifatida qabul qiladigan `sum_of_passed_credits` nomli funksiyani amalga oshiring. Funksiya bahosi 1 yoki undan yuqori bo'lgan kurs urinishlari uchun kreditlarni yig'adi. U quyidagicha ishlashi kerak:
 
 ```python
 s1 = CourseAttempt("Introduction to Programming", 5, 5)
@@ -723,11 +723,11 @@ print(credit_sum)
 
 </sample-output>
 
-Please implement the function using the `reduce` and `filter` functions.
+Iltimos, funksiyani `reduce` va `filter` funksiyalari yordamida amalga oshiring.
 
-## Average grade for passed courses
+## O'tilgan kurslar bo'yicha o'rtacha baho
 
-Please implement a function named `average` which takes a list of course attempts as its argument. The function calculates the average grade for the course attempts with grade 1 or above. It should work like this:
+Iltimos, kurs urinishlari ro'yxatini argument sifatida qabul qiladigan `average` nomli funksiyani amalga oshiring. Funksiya bahosi 1 yoki undan yuqori bo'lgan kurs urinishlari uchun o'rtacha bahoni hisoblaydi. U quyidagicha ishlashi kerak:
 
 ```python
 s1 = CourseAttempt("Introduction to Programming", 5, 5)
@@ -743,8 +743,8 @@ print(ag)
 
 </sample-output>
 
-Please implement the function using the `reduce` and `filter` functions. NB: the exercise asks for a simple mean value, not a weighted average.
+Iltimos, funksiyani `reduce` va `filter` funksiyalari yordamida amalga oshiring. Eslatma: mashqda oddiy o'rtacha qiymat so'ralmoqda, o'rtacha vaznli qiymat emas.
 
-While working on this exercise, it is likely worth remembering that [the return value of filter is an iterator](/part-12/3-functional-programming#the-return-value-of-filter-is-an-iterator).
+Ushbu mashq ustida ishlayotganda [filter-ning qaytariladigan qiymati iterator ekani](/part-12/3-functional-programming#the-return-value-of-filter-is-an-iterator) esda tutishga arziydi.
 
 </programming-exercise>
