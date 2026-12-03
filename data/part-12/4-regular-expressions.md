@@ -1,25 +1,25 @@
 ---
 path: '/part-12/4-regular-expressions'
-title: 'Regular expressions'
+title: "Regular expression-lar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what regular expressions are
-- You will be able to use regular expressions in your own programs
+- Siz regular expression-lar (muntazam ifodalar) nima ekanini bilib olasiz
+- Siz regular expression-lardan o'z dasturlaringizda foydalana olasiz
 
 </text-box>
 
-We have already established that Python is an excellent environment for processing text. One additional powerful tool for text processing is _regular expressions_, often shortened as _regex_ or _regexp_. They are a way of selecting and searching for strings which follow a certain pattern. This section introduces you to the basics of regular expression, but you will find much more information online, including in the Python [tutorial](https://docs.python.org/3/howto/regex.html).
+Biz Python matnni qayta ishlash uchun ajoyib muhit ekanini allaqachon aniqladik. Matnni qayta ishlash uchun yana bir kuchli vosita _regular expression-lar_ (regular expressions) bo'lib, ular ko'pincha _regex_ yoki _regexp_ deb qisqartiriladi. Bu ma'lum bir andozaga (pattern) amal qiladigan satrlarni (string) tanlash va qidirish usulidir. Ushbu bo'lim sizni regular expression-larning asoslari bilan tanishtiradi, lekin ko'proq ma'lumotni internetda, shu jumladan Python [qo'llanmasida](https://docs.python.org/3/howto/regex.html) topasiz.
 
-## What are regular expressions?
+## Regular expression-lar nima?
 
-Regular expressions are not just a Python feature. They represent, in a way, a programming language within a programming language. They are, to an extent, compatible across many different programming languages. Regular expressions have their own specific syntax. The idea is to define a collection of strings which follow certain rules.
+Regular expression-lar faqat Python xususiyati emas. Ular, ma'lum ma'noda, dasturlash tili ichidagi dasturlash tilini ifodalaydi. Ular ma'lum darajada ko'plab turli dasturlash tillari bo'ylab mos keladi. Regular expression-larning o'ziga xos sintaksisi bor. G'oya ma'lum qoidalarga amal qiladigan satrlar to'plamini aniqlashdan iborat.
 
-Let's begin with a simple example, before diving deeper into the syntax:
+Sintaksisga chuqurroq kirishdan oldin oddiy misoldan boshlaylik:
 
 ```python
 import re
@@ -40,9 +40,9 @@ Pantheon found!
 
 </sample-output>
 
-We need to `import` the `re` module in order to use regular expressions in Python. The `re` module contains many functions for working with regular expressions. In the example above, the `search` function takes two string arguments: the pattern string, and the target string where the pattern is looked for.
+Python-da regular expression-lardan foydalanish uchun `re` modulini (module) `import` qilishimiz kerak. `re` moduli regular expression-lar bilan ishlash uchun ko'plab funksiyalarni (function) o'z ichiga oladi. Yuqoridagi misolda `search` funksiyasi ikkita satr argumentini (argument) qabul qiladi: andoza satri va andoza qidiriladigan maqsad satri.
 
-This second example looks for any numbers in a string. The `findall` function returns a list of all the instances which match the pattern:
+Bu ikkinchi misol satrdagi har qanday sonlarni qidiradi. `findall` funksiyasi andozaga mos keladigan barcha nusxalar ro'yxatini (list) qaytaradi:
 
 ```python
 import re
@@ -64,9 +64,9 @@ for number in numbers:
 
 </sample-output>
 
-## The syntax of regular expressions
+## Regular expression-lar sintaksisi
 
-Let's get familiar with the basic syntax of regular expressions. Most of the following examples make use of this testing program:
+Keling, regular expression-larning asosiy sintaksisi bilan tanishaylik. Quyidagi misollarning ko'pchiligi shu sinov dasturidan foydalanadi:
 
 ```python
 import re
@@ -83,11 +83,11 @@ while True:
         print("Not found.")
 ```
 
-### Alternate substrings
+### Muqobil qism satrlar
 
-The vertical bar `|`, also called the pipe character, allows you to match alternate substrings. Its significance is thus _or_. For example, the expression `911|112` matches strings which include either the substring `911` or the substring `112`.
+Vertikal chiziq `|`, shuningdek quvur (pipe) belgisi deb ham ataladi, muqobil qism satrlarni moslashtirishga imkon beradi. Shunday qilib, uning ma'nosi _yoki_. Masalan, `911|112` ifodasi yo `911` qism satrini, yo `112` qism satrini o'z ichiga olgan satrlarga mos keladi.
 
-An example with the testing program:
+Sinov dasturi bilan misol:
 
 <sample-output>
 
@@ -106,15 +106,15 @@ Not found.
 </sample-output>
 
 
-### Groups of characters
+### Belgilar guruhlari
 
-Square brackets are used to signify groups of accepted characters. For example, the expression `[aeio]` would match all strings which contain any of the characters a, e, i, or o. 
+Kvadrat qavslar qabul qilinadigan belgilar guruhlarini belgilash uchun ishlatiladi. Masalan, `[aeio]` ifodasi a, e, i yoki o belgilaridan birortasini o'z ichiga olgan barcha satrlarga mos keladi. 
 
-A dash is also allowed for matching ranges of characters. For example, the expression `[0-68a-d]` would match all strings which contain a digit between 0 and 6, or an eight, or a character between a and d. In this notation all ranges are _inclusive_.
+Belgilar oralig'ini moslashtirish uchun chiziqcha ham ruxsat etiladi. Masalan, `[0-68a-d]` ifodasi 0 dan 6 gacha raqamni, yoki sakkizni, yoki a dan d gacha belgini o'z ichiga olgan barcha satrlarga mos keladi. Bu yozuvda barcha oraliqlar _chegaralarni o'z ichiga oladi_.
 
-Combining two sets of brackets lets you match two consecutive characters. For example, the expression `[1-3][0-9]` would match any two digit number between 10 and 39, inclusive.
+Ikki juft qavsni birlashtirish ketma-ket ikkita belgini moslashtirishga imkon beradi. Masalan, `[1-3][0-9]` ifodasi 10 dan 39 gacha (shu sonlarni ham o'z ichiga olgan holda) har qanday ikki xonali songa mos keladi.
 
-An example with the testing program:
+Sinov dasturi bilan misol:
 
 <sample-output>
 
@@ -134,17 +134,17 @@ Not found.
 
 </sample-output>
 
-### Repeated matches
+### Takrorlanuvchi moslashuvlar
 
-Any part of an expression can be repeated with the following operators:
+Ifodaning istalgan qismini quyidagi operatorlar (operator) bilan takrorlash mumkin:
 
-* `*` repeats for any number of times, including zero
-* `+` repeats for any number of times, but at least once
-* `{m}` repeats for exactly `m` times
+* `*` istalgan marta, shu jumladan nol marta takrorlanadi
+* `+` istalgan marta, lekin kamida bir marta takrorlanadi
+* `{m}` aynan `m` marta takrorlanadi
 
-These operators work on the part of the expression immediately preceding the operator. For example, the expression `ba+b` would match the substrings `bab`, `baab` and `baaaaaaaaaaab`, among others. The expression `A[BCDE]*Z` would match the substrings `AZ`, `ADZ` or `ABCDEBCDEBCDEZ`, among others.
+Bu operatorlar ifodaning operatordan bevosita oldingi qismi ustida ishlaydi. Masalan, `ba+b` ifodasi boshqalar qatori `bab`, `baab` va `baaaaaaaaaaab` qism satrlariga mos keladi. `A[BCDE]*Z` ifodasi boshqalar qatori `AZ`, `ADZ` yoki `ABCDEBCDEBCDEZ` qism satrlariga mos keladi.
 
-An example with the testing program:
+Sinov dasturi bilan misol:
 
 <sample-output>
 
@@ -165,11 +165,11 @@ Not found.
 </sample-output>
 
 
-### Other special characters
+### Boshqa maxsus belgilar
 
-A dot is a wildcard character which can match any single character. For example, the expression `c...o` would match any five character substring beginning with a `c` and ending with an `o`, such as `c-3po` or `cello`.
+Nuqta istalgan bitta belgiga mos kelishi mumkin bo'lgan joker belgidir. Masalan, `c...o` ifodasi `c` bilan boshlanib `o` bilan tugaydigan har qanday besh belgili qism satrga mos keladi, masalan `c-3po` yoki `cello`.
 
-The `^` character specifies that the match must be at the beginning of the string, and `$` specifies that the match must be at the end of the string. These can also be used to exclude from the matches any other characters than those specified:
+`^` belgisi moslashuv satr boshida bo'lishi kerakligini, `$` esa moslashuv satr oxirida bo'lishi kerakligini bildiradi. Ular moslashuvlardan ko'rsatilganlardan boshqa har qanday belgilarni chiqarib tashlash uchun ham ishlatilishi mumkin:
 
 <sample-output>
 
@@ -183,7 +183,7 @@ Found!
 
 </sample-output>
 
-Sometimes you need to match for the special characters reserved for regular expression syntax. The backslash `\` can be used to _escape_ special characters. So, the expression `1+` matches one or more numbers `1`, but the expression `1\+` matches the string `1+`.
+Ba'zan regular expression sintaksisi uchun zahiralangan maxsus belgilarni moslashtirish kerak bo'ladi. Teskari chiziq `\` maxsus belgilarni _ekranlash_ (escape) uchun ishlatilishi mumkin. Shunday qilib, `1+` ifodasi bir yoki bir nechta `1` raqamiga mos keladi, lekin `1\+` ifodasi `1+` satriga mos keladi.
 
 <sample-output>
 
@@ -197,7 +197,7 @@ Found!
 
 </sample-output>
 
-Round brackets can be used to group together different parts of the expression. For example, the expression `(ab)+c` would match the substrings `abc`, `ababc` and `ababababababc`, but not the strings `ac` or `bc`, as the entire substring `ab` would have to appear at least once.
+Dumaloq qavslar ifodaning turli qismlarini guruhlash uchun ishlatilishi mumkin. Masalan, `(ab)+c` ifodasi `abc`, `ababc` va `ababababababc` qism satrlariga mos keladi, lekin `ac` yoki `bc` satrlariga mos kelmaydi, chunki butun `ab` qism satri kamida bir marta uchrashi kerak.
 
 <sample-output>
 
@@ -213,15 +213,15 @@ Not found.
 
 </sample-output>
 
-<programming-exercise name='Regular expressions' tmcname='part12-14_regular_expressions'>
+<programming-exercise name='Regular expression-lar' tmcname='part12-14_regular_expressions'>
 
-Here are some exercises for familiarizing yourself with regular expression syntax.
+Mana regular expression sintaksisi bilan tanishish uchun ba'zi mashqlar.
 
-## Days of the week
+## Hafta kunlari
 
-Using a regular expression, please write a function named `is_dotw(my_string: str)`. The function should return `True` if the string passed as an argument contains an abbreviation for a day of the week (Mon, Tue, Wed, Thu, Fri, Sat, Sun).
+Regular expression yordamida `is_dotw(my_string: str)` nomli funksiya yozing. Agar argument sifatida uzatilgan satr hafta kunining qisqartmasini (Mon, Tue, Wed, Thu, Fri, Sat, Sun) o'z ichiga olsa, funksiya `True` qaytarishi kerak.
 
-Some examples of how the function should work:
+Funksiya qanday ishlashi kerakligiga ba'zi misollar:
 
 ```python
 print(is_dotw("Mon"))
@@ -237,11 +237,11 @@ False
 
 </sample-output>
 
-## Check for vowels
+## Unli harflarni tekshirish
 
-Please write a function named `all_vowels(my_string: str)` which uses a regular expression to check whether all characters in the given string are vowels.
+Iltimos, berilgan satrdagi barcha belgilar unli harf ekanini tekshirish uchun regular expression-dan foydalanadigan `all_vowels(my_string: str)` nomli funksiya yozing.
 
-Some examples of how the function should work:
+Funksiya qanday ishlashi kerakligiga ba'zi misollar:
 
 ```python
 print(all_vowels("eioueioieoieou"))
@@ -255,11 +255,11 @@ False
 
 </sample-output>
 
-## Time of day
+## Kun vaqti
 
-Please write a function named `time_of_day(my_string: str)` which uses a regular expression to check whether a string in the format `XX:YY:ZZ` is a valid time in the 24-hour format, with two digits each for hours, minutes and seconds.
+Iltimos, `XX:YY:ZZ` formatidagi satr soat, daqiqa va soniya uchun ikki xonadan iborat 24 soatlik formatdagi to'g'ri vaqt ekanini tekshirish uchun regular expression-dan foydalanadigan `time_of_day(my_string: str)` nomli funksiya yozing.
 
-Some examples of how the function should work:
+Funksiya qanday ishlashi kerakligiga ba'zi misollar:
 
 ```python
 print(time_of_day("12:43:01"))
@@ -279,19 +279,19 @@ False
 
 </programming-exercise>
 
-## Grand finale
+## Yakuniy mashq
 
-To finish off this part of the material, let's work some more on objects and classes by building a slightly more extensive program. This exercise does not necessarily involve regular expressions, but the sections on [functions as arguments](/part-12/1-functions-as-arguments) and [list comprehensions](/part-11/1-list-comprehensions) will likely be useful.
+Materialning ushbu qismini yakunlash uchun, sal kengroq dastur qurish orqali obyektlar (object) va sinflar (class) ustida yana ishlaymiz. Bu mashq albatta regular expression-larni talab qilmaydi, lekin [funksiyalar argument sifatida](/part-12/1-functions-as-arguments) va [list comprehension-lar](/part-11/1-list-comprehensions) haqidagi bo'limlar foydali bo'lishi mumkin.
 
-You may also find the example set in [part 10](/part-10/4-application-development) helpful.
+Shuningdek, [10-qismdagi](/part-10/4-application-development) misollar to'plami ham sizga foydali bo'lishi mumkin.
 
-<programming-exercise name='Hockey statistics' tmcname='part12-15_hockey_statistics'>
+<programming-exercise name='Xokkey statistikasi' tmcname='part12-15_hockey_statistics'>
 
-In this exercise you will build an application for examining hockey league statistics from the NHL in a couple of different ways.
+Ushbu mashqda siz NHL xokkey ligasi statistikasini bir necha turli usulda ko'rib chiqish uchun ilova yaratasiz.
 
-The exercise template contains two JSON files: `partial.json` and `all.json`. The first of these is mostly meant for testing. The latter contains a lot of data, as all the NHL player stats for the 2019-20 season are included in the file.
+Mashq shablonida ikkita JSON fayli bor: `partial.json` va `all.json`. Ulardan birinchisi asosan sinov uchun mo'ljallangan. Ikkinchisi ko'p ma'lumotni o'z ichiga oladi, chunki unda 2019-20 mavsumi uchun NHL ning barcha o'yinchilari statistikasi bor.
 
-The entry for a single player is in the following format:
+Bitta o'yinchi uchun yozuv quyidagi formatda:
 
 ```json
 {
@@ -305,19 +305,19 @@ The entry for a single player is in the following format:
 }
 ```
 
-Both files contain a list of entries in the above format.
+Ikkala fayl ham yuqoridagi formatdagi yozuvlar ro'yxatini o'z ichiga oladi.
 
-If you need a refresher on handling JSON files, please take a look at [part 7 of this course material](/part-7/4-data-processing#reading-json-files).
+Agar JSON fayllari bilan ishlash haqida eslatma kerak bo'lsa, iltimos, [ushbu kurs materialining 7-qismiga](/part-7/4-data-processing#reading-json-files) qarang.
 
-## Search and list
+## Qidirish va ro'yxatga olish
 
-Please write an interactive application which first asks for the name of the file, and then offers the following functions:
+Iltimos, avval fayl nomini so'raydigan, so'ngra quyidagi funksiyalarni taklif qiladigan interaktiv ilova yozing:
 
-- search by name for a single player's stats
-- list all the abbreviations for team names in alphabetical order
-- list all the abbreviations for countries in alphabetical order
+- bitta o'yinchi statistikasini ismi bo'yicha qidirish
+- jamoa nomlarining barcha qisqartmalarini alifbo tartibida ro'yxatga olish
+- mamlakatlarning barcha qisqartmalarini alifbo tartibida ro'yxatga olish
 
-These functionalities grant you one exercise point. Your application should now work as follows:
+Bu funksionalliklar sizga bitta mashq balini beradi. Ilovangiz endi quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -362,7 +362,7 @@ command: **0**
 
 </sample-output>
 
-NB: the printout format for a player must be exactly as follows:
+Eslatma: o'yinchi uchun chop etish formati aynan quyidagicha bo'lishi kerak:
 
 <sample-output>
 
@@ -377,20 +377,20 @@ Markus Granlund      EDM   3 +  1 =   4
 
 </sample-output>
 
-The last line in the sample above is there to help you calculate the widths of the different fields in the output; you should not print the numbers line yourself in your final submission. 
+Yuqoridagi namunadagi oxirgi qator chiqishdagi turli maydonlar kengligini hisoblashga yordam berish uchun qo'yilgan, yakuniy topshirig'ingizda raqamlar qatorini chop etmasligingiz kerak. 
 
-The abbreviation for the team is printed from the 22nd character onwards. The `+` sign is the 30th character and the `=` sign is the 35th character. All the fields should be justified to the right edge. All whitespace is space characters.
+Jamoa qisqartmasi 22-belgidan boshlab chop etiladi. `+` belgisi 30-belgi, `=` belgisi esa 35-belgi. Barcha maydonlar o'ng chetga tekislanishi kerak. Barcha bo'sh joylar probel belgilaridir.
 
-F-strings are probably the easiest way to achieve the required printout. The process is similar to [this exercise](/part-6/1-reading-files#programming-exercise-course-grading-part-3) from part 6.
+F-satrlar (f-strings) talab qilinadigan chop etishga erishishning, ehtimol, eng oson usuli. Jarayon 6-qismdagi [ushbu mashqqa](/part-6/1-reading-files#programming-exercise-course-grading-part-3) o'xshaydi.
 
-## List players by points
+## O'yinchilarni ochkolar bo'yicha ro'yxatga olish
 
-These two functionalities will grant you a second exercise point:
+Bu ikki funksionallik sizga ikkinchi mashq balini beradi:
 
-- list players in a specific team in the order of points scored, from highest to lowest. Points equals _goals_ + _assists_
-- list players from a specific country in the order of points scored, from highest to lowest
+- ma'lum bir jamoadagi o'yinchilarni to'plangan ochkolar tartibida, eng yuqoridan eng pastgacha ro'yxatga olish. Ochkolar _gollar_ + _assistlar_ ga teng
+- ma'lum bir mamlakatdan bo'lgan o'yinchilarni to'plangan ochkolar tartibida, eng yuqoridan eng pastgacha ro'yxatga olish
 
-Your application should now work as follows:
+Ilovangiz endi quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -428,16 +428,16 @@ command: **0**
 
 </sample-output>
 
-## Most successful players
+## Eng muvaffaqiyatli o'yinchilar
 
-These two functionalities will grant you a third exercise point:
+Bu ikki funksionallik sizga uchinchi mashq balini beradi:
 
-- list of `n` players who've scored the most points
-  - if two players have the same score, whoever has scored the higher number of goals comes first
-- list of `n` players who've scored the most goals
-  - if two players have the same number of goals, whoever has played the lower number of games comes first
+- eng ko'p ochko to'plagan `n` ta o'yinchi ro'yxati
+  - agar ikki o'yinchining hisobi bir xil bo'lsa, ko'proq gol urgani birinchi keladi
+- eng ko'p gol urgan `n` ta o'yinchi ro'yxati
+  - agar ikki o'yinchining gollari soni bir xil bo'lsa, kamroq o'yin o'ynagani birinchi keladi
 
-Your application should now work as follows:
+Ilovangiz endi quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -490,6 +490,6 @@ command: **0**
 
 </programming-exercise>
 
-Please respond to a quick questionnaire on this part of the course.
+Iltimos, kursning ushbu qismi bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="a03c9f5a-33a9-5aff-8d93-a89625034903"></quiz>

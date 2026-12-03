@@ -1,34 +1,34 @@
 ---
 path: '/part-11/4-more-recursion-examples'
-title: 'More recursion examples'
+title: "Rekursiya misollari haqida yana"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with binary trees and some recursive algorithms used to process them
+- Siz binary tree-lar (ikkilik daraxtlar) va ularni qayta ishlash uchun ishlatiladigan ba'zi rekursiv algoritmlar (algorithm) bilan tanish bo'lasiz
 
 </text-box>
 
-The real advantages of recursion become evident when we come across problems where iterative solutions are difficult to write. Let's take a look at _binary trees_, for instance. A binary tree is a branched structure where we have nodes, and at each node the structure branches, at most, into two child branches with nodes of their own. A binary tree could then look like this (computer science is often considered a branch of the natural sciences, but our understanding of trees is a little topsy-turvy, as you'll notice):
+Rekursiyaning haqiqiy afzalliklari iterativ yechimlarni yozish qiyin bo'lgan muammolarga duch kelganimizda namoyon bo'ladi. Masalan, _binary tree-larni_ ko'rib chiqaylik. Binary tree bu tarmoqlangan tuzilma bo'lib, unda tugunlar (node) bor va har bir tugunda tuzilma ko'pi bilan ikkita, o'z tugunlariga ega bola tarmoqqa bo'linadi. Binary tree shunday ko'rinishi mumkin (kompyuter fanlari ko'pincha tabiiy fanlarning bir tarmog'i deb hisoblanadi, lekin daraxtlar haqidagi tushunchamiz biroz teskari, buni o'zingiz sezasiz):
 
 <img src="11_4_1_2.png">
 
-Binary trees should at least theoretically be easy to handle recursively: if we want to perform some operation on every node in the tree, our algorithm simply needs to
+Binary tree-larni hech bo'lmaganda nazariy jihatdan rekursiv tarzda qayta ishlash oson bo'lishi kerak: agar daraxtdagi har bir tugun ustida qandaydir amalni bajarmoqchi bo'lsak, algoritmimiz shunchaki quyidagilarni bajarishi kerak
 
-1. Process the current node
-2. Call itself on the child node on the left 
-3. Call itself on the child node on the right
+1. Joriy tugunni qayta ishlash
+2. Chap bola tugun uchun o'zini o'zi chaqirish 
+3. O'ng bola tugun uchun o'zini o'zi chaqirish
 
 <img src="11_4_2_2e.png">
 
-As you can see from the image above, both the left and right "subtrees" are fully fledged binary trees themselves, and the only node left outside the recursive calls is the parent node, which is processed in step 1, before calling the function recursively. So, we can be sure that when the execution of the function finishes, each node has been visited exactly once. 
+Yuqoridagi rasmdan ko'rinib turibdiki, chap va o'ng "kichik daraxtlar" ikkalasi ham to'laqonli binary tree-lardir va rekursiv chaqiruvlardan tashqarida qoladigan yagona tugun ota tugundir, u 1-qadamda, funksiyani rekursiv chaqirishdan oldin qayta ishlanadi. Shunday qilib, funksiya bajarilishi tugaganda har bir tugunga aynan bir marta tashrif buyurilganiga ishonch hosil qilishimiz mumkin. 
 
-An iterative version of a binary tree traversal would be much more complicated, as we would have to somehow keep track of all the nodes we have already visited. The same principles are true for all computational tree structures, not just binary ones.
+Binary tree-ni aylanib chiqishning iterativ versiyasi ancha murakkabroq bo'lardi, chunki biz allaqachon tashrif buyurgan barcha tugunlarni qandaydir tarzda kuzatib borishimiz kerak bo'lardi. Xuddi shu tamoyillar faqat binary emas, barcha hisoblash daraxt tuzilmalari uchun to'g'ri.
 
-A binary tree is easily modelled in Python code as well. We only need to write a class definition for a single node. It has a value attribute and attributes for the left and right child nodes:
+Binary tree-ni Python kodida ham osongina modellashtirish mumkin. Bizga faqat bitta tugun uchun sinf (class) ta'rifini yozish kerak. Unda qiymat atributi (attribute) hamda chap va o'ng bola tugunlar uchun atributlar bor:
 
 ```python
 
@@ -40,11 +40,11 @@ class Node:
         self.right_child = right_child
 ```
 
-Now let's assume we want to model the following tree:
+Endi quyidagi daraxtni modellashtirmoqchimiz deylik:
 
 <img src="11_4_3.png">
 
-We could achieve this with the following code:
+Buni quyidagi kod bilan amalga oshirishimiz mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -58,11 +58,11 @@ if __name__ == "__main__":
     tree.right_child.right_child = Node(11)
 ```
 
-## Recursive binary tree algorithms
+## Rekursiv binary tree algoritmlari
 
-First, let's take a look at an algorithm which prints out all the nodes in a binary tree one by one. In these following examples we will be working with the binary tree defined above.
+Avval binary tree-dagi barcha tugunlarni birma-bir chop etadigan algoritmni ko'rib chiqaylik. Quyidagi misollarda biz yuqorida ta'riflangan binary tree bilan ishlaymiz.
 
-The argument to the printing function is the root node of the binary tree. This is the node at the very top in our illustration above. All other nodes are _children_ to this node:
+Chop etish funksiyasiga argument binary tree-ning ildiz tuguni (root) hisoblanadi. Bu yuqoridagi rasmimizda eng tepada turgan tugun. Qolgan barcha tugunlar shu tugunning _bolalari_ hisoblanadi:
 
 ```python
 
@@ -77,9 +77,9 @@ def print_nodes(root: Node):
 
 ```
 
-The function prints the value of the node passed as an argument, and then calls itself on the left and right child nodes, assuming the nodes are defined. This is a very simple algorithm, but it efficiently and reliably traverses all nodes in the tree, no matter the size of the tree. Crucially, no node is visited twice. Each value is printed only once.
+Funksiya argument sifatida uzatilgan tugunning qiymatini chop etadi, so'ngra tugunlar aniqlangan bo'lsa, chap va o'ng bola tugunlar uchun o'zini o'zi chaqiradi. Bu juda oddiy algoritm, lekin u daraxt hajmidan qat'i nazar, daraxtdagi barcha tugunlarni samarali va ishonchli aylanib chiqadi. Eng muhimi, hech bir tugunga ikki marta tashrif buyurilmaydi. Har bir qiymat faqat bir marta chop etiladi.
 
-If we pass the root node `tree` of the binary tree illustrated above as an argument to the function, it prints out
+Agar yuqorida tasvirlangan binary tree-ning ildiz tuguni `tree` ni funksiyaga argument sifatida uzatsak, u quyidagini chop etadi
 
 <sample-output>
 
@@ -92,9 +92,9 @@ If we pass the root node `tree` of the binary tree illustrated above as an argum
 
 </sample-output>
 
-As you can see from the order of the nodesin the printout, the algorithm first moves down the "left leg" of the tree down to the very bottom, and from there traverses the other nodes in order.
+Chop etilgan tugunlar tartibidan ko'rinib turibdiki, algoritm avval daraxtning "chap oyog'i" bo'ylab eng pastgacha tushadi va u yerdan boshqa tugunlarni tartib bilan aylanib chiqadi.
 
-Similarly, we can write an algorithm for calculating the sum of all the values stored in the nodes of the tree:
+Xuddi shunday, daraxt tugunlarida saqlangan barcha qiymatlar yig'indisini hisoblash uchun algoritm yozishimiz mumkin:
 
 ```python
 def sum_of_nodes(root: Node):
@@ -109,17 +109,17 @@ def sum_of_nodes(root: Node):
     return node_sum
 ```
 
-The variable `node_sum` is initialised to equal the value of the current node. The value in the variable is then augmented by recursive calls to the node sums of the left and right child trees (first making sure they exist, of course). This result is then returned
+`node_sum` o'zgaruvchisi (variable) joriy tugunning qiymatiga teng qilib boshlang'ich qiymat oladi. So'ngra o'zgaruvchidagi qiymat chap va o'ng bola daraxtlarning tugun yig'indilariga rekursiv chaqiruvlar bilan oshiriladi (albatta, avval ularning mavjudligiga ishonch hosil qilinadi). Keyin bu natija qaytariladi
 
-<programming-exercise name='Greatest node' tmcname='part11-16_greatest_node'>
+<programming-exercise name='Eng katta tugun' tmcname='part11-16_greatest_node'>
 
-Please write a function named `greatest_node(root: Node)` which takes the root node of a binary tree as its argument.
+Iltimos, binary tree-ning ildiz tugunini argument sifatida qabul qiladigan `greatest_node(root: Node)` nomli funksiya yozing.
 
-The function should return the value of the node with the greatest value within the tree. The tree should be traversed recursively.
+Funksiya daraxt ichidagi eng katta qiymatga ega tugunning qiymatini qaytarishi kerak. Daraxt rekursiv tarzda aylanib chiqilishi kerak.
 
-Hint: the function `sum_of_nodes` in the example above may come in handy.
+Maslahat: yuqoridagi misoldagi `sum_of_nodes` funksiyasi qo'l kelishi mumkin.
 
-An example of how the function should work:
+Funksiya qanday ishlashi kerakligiga misol:
 
 ```python
 if __name__ == "__main__":
@@ -143,15 +143,15 @@ if __name__ == "__main__":
 
 </programming-exercise>
 
-## A sorted binary tree
+## Saralangan binary tree
 
-A binary tree is especially useful when the nodes are sorted in a certain way. This makes finding nodes in the tree fast and efficient.
+Binary tree tugunlar ma'lum bir tarzda saralangan bo'lganda ayniqsa foydali. Bu daraxtdagi tugunlarni topishni tez va samarali qiladi.
 
-Let's take a look a tree which is sorted as follows: the left child of each node is smaller than the node itself, and the right child is correspondingly greater.
+Quyidagicha saralangan daraxtni ko'rib chiqaylik: har bir tugunning chap bolasi tugunning o'zidan kichik, o'ng bolasi esa mos ravishda katta.
 
 <img src="11_4_1_2.png">
 
-Now we can write a recursive algorithm for searching for nodes. The idea is very similar to the binary search from the previous section: if the current node is the node we are looking for, return `True`. Else, continue recursively with either the left or the right child tree. If the node is not defined, return `False`.
+Endi tugunlarni qidirish uchun rekursiv algoritm yozishimiz mumkin. G'oya oldingi bo'limdagi binary search-ga juda o'xshash: agar joriy tugun biz qidirayotgan tugun bo'lsa, `True` qaytaramiz. Aks holda chap yoki o'ng bola daraxt bilan rekursiv davom etamiz. Agar tugun aniqlanmagan bo'lsa, `False` qaytaramiz.
 
 ```python
 def find_node(root: Node, value):
@@ -167,9 +167,9 @@ def find_node(root: Node, value):
     return find_node(root.left_child, value)
 ```
 
-<programming-exercise name='Bosses and subordinates' tmcname='part11-17_bosses_and_subordinates'>
+<programming-exercise name="Boshliqlar va bo'ysunuvchilar" tmcname='part11-17_bosses_and_subordinates'>
 
-The class `Employee` models an employee of a company:
+`Employee` sinfi kompaniya xodimini modellashtiradi:
 
 ```python
 class Employee:
@@ -181,9 +181,9 @@ class Employee:
         self.subordinates.append(employee)
 ```
 
-Please write a function named `count_subordinates(employee: Employee)` which recursively counts the number of subordinates each employee has.
+Iltimos, har bir xodimning bo'ysunuvchilari sonini rekursiv tarzda sanaydigan `count_subordinates(employee: Employee)` nomli funksiya yozing.
 
-An example of the function in action:
+Funksiyaning ishlashiga misol:
 
 ```python
 if __name__ == "__main__":
@@ -213,24 +213,24 @@ if __name__ == "__main__":
 
 </programming-exercise>
 
-## Revisiting the times before recursion
+## Rekursiyadan oldingi davrlarga qaytish
 
-Let's finish off this part of the material with a slightly larger exercise concentrating on object oriented programming principles. We do not recommend using recursion in this series of tasks, but list comprehension techniques will come in useful.
+Materialning ushbu qismini obyektga yo'naltirilgan dasturlash tamoyillariga qaratilgan sal kattaroq mashq bilan yakunlaymiz. Biz ushbu mashqlar turkumida rekursiyadan foydalanishni tavsiya etmaymiz, ammo list comprehension texnikalari qo'l keladi.
 
 <programming-exercise name='OrderBook' tmcname='part11-18_order_book'>
 
-In this exercise you will write two different classes, which will in turn form the backbone of the programming exercise which follows this one, where you will write an interactive application.
+Ushbu mashqda siz ikkita turli sinf yozasiz, ular o'z navbatida keyingi mashqning, ya'ni interaktiv ilova yozadigan mashqning asosini tashkil qiladi.
 
 ## Task
 
-Please write a class named `Task` which models a single task in a software company's list of tasks. Tasks have
-- a description
-- an estimate of the hours required for completing the task
-- the name of the programmer assigned to the task
-- a field for keeping track of whether the task is finished
-- a unique identifier
+Iltimos, dasturiy ta'minot kompaniyasining vazifalar ro'yxatidagi bitta vazifani modellashtiradigan `Task` nomli sinf yozing. Vazifalarda quyidagilar bor
+- tavsif
+- vazifani bajarish uchun zarur soatlar baholanishi
+- vazifaga tayinlangan dasturchining ismi
+- vazifa tugallangani yoki tugallanmaganini kuzatish uchun maydon
+- noyob identifikator
 
-The class is used as follows:
+Sinf quyidagicha ishlatiladi:
 
 ```python
 t1 = Task("program hello world", "Eric", 3)
@@ -258,19 +258,19 @@ True
 
 </sample-output>
 
-Some clarifications:
-- the state of the task (finished or not yet finished) can be checked with the function `is_finished(self)` which returns a Boolean value
-- a task is not finished when it is created
-- a task is marked as finished by calling the method `mark_finished(self)`
-- the id of a task is a running number which starts with 1. The id of the first task is 1, the id of the second is 2, and so forth.
+Ba'zi izohlar:
+- vazifa holatini (tugallangan yoki hali tugallanmagan) mantiqiy qiymat (boolean) qaytaradigan `is_finished(self)` funksiyasi bilan tekshirish mumkin
+- vazifa yaratilganda u tugallanmagan bo'ladi
+- vazifa `mark_finished(self)` metodini (method) chaqirish orqali tugallangan deb belgilanadi
+- vazifaning id-si 1 dan boshlanadigan tartib raqami. Birinchi vazifaning id-si 1, ikkinchisiniki 2 va hokazo.
 
-**Hint**: `id` can be implemented as a [class variable](/part-9/5-class-attributes#class-variables).
+**Maslahat**: `id` ni [sinf o'zgaruvchisi](/part-9/5-class-attributes#class-variables) sifatida amalga oshirish mumkin.
 
 ## OrderBook
 
-Please write a class named `OrderBook` which collects all the tasks ordered from the software company. The tasks should be modelled with the class `Task` you just wrote.
+Iltimos, dasturiy ta'minot kompaniyasiga buyurtma qilingan barcha vazifalarni yig'adigan `OrderBook` nomli sinf yozing. Vazifalar siz hozirgina yozgan `Task` sinfi bilan modellashtirilishi kerak.
 
-The basic version of an OrderBook is used as follows:
+OrderBook-ning asosiy versiyasi quyidagicha ishlatiladi:
 
 ```python
 orders = OrderBook()
@@ -298,12 +298,12 @@ Eric
 
 </sample-output>
 
-At this stage your `OrderBook` should provide three methods:
-- `add_order(self, description, programmer, workload)` which adds a new order to the OrderBook. An OrderBook stores the orders internally as `Task` objects. NB: the method should take exactly the arguments mentioned, or else the automated tests will not work correctly.
-- `all_orders(self)` returns a list of all the tasks stored in the OrderBook
-- `programmers(self)` returns a list of the names of all the programmers with tasks stored in the OrderBook. The list should contain each programmer only once
+Ushbu bosqichda sizning `OrderBook` sinfingiz uchta metod taqdim etishi kerak:
+- `add_order(self, description, programmer, workload)` OrderBook-ga yangi buyurtma qo'shadi. OrderBook buyurtmalarni ichki tarzda `Task` obyektlari (object) sifatida saqlaydi. Eslatma: metod aynan ko'rsatilgan argumentlarni qabul qilishi kerak, aks holda avtomatik testlar to'g'ri ishlamaydi.
+- `all_orders(self)` OrderBook-da saqlangan barcha vazifalar ro'yxatini (list) qaytaradi
+- `programmers(self)` OrderBook-da vazifalari saqlangan barcha dasturchilarning ismlari ro'yxatini qaytaradi. Ro'yxat har bir dasturchini faqat bir marta o'z ichiga olishi kerak
 
-**Hint:** an easy method for removing duplicates is handling the list initially as a [set](https://docs.python.org/3.8/library/stdtypes.html#set). A set is a collection of items where each unique item appears only once. A `set` can be then converted back into a list, and we can then be sure each item is now unique:
+**Maslahat:** takrorlanishlarni olib tashlashning oson usuli ro'yxatni dastlab [to'plam (set)](https://docs.python.org/3.8/library/stdtypes.html#set) sifatida qayta ishlashdir. To'plam bu har bir noyob element faqat bir marta uchraydigan elementlar majmuasi. `set` keyin yana ro'yxatga aylantirilishi mumkin va shunda har bir element endi noyob ekaniga ishonch hosil qilamiz:
 
 ```python
 my_list = [1,1,3,6,4,1,3]
@@ -319,11 +319,11 @@ print(my_list2)
 
 </sample-output>
 
-## Some more features for OrderBook
+## OrderBook uchun yana bir nechta imkoniyat
 
-Please write three more methods in your `OrderBook` class.
+Iltimos, `OrderBook` sinfingizga yana uchta metod yozing.
 
-The method `mark_finished(self, id: int)` takes the id of the task as its argument and marks the relevant task as finished:
+`mark_finished(self, id: int)` metodi vazifaning id-sini argument sifatida qabul qiladi va tegishli vazifani tugallangan deb belgilaydi:
 
 ```python
 orders = OrderBook()
@@ -346,13 +346,13 @@ for order in orders.all_orders():
 
 </sample-output>
 
-If there is no task with the given id, the method should raise a `ValueError` exception. If you need a refresher on raising exceptions, please have a look at [part 6](/part-6/3-errors#raising-exceptions).
+Agar berilgan id-ga ega vazifa bo'lmasa, metod `ValueError` exception (istisno) ko'tarishi kerak. Istisnolarni ko'tarish haqida eslatma kerak bo'lsa, iltimos, [6-qismga](/part-6/3-errors#raising-exceptions) qarang.
 
-The methods `finished_orders(self)` and `unfinished_orders(self)` work as expected: both return a list containing the relevant tasks from the OrderBook.
+`finished_orders(self)` va `unfinished_orders(self)` metodlari kutilganidek ishlaydi: ikkalasi ham OrderBook-dan tegishli vazifalarni o'z ichiga olgan ro'yxatni qaytaradi.
 
-## Finishing touches to OrderBook
+## OrderBook uchun yakuniy ishlov
 
-Please write one last method in your `OrderBook` class: `status_of_programmer(self, programmer: str)` which returns a _tuple_. The tuple should contain the number of finished and unfinished tasks the programmer has assigned to them, along with the estimated hours in both categories.
+Iltimos, `OrderBook` sinfingizga oxirgi metodni yozing: `status_of_programmer(self, programmer: str)` _tuple_ (kortej) qaytaradi. Kortej dasturchiga tayinlangan tugallangan va tugallanmagan vazifalar sonini, shuningdek ikkala toifadagi taxminiy soatlarni o'z ichiga olishi kerak.
 
 ```python
 orders = OrderBook()
@@ -374,19 +374,19 @@ print(status)
 
 </sample-output>
 
-The first item in the tuple is the number of _finished_ tasks, while the second item is the number of _unfinished_ tasks. The third and fourth items are the sums of workload estimates for the finished and unfinished tasks, respectively.
+Kortejdagi birinchi element _tugallangan_ vazifalar soni, ikkinchi element esa _tugallanmagan_ vazifalar soni. Uchinchi va to'rtinchi elementlar mos ravishda tugallangan va tugallanmagan vazifalar uchun ish hajmi baholarining yig'indilari.
 
-If there is no programmer with the given name, the method should raise a `ValueError` exception.
+Agar berilgan ismli dasturchi bo'lmasa, metod `ValueError` exception ko'tarishi kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Order book application' tmcname='part11-19_order_book_application'>
+<programming-exercise name='Buyurtmalar kitobi ilovasi' tmcname='part11-19_order_book_application'>
 
-In this exercise you will create an interactive application for administering the tasks ordered from a software company. The implementation is completely up to you, but you may use the building blocks from the previous exercise in your application. The examples in the [last section of part 10](/part-10/4-application-development) can also prove useful.
+Ushbu mashqda siz dasturiy ta'minot kompaniyasiga buyurtma qilingan vazifalarni boshqarish uchun interaktiv ilova yaratasiz. Amalga oshirish butunlay sizning ixtiyoringizda, lekin ilovangizda oldingi mashqdagi qurilish bloklaridan foydalanishingiz mumkin. [10-qismning oxirgi bo'limidagi](/part-10/4-application-development) misollar ham foydali bo'lishi mumkin.
 
-## Without error handling
+## Xatolarni qayta ishlamasdan
 
-The application should work _exactly_ as follows:
+Ilova _aynan_ quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -455,11 +455,11 @@ tasks: finished 1 not finished 1, hours: done 55 scheduled 1000
 
 </sample-output>
 
-The first exercise point is granted for a working application when all user input is flawless.
+Birinchi mashq balli barcha foydalanuvchi kiritishlari (input) to'g'ri bo'lganda ishlaydigan ilova uchun beriladi.
 
-## Handling errors in user input
+## Foydalanuvchi kiritishidagi xatolarni qayta ishlash
 
-To gain the second exercise point for this exercise your application is expected to recover from erroneus user input. Any input which does not follow the specified format should produce an error message _erroneous input_, and result in yet another repeat of the loop asking for a new command:
+Ushbu mashq uchun ikkinchi mashq ballini olish uchun ilovangiz noto'g'ri foydalanuvchi kiritishidan tiklana olishi kutiladi. Belgilangan formatga mos kelmaydigan har qanday kiritish _erroneous input_ xato xabarini chiqarishi va yangi buyruq so'raydigan siklning yana bir takrorlanishiga olib kelishi kerak:
 
 <sample-output>
 
@@ -489,7 +489,7 @@ erroneous input
 
 </programming-exercise>
 
-Please respond to a quick questionnaire on this part of the course.
+Iltimos, kursning ushbu qismi bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="6f999303-e9b3-5aa1-b91f-72283853834b"></quiz>
 

@@ -1,19 +1,19 @@
 ---
 path: '/part-11/3-recursion'
-title: 'Recursion'
+title: "Rekursiya"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what recursion means
-- You will be able to write a simple recursive function
+- Siz recursion (rekursiya) nimani anglatishini bilib olasiz
+- Siz oddiy rekursiv funksiya yoza olasiz
 
 </text-box>
 
-As we have seen many times before, functions can call other functions. For example:
+Avval ko'p marta ko'rganimizdek, funksiyalar (function) boshqa funksiyalarni chaqirishi mumkin. Masalan:
 
 ```python
 def hello(name : str):
@@ -24,7 +24,7 @@ def hello_many_times(name : str, times : int):
         hello(name)
 ```
 
-A function can also call itself, but we as programmers have to be careful when we do that. It is easy to fall into an endless loop of function calls, just like we fell into an infinite loop of repetitions with `while` loops if we left out the appropriate break conditions. So, trying to call a `hello` function with the following definition
+Funksiya o'zini o'zi ham chaqirishi mumkin, lekin biz dasturchilar buni qilganda ehtiyot bo'lishimiz kerak. Funksiya chaqiruvlarining cheksiz siklga (endless loop) tushib qolish oson, xuddi `while` loop-larda tegishli to'xtash shartlarini qoldirib ketsak, cheksiz takrorlanishga tushib qolganimiz kabi. Shunday ekan, quyidagi ta'rifga ega `hello` funksiyasini chaqirishga urinish
 
 ```python
 def hello(name : str):
@@ -32,7 +32,7 @@ def hello(name : str):
     hello(name) # function calls itself
 ```
 
-would cause a new kind of error:
+yangi turdagi xatoga (error) olib keladi:
 
 <sample-output>
 
@@ -40,11 +40,11 @@ RecursionError: maximum recursion depth exceeded
 
 </sample-output>
 
-## What does recursion mean?
+## Rekursiya nimani anglatadi?
 
-The _recursion_ mentioned in the error above refers to _defining something in terms of itself_. In a programming context it usually refers to a function which calls itself. For this to work without causing any infinite loops, the arguments passed to the function must change each time, so that the nested function calls will stop at some point. The basic principle here is the same as in `while` loops: there must always be a stop condition of some kind, and that condition must be triggered at some point in the execution.
+Yuqoridagi xatoda tilga olingan _recursion_ biror narsani _o'zi orqali ta'riflashni_ bildiradi. Dasturlash kontekstida u odatda o'zini o'zi chaqiradigan funksiyani anglatadi. Bu hech qanday cheksiz sikllarni keltirib chiqarmasdan ishlashi uchun, funksiyaga uzatiladigan argumentlar (argument) har safar o'zgarishi kerak, shunda ichma-ich funksiya chaqiruvlari qaysidir nuqtada to'xtaydi. Bu yerdagi asosiy tamoyil `while` loop-lardagi bilan bir xil: har doim qandaydir to'xtash sharti (condition) bo'lishi kerak va bu shart bajarilish davomida qaysidir nuqtada ishga tushishi kerak.
 
-Let's have a look at a simple function which adds zeroes to a list as long as there are less than 10 items in the list. This time we are not using a loop, however. If the condition is not yet met, the function calls itself:
+Ro'yxatda (list) 10 tadan kam element bo'lguncha ro'yxatga nollar qo'shadigan oddiy funksiyani ko'rib chiqaylik. Biroq bu safar biz siklni ishlatmaymiz. Agar shart hali bajarilmagan bo'lsa, funksiya o'zini o'zi chaqiradi:
 
 ```python
 def fill_list(numbers: list):
@@ -67,7 +67,7 @@ if __name__ == "__main__":
 
 </sample-output>
 
-This functionality could just as well be achieved with a regular `while` loop:
+Xuddi shu funksionallikka oddiy `while` loop yordamida ham erishish mumkin edi:
 
 ```python
 def fill_list(numbers: list):
@@ -81,21 +81,21 @@ if __name__ == "__main__":
     print(test_list)
 ```
 
-The more traditional iterative approach produces a shorter program which is arguably also easier to understand. With the recursive version it is not as clear that throughout the process we are working on the very same list. That is, however, the case, and that is why the recursive function works just as well.
+Yanada an'anaviy iterativ yondashuv qisqaroq dastur beradi va uni tushunish ham osonroq deyish mumkin. Rekursiv versiyada butun jarayon davomida aynan bir xil ro'yxat ustida ishlayotganimiz unchalik ravshan emas. Biroq shunday bo'ladi, aynan shu sababli rekursiv funksiya ham xuddi shunday yaxshi ishlaydi.
 
-<text-box variant="hint" name="Iterative or recursive?">
+<text-box variant="hint" name="Iterativmi yoki rekursivmi?">
 
-Computer science theory often differentiates between _iterative_ and _recursive_ algorithms, so it is best to become familiar with these terms right from the start. Iterative solutions are ones that are based on sequential processing of items, often using loops. So far we have dealt with iterative methods quite exclusively. Recursive, on the other hand, refers to a method where the function calls itself with changing parameter values.
+Kompyuter fanlari nazariyasi ko'pincha _iterativ_ va _rekursiv_ algoritmlarni (algorithm) bir-biridan farqlaydi, shuning uchun bu atamalar bilan boshidanoq tanishib olgan ma'qul. Iterativ yechimlar elementlarni ketma-ket qayta ishlashga asoslangan bo'lib, ko'pincha sikllardan foydalanadi. Hozirgacha biz deyarli faqat iterativ usullar bilan ishladik. Rekursiv usul esa funksiya parametr (parameter) qiymatlarini o'zgartirgan holda o'zini o'zi chaqiradigan usulni bildiradi.
 
-In principle it should be possible to solve any problem with either iterative or recursive methods. In practice, however, one or the other is usually clearly better suited to each problem. The ability to determine which is better comes largely with practice.
+Prinsip jihatdan har qanday muammoni iterativ yoki rekursiv usullar bilan hal qilish mumkin bo'lishi kerak. Biroq amalda, odatda, har bir muammoga ulardan biri aniq ravishda ko'proq mos keladi. Qaysi biri yaxshiroq ekanini aniqlash qobiliyati asosan amaliyot bilan keladi.
 
 </text-box>
 
-<programming-exercise name='Add numbers to a list' tmcname='part11-13_add_numbers_to_list'>
+<programming-exercise name="Ro'yxatga sonlar qo'shish" tmcname='part11-13_add_numbers_to_list'>
 
-Please write a _recursive function_ named `add_numbers_to_list(numbers: list)`. The function takes a list of numbers as its argument, and adds new numbers to the list until the length of the list is divisible by five. Each number added to the list should be one greater than the last number in the list.
+Iltimos, `add_numbers_to_list(numbers: list)` nomli _rekursiv funksiya_ yozing. Funksiya sonlar ro'yxatini argument sifatida qabul qiladi va ro'yxat uzunligi beshga bo'linguncha ro'yxatga yangi sonlar qo'shadi. Ro'yxatga qo'shilgan har bir son ro'yxatdagi oxirgi sondan bittaga katta bo'lishi kerak.
 
-The function must call itself recursively. Please see the example below.
+Funksiya o'zini rekursiv tarzda chaqirishi shart. Iltimos, quyidagi misolga qarang.
 
 ```python
 numbers = [1,3,4,5,10,11]
@@ -111,9 +111,9 @@ print(numbers)
 
 </programming-exercise>
 
-## Recursion and return values
+## Rekursiya va qaytariladigan qiymatlar
 
-Recursive functions can also have return values. In the last few sections we've worked with factorials, so let's write a recursive factorial function:
+Rekursiv funksiyalar qaytariladigan qiymatga (return value) ham ega bo'lishi mumkin. Oxirgi bir necha bo'limda biz faktoriallar bilan ishladik, shuning uchun rekursiv faktorial funksiyasini yozaylik:
 
 ```python
 
@@ -144,13 +144,13 @@ The factorial of 6 is 720
 
 </sample-output>
 
-If the parameter of the recursive factorial function is 0 or 1, the function returns 1, because this is how the factorial operation is defined. In any other case the function returns the value `n * factorial(n - 1)`, which is the value of its parameter `n` multiplied by the return value of the function call `factorial(n - 1)`.
+Agar rekursiv faktorial funksiyasining parametri 0 yoki 1 bo'lsa, funksiya 1 qaytaradi, chunki faktorial amali shunday ta'riflangan. Boshqa har qanday holatda funksiya `n * factorial(n - 1)` qiymatini qaytaradi, ya'ni `n` parametrining qiymati `factorial(n - 1)` funksiya chaqiruvining qaytariladigan qiymatiga ko'paytirilgan holda.
 
-The crucial part here is that the function definition contains a stop condition. If this is met, the recursion ends. In this case that condition is `n < 2`. We know it will be reached eventually, beacuse the value passed as the argument to the function is decreased by one on each level of the recursion.
+Bu yerda eng muhim jihat shuki, funksiya ta'rifi to'xtash shartini o'z ichiga oladi. Agar bu shart bajarilsa, rekursiya tugaydi. Bu holda shart `n < 2`. Biz bilamizki, unga oxir-oqibat erishiladi, chunki funksiyaga argument sifatida uzatilgan qiymat rekursiyaning har bir darajasida bittaga kamayadi.
 
-The [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit) can be a great help in making sense of recursive programs.
+[Vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) rekursiv dasturlarni tushunishda katta yordam bo'lishi mumkin.
 
-It might make the above example a little clearer if we used helper variables:
+Agar yordamchi o'zgaruvchilardan (variable) foydalansak, yuqoridagi misol biroz tushunarliroq bo'lishi mumkin:
 
 ```python
 def factorial(n: int):
@@ -164,17 +164,17 @@ def factorial(n: int):
 factorial(5)
 ```
 
-Take a look at how the [visualisation tool](http://www.pythontutor.com/visualize.html#code=def%20factorial%28n%3A%20int%29%3A%0A%20%20%20%20if%20n%20%3C%202%3A%0A%20%20%20%20%20%20%20%20return%201%0A%0A%20%20%20%20factorial_one_level_down%20%3D%20factorial%28n%20-%201%29%0A%20%20%20%20factorial_now%20%3D%20n%20*%20factorial_one_level_down%0A%20%20%20%20return%20factorial_now%0A%20%20%20%20%0Afactorial%285%29&cumulative=false&curInstr=5&heapPrimitives=nevernest&mode=display&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false) demonstrates the progress of the recursion.
+[Vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#code=def%20factorial%28n%3A%20int%29%3A%0A%20%20%20%20if%20n%20%3C%202%3A%0A%20%20%20%20%20%20%20%20return%201%0A%0A%20%20%20%20factorial_one_level_down%20%3D%20factorial%28n%20-%201%29%0A%20%20%20%20factorial_now%20%3D%20n%20*%20factorial_one_level_down%0A%20%20%20%20return%20factorial_now%0A%20%20%20%20%0Afactorial%285%29&cumulative=false&curInstr=5&heapPrimitives=nevernest&mode=display&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false) rekursiya jarayonini qanday ko'rsatayotganiga e'tibor bering.
 
-The visualisation tool has a small quirk in the way it handles the call stack, as it seems to "grow" downwards. Usually call stacks are depicted as just that: stacks, where the new calls are placed on top. In the visualisation tool, the currently active function call is the shaded block at the bottom, which has its own copies of the variables visible. 
+Vizualizatsiya vositasi chaqiruvlar steki (call stack) bilan ishlashda kichik o'ziga xoslikka ega, chunki u pastga qarab "o'sayotganday" tuyuladi. Odatda chaqiruvlar steki aynan stek sifatida tasvirlanadi, ya'ni yangi chaqiruvlar tepaga qo'yiladi. Vizualizatsiya vositasida hozirda faol bo'lgan funksiya chaqiruvi pastdagi soyalangan blok bo'lib, uning o'zgaruvchilarining o'z nusxalari ko'rinib turadi. 
 
-When the recursive factorial function is called, the call stack is built until the limit posed by `n < 2` is reached. Then the final function call in the stack returns with a value - it is `1`, as `n` is now less than 2. This return value is passed to the previous function call in the stack, where it is used to calculate that function call's return value, and so forth back out of the stack.
+Rekursiv faktorial funksiyasi chaqirilganda, `n < 2` qo'ygan chegaraga yetguncha chaqiruvlar steki quriladi. Keyin stekdagi oxirgi funksiya chaqiruvi qiymat bilan qaytadi, bu `1`, chunki `n` endi 2 dan kichik. Bu qaytariladigan qiymat stekdagi oldingi funksiya chaqiruviga uzatiladi, u yerda shu chaqiruvning qaytariladigan qiymatini hisoblash uchun ishlatiladi va hokazo, stekdan orqaga qaytilguncha.
 
-The return value of each function call is stored in the helper variable `factorial_now`. Please go through the visualisation carefully until you understand what happens at each step, and pay special attention to the value returned at each step.
+Har bir funksiya chaqiruvining qaytariladigan qiymati `factorial_now` yordamchi o'zgaruvchisida saqlanadi. Iltimos, har bir qadamda nima sodir bo'lishini tushunmaguningizcha vizualizatsiyani diqqat bilan ko'rib chiqing va har bir qadamda qaytarilgan qiymatga alohida e'tibor bering.
 
 <img src="11_1_1.png">
 
-Let's have a look at another common recursive example: the Fibonacci number. In a Fibonacci sequence each number is the sum of the two preceding numbers. The first two numbers are here defined as 1 and 1, and the sequence then begins like this: 1, 1, 2, 3, 5, 8, 13, 21, 34.
+Keling, yana bir keng tarqalgan rekursiv misolni ko'raylik: Fibonachchi soni. Fibonachchi ketma-ketligida har bir son o'zidan oldingi ikki sonning yig'indisiga teng. Birinchi ikki son bu yerda 1 va 1 deb belgilangan, ketma-ketlik keyin shunday boshlanadi: 1, 1, 2, 3, 5, 8, 13, 21, 34.
 
 ```python
 def fibonacci(n: int):
@@ -208,25 +208,25 @@ The 10. number in the Fibonacci sequence is 55
 
 </sample-output>
 
-This time the stop condition is that the parameter is less than or equal to 2, because the entire sequence is defined from the first two numbers onwards, and we defined the first two numbers to be equal to 1.
+Bu safar to'xtash sharti parametr 2 dan kichik yoki unga teng bo'lishi, chunki butun ketma-ketlik birinchi ikki sondan boshlab ta'riflanadi va biz birinchi ikki sonni 1 ga teng deb belgilaganmiz.
 
-So, how does this function work in practice?
+Xo'sh, bu funksiya amalda qanday ishlaydi?
 
-If the function is called with 1 or 2 as its argument, it returns 1, as dictated by the condition `n <= 2`.
+Agar funksiya argument sifatida 1 yoki 2 bilan chaqirilsa, `n <= 2` sharti bo'yicha u 1 qaytaradi.
 
-If the argument is 3 or greater, the function returns the value of `fibonacci(n - 1) + fibonacci(n - 2)`. If the argument is 3 exactly, this value is equal to `fibonacci(2) + fibonacci(1)`, and we already know the result of both of those from the previous step. `1 + 1` equals 2, which is indeed the third number in the Fibonacci sequence.
+Agar argument 3 yoki undan katta bo'lsa, funksiya `fibonacci(n - 1) + fibonacci(n - 2)` qiymatini qaytaradi. Agar argument aynan 3 bo'lsa, bu qiymat `fibonacci(2) + fibonacci(1)` ga teng, va biz ularning ikkalasining natijasini oldingi qadamdan allaqachon bilamiz. `1 + 1` 2 ga teng, bu haqiqatan ham Fibonachchi ketma-ketligining uchinchi soni.
 
-If the argument is 4, the return value is `fibonacci(3) + fibonacci(2)`, which we now know to be `2 + 1`, which equals 3.
+Agar argument 4 bo'lsa, qaytariladigan qiymat `fibonacci(3) + fibonacci(2)`, biz endi uning `2 + 1` ekanini bilamiz, bu 3 ga teng.
 
-If the argument is 5, the return value is `fibonacci(4) + fibonacci(3)`, which we now know to be `3 + 2`, which equals 5.
+Agar argument 5 bo'lsa, qaytariladigan qiymat `fibonacci(4) + fibonacci(3)`, biz endi uning `3 + 2` ekanini bilamiz, bu 5 ga teng.
 
-And so forth, and so forth.
+Va hokazo, va hokazo.
 
-We can verify at every step that the function produces the correct results, which is often enough in basic programming tasks. The formal verifiability of algorithms is a topic for more advanced courses, such as [Data Structures and Algorithms](https://studies.helsinki.fi/courses/cur/hy-opt-cur-2122-808d3413-3db0-4ab9-89d9-e816e94bf51d).
+Biz har bir qadamda funksiya to'g'ri natijalar berayotganini tekshirishimiz mumkin, bu oddiy dasturlash vazifalarida ko'pincha yetarli. Algoritmlarning rasmiy tekshirilishi (verifiability) esa [Ma'lumotlar tuzilmalari va algoritmlar](https://studies.helsinki.fi/courses/cur/hy-opt-cur-2122-808d3413-3db0-4ab9-89d9-e816e94bf51d) kabi ilg'or kurslar mavzusidir.
 
-<programming-exercise name='Recursive sum' tmcname='part11-14_recursive_sum'>
+<programming-exercise name="Rekursiv yig'indi" tmcname='part11-14_recursive_sum'>
 
-Please write a recursive function named `recursive_sum(number: int)` which calculates the sum `1 + 2 + ... + number`. The exercise template contains the following outline:
+Iltimos, `1 + 2 + ... + number` yig'indisini hisoblaydigan `recursive_sum(number: int)` nomli rekursiv funksiya yozing. Mashq shablonida quyidagi tayyor ko'rinish bor:
 
 ```python
 def recursive_sum(number: int):
@@ -237,7 +237,7 @@ def recursive_sum(number: int):
     # fill in the rest of the function
 ```
 
-Some examples:
+Ba'zi misollar:
 
 ```python
 result = recursive_sum(3)
@@ -257,9 +257,9 @@ print(recursive_sum(10))
 
 </programming-exercise>
 
-<programming-exercise name='Balance all the brackets' tmcname='part11-15_balanced_brackets'>
+<programming-exercise name="Barcha qavslarni muvozanatlash" tmcname='part11-15_balanced_brackets'>
 
-The exercise template contains the function `balanced_brackets` which takes a string as its argument. It checks if the _round_ brackets, or parentheses, within the string are balanced. That is, for each opening bracket `(` there should be a closing bracket `)`, and all pairs of brackets should be matched in order, i.e. the bracket pairs must not be crossed.
+Mashq shablonida `balanced_brackets` funksiyasi bor, u satrni (string) argument sifatida qabul qiladi. U satr ichidagi _dumaloq_ qavslar (parentheses) muvozanatli ekanini tekshiradi. Ya'ni, har bir ochuvchi `(` qavs uchun yopuvchi `)` qavs bo'lishi kerak va barcha qavs juftliklari tartib bilan mos kelishi kerak, ya'ni qavs juftliklari kesishmasligi kerak.
 
 ```python
 def balanced_brackets(my_string: str):
@@ -296,9 +296,9 @@ False
 
 </sample-output>
 
-Please expand the function so that it also works with square brackets `[]`. The function should also ignore all characters which are not brackets `()` or `[]`. The different types of brackets must be matched correctly in order.
+Iltimos, funksiyani kvadrat qavslar `[]` bilan ham ishlaydigan qilib kengaytiring. Funksiya qavs `()` yoki `[]` bo'lmagan barcha belgilarni ham e'tiborsiz qoldirishi kerak. Turli xil qavslar tartib bilan to'g'ri mos kelishi kerak.
 
-Please have a look at the examples below::
+Iltimos, quyidagi misollarga qarang::
 
 ```python
 ok = balanced_brackets("([([])])")
@@ -316,7 +316,7 @@ ok = balanced_brackets("([bad egg)]")
 print(ok)
 ```
 
-NB: the function only needs to handle entirely nested brackets. The string `(x + 1)(y + 1)` should produce `False` as the brackets are not nested within each other.
+Eslatma: funksiya faqat to'liq ichma-ich joylashgan qavslarni qayta ishlashi kerak. `(x + 1)(y + 1)` satri `False` natija berishi kerak, chunki qavslar bir-birining ichida joylashmagan.
 
 <sample-output>
 
@@ -330,22 +330,22 @@ False
 
 </programming-exercise>
 
-## Binary search
+## Binary search (ikkilik qidiruv)
 
-In a binary search we have a sorted list of items and we are trying to find a certain item within. The order of the items could be, for example, numbers from smallest to greatest, or strings from alphabetically first to last. The method of sorting doesn't matter, as long as it is known and relevant to the item we are trying to find.
+Binary search-da bizda saralangan elementlar ro'yxati bor va biz uning ichidan ma'lum bir elementni topishga harakat qilamiz. Elementlar tartibi, masalan, sonlar kichikdan kattagacha yoki satrlar alifbo bo'yicha birinchisidan oxirgisigacha bo'lishi mumkin. Saralash usuli muhim emas, faqat u ma'lum bo'lsa va biz qidirayotgan elementga tegishli bo'lsa bas.
 
-The idea of a binary search is to always look at the item at the very centre of the list. We then have three possible scenarios. If the item at the centre is 
-- the one we are looking for: we can return an indication that we found the item
-- smaller than the one we are looking for: we can re-do the search in the greater half of the list
-- greater than the one we are looking for: we can re-do the search in the smaller half of the list.
+Binary search g'oyasi har doim ro'yxatning aynan o'rtasidagi elementga qarashdan iborat. Shunda uchta mumkin bo'lgan holat bor. Agar o'rtadagi element
+- biz qidirayotgan element bo'lsa: elementni topganimizni bildiruvchi natijani qaytarishimiz mumkin
+- biz qidirayotgandan kichik bo'lsa: qidiruvni ro'yxatning kattaroq yarmida qayta bajarishimiz mumkin
+- biz qidirayotgandan katta bo'lsa: qidiruvni ro'yxatning kichikroq yarmida qayta bajarishimiz mumkin.
 
-If the list is empty, we can determine that the item was not found, and return an indication of that.
+Agar ro'yxat bo'sh bo'lsa, elementning topilmaganini aniqlab, buni bildiruvchi natijani qaytarishimiz mumkin.
 
-In the following image we can see how a binary search progresses as it looks for the number 24:
+Quyidagi rasmda binary search 24 sonini qidirayotganda qanday davom etishini ko'rishimiz mumkin:
 
 <img src="11_3_1.png">
 
-Here is a recursive algorithm for a binary search:
+Mana binary search uchun rekursiv algoritm:
 
 ```python
 def binary_search(target: list, item: int, left : int, right : int):
@@ -387,8 +387,8 @@ False
 
 </sample-output>
 
-The `binary_search` function takes four arguments: the target list, the item being searched for, and the left and right edges of the search area. When the function is first called, the search area covers the entire target list. The left edge is at index `0` and the right edge is at index `len(target)-1`. The function calculates the central index and checks that position on the list. Either the item was found, or the search continues to the smaller or greater half of the target list.
+`binary_search` funksiyasi to'rtta argument qabul qiladi: qidiruv ro'yxati, qidirilayotgan element hamda qidiruv sohasining chap va o'ng chegaralari. Funksiya birinchi marta chaqirilganda qidiruv sohasi butun ro'yxatni qamrab oladi. Chap chegara `0` indeksda (index), o'ng chegara esa `len(target)-1` indeksda. Funksiya markaziy indeksni hisoblaydi va ro'yxatdagi shu pozitsiyani tekshiradi. Yo element topiladi, yoki qidiruv ro'yxatning kichikroq yoki kattaroq yarmida davom etadi.
 
-Let's compare this to a simple linear search. In a linear search, the search area is traversed from the beginning onwards, until either the item is found, or we run out of search area. The number of steps needed to cover the entire search area grows _linearly_ at the same pace as the size of the search area. Each search step covers only one search candidate from the beginning of the search area. Let's assume the item searched for is _not_ found. If the search area is a million items long, we would have to take a million search steps to make sure the item is not in the search area. 
+Buni oddiy linear search (chiziqli qidiruv) bilan solishtiraylik. Chiziqli qidiruvda qidiruv sohasi boshidan boshlab, element topilguncha yoki qidiruv sohasi tugaguncha bosib o'tiladi. Butun qidiruv sohasini qamrab olish uchun kerak bo'ladigan qadamlar soni qidiruv sohasi hajmi bilan bir xil sur'atda _chiziqli_ o'sadi. Har bir qidiruv qadami qidiruv sohasi boshidan faqat bitta nomzodni qamrab oladi. Faraz qilaylik, qidirilayotgan element topilmaydi. Agar qidiruv sohasi million elementdan iborat bo'lsa, element qidiruv sohasida yo'qligiga ishonch hosil qilish uchun million qidiruv qadamini bajarishimizga to'g'ri keladi. 
 
-In a binary search, on the other hand, the number of steps needed grows _logarithmically_. Let's assume again that the item searched for is _not_ found. The search area is cut in half with each step, as we know that the item is either smaller or greater than the current search candidate at the centre. 2 to the power of 20 (2^20) is already well over 1 million, so it will take at most 20 steps to cover the entire search area with a binary search. So, when we are dealing with sorted search areas, as we often are when dealing with computers and materials that are meant to be automatically processed, a binary search is much more efficient than a linear search. 
+Binary search-da esa kerak bo'ladigan qadamlar soni _logarifmik_ o'sadi. Yana faraz qilaylik, qidirilayotgan element topilmaydi. Qidiruv sohasi har bir qadamda ikkiga bo'linadi, chunki biz elementning markazdagi joriy nomzoddan kichik yoki katta ekanini bilamiz. 2 ning 20-darajasi (2^20) allaqachon 1 milliondan ancha ko'p, shuning uchun binary search yordamida butun qidiruv sohasini qamrab olish uchun ko'pi bilan 20 qadam kerak bo'ladi. Demak, biz saralangan qidiruv sohalari bilan ishlaganimizda, kompyuterlar va avtomatik qayta ishlanishi mo'ljallangan materiallar bilan ishlashda ko'pincha shunday bo'lgani kabi, binary search chiziqli qidiruvdan ancha samaraliroq. 

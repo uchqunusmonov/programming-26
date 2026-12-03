@@ -1,28 +1,28 @@
 ---
 path: '/part-12/2-generators'
-title: 'Generators'
+title: "Generator-lar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what a Python generator is
-- You will be familiar with the keyword `yield`
-- You will be able to write your own generator functions
+- Siz Python generator-i (generator) nima ekanini bilib olasiz
+- Siz `yield` kalit so'zi bilan tanish bo'lasiz
+- Siz o'zingizning generator funksiyalaringizni (function) yoza olasiz
 
 </text-box>
 
-We have already come across situations where we're dealing with a series of items, and we'd need the next item(s) in the series, but we wouldn't necessarily want to formulate the entire series up to that point each time a new item is required. Some recursive series, such as the Fibonacci number, are a good example of such a situation. If each function call recursively generates the entire series up to the desired point, we end up generating the beginning of the series many times over.
+Biz elementlar ketma-ketligi bilan ishlaydigan va ketma-ketlikdagi keyingi element(lar) kerak bo'ladigan, lekin yangi element kerak bo'lganda har safar shu nuqtagacha bo'lgan butun ketma-ketlikni hosil qilishni istamaydigan holatlarga allaqachon duch kelganmiz. Fibonachchi soni kabi ba'zi rekursiv ketma-ketliklar bunday holatga yaxshi misol bo'ladi. Agar har bir funksiya chaqiruvi butun ketma-ketlikni kerakli nuqtagacha rekursiv tarzda hosil qilsa, biz ketma-ketlikning boshini ko'p marta qayta hosil qilamiz.
 
-Python _generators_ are a way of producing just the next item in a series when it is needed, essentially running the generation process for the series only once (for a given execution of a program). They work mostly like normal functions, as they can be called and will return values, but the value a generator function returns differs from a normal function. A normal function should return the same value every time, given the same arguments. A generator function, on the other hand, should remember its current state and return the next item in the series, which may be different from the previous item.
+Python _generator-lari_ ketma-ketlikdagi faqat keyingi elementni u kerak bo'lganda hosil qilish usulidir, bunda ketma-ketlikni hosil qilish jarayoni (dasturning berilgan bajarilishi uchun) mohiyatan faqat bir marta ishga tushadi. Ular asosan oddiy funksiyalar kabi ishlaydi, chunki ularni chaqirish mumkin va ular qiymatlar qaytaradi, lekin generator funksiyasi qaytaradigan qiymat oddiy funksiyadan farq qiladi. Oddiy funksiya bir xil argumentlar berilganda har safar bir xil qiymat qaytarishi kerak. Generator funksiyasi esa o'zining joriy holatini eslab qolishi va ketma-ketlikdagi keyingi elementni qaytarishi kerak, u oldingi elementdan farq qilishi mumkin.
 
-Just as there are many ways of solving most any programming problem, there are many ways of achieving a functionality similar to generators, but generators can help make the program easier to understand, and can in certain situations save memory or other computational resources.
+Aksariyat dasturlash muammolarini hal qilishning ko'plab usullari bo'lgani kabi, generator-larga o'xshash funksionallikka erishishning ham ko'plab usullari bor, lekin generator-lar dasturni tushunishni osonlashtirishga yordam beradi va ma'lum holatlarda xotira yoki boshqa hisoblash resurslarini tejashi mumkin.
 
-## The keyword yield
+## yield kalit so'zi
 
-A generator function must contain the keyword `yield`, which marks out the value which the function returns. Let's take a look at a function which generates integer numbers, starting from zero and ending at a pre-determined maximum value:
+Generator funksiyasi `yield` kalit so'zini o'z ichiga olishi kerak, u funksiya qaytaradigan qiymatni belgilaydi. Noldan boshlanib, oldindan belgilangan maksimal qiymatda tugaydigan butun sonlarni (integer) hosil qiladigan funksiyani ko'rib chiqaylik:
 
 ```python
 
@@ -34,7 +34,7 @@ def counter(max_value: int):
 
 ```
 
-Now the `counter` function can be passed as an argument to the function `next()`:
+Endi `counter` funksiyasini `next()` funksiyasiga argument sifatida uzatish mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -54,9 +54,9 @@ Second value:
 
 </sample-output>
 
-As you can see from the example above, the keyword `yield` is similar to the keyword `return`: both are used to define a return value. The difference is that `yield` doesn't "close" the function in the same sense as `return`. A generator function with the `yield` keyword keeps track of its state, and the next time it is called, it will continue from the same state.
+Yuqoridagi misoldan ko'rinib turibdiki, `yield` kalit so'zi `return` kalit so'ziga o'xshaydi: ikkalasi ham qaytariladigan qiymatni (return value) belgilash uchun ishlatiladi. Farqi shundaki, `yield` funksiyani `return` kabi "yopmaydi". `yield` kalit so'zi bor generator funksiyasi o'zining holatini kuzatib boradi va keyingi safar chaqirilganda xuddi shu holatdan davom etadi.
 
-This generator also requires a maximum value, which was `10` in the example above. When the generator runs out of values, it will raise a `StopIteration` exception:
+Bu generator ham maksimal qiymatni talab qiladi, yuqoridagi misolda u `10` edi. Generator qiymatlari tugaganda, u `StopIteration` istisnosini (exception) ko'taradi:
 
 ```python
 if __name__ == "__main__":
@@ -78,7 +78,7 @@ StopIteration
 
 </sample-output>
 
-The exception can be caught with a `try` - `except` block:
+Istisnoni `try` - `except` bloki bilan ushlab olish mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -99,7 +99,7 @@ ran out of numbers
 
 </sample-output>
 
-Traversing through all the items in a generator is easily done with a `for` loop:
+Generator-dagi barcha elementlarni aylanib chiqish `for` loop (sikl) yordamida osongina bajariladi:
 
 ```python
 if __name__ == "__main__":
@@ -119,15 +119,15 @@ if __name__ == "__main__":
 
 </sample-output>
 
-Generators do not have to have a defined maximum value or termination point. They can generate values infinitely (within other computational and physical constraints, naturally). 
+Generator-larning aniqlangan maksimal qiymati yoki tugash nuqtasi bo'lishi shart emas. Ular qiymatlarni cheksiz hosil qilishi mumkin (albatta, boshqa hisoblash va jismoniy cheklovlar doirasida). 
 
-Pay mind, though: traversing a generator with a `for` loop only works if the generator terminates at some point. If the generator is built on an infinite loop, trying to traverse it with a simple `for` loop will cause an endless execution, just like a `while` loop with no end or break condition would.
+Lekin e'tiborli bo'ling: generator-ni `for` siklida aylanib chiqish faqat generator qaysidir nuqtada tugasagina ishlaydi. Agar generator cheksiz sikl asosida qurilgan bo'lsa, uni oddiy `for` sikli bilan aylanib chiqishga urinish, xuddi tugashi yoki to'xtash sharti (condition) bo'lmagan `while` sikli kabi, cheksiz bajarilishga olib keladi.
 
-<programming-exercise name='Even numbers' tmcname='part12-08_even_numbers'>
+<programming-exercise name='Juft sonlar' tmcname='part12-08_even_numbers'>
 
-Please write a generator function named `even_numbers(beginning: int, maximum: int)` which takes two integers as its arguments. The function should produce even numbers starting from `beginning` and ending with, at most, `maximum`.
+Iltimos, ikkita butun sonni argument sifatida qabul qiladigan `even_numbers(beginning: int, maximum: int)` nomli generator funksiyasini yozing. Funksiya `beginning` dan boshlanib, ko'pi bilan `maximum` bilan tugaydigan juft sonlarni hosil qilishi kerak.
 
-Two examples of how the function works:
+Funksiya qanday ishlashiga ikkita misol:
 
 ```python
 numbers = even_numbers(2, 10)
@@ -163,13 +163,13 @@ for number in numbers:
 
 </programming-exercise>
 
-<programming-exercise name='Prime numbers' tmcname='part12-09_prime_numbers'>
+<programming-exercise name='Tub sonlar' tmcname='part12-09_prime_numbers'>
 
-A prime number is a number which is divisible only by itself and the number 1. By convention prime numbers are defined as positive integers from the number 2 upwards. The first six prime numbers are 2, 3, 5, 7, 11 and 13.
+Tub son faqat o'ziga va 1 soniga bo'linadigan sondir. Odatga ko'ra tub sonlar 2 sonidan boshlab musbat butun sonlar sifatida ta'riflanadi. Dastlabki oltita tub son 2, 3, 5, 7, 11 va 13.
 
-Please write a generator function `prime_numbers()` which creates a new generator. The generator should return new prime numbers, one by one in sequence, from 2 onwards. NB: this generator never terminates. It will generate numbers for as long as they are needed.
+Iltimos, yangi generator yaratadigan `prime_numbers()` generator funksiyasini yozing. Generator yangi tub sonlarni 2 dan boshlab, birin-ketin tartib bilan qaytarishi kerak. Eslatma: bu generator hech qachon tugamaydi. U sonlar kerak bo'lgancha hosil qilaveradi.
 
-For example:
+Masalan:
 
 ```python
 numbers = prime_numbers()
@@ -190,14 +190,14 @@ for i in range(8):
 
 </sample-output>
 
-**Hint:** you can use a loop to check if a number is a prime number. If we are checking the number `x`, the loop would go through the numbers `2` to `x-1`. If `x` is divisible by any one of these, it is not a prime number.
+**Maslahat:** sonning tub ekanini tekshirish uchun siklni ishlatishingiz mumkin. Agar `x` sonini tekshirayotgan bo'lsak, sikl `2` dan `x-1` gacha bo'lgan sonlardan o'tadi. Agar `x` ulardan birortasiga bo'linsa, u tub son emas.
 
 </programming-exercise>
 
 
-## Generator comprehensions
+## Generator comprehension-lar
 
-You do not necessarily need a function definition to create a generator. We can use a structure similar to a list comprehension instead. This time we use _round_ brackets to signify a generator instead of a list or a dictionary:
+Generator yaratish uchun funksiya ta'rifi shart emas. Buning o'rniga list comprehension-ga (ro'yxat comprehension-i) o'xshash tuzilmadan foydalanishimiz mumkin. Bu safar ro'yxat yoki lug'at o'rniga generator-ni belgilash uchun _dumaloq_ qavslardan foydalanamiz:
 
 ```python
 # This generator returns squares of integers
@@ -220,7 +220,7 @@ for i in range(5):
 
 </sample-output>
 
-In the following example we print out substrings of the English alphabet, each three characters long. This prints out the first 10 items in the generator:
+Quyidagi misolda biz ingliz alifbosining har biri uch belgidan iborat qism satrlarini (substring) chop etamiz. Bu generator-dagi dastlabki 10 ta elementni chop etadi:
 
 ```python
 substrings = ("abcdefghijklmnopqrstuvwxyz"[i : i + 3] for i in range(24))
@@ -245,15 +245,15 @@ jkl
 
 </sample-output>
 
-<programming-exercise name='Random words' tmcname='part12-10_random_words'>
+<programming-exercise name="Tasodifiy so'zlar" tmcname='part12-10_random_words'>
 
-Please write a function named `word_generator(characters: str, length: int, amount: int)` which returns a new generator for generating random words based on the parameters given.
+Iltimos, berilgan parametrlarga (parameter) asosan tasodifiy so'zlar hosil qilish uchun yangi generator qaytaradigan `word_generator(characters: str, length: int, amount: int)` nomli funksiya yozing.
 
-A random word is generated by selecting from the string named `characters` as many characters as is indicated by the argument `length`. The same character can appear many times in a random word.
+Tasodifiy so'z `characters` nomli satrdan `length` argumentida ko'rsatilgan miqdorda belgi tanlash orqali hosil qilinadi. Bir xil belgi tasodifiy so'zda ko'p marta uchrashi mumkin.
 
-The generator returns as many words as specified by the argument `amount` before terminating.
+Generator tugashdan oldin `amount` argumentida ko'rsatilgan miqdorda so'z qaytaradi.
 
-An example run of the word generator:
+So'z generator-ining ishlashiga misol:
 
 ```python
 wordgen = word_generator("abcdefg", 3, 5)
@@ -271,6 +271,6 @@ ccc
 
 </sample-output>
 
-NB: it is up to you how you implement this function. You may use a "traditional" generator or a generator comprehension equally well.
+Eslatma: bu funksiyani qanday amalga oshirish sizning ixtiyoringizda. Siz "an'anaviy" generator-dan ham, generator comprehension-dan ham bir xil darajada foydalanishingiz mumkin.
 
 </programming-exercise>

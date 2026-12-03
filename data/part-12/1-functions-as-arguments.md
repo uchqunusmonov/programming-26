@@ -1,23 +1,23 @@
 ---
 path: '/part-12/1-functions-as-arguments'
-title: 'Functions as arguments'
+title: "Funksiyalar argument sifatida"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to sort lists according to different criteria
-- You will know what a lambda expression is
-- You will be able to use lambda expression with other Python functions
-- You will know how a function is passed as an argument to another function
+- Siz ro'yxatlarni (list) turli mezonlar bo'yicha saralay olasiz
+- Siz lambda ifodasi (lambda expression) nima ekanini bilib olasiz
+- Siz lambda ifodasidan boshqa Python funksiyalari bilan birga foydalana olasiz
+- Siz funksiya (function) boshqa funksiyaga argument sifatida qanday uzatilishini bilib olasiz
 
 </text-box>
 
-We are already familiar with the method `sort` and the function `sorted`, which are used to sort lists into their natural order. For numbers and strings this usually works just fine. For anything more complicated than that, however, what Python deems to be the natural order of items is not always what was intended by us as programmers.
+Biz ro'yxatlarni tabiiy tartibida saralash uchun ishlatiladigan `sort` metodi (method) va `sorted` funksiyasi bilan allaqachon tanishmiz. Sonlar va satrlar (string) uchun bu odatda yaxshi ishlaydi. Biroq bundan murakkabroq narsalar uchun Python elementlarning tabiiy tartibi deb hisoblaydigan narsa har doim ham biz dasturchilar nazarda tutgan narsa bo'lavermaydi.
 
-For example, a list of tuples is, by default, sorted based on the first item of each tuple:
+Masalan, tuple (kortej) lar ro'yxati odatiy bo'yicha har bir kortejning birinchi elementiga qarab saralanadi:
 
 ```python
 products = [("banana", 5.95), ("apple", 3.95), ("orange", 4.50), ("watermelon", 4.95)]
@@ -37,13 +37,13 @@ for product in products:
 
 </sample-output>
 
-But what if we wanted to sort the list based on the price?
+Lekin agar ro'yxatni narx bo'yicha saralamoqchi bo'lsak-chi?
 
-## Functions as arguments
+## Funksiyalar argument sifatida
 
-A sorting method or function usually accepts an optional second argument which allows you to bypass the default sorting criteria. This second argument is a function which defines how the value of each item on the list is determined. As the list is sorted, Python calls this function when it compares the items to each other.
+Saralash metodi yoki funksiyasi odatda ixtiyoriy ikkinchi argumentni (argument) qabul qiladi, u odatiy saralash mezonlarini chetlab o'tishga imkon beradi. Bu ikkinchi argument ro'yxatdagi har bir elementning qiymati qanday aniqlanishini belgilovchi funksiyadir. Ro'yxat saralanayotganda, Python elementlarni bir-biri bilan solishtirganda shu funksiyani chaqiradi.
 
-Let's take a look at an example:
+Keling, bir misolni ko'rib chiqaylik:
 
 ```python
 def order_by_price(item: tuple):
@@ -69,15 +69,15 @@ if __name__ == "__main__":
 
 </sample-output>
 
-Now the list is sorted based on the prices of the items, but what really happens in the program?
+Endi ro'yxat elementlarning narxlari bo'yicha saralandi, lekin dasturda aslida nima sodir bo'ladi?
 
-The function `order_by_price` is actually pretty simple. It takes one item as its argument and returns a value for that item. More specifically, it returns the second item in the tuple, which represents the price. But then we have this line of code, where the `sort` method is called:
+`order_by_price` funksiyasi aslida ancha oddiy. U bitta elementni argument sifatida qabul qiladi va shu element uchun qiymat qaytaradi. Aniqroq aytganda, u kortejdagi ikkinchi elementni, ya'ni narxni qaytaradi. Lekin keyin bizda `sort` metodi chaqiriladigan mana bu kod qatori bor:
 
 `products.sort(key=order_by_price)`
 
-Here the `sort` method is called with a function as its argument. This is not a reference to the return value of the function, but a reference to _the function itself_. The `sort` method calls this function multiple times, using each item on the list as the argument in turn.
+Bu yerda `sort` metodi funksiya bilan argument sifatida chaqirilmoqda. Bu funksiyaning qaytariladigan qiymatiga (return value) havola emas, balki _funksiyaning o'ziga_ havola (reference). `sort` metodi bu funksiyani bir necha marta chaqiradi, har safar ro'yxatdagi navbatdagi elementni argument sifatida ishlatadi.
 
-If we include an extra print statement in the function definition of `order_by_price`, we can verify that the function does indeed get called once per each item on the list:
+Agar `order_by_price` funksiya ta'rifiga qo'shimcha print operatorini (statement) kiritsak, funksiya haqiqatan ham ro'yxatdagi har bir element uchun bir martadan chaqirilishini tekshirib ko'rishimiz mumkin:
 
 ```python
 def order_by_price(item: tuple):
@@ -110,7 +110,7 @@ Function call: order_by_price(('watermelon', 4.95))
 
 </sample-output>
 
-The order can be _reversed_ with another keyword argument; `reverse`, which is available with both the `sort` method and the `sorted` function:
+Tartibni boshqa kalit so'z argumenti bilan _teskari qilish_ mumkin; `reverse` argumenti `sort` metodi va `sorted` funksiyasining ikkalasida ham mavjud:
 
 ```python
 products.sort(key=order_by_price, reverse=True)
@@ -118,9 +118,9 @@ products.sort(key=order_by_price, reverse=True)
 t2 = sorted(products, key=order_by_price, reverse=True)
 ```
 
-## A function definition within a function definition
+## Funksiya ta'rifi ichidagi funksiya ta'rifi
 
-We could also include a named function for this new price-based sort functionality we created. Let's add a function named `sort_by_price`:
+Biz yaratgan narxga asoslangan yangi saralash funksionalligi uchun nomlangan funksiya ham qo'shishimiz mumkin. `sort_by_price` nomli funksiya qo'shaylik:
 
 ```python
 def order_by_price(item: tuple):
@@ -136,7 +136,7 @@ for product in sort_by_price(products):
     print(product)
 ```
 
-If we know that the helper function `order_by_price` is not used anywhere outside the `sort_by_price` function, we can place the former function definition within the latter function definition:
+Agar yordamchi `order_by_price` funksiyasi `sort_by_price` funksiyasidan tashqarida hech qayerda ishlatilmasligini bilsak, birinchi funksiya ta'rifini ikkinchisining ichiga joylashtirishimiz mumkin:
 
 ```python
 def sort_by_price(items: list):
@@ -147,11 +147,11 @@ def sort_by_price(items: list):
     return sorted(items, key=order_by_price)
 ```
 
-<programming-exercise name='Sort by remaining stock' tmcname='part12-01_remaining_stock'>
+<programming-exercise name="Qolgan zaxira bo'yicha saralash" tmcname='part12-01_remaining_stock'>
 
-Please write a function named `sort_by_remaining_stock(items: list)`. The function takes a list of tuples as its argument. The tuples consist of the name, price and remaining stock of a product. The function should return a new list, where the items are sorted according to the stock remaining, lowest value first. The original list should not be changed.
+Iltimos, `sort_by_remaining_stock(items: list)` nomli funksiya yozing. Funksiya kortejlar ro'yxatini argument sifatida qabul qiladi. Kortejlar mahsulotning nomi, narxi va qolgan zaxirasidan iborat. Funksiya elementlari qolgan zaxira bo'yicha, eng kichik qiymatdan boshlab saralangan yangi ro'yxatni qaytarishi kerak. Asl ro'yxat o'zgartirilmasligi kerak.
 
-The function should work as follows:
+Funksiya quyidagicha ishlashi kerak:
 
 ```python
 products = [("banana", 5.95, 12), ("apple", 3.95, 3), ("orange", 4.50, 2), ("watermelon", 4.95, 22)]
@@ -169,11 +169,11 @@ watermelon 22 pcs
 
 </programming-exercise>
 
-<programming-exercise name='Sort by number of seasons' tmcname='part12-02_seasons'>
+<programming-exercise name="Fasllar soni bo'yicha saralash" tmcname='part12-02_seasons'>
 
-Please write a function named `sort_by_seasons(items: list)` which takes a list of dictionaries as its argument. Each dictionary contains the information of a single TV show. The function should sort this list by the number of seasons each show has, in ascending order. The function should not change the original list, but return a new list instead.
+Iltimos, lug'atlar (dictionary) ro'yxatini argument sifatida qabul qiladigan `sort_by_seasons(items: list)` nomli funksiya yozing. Har bir lug'at bitta teleserial haqidagi ma'lumotni o'z ichiga oladi. Funksiya bu ro'yxatni har bir serialdagi fasllar soni bo'yicha o'sish tartibida saralashi kerak. Funksiya asl ro'yxatni o'zgartirmasligi, buning o'rniga yangi ro'yxatni qaytarishi kerak.
 
-The function should work as follows:
+Funksiya quyidagicha ishlashi kerak:
 
 ```python
 shows = [{ "name": "Dexter", "rating" : 8.6, "seasons":9 }, { "name": "Friends", "rating" : 8.9, "seasons":10 },  { "name": "Simpsons", "rating" : 8.7, "seasons":32 }  ]
@@ -190,9 +190,9 @@ Simpsons 32 seasons
 
 </programming-exercise>
 
-<programming-exercise name='Sort by ratings' tmcname='part12-03_ratings'>
+<programming-exercise name="Reytinglar bo'yicha saralash" tmcname='part12-03_ratings'>
 
-Please write a function named `sort_by_ratings(items: list)` which takes a list of dictionaries as its argument. The structure of the dictionaries is identical to the previous exercise. This function should sort the dictionaries in _descending order based on the shows' ratings_. The function should not change the original list, but return a new list instead.
+Iltimos, lug'atlar ro'yxatini argument sifatida qabul qiladigan `sort_by_ratings(items: list)` nomli funksiya yozing. Lug'atlarning tuzilishi oldingi mashqdagi bilan bir xil. Bu funksiya lug'atlarni _serial reytinglari bo'yicha kamayish tartibida_ saralashi kerak. Funksiya asl ro'yxatni o'zgartirmasligi, buning o'rniga yangi ro'yxatni qaytarishi kerak.
 
 ```python
 shows = [{ "name": "Dexter", "rating" : 8.6, "seasons":9 }, { "name": "Friends", "rating" : 8.9, "seasons":10 },  { "name": "Simpsons", "rating" : 8.7, "seasons":32 }  ]
@@ -213,9 +213,9 @@ Dexter 8.6
 
 </programming-exercise>
 
-## Sorting collections of your own objects
+## O'z obyektlaringiz to'plamlarini saralash
 
-Using the same principle, let's write a program which sorts a list of objects from our own `Student` class in two different ways:
+Xuddi shu tamoyildan foydalanib, o'z `Student` sinfimiz (class) obyektlari (object) ro'yxatini ikki xil usulda saralaydigan dastur yozaylik:
 
 ```python
 class Student:
@@ -268,11 +268,11 @@ Archie (a123), 220 cr.
 
 </sample-output>
 
-As you can see above, sorting by different criteria works exactly as intended. If the functions `by_id` and `by_credits` are not needed elsewhere, there are ways of making the implementation simpler. We will return to this topic after these exercises.
+Yuqorida ko'rganingizdek, turli mezonlar bo'yicha saralash aynan mo'ljallanganidek ishlaydi. Agar `by_id` va `by_credits` funksiyalari boshqa joyda kerak bo'lmasa, amalga oshirishni soddalashtirish usullari bor. Biz bu mavzuga ushbu mashqlardan keyin qaytamiz.
 
 <programming-exercise name='ClimbingRoute' tmcname='part12-04_climbing_route'>
 
-The exercise template contains the class definition for a `ClimbingRoute`. It works as follows:
+Mashq shablonida `ClimbingRoute` sinfining ta'rifi bor. U quyidagicha ishlaydi:
 
 ```python
 route1 = ClimbingRoute("Edge", 38, "6A+")
@@ -293,11 +293,11 @@ Synchro 14 8C+
 
 </sample-output>
 
-## Sort by length
+## Uzunlik bo'yicha saralash
 
-Please write a function named `sort_by_length(routes: list)` which returns a new list of routes, sorted by length from longest to shortest.
+Iltimos, marshrutlarning eng uzunidan eng qisqasigacha uzunlik bo'yicha saralangan yangi ro'yxatini qaytaradigan `sort_by_length(routes: list)` nomli funksiya yozing.
 
-The function should work as follows:
+Funksiya quyidagicha ishlashi kerak:
 
 ```python
 r1 = ClimbingRoute("Edge", 38, "6A+")
@@ -320,11 +320,11 @@ Smooth operator, length 11 metres, grade 7A
 
 </sample-output>
 
-## Sort by difficulty
+## Qiyinlik bo'yicha saralash
 
-Please write a function named `sort_by_difficulty(routes: list)` which returns a new list of routes, sorted by difficulty, i.e. grade, from hardest to easiest. For routes with the same grade, the longer one is more difficult. The scale of climbing route grades is _4, 4+, 5, 5+, 6A, 6A+, ..._, which in practice works out as the alphabetical order for strings.
+Iltimos, marshrutlarning qiyinlik, ya'ni daraja bo'yicha eng qiyinidan eng osonigacha saralangan yangi ro'yxatini qaytaradigan `sort_by_difficulty(routes: list)` nomli funksiya yozing. Darajasi bir xil marshrutlar uchun uzunrog'i qiyinroq hisoblanadi. Toqqa chiqish marshrutlari darajalari shkalasi _4, 4+, 5, 5+, 6A, 6A+, ..._ bo'lib, amalda bu satrlar uchun alifbo tartibiga to'g'ri keladi.
 
-The function should work as follows:
+Funksiya quyidagicha ishlashi kerak:
 
 ```python
 r1 = ClimbingRoute("Edge", 38, "6A+")
@@ -346,7 +346,7 @@ Small steps, length 12 metres, grade 6A+
 
 </sample-output>
 
-**Hint:** if the order is based on a list or a tuple, by default Python sorts the items first based on the first item, next based on the second item, and so forth:
+**Maslahat:** agar tartib ro'yxat yoki kortejga asoslangan bo'lsa, Python odatiy bo'yicha elementlarni avval birinchi elementga, keyin ikkinchi elementga va hokazo tartibda qarab saralaydi:
 
 ```python
 my_list = [("a", 4),("a", 2),("b", 30), ("b", 0) ]
@@ -361,9 +361,9 @@ print(sorted(my_list))
 
 </programming-exercise>
 
-<programming-exercise name='Climbing areas' tmcname='part12-05_climbing_areas'>
+<programming-exercise name="Toqqa chiqish hududlari" tmcname='part12-05_climbing_areas'>
 
-In addition to the `ClimbingRoute` from the previous exercise, the exercise template contains the class definition for a `ClimbingArea`.
+Oldingi mashqdagi `ClimbingRoute` dan tashqari, mashq shablonida `ClimbingArea` sinfining ta'rifi ham bor.
 
 ```python
 ca1 = ClimbingArea("Olhava")
@@ -393,9 +393,9 @@ Smooth operator, length 9 metres, grade 7A
 
 </sample-output>
 
-## Sort by number of routes
+## Marshrutlar soni bo'yicha saralash
 
-Please write a function named `sort_by_number_of_routes` which sorts climbing areas in ascending order based on the number of routes they each have.
+Iltimos, toqqa chiqish hududlarini ularning har birida mavjud marshrutlar soni bo'yicha o'sish tartibida saralaydigan `sort_by_number_of_routes` nomli funksiya yozing.
 
 ```python
 # ca1, ca2 and ca3 declared as above
@@ -413,9 +413,9 @@ Nalkkila slab, 4 routes, hardest 7A
 
 </sample-output>
 
-## Sort by the most difficult route
+## Eng qiyin marshrut bo'yicha saralash
 
-Please write a function named `sort_by_most_difficult` which sorts climbing areas in _descending_ order based on the most difficult route in each area.
+Iltimos, toqqa chiqish hududlarini har bir hududdagi eng qiyin marshrut bo'yicha _kamayish_ tartibida saralaydigan `sort_by_most_difficult` nomli funksiya yozing.
 
 ```python
 # ca1, ca2 and ca3 declared as above
@@ -434,15 +434,15 @@ Olhava, 3 routes, hardest 6B
 
 </programming-exercise>
 
-## Lambda expressions
+## Lambda ifodalari
 
-We have mostly worked with functions from the viewpoint of modularity. It is true that functions play an important role in managing the complexity of your programs and avoiding code repetition. Functions are usually written so that they can be used many times.
+Biz funksiyalar bilan asosan modullik nuqtai nazaridan ishladik. Funksiyalar dasturlaringiz murakkabligini boshqarishda va kod takrorlanishining oldini olishda muhim rol o'ynashi rost. Funksiyalar odatda ko'p marta ishlatilishi uchun yoziladi.
 
-But sometimes you need something resembling a function that you will use just once. Lambda expressions allow you to create small, anonymous functions which are created (and discarded) as they are needed in the code. The general syntax is as follows:
+Lekin ba'zan sizga faqat bir marta ishlatadigan funksiyaga o'xshash narsa kerak bo'ladi. Lambda ifodalari kodda kerak bo'lganda yaratiladigan (va tashlab yuboriladigan) kichik, anonim funksiyalar yaratishga imkon beradi. Umumiy sintaksis quyidagicha:
 
 `lambda <parameters> : <expression>`
 
-Sorting a list of tuples by the second item in each tuple would look like this implemented with a lambda expression:
+Kortejlar ro'yxatini har bir kortejdagi ikkinchi element bo'yicha saralash lambda ifodasi bilan amalga oshirilsa, quyidagicha ko'rinadi:
 
 ```python
 products = [("banana", 5.95), ("apple", 3.95), ("orange", 4.50), ("watermelon", 4.95)]
@@ -463,20 +463,20 @@ for product in products:
 
 </sample-output>
 
-The expression
+Ushbu ifoda
 
 `lambda item: item[1]`
 
-is equivalent to the function definition
+quyidagi funksiya ta'rifiga ekvivalent
 
 ```python
 def price(item):
     return item[1]
 ```
 
-except for the fact that a lambda function doesn't have a name. This is why lambda functions are called anonymous functions.
+faqat lambda funksiyaning nomi yo'qligi bundan mustasno. Shuning uchun lambda funksiyalar anonim funksiyalar deb ataladi.
 
-In every other respect a lambda function is no different from any other function, and they can be used in all the same contexts as any equivalent named function. For example, the following program sorts a list of strings alphabetically by the _last_ character in each string:
+Boshqa barcha jihatlardan lambda funksiya boshqa har qanday funksiyadan farq qilmaydi va ular teng keladigan nomlangan funksiya ishlatiladigan barcha kontekstlarda ishlatilishi mumkin. Masalan, quyidagi dastur satrlar ro'yxatini har bir satrning _oxirgi_ belgisi bo'yicha alifbo tartibida saralaydi:
 
 ```python
 strings = ["Mickey", "Mack", "Marvin", "Minnie", "Merl"]
@@ -495,7 +495,7 @@ Mickey
 
 </sample-output>
 
-We can also combine list comprehensions, the `join` method and lambda expressions. For example, we could sort strings based on just the vowels in them, ignoring all other characters:
+Biz list comprehension-lar (ro'yxat comprehension-lari), `join` metodi va lambda ifodalarini ham birlashtirishimiz mumkin. Masalan, satrlarni boshqa barcha belgilarni e'tiborsiz qoldirib, faqat ulardagi unli harflar bo'yicha saralashimiz mumkin:
 
 ```python
 strings = ["Mickey", "Mack", "Marvin", "Minnie", "Merl"]
@@ -514,9 +514,9 @@ Minnie
 
 </sample-output>
 
-Anonymous functions can also be used with other built in Python functions, not just those used for sorting. For example, the `min` and `max` functions also take a keyword argument named `key`. It is used as the criteria for comparing the items when selecting the minimum or maximum value.
+Anonim funksiyalar faqat saralash uchun ishlatiladiganlar bilan cheklanmay, Python-ning boshqa o'rnatilgan funksiyalari bilan ham ishlatilishi mumkin. Masalan, `min` va `max` funksiyalari ham `key` nomli kalit so'z argumentini qabul qiladi. U eng kichik yoki eng katta qiymatni tanlashda elementlarni solishtirish mezoni sifatida ishlatiladi.
 
-In the following example we are dealing with audio recordings. First we select the oldest recording, and then the longest:
+Quyidagi misolda biz audio yozuvlar bilan ishlaymiz. Avval eng eski yozuvni, keyin eng uzunini tanlaymiz:
 
 ```python
 
@@ -556,37 +556,37 @@ U2 (Joshua Tree), 1986. 50 min.
 
 </sample-output>
 
-<programming-exercise name='BallPlayers' tmcname='part12-06_ballplayers'>
+<programming-exercise name="To'pchi o'yinchilar" tmcname='part12-06_ballplayers'>
 
-The exercise template contains the definition for a class named `BallPlayer`. It has the following public attributes:
+Mashq shablonida `BallPlayer` nomli sinf ta'rifi bor. Uning quyidagi ochiq (public) atributlari (attribute) bor:
 
 * name
-* shirt number `number`
-* scored goals `goals`
-* assists completed `assists`
-* minutes played `minutes`
+* futbolka raqami `number`
+* urilgan gollar `goals`
+* bajarilgan assistlar `assists`
+* o'ynalgan daqiqalar `minutes`
 
-Please implement the following functions. NB: each function has a different type of return value.
+Iltimos, quyidagi funksiyalarni amalga oshiring. Eslatma: har bir funksiya turli xil turdagi qaytariladigan qiymatga ega.
 
-## Most goals
+## Eng ko'p gollar
 
-Please write a function named `most_goals` which takes a list of ball players as its argument.
+Iltimos, to'pchi o'yinchilar ro'yxatini argument sifatida qabul qiladigan `most_goals` nomli funksiya yozing.
 
-The function should return the name of the player who scored the most goals, in string format.
+Funksiya eng ko'p gol urgan o'yinchining ismini satr formatida qaytarishi kerak.
 
-## Most points
+## Eng ko'p ochkolar
 
-Please write a function named `most_points`, which takes a list of ball players as its argument.
+Iltimos, to'pchi o'yinchilar ro'yxatini argument sifatida qabul qiladigan `most_points` nomli funksiya yozing.
 
-The function should return a tuple containing the name and shirt number of the player who has scored the most points. The total number of points is the number of goals and the number of assists combined.
+Funksiya eng ko'p ochko to'plagan o'yinchining ismi va futbolka raqamini o'z ichiga olgan kortejni qaytarishi kerak. Ochkolarning umumiy soni gollar soni va assistlar sonining yig'indisidir.
 
-## Least minutes
+## Eng kam daqiqalar
 
-Please write a function named `least_minutes`, which takes a list of ball players as its argument.
+Iltimos, to'pchi o'yinchilar ro'yxatini argument sifatida qabul qiladigan `least_minutes` nomli funksiya yozing.
 
-The function should return the `BallPlayer` object which has the smallest value of minutes played.
+Funksiya o'ynalgan daqiqalar qiymati eng kichik bo'lgan `BallPlayer` obyektini qaytarishi kerak.
 
-You can test your functions with the following program:
+Funksiyalaringizni quyidagi dastur bilan sinab ko'rishingiz mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -602,7 +602,7 @@ if __name__ == "__main__":
     print(least_minutes(team))
 ```
 
-This should print out:
+Bu quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -614,9 +614,9 @@ BallPlayer(name=Donald Quack, number=4, goals=3, passes=9, minutes=12)
 
 </programming-exercise>
 
-## Functions as arguments within your own functions
+## O'z funksiyalaringizda argument sifatida funksiyalar
 
-We established above that it is possible to pass a reference to a function as an argument to another function. To wrap this section up, let's write our very own function which takes a function as its argument.
+Yuqorida funksiyaga havolani boshqa funksiyaga argument sifatida uzatish mumkinligini aniqladik. Ushbu bo'limni yakunlash uchun argument sifatida funksiya qabul qiladigan o'zimizning funksiyamizni yozaylik.
 
 ```python
 # the type hint "callable" refers to a function
@@ -646,9 +646,9 @@ if __name__ == "__main__":
 
 </sample-output>
 
-The value returned by the function `perform_operation` depends on which function was passed as an argument. Any function which accepts two arguments would do, no matter whether it is anonymous or named.
+`perform_operation` funksiyasi qaytaradigan qiymat argument sifatida qaysi funksiya uzatilganiga bog'liq. Ikkita argument qabul qiladigan har qanday funksiya mos keladi, u anonim yoki nomlangan bo'lishidan qat'i nazar.
 
-Passing references to functions as arguments to other functions might not be something you will end up doing on a daily basis in your programming career, but it can be a useful technique. This following program selects some lines from one file and writes them to another file. The way the lines are selected is determined by a function which returns `True` only if the lines should be copied:
+Funksiyalarga havolalarni boshqa funksiyalarga argument sifatida uzatish dasturchilik faoliyatingizda har kuni qiladigan ish bo'lmasligi mumkin, lekin bu foydali texnika bo'lishi mumkin. Quyidagi dastur bir fayldan (file) ba'zi qatorlarni tanlab, ularni boshqa faylga yozadi. Qatorlar qanday tanlanishi faqat qatorlarni nusxalash kerak bo'lgandagina `True` qaytaradigan funksiya bilan belgilanadi:
 
 ```python
 def copy_lines(source_file: str, target_file: str, criterion= lambda x: True):
@@ -675,30 +675,30 @@ if __name__ == "__main__":
     copy_lines("first.txt", "second.txt", lambda line: line[-1] != ".")
 ```
 
-The function definition contains a default value for the keyword parameter `criterion`: `lambda x: True`. This anonymous function always returns `True` regardless of the input. So, the default behaviour is to copy all lines. As usual, if a value is given for a parameter with a default value, the new value replaces the default value.
+Funksiya ta'rifi `criterion` kalit so'z parametri (parameter) uchun standart qiymatni o'z ichiga oladi: `lambda x: True`. Bu anonim funksiya kiritishdan qat'i nazar, doimo `True` qaytaradi. Demak, odatiy xatti-harakat barcha qatorlarni nusxalashdir. Odatdagidek, agar standart qiymatga ega parametr uchun qiymat berilsa, yangi qiymat standart qiymat o'rnini egallaydi.
 
-<programming-exercise name='Product search' tmcname='part12-07_product_search'>
+<programming-exercise name='Mahsulot qidirish' tmcname='part12-07_product_search'>
 
-This exercise deals with products which are stored in tuples. The examples all assume a variable named `products`, which is assigned the following value:
+Ushbu mashq kortejlarda saqlanadigan mahsulotlar bilan ishlaydi. Barcha misollar `products` nomli o'zgaruvchi (variable) quyidagi qiymatga ega deb faraz qiladi:
 
 ```python
 products = [("banana", 5.95, 12), ("apple", 3.95, 3), ("orange", 4.50, 2), ("watermelon", 4.95, 22), ("kale", 0.99, 1)]
 ```
 
-Each tuple contains three items: name, price and amount.
+Har bir kortej uchta elementni o'z ichiga oladi: nom, narx va miqdor.
 
-Please write a function named `search(products: list, criterion: callable)`. The second argument to the function is a function itself, and it should be able to process a tuple as defined above, and return a Boolean value. The search function should return a new list containing those tuples from the original which fulfil the criterion.
+Iltimos, `search(products: list, criterion: callable)` nomli funksiya yozing. Funksiyaning ikkinchi argumenti o'zi ham funksiya bo'lib, u yuqorida ta'riflangan kortejni qayta ishlay olishi va mantiqiy qiymat (boolean) qaytarishi kerak. search funksiyasi asl ro'yxatdan mezonga javob beradigan kortejlarni o'z ichiga olgan yangi ro'yxatni qaytarishi kerak.
 
-If we wanted to include only products whose price was under 4 euros, we could use the following criterion function:
+Agar faqat narxi 4 yevrodan past mahsulotlarni kiritmoqchi bo'lsak, quyidagi mezon funksiyasidan foydalanishimiz mumkin:
 
 ```python
 def price_under_4_euros(product):
     return product[1] < 4
 ```
 
-The function returns `True` if the second item in the tuple is less than four in value.
+Funksiya kortejdagi ikkinchi element qiymati to'rtdan kichik bo'lsa `True` qaytaradi.
 
-An example of the `search` function in use:
+`search` funksiyasidan foydalanishga misol:
 
 ```python
 for product in search(products, price_under_4_euros):
@@ -712,7 +712,7 @@ for product in search(products, price_under_4_euros):
 
 </sample-output>
 
-The criterion function can also be a lambda function. If we wanted to search for only those products whose amount was at least 11, we could write the following:
+Mezon funksiyasi lambda funksiya ham bo'lishi mumkin. Agar faqat miqdori kamida 11 bo'lgan mahsulotlarni qidirmoqchi bo'lsak, quyidagini yozishimiz mumkin:
 
 ```python
 for product in search(products, lambda t: t[2]>10):
