@@ -1,30 +1,30 @@
 ---
 path: '/part-13/4-more-pygame-techniques'
-title: 'More pygame techniques'
+title: "Pygame'ning qo'shimcha usullari"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how the title of the pygame window
-- You will be able to draw shapes with pygame
-- You will know how to display text in your window
+- Siz pygame oynasining sarlavhasini o'rnatishni bilib olasiz
+- Siz pygame yordamida shakllar chiza olasiz
+- Siz oynangizda matnni qanday ko'rsatishni bilib olasiz
 
 </text-box>
 
-## The window title
+## Oyna sarlavhasi
 
-Your programs will look more professional if instead of "pygame window" the window title contains the actual name of the program.The title is set with the `pygame.display.set_caption` function:
+Agar "pygame window" o'rniga oyna sarlavhasida dasturning haqiqiy nomi bo'lsa, dasturlaringiz professionalroq ko'rinadi. Sarlavha `pygame.display.set_caption` function-i (funksiya) yordamida o'rnatiladi:
 
 ```python
 pygame.display.set_caption("Great Adventure")
 ```
 
-## Drawing shapes
+## Shakllar chizish
 
-The following program draws a rectangle, a circle and a line on the screen:
+Quyidagi dastur ekranda to'rtburchak, doira va chiziq chizadi:
 
 ```python
 import pygame
@@ -45,13 +45,13 @@ while True:
             exit()
 ```
 
-Running the above code should look like this:
+Yuqoridagi kod ishga tushirilganda quyidagicha ko'rinishi kerak:
 
 <img src="pygame_shapes.gif">
 
-## Drawing text
+## Matn chizish
 
-Text in pygame is drawn in two steps: first we create an image containing the desired text, and then this image is drawn on the screen. It works like this:
+pygame-da matn ikki bosqichda chiziladi: avval kerakli matnni o'z ichiga olgan rasm yaratamiz, so'ng bu rasm ekranga chiziladi. Bu quyidagicha ishlaydi:
 
 ```python
 import pygame
@@ -71,21 +71,21 @@ while True:
             exit()
 ```
 
-Running the above code should look like this:
+Yuqoridagi kod ishga tushirilganda quyidagicha ko'rinishi kerak:
 
 <img src="pygame_text.gif">
 
-Here the method `pygame.font.SysFont` creates a font object, which uses the system font Arial in size 24. The the method `render` creates an image of the specified text in the given colour. This image is drawn on the window with the `blit` method, just as before.
+Bu yerda `pygame.font.SysFont` method-i (metod) 24 o'lchamdagi Arial tizim shriftidan foydalanadigan shrift obyektini (object) yaratadi. Keyin `render` method-i berilgan matnning berilgan rangdagi rasmini yaratadi. Bu rasm avvalgidek `blit` method-i bilan oynada chiziladi.
 
-NB: different systems will have different fonts available. If the system this program is exeuted on doesn't have the Arial font, even though Arial is a very common font available on most systems, the default system font is used instead. If you need to have a specific font available for your game, you can include the font file in the game directory and specify its location for the `pygame.font.Font` method.
+Eslatma: turli tizimlarda turli shriftlar mavjud bo'ladi. Agar bu dastur bajarilayotgan tizimda Arial shrifti bo'lmasa, garchi Arial ko'pchilik tizimlarda mavjud bo'lgan juda keng tarqalgan shrift bo'lsa ham, uning o'rniga standart tizim shrifti ishlatiladi. Agar o'yiningiz uchun ma'lum bir shrift albatta kerak bo'lsa, shrift faylini o'yin papkasiga qo'shib, uning joylashuvini `pygame.font.Font` method-iga ko'rsatishingiz mumkin.
 
-## Exercises
+## Mashqlar
 
-Here are some more advanced exercises for practicing what you have learned in this part of the course material.
+Mana kurs materialining ushbu qismida o'rganganlaringizni mashq qilish uchun yana bir nechta murakkabroq mashqlar.
 
 <programming-exercise name='Clock' tmcname='part13-16_clock'>
 
-Please write a program which displays a clock face which displays the system time. The end result should look like this:
+Iltimos, tizim vaqtini ko'rsatadigan soat siferblatini namoyish etuvchi dastur yozing. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_clock.gif">
 
@@ -93,18 +93,17 @@ Please write a program which displays a clock face which displays the system tim
 
 <programming-exercise name='Asteroids' tmcname='part13-17_asteroids'>
 
-Please create a game where asteroids fall from the sky. The player moves a robot left and right and tries to collect the falling rocks. The player gets a point for each asteroid collected, and the points total is shown at the top of the window. The game ends when the player misses an asteroid. The end result should look like this:
+Iltimos, osmondan asteroidlar tushadigan o'yin yarating. O'yinchi robotni chapga va o'ngga harakatlantiradi va tushayotgan toshlarni yig'ishga harakat qiladi. O'yinchi yig'ilgan har bir asteroid uchun bir ball oladi, umumiy ballar soni esa oynaning yuqori qismida ko'rsatiladi. O'yinchi asteroidni o'tkazib yuborganda o'yin tugaydi. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_asteroids.gif">
 
-NB: the above animation is from the Finnish version of the course. You may use the word "Points" instead of the Finnish equivalent "Pisteet" depicted above.
+Eslatma: yuqoridagi animatsiya kursning fincha versiyasidan olingan. Yuqorida ko'rsatilgan fincha "Pisteet" so'zi o'rniga "Points" so'zidan foydalanishingiz mumkin.
 
-The exercise template contains the image `rock.png` for the asteroid.
+Mashq shablonida asteroid uchun `rock.png` rasmi mavjud.
 
 </programming-exercise>
 
-Please respond to a quick questionnaire on this part of the course.
+Iltimos, kursning ushbu qismi bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="9b57c7ea-8983-507f-93e7-243be766e2ad"></quiz>
-
 

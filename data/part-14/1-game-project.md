@@ -1,18 +1,18 @@
 ---
 path: '/part-14/1-game-project'
-title: 'Game project'
+title: "O'yin loyihasi"
 hidden: false
 ---
 
-In this part we will use pygame to create a somewhat larger game. It is a variation of the classic Sokoban game, where the player moves a robot on a grid and pushes boxes into correct locations with as few moves as possible.
+Ushbu qismda biroz kattaroq o'yin yaratish uchun pygame-dan foydalanamiz. Bu klassik Sokoban o'yinining varianti bo'lib, unda o'yinchi robotni katakli maydonda harakatlantiradi va qutilarni imkon qadar kamroq yurish bilan to'g'ri joylarga itaradi.
 
-The end result will look like this:
+Yakuniy natija quyidagicha ko'rinadi:
 
 <img src="game.png">
 
-## The game map
+## O'yin xaritasi
 
-Let's begin by drawing the map used in the game. The game is implemented in the class `Sokoban`, which will contain all functionality required to play the game. In this first stage the contents of the class are as follows:
+Keling, o'yinda ishlatiladigan xaritani chizishdan boshlaymiz. O'yin `Sokoban` class-ida (sinf) amalga oshiriladi, u o'yinni o'ynash uchun zarur bo'lgan barcha funksionallikni o'z ichiga oladi. Birinchi bosqichda class mazmuni quyidagicha:
 
 ```python
 import pygame
@@ -73,11 +73,11 @@ if __name__ == "__main__":
     Sokoban()
 ```
 
-Running the program should display a window with the initial state of the game. Let's take a closer look at the code which achieves this.
+Dastur ishga tushirilganda o'yinning boshlang'ich holati bilan oyna ko'rsatilishi kerak. Keling, buni amalga oshiradigan kodni batafsilroq ko'rib chiqamiz.
 
-## The constructor
+## Konstruktor
 
-The constructor of the class initializes the pygame modules and the essential variables and data structures involved in the game. It also calls the main loop method of the game.
+Class-ning constructor-i (konstruktor) pygame module-larini (modul) hamda o'yindagi muhim variable-lar (o'zgaruvchi) va ma'lumotlar tuzilmalarini ishga tushiradi. U shuningdek o'yinning asosiy sikl method-ini (metod) chaqiradi.
 
 ```python
     def __init__(self):
@@ -99,13 +99,13 @@ The constructor of the class initializes the pygame modules and the essential va
         self.main_loop()
 ```
 
-The `load_images` method loads the images used in the game into a list named `images`. The `new_game` method creates a two-dimensional list named `map`, which contains the state of the game grid in the beginning of the game.
+`load_images` method-i o'yinda ishlatiladigan rasmlarni `images` nomli list-ga (ro'yxat) yuklaydi. `new_game` method-i `map` nomli ikki o'lchamli list yaratadi, u o'yin boshida o'yin maydonining holatini o'z ichiga oladi.
 
-The variables `height` and `width` are initialized based on the dimensions of the game grid. The variable `scale` contains the length of the side of one square in the grid. As each image is a square of the exact same size, the size of all squares is covered by this one variable, and the width of the first image will do just fine for the value. This same value can be used to calculate the width and height of the entire grid, which lets us create a window of the appropriate size to display the game grid.
+`height` va `width` variable-lari o'yin maydoni o'lchamlariga qarab boshlang'ich qiymat oladi. `scale` variable-i maydondagi bitta katak tomonining uzunligini saqlaydi. Har bir rasm aynan bir xil o'lchamli kvadrat bo'lgani uchun, barcha kataklarning o'lchami shu bitta variable bilan ifodalanadi, va uning qiymati uchun birinchi rasmning eni yetarli. Xuddi shu qiymatdan butun maydonning eni va bo'yini hisoblash mumkin, bu esa o'yin maydonini ko'rsatish uchun mos o'lchamdagi oyna yaratishga imkon beradi.
 
-## Loading images
+## Rasmlarni yuklash
 
-The `load_images` method loads all the images used in the game:
+`load_images` method-i o'yinda ishlatiladigan barcha rasmlarni yuklaydi:
 
 ```python
     def load_images(self):
@@ -114,63 +114,63 @@ The `load_images` method loads all the images used in the game:
             self.images.append(pygame.image.load(name + ".png"))
 ```
 
-The game makes use of the following images:
+O'yinda quyidagi rasmlardan foydalaniladi:
 
-### Floor square
+### Pol katagi
 
 <img src="floor.png">
 
-* Filename: `floor.png`
-* Position in list: 0
+* Fayl nomi: `floor.png`
+* List-dagi o'rni: 0
 
-### Wall square
+### Devor katagi
 
 <img src="wall.png">
 
-* Filename: `wall.png`
-* Position in list: 1
+* Fayl nomi: `wall.png`
+* List-dagi o'rni: 1
 
-### Target square
+### Nishon katagi
 
 <img src="target.png">
 
-* Filename: `target.png`
-* Position in list: 2
-* The robot should move some box to this square
+* Fayl nomi: `target.png`
+* List-dagi o'rni: 2
+* Robot qaysidir qutini shu katakka olib borishi kerak
 
-### Box
+### Quti
 
 <img src="box.png">
 
-* Filename: `box.png`
-* Position in list: 3
+* Fayl nomi: `box.png`
+* List-dagi o'rni: 3
 
 ### Robot
 
 <img src="robot.png">
 
-* Filename: `robot.png`
-* Position in list: 4
+* Fayl nomi: `robot.png`
+* List-dagi o'rni: 4
 
-### Box on a target square
+### Nishon katagidagi quti
 
 <img src="done.png">
 
-* Filename: `done.png`
-* Position in list: 5
-* The box has been moved to the target square
+* Fayl nomi: `done.png`
+* List-dagi o'rni: 5
+* Quti nishon katagiga olib borilgan
 
-### Robot on a target square
+### Nishon katagidagi robot
 
 <img src="target_robot.png">
 
-* Filename: `target_robot.png`
-* Position in list: 6
-* The robot can also be on an empty target square 
+* Fayl nomi: `target_robot.png`
+* List-dagi o'rni: 6
+* Robot bo'sh nishon katagida ham bo'lishi mumkin 
 
-## Creating the grid
+## Maydonni yaratish
 
-The `new_game` method creates the initial state of the game grid:
+`new_game` method-i o'yin maydonining boshlang'ich holatini yaratadi:
 
 ```python
     def new_game(self):
@@ -182,13 +182,13 @@ The `new_game` method creates the initial state of the game grid:
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
 ```
 
-The method creates a two.dimensional list named `map` which uses the numbered positions of the images in _their_ list to mark up which image goes where. This way the game contains a record of the state of the game grid at all times.
+Method `map` nomli ikki o'lchamli list yaratadi, u qaysi rasm qayerga qo'yilishini belgilash uchun rasmlarning _o'z_ list-idagi tartib raqamlaridan foydalanadi. Shu tarzda o'yin har bir vaqtda o'yin maydoni holatining yozuvini saqlaydi.
 
-NB: in the beginning all spaces on the grid contain a number between 0 and 4. The numbers 5 and 6 are not included, as in the beginning no box or robot is on a target square.
+Eslatma: boshida maydondagi barcha joylar 0 dan 4 gacha bo'lgan sonni o'z ichiga oladi. 5 va 6 raqamlari kirmaydi, chunki boshida hech bir quti yoki robot nishon katagida emas.
 
-## The main loop
+## Asosiy sikl
 
-The `main_loop` method is rather short. With each iteration it calls two methods: `check_events` goes through any events collected since the previous iteration, and the `draw_window` method updates the contents of the window.
+`main_loop` method-i ancha qisqa. U har bir iteratsiyada ikkita method-ni chaqiradi: `check_events` oldingi iteratsiyadan beri to'plangan event-larni (hodisa) ko'rib chiqadi, `draw_window` method-i esa oyna mazmunini yangilaydi.
 
 ```python
     def main_loop(self):
@@ -212,8 +212,8 @@ The `main_loop` method is rather short. With each iteration it calls two methods
         pygame.display.flip()
 ```
 
-At this stage the only event actually handled by the game is closing the game window, e.g. from the exit button. The game then exits by calling the Python `exit` function.
+Bu bosqichda o'yin haqiqatda qayta ishlaydigan yagona event o'yin oynasini yopish, masalan, yopish tugmasi orqali. Shunda o'yin Python-ning `exit` function-ini (funksiya) chaqirib tugaydi.
 
-Each time `draw_window` method is called the entire game grid is matrix is traversed, and the image corresponding to each square in the grid is drawn in the correct location.
+`draw_window` method-i har safar chaqirilganda butun o'yin maydoni matritsasi aylanib chiqiladi va maydondagi har bir katakka mos rasm to'g'ri joyda chiziladi.
 
-NB: the coordinates x and y are used in two different ways in the game. When dealing with the indexes of a two-dimensional list, it is logical to give the y coordinate first, as the y refers to the number of the row while x is the number of the column. On the other hand, when using pygame methods, x is usually passed first, as it quite often is when dealing with graphics, and also in mathematical contexts.
+Eslatma: o'yinda x va y koordinatalari ikki xil usulda ishlatiladi. Ikki o'lchamli list-ning index-lari (indeks) bilan ishlaganda, avval y koordinatasini berish mantiqiy, chunki y qator raqamiga, x esa ustun raqamiga ishora qiladi. Boshqa tomondan, pygame method-laridan foydalanganda, odatda avval x beriladi, chunki grafika bilan ishlaganda, shuningdek matematik kontekstlarda ham ko'pincha shunday bo'ladi.

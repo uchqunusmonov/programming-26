@@ -1,24 +1,24 @@
 ---
 path: '/part-13/3-events'
-title: 'Events'
+title: 'Hodisalar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with pygame events
-- You will be able to write a program which reacts to key presses
-- You will be able to write a program which reacts to mouse events
+- Siz pygame event-lari (hodisa) bilan tanish bo'lasiz
+- Siz tugmalar bosilishiga javob beradigan dastur yoza olasiz
+- Siz sichqoncha event-lariga javob beradigan dastur yoza olasiz
 
 </text-box>
 
-Thus far our main loops have only executed predetermined animations and reacted to only `pygame.QUIT` type events, even though the loop gets a list of all events from the operating system. Let's get to grips with some other types of events, then.
+Hozirgacha asosiy sikllarimiz (main loop) faqat oldindan belgilangan animatsiyalarni bajardi va faqat `pygame.QUIT` turidagi event-larga javob berdi, vaholanki sikl operatsion tizimdan barcha event-lar ro'yxatini oladi. Keling, boshqa turdagi event-lar bilan ham tanishamiz.
 
-## Handling events
+## Event-larni qayta ishlash
 
-This program prints out information about all the events passed by the operating system to the pygame program, while it is running:
+Bu dastur ishlayotgan vaqtda operatsion tizim pygame dasturiga uzatgan barcha event-lar haqidagi ma'lumotni chop etadi:
 
 ```python
 import pygame
@@ -33,7 +33,7 @@ while True:
             exit()
 ```
 
-Let's assume the program was left running for a while, and then the exit button was clicked. The program prints out the following info:
+Faraz qilaylik, dastur biroz vaqt ishlab turdi, so'ng yopish tugmasi bosildi. Dastur quyidagi ma'lumotni chop etadi:
 
 ```x
 <Event(4-MouseMotion {'pos': (495, 274), 'rel': (495, 274), 'buttons': (0, 0, 0), 'window': None})>
@@ -51,13 +51,13 @@ Let's assume the program was left running for a while, and then the exit button 
 <Event(12-Quit {})>
 ```
 
-The first few events concern mouse usage, ten there are some events from the keyboard, and finally the last event closes the program. Each event has at least a type, but they may also offer some other identifying info, such as the location of the mouse cursor or the key that was pressed.
+Birinchi bir nechta event-lar sichqonchadan foydalanishga tegishli, so'ng klaviaturadan kelgan ba'zi event-lar bor, va nihoyat oxirgi event dasturni yopadi. Har bir event-ning kamida turi (type) bor, lekin ular sichqoncha ko'rsatkichining joylashuvi yoki bosilgan tugma kabi boshqa aniqlovchi ma'lumotlarni ham berishi mumkin.
 
-You can look for event descriptions in the [pygame documentation](https://www.pygame.org/docs/ref/event.html), but it can sometimes be easier to print out events with the code above, and look for the event that occurs when something you want to react to happens.
+Event tavsiflarini [pygame hujjatlarida](https://www.pygame.org/docs/ref/event.html) topishingiz mumkin, lekin ba'zan yuqoridagi kod bilan event-larni chop etib, o'zingiz javob bermoqchi bo'lgan narsa yuz berganda qaysi event paydo bo'lishini qidirish osonroq bo'ladi.
 
-## Keyboard events
+## Klaviatura event-lari
 
-This program can process events where the user presses the arrow key either to the right or to the left on their keyboard. The program prints out which key was pressed.
+Bu dastur foydalanuvchi klaviaturadagi o'ng yoki chap strelka tugmasini bosgan event-larni qayta ishlay oladi. Dastur qaysi tugma bosilganini chop etadi.
 
 ```python
 import pygame
@@ -77,9 +77,9 @@ while True:
             exit()
 ```
 
-The constants `pygame.K_LEFT` and `pygame.K_RIGHT` refer to the arrow keys to the left and right. The pgyame key constants for the different keys on a keyboard are listed in the [pygame documentation](https://www.pygame.org/docs/ref/key.html#key-constants-label).
+`pygame.K_LEFT` va `pygame.K_RIGHT` constant-lari (konstanta) chap va o'ng strelka tugmalariga ishora qiladi. Klaviaturadagi turli tugmalar uchun pygame constant-lari [pygame hujjatlarida](https://www.pygame.org/docs/ref/key.html#key-constants-label) keltirilgan.
 
-For example, if the user presses the arrow key to the right twice, then the left one once, and then the right one once more, the program prints out
+Masalan, agar foydalanuvchi o'ng strelka tugmasini ikki marta, keyin chap tugmani bir marta, so'ng yana o'ng tugmani bir marta bossa, dastur quyidagini chop etadi
 
 ```x
 right
@@ -88,7 +88,7 @@ left
 right
 ```
 
-We now have all the tools needed to move a character, or _sprite_, on the screen to the right and left with the arrow keys. The following code will achieve this:
+Endi bizda belgini yoki _sprite_-ni (sprayt, harakatlanuvchi tasvir) ekranda strelka tugmalari bilan o'ngga va chapga harakatlantirish uchun kerakli barcha vositalar bor. Quyidagi kod buni amalga oshiradi:
 
 ```python
 import pygame
@@ -116,13 +116,13 @@ while True:
     pygame.display.flip()
 ```
 
-Depending on how you use your arrow keys, running the program could look like this:
+Strelka tugmalaridan qanday foydalanishingizga qarab, dastur ishga tushirilganda quyidagicha ko'rinishi mumkin:
 
 <img src="pygame_move_robot.gif">
 
-In the code above we have the variables `x` and `y` which contain the coordinate location for the sprite. The variable `y` is set so that the sprite appears at the bottom of the window. The `y` value does not change throughout the execution of the program. The `x` value, however, increases by 10 whenever the user presses the arrow key to the right, and decreases by 10 whenever the left arrow key is pressed.
+Yuqoridagi kodda sprite-ning koordinata joylashuvini saqlaydigan `x` va `y` variable-lari (o'zgaruvchi) bor. `y` variable-i sprite oynaning pastki qismida paydo bo'ladigan qilib o'rnatilgan. `y` qiymati dastur bajarilishi davomida o'zgarmaydi. Biroq `x` qiymati foydalanuvchi o'ng strelka tugmasini bosganda 10 ga ortadi, chap strelka tugmasi bosilganda esa 10 ga kamayadi.
 
-The program works otherwise quite well, but the key needs to be pressed again each time we want to move again. It would be better if the movement was continuous as the key was held down. The following program offfers this functionality:
+Dastur boshqa jihatdan ancha yaxshi ishlaydi, lekin yana harakatlanmoqchi bo'lganimizda har safar tugmani qayta bosish kerak. Tugma bosib turilganda harakat uzluksiz bo'lsa yaxshiroq bo'lardi. Quyidagi dastur aynan shu imkoniyatni beradi:
 
 ```python
 import pygame
@@ -168,13 +168,13 @@ while True:
     clock.tick(60)
 ```
 
-The code now contains the variables `to_right` and `to_left`. These contain knowledge of whether the sprite should be moving to the right or to the left at any given moment. When the user presses down an arrow key, the value stored in the relevant variable become `True`. When the key is released, the value changes to `False`.
+Kodda endi `to_right` va `to_left` variable-lari bor. Ular sprite har bir lahzada o'ngga yoki chapga harakatlanishi kerakmi yoki yo'qligi haqidagi ma'lumotni saqlaydi. Foydalanuvchi strelka tugmasini bosganda, tegishli variable-da saqlangan qiymat `True` bo'ladi. Tugma qo'yib yuborilganda esa qiymat `False` ga o'zgaradi.
 
-The clock is used to time the movements of the sprite, so that they potentially happen 60 times each second. If an arrow key is pressed, the sprite moves two pixels to the right or to the left. This means the sprite moves 120 pixels per second if the key is kept pressed down.
+Soat (clock) sprite harakatlarini vaqtga moslash uchun ishlatiladi, shunda ular har sekundda 60 marta sodir bo'lishi mumkin. Agar strelka tugmasi bosilgan bo'lsa, sprite ikki piksel o'ngga yoki chapga suriladi. Bu tugma bosib turilsa, sprite sekundiga 120 piksel harakatlanishini bildiradi.
 
 <programming-exercise name='Four directions' tmcname='part13-11_four_directions'>
 
-Please write a program where the player can move a robot in four directions with the arrow keys on the keyboard. The end result should look like this:
+Iltimos, o'yinchi klaviaturadagi strelka tugmalari bilan robotni to'rt yo'nalishda harakatlantira oladigan dastur yozing. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_four_directions.gif">
 
@@ -182,7 +182,7 @@ Please write a program where the player can move a robot in four directions with
 
 <programming-exercise name='Four walls' tmcname='part13-12_four_walls'>
 
-Please improve the program in the previous exercise so that the robot cannot pass outside the window in any of the four directions. The end result should look like this:
+Iltimos, oldingi mashqdagi dasturni robot to'rt yo'nalishning birortasida ham oynadan tashqariga chiqib ketmaydigan qilib yaxshilang. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_four_walls.gif">
 
@@ -190,15 +190,15 @@ Please improve the program in the previous exercise so that the robot cannot pas
 
 <programming-exercise name='Two players' tmcname='part13-13_two_players'>
 
-Please write a program where two players each direct their own robot. One of the players should use the arrow keys while the other could use, for example, the w-s-a-d keys. The end result should look like this:
+Iltimos, ikki o'yinchi har biri o'z robotini boshqaradigan dastur yozing. O'yinchilardan biri strelka tugmalaridan, ikkinchisi esa, masalan, w-s-a-d tugmalaridan foydalanishi kerak. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_two_players.gif">
 
 </programming-exercise>
 
-## Mouse events
+## Sichqoncha event-lari
 
-The following code reacts to events where a mouse button is pressed down while the cursor is within the window area:
+Quyidagi kod sichqoncha ko'rsatkichi oyna ichida bo'lganda sichqoncha tugmasi bosilgan event-larga javob beradi:
 
 ```python
 import pygame
@@ -215,7 +215,7 @@ while True:
             exit()
 ```
 
-The execution of this program should look more or less like this:
+Bu dastur bajarilishi taxminan quyidagicha ko'rinishi kerak:
 
 ```x
 you pressed the button number 1 at location (82, 135)
@@ -224,9 +224,9 @@ you pressed the button number 1 at location (269, 297)
 you pressed the button number 3 at location (515, 324)
 ```
 
-Button number 1 refers to the left mouse button and button number 3 refers to the right mouse button. 
+1-raqamli tugma sichqonchaning chap tugmasini, 3-raqamli tugma esa o'ng tugmasini bildiradi. 
 
-This next program combines mouse event handling and drawing an image on the screen. When the user presses a mouse button while the mouse cursor is within the bounds of the window, an image of a robot is drawn at that location. 
+Keyingi dastur sichqoncha event-larini qayta ishlashni va ekranga rasm chizishni birlashtiradi. Foydalanuvchi sichqoncha ko'rsatkichi oyna chegarasi ichida bo'lganda sichqoncha tugmasini bossa, shu joyda robot rasmi chiziladi. 
 
 ```python
 import pygame
@@ -250,11 +250,11 @@ while True:
             exit()
 ```
 
-The execution of the program could look like this:
+Dastur bajarilishi quyidagicha ko'rinishi mumkin:
 
 <img src="pygame_cursor.gif">
 
-The following program contains an animation where the robot sprite follows the mouse cursor.The location of the sprite is stored in the variables `robot_x` and `robot_y`. When the mouse moves, its location is stored in the variables `target_x` ja `target_y`. If the robot is not at this location, it moves to the approproate direction.
+Quyidagi dastur robot sprite-i sichqoncha ko'rsatkichiga ergashadigan animatsiyani o'z ichiga oladi. Sprite-ning joylashuvi `robot_x` va `robot_y` variable-larida saqlanadi. Sichqoncha harakatlanganda, uning joylashuvi `target_x` va `target_y` variable-larida saqlanadi. Agar robot bu joyda bo'lmasa, u tegishli yo'nalishda harakatlanadi.
 
 ```python
 import pygame
@@ -296,13 +296,13 @@ while True:
     clock.tick(60)
 ```
 
-The program's execution should look more or less like this:
+Dasturning bajarilishi taxminan quyidagicha ko'rinishi kerak:
 
 <img src="pygame_cursor2.gif">
 
 <programming-exercise name='Robot and mouse' tmcname='part13-14_robot_and_mouse'>
 
-Please write a program where the robot follows the mouse cursor so that the centre of the robot is always directly at the mouse cursor. The end result should look like this:
+Iltimos, robot sichqoncha ko'rsatkichiga ergashadigan dastur yozing, shunda robotning markazi doimo to'g'ridan-to'g'ri sichqoncha ko'rsatkichida bo'ladi. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_robot_cursor.gif">
 
@@ -310,7 +310,7 @@ Please write a program where the robot follows the mouse cursor so that the cent
 
 <programming-exercise name='The location of the robot' tmcname='part13-15_robot_location'>
 
-Please write a program where the robot appears at a random location within the window. When the player clicks on the robot with the mouse, the robot moves to a new location. The end result should look like this:
+Iltimos, robot oyna ichida tasodifiy joyda paydo bo'ladigan dastur yozing. O'yinchi sichqoncha bilan robotni bosganda, robot yangi joyga o'tadi. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_robot_location.gif">
 

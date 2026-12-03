@@ -1,24 +1,24 @@
 ---
 path: '/part-13/2-animation'
-title: 'Animation'
+title: 'Animatsiya'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to create an animation with pygame
-- You will be able to use a clock to set the speed of your program
-- You will be able to use basic trigonometric functions in your animations
+- Siz pygame yordamida animatsiya yaratishni bilib olasiz
+- Siz dastur tezligini belgilash uchun soatdan (clock) foydalana olasiz
+- Siz animatsiyalaringizda asosiy trigonometrik funksiyalardan foydalana olasiz
 
 </text-box>
 
-Many games have moving characters, so a logical next step is creating animations. We can create the illusion of movement by drawing the same image in different locations on the screen and timing the changes appropriately.
+Ko'plab o'yinlarda harakatlanuvchi qahramonlar bor, shuning uchun mantiqiy keyingi qadam animatsiya yaratishdir. Bir xil rasmni ekranning turli joylarida chizib, o'zgarishlarni to'g'ri vaqtga moslab, harakat illyuziyasini yaratishimiz mumkin.
 
-## Creating an animation
+## Animatsiya yaratish
 
-The following code creates an animation where a robot moves from left to right in a pygame window:
+Quyidagi kod pygame oynasida robot chapdan o'ngga harakatlanadigan animatsiya yaratadi:
 
 ```python
 import pygame
@@ -45,24 +45,24 @@ while True:
     clock.tick(60)
 ```
 
-When this is executed, the result should look like this:
+Bu ishga tushirilganda natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_animation.gif">
 
-Let's take a closer look at the commands involved. If we want to trace the movement of the image on the screen, we need to know its location, which is why we have two variables for the coordinates of the top left corner of the image:
+Ishtirok etayotgan buyruqlarni batafsilroq ko'rib chiqamiz. Rasmning ekrandagi harakatini kuzatmoqchi bo'lsak, uning joylashuvini bilishimiz kerak, shuning uchun rasmning yuqori chap burchagi koordinatalari uchun ikkita variable (o'zgaruvchi) bor:
 
 ```python
 x = 0
 y = 0
 ```
 
-We also have a clock, which we use to make sure the speed of the animation is just right:
+Bundan tashqari, animatsiya tezligi aynan kerakli darajada bo'lishini ta'minlash uchun ishlatadigan soatimiz (clock) ham bor:
 
 ```python
 clock = pygame.time.Clock()
 ```
 
-The main loop draws the image at its current location with each iteration:
+Asosiy sikl (loop) har bir iteratsiyada rasmni uning joriy joyida chizadi:
 
 ```python
     window.fill((0, 0, 0))
@@ -70,29 +70,29 @@ The main loop draws the image at its current location with each iteration:
     pygame.display.flip()
 ```
 
-First the method `fill` fills the window with black, as before. The colour is passed as a tuple containing the RGB values for the colour. In this case the argument is `(0, 0, 0)`, which means that all three components - red, green and blue - have value 0. Each component can have a value between 0 and 255. So, if we passed `(255, 255, 255)` as the argument, we'd get a white window, and with `(255, 0, 0)` we'd get a red window. RGB colour codes form the backbone of digital colouring, and there are many tools online for working with them, for example [RGB Color Codes Chart](https://www.rapidtables.com/web/color/RGB_Color.html).
+Avval `fill` method-i (metod) oynani avvalgidek qora rang bilan to'ldiradi. Rang rangning RGB qiymatlarini o'z ichiga olgan tuple (kortej) sifatida beriladi. Bu holda argument (argument) `(0, 0, 0)` bo'lib, bu uch komponentaning uchalasi, ya'ni qizil, yashil va ko'k, 0 qiymatga ega ekanini bildiradi. Har bir komponent 0 dan 255 gacha qiymat olishi mumkin. Shunday qilib, agar argument sifatida `(255, 255, 255)` bersak, oq oyna hosil bo'ladi, `(255, 0, 0)` bersak esa qizil oyna hosil bo'ladi. RGB rang kodlari raqamli ranglarning asosini tashkil qiladi va ular bilan ishlash uchun internetda ko'plab vositalar bor, masalan, [RGB Color Codes Chart](https://www.rapidtables.com/web/color/RGB_Color.html).
 
-After the window is filled with colour the image is drawn at the given location with the `blit` method. Then the contents of the window are updated with the function `pygame.display.flip`.
+Oyna rang bilan to'ldirilgandan so'ng, rasm `blit` method-i yordamida berilgan joyda chiziladi. Keyin oyna mazmuni `pygame.display.flip` function-i (funksiya) bilan yangilanadi.
 
-Finally, the value stored in `x` is incremented, which makes the image move one pixel to the right with each iteration:
+Nihoyat, `x`-da saqlangan qiymat bittaga oshiriladi, bu esa rasmni har bir iteratsiyada bir piksel o'ngga suradi:
 
 ```python
     x += 1
 ```
 
-The clock method `tick` is called at the end:
+Oxirida soatning `tick` method-i chaqiriladi:
 
 ```python
     clock.tick(60)
 ```
 
-The method `tick` takes care of the speed of the animation. The argument `60` dictates that the loop should be executed 60 times a second, which means that the image moves 60 pixels to the right each second. This approximately matches the _FPS_ or _frames per second_ value used with games.
+`tick` method-i animatsiya tezligini boshqaradi. `60` argumenti sikl sekundiga 60 marta bajarilishi kerakligini bildiradi, ya'ni rasm har sekundda 60 piksel o'ngga suriladi. Bu o'yinlarda ishlatiladigan _FPS_ yoki _frames per second_ (sekundiga kadrlar soni) qiymatiga taxminan mos keladi.
 
-In principle, the `tick` method makes sure that the animation runs at the same speed on every computer. If there was no such timing involved, the speed of the animation would depend on the speed of the computer.
+Asosan, `tick` method-i animatsiya har bir kompyuterda bir xil tezlikda ishlashini ta'minlaydi. Agar bunday vaqtni boshqarish bo'lmasa, animatsiya tezligi kompyuter tezligiga bog'liq bo'lib qolardi.
 
-## Bouncing off a wall
+## Devordan qaytish
 
-The previous animation was otherwise excellent, but as the robot reached a wall, it just kept going out of sight. Let's make the robot bounce off the wall.
+Oldingi animatsiya boshqa jihatdan a'lo edi, lekin robot devorga yetganda, u shunchaki ko'zdan g'oyib bo'lguncha davom etdi. Keling, robot devordan qaytadigan qilaylik.
 
 ```python
 import pygame
@@ -125,13 +125,13 @@ while True:
     clock.tick(60)
 ```
 
-Running the above code should look like this:
+Yuqoridagi kod ishga tushirilganda quyidagicha ko'rinishi kerak:
 
 <img src="pygame_animation2.gif">
 
-There is a new variable `velocity` which determines the direction of the movement. If the value is above zero, movement is to the right, and if it is below zero, movement is to the left. More precisely in this case, if the value is `1`, the robot moves to the right, and if it is `-1`, the robot moves to the left.
+Harakat yo'nalishini belgilaydigan yangi `velocity` variable-i bor. Agar qiymat noldan katta bo'lsa, harakat o'ngga, noldan kichik bo'lsa, harakat chapga yo'nalgan. Aniqroq aytganda, bu holda qiymat `1` bo'lsa, robot o'ngga, `-1` bo'lsa, robot chapga harakatlanadi.
 
-The following lines make the robot bounce off the side walls:
+Quyidagi qatorlar robotni yon devorlardan qaytaradi:
 
 ```python
     if velocity > 0 and x+robot.get_width() >= 640:
@@ -140,13 +140,13 @@ The following lines make the robot bounce off the side walls:
         velocity = -velocity
 ```
 
-If the velocity is above zero so that the robot is moving to the right, and the right edge if the image goes beyond the right edge of the window, the direction is reversed and the robot starts moving to the left. Similarly, if the velocity is below zero so that the robot is moving to the left, and the left edge of the image reaches the left edge of the window, the direction is again reversed and the robot starts moving to the right again.
+Agar tezlik noldan katta bo'lsa, ya'ni robot o'ngga harakatlanayotgan bo'lsa va rasmning o'ng chekkasi oynaning o'ng chekkasidan o'tib ketsa, yo'nalish teskarisiga o'zgaradi va robot chapga harakatlana boshlaydi. Xuddi shunday, agar tezlik noldan kichik bo'lsa, ya'ni robot chapga harakatlanayotgan bo'lsa va rasmning chap chekkasi oynaning chap chekkasiga yetsa, yo'nalish yana teskarisiga o'zgaradi va robot yana o'ngga harakatlana boshlaydi.
 
-This makes the robot move on a path from the left edge of the window to the right edge, and back to the left, and then to the right again, repeated ad infinitum.
+Bu robotni oynaning chap chekkasidan o'ng chekkasigacha, so'ng yana chapga, undan keyin yana o'ngga harakatlantiradi va bu cheksiz takrorlanadi.
 
-## Rotation
+## Aylanish
 
-Let's create one more animation. This time the robot should _rotate_ in a circle around the centre of the window:
+Yana bir animatsiya yaratamiz. Bu safar robot oyna markazi atrofida doira bo'ylab _aylanishi_ kerak:
 
 ```python
 import pygame
@@ -176,24 +176,24 @@ while True:
     clock.tick(60)
 ```
 
-Running the above code should look like this:
+Yuqoridagi kod ishga tushirilganda quyidagicha ko'rinishi kerak:
 
 <img src="pygame_rotation.gif">
 
-Rotation in a relatively precise circle is achieved with the help of some basic trigonometric functions. The varible `angle` contains the angle of the robots location in relation to the centre of the window and the horizontal line running through it. The sine and cosine functions from the Python math library are used to calculate the coordinates of the robot's location:
+Nisbatan aniq doira bo'ylab aylanish ba'zi asosiy trigonometrik funksiyalar yordamida amalga oshiriladi. `angle` variable-i robot joylashuvining oyna markaziga va u orqali o'tuvchi gorizontal chiziqqa nisbatan burchagini saqlaydi. Robot joylashuvi koordinatalarini hisoblash uchun Python math module-idagi (modul) sinus va kosinus funksiyalaridan foydalaniladi:
 
 ```python
         x = 320+math.cos(angle)*100-robot.get_width()/2
         y = 240+math.sin(angle)*100-robot.get_height()/2
 ```
 
-The robot rotates around a circle of radius 100 around the centre of the window. The hypotenuse in this scenario is the radius of the circle. The cosine function gives the length of the _adjacent_ side of a right triangle in relation to the hypotenuse, which means that it gives us the `x` coordinate of the location. The sine function gives the length of the _opposite_ side, i.e. the `y` coordinate. The location is then adjusted for the size of the image, so that the centre of the circle is at the centre of the window.
+Robot oyna markazi atrofida radiusi 100 bo'lgan doira bo'ylab aylanadi. Bu holatda gipotenuza doira radiusidir. Kosinus funksiyasi to'g'ri burchakli uchburchakning _qo'shni_ katetining gipotenuzaga nisbatini beradi, ya'ni u bizga joylashuvning `x` koordinatasini beradi. Sinus funksiyasi _qarama-qarshi_ katetning uzunligini, ya'ni `y` koordinatasini beradi. Keyin joylashuv rasm o'lchamiga moslashtiriladi, shunda doira markazi oyna markazida bo'ladi.
 
-With each iteration the size of the `angle` is incremented by 0.01:llä. As we are using radians, a full circle is 2π, which equals about 6.28. It takes about 628 iterations for the robot to go a full circle, and at 60 iterations per second this takes just over 10 seconds.
+Har bir iteratsiyada `angle` qiymati 0.01 ga oshiriladi. Radianlardan foydalanayotganimiz uchun to'liq aylana 2π ga teng, bu taxminan 6.28. Robotning to'liq aylana bo'ylab yurishi uchun taxminan 628 iteratsiya kerak bo'ladi, sekundiga 60 iteratsiya bilan bu 10 soniyadan sal ko'proq vaqt oladi.
 
 <programming-exercise name='Vertical movement' tmcname='part13-05_vertical_movement'>
 
-Please create an animation where the robot moves up and down in an endless loop. The end result should look like this:
+Iltimos, robot cheksiz sikl bo'ylab yuqoriga va pastga harakatlanadigan animatsiya yarating. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_vertical.gif">
 
@@ -201,7 +201,7 @@ Please create an animation where the robot moves up and down in an endless loop.
 
 <programming-exercise name='Round the perimeter' tmcname='part13-06_round_the_perimeter'>
 
-Please create an animation where the robot traces the perimeter of the window. The end result should look like this:
+Iltimos, robot oyna perimetri bo'ylab yuradigan animatsiya yarating. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_perimeter.gif">
 
@@ -209,7 +209,7 @@ Please create an animation where the robot traces the perimeter of the window. T
 
 <programming-exercise name='Two robots' tmcname='part13-07_two_robots'>
 
-Please create an animation where two robots move back and forth to the left and right. The lower robot should move at double the speed of the upper one. The end result should look like this:
+Iltimos, ikkita robot chapga va o'ngga oldinga-orqaga harakatlanadigan animatsiya yarating. Pastdagi robot yuqoridagisidan ikki barobar tez harakatlanishi kerak. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_move2.gif">
 
@@ -217,7 +217,7 @@ Please create an animation where two robots move back and forth to the left and 
 
 <programming-exercise name='Robots in a circle' tmcname='part13-08_robot_circle'>
 
-Please create an animation where ten robots go round in a circle. The end result should look like this:
+Iltimos, o'nta robot doira bo'ylab aylanadigan animatsiya yarating. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_circle.gif">
 
@@ -225,17 +225,17 @@ Please create an animation where ten robots go round in a circle. The end result
 
 <programming-exercise name='Bouncing ball' tmcname='part13-09_bouncing_ball'>
 
-Please create an animation where a ball bounces from the edges of the window. The end result should look like this:
+Iltimos, to'p oyna chekkalaridan qaytadigan animatsiya yarating. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_bounce.gif">
 
-The exercise template contains the image `ball.png`.
+Mashq shablonida `ball.png` rasmi mavjud.
 
 </programming-exercise>
 
 <programming-exercise name='Robot invasion' tmcname='part13-10_robot_invasion'>
 
-Please create an animation where robots fall from the sky randomly. When a robot reaches the ground, it starts moving to the left or to the right, and finaly disappears off the screen. The end result should look like this:
+Iltimos, robotlar osmondan tasodifiy tushadigan animatsiya yarating. Robot yerga yetganda, u chapga yoki o'ngga harakatlana boshlaydi va oxirida ekrandan chiqib ketadi. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_invasion.gif">
 

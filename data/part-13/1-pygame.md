@@ -4,63 +4,63 @@ title: 'Pygame'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will have installed the pygame library on your computer
-- You will know how to create a pygame window and how to exit a program
-- You will be able to use an image stored in a file in a pygame window
+- Siz kompyuteringizga pygame library (kutubxona) o'rnatgan bo'lasiz
+- Siz pygame oynasini yaratishni va dasturdan chiqishni bilib olasiz
+- Siz faylda saqlangan rasmni pygame oynasida ishlata olasiz
 
 </text-box>
 
-In these last two parts of this course material we will get to grips with the pygame library. It is a Python library for programming games. It helps you create graphical elements, handle events from the keyboard and the mouse, and implement other features necessary in games.
+Ushbu kurs materialining oxirgi ikki qismida pygame library bilan yaqindan tanishamiz. Bu o'yinlarni dasturlash uchun mo'ljallangan Python library-si. U grafik elementlarni yaratishga, klaviatura va sichqonchadan keladigan event-larni (hodisa) qayta ishlashga hamda o'yinlar uchun zarur bo'lgan boshqa imkoniyatlarni amalga oshirishga yordam beradi.
 
-## Installing pygame
+## pygame-ni o'rnatish
 
 ### Linux
 
-Open a command line, type in `pip3 install pygame` an press `enter`.
+Command line (buyruqlar satri) oynasini oching, `pip3 install pygame` deb yozing va `enter` tugmasini bosing.
 
 <img src="pygame_linux.png">
 
-This should install the pygame library on your computer.
+Bu pygame library-sini kompyuteringizga o'rnatishi kerak.
 
 ### Windows
 
-Open the Windows terminal by opening the menu, typing in `cmd` and pressing `enter`:
+Menyuni ochib, `cmd` deb yozing va `enter` tugmasini bosib Windows terminalini oching:
 
 <img src="13_1_1.png">
 
-The command line interpreter window should open. Type in `pip3 install pygame` and press `enter`.
+Buyruqlar satri interpretatori oynasi ochilishi kerak. `pip3 install pygame` deb yozing va `enter` tugmasini bosing.
 
-This should install the pygame library on your computer.
+Bu pygame library-sini kompyuteringizga o'rnatishi kerak.
 
-Installation may require system administrator privileges. If the above doesn't work, you can try running the terminal application as an administrator: open the Windows menu, find the CMD application, right-click it and choose "Run as administrator".
+O'rnatish uchun tizim administratori huquqlari kerak bo'lishi mumkin. Agar yuqoridagi usul ishlamasa, terminal ilovasini administrator sifatida ishga tushirib ko'ring: Windows menyusini oching, CMD ilovasini toping, ustiga sichqonchaning o'ng tugmasini bosing va "Run as administrator" (administrator sifatida ishga tushirish) ni tanlang.
 
-Installing and accessing pygame requires that your Python installation is added to path, as instructed [here](https://www.mooc.fi/en/installation/vscode/#python3).
+pygame-ni o'rnatish va undan foydalanish uchun Python o'rnatilgan joy path-ga (yo'l) qo'shilgan bo'lishi kerak, buni [shu yerda](https://www.mooc.fi/en/installation/vscode/#python3) ko'rsatilganidek bajaring.
 
 ### Mac
 
-Open the _Terminal_, for example through the magnifying glass symbol in the top right corner:
+_Terminal_-ni oching, masalan, yuqori o'ng burchakdagi lupa belgisi orqali:
 
 <img src="13-1-2.png">
 
-The search tool should open. Type in `terminal` and press `enter`:
+Qidiruv vositasi ochilishi kerak. `terminal` deb yozing va `enter` tugmasini bosing:
 
 <img src="13-1-3.png">
 
-Type in the following and press `enter`:
+Quyidagini yozing va `enter` tugmasini bosing:
 
 `pip3 install pygame`
 
 <img src="13-1-4.png">
 
-This should install the pygame library on your computer.
+Bu pygame library-sini kompyuteringizga o'rnatishi kerak.
 
-## Your first program
+## Birinchi dasturingiz
 
-Here is a simple program for checking your pygame installation works correctly:
+Mana pygame o'rnatilishi to'g'ri ishlayotganini tekshirish uchun oddiy program (dastur):
 
 ```python
 import pygame
@@ -77,31 +77,31 @@ while True:
             exit()
 ```
 
-When this program is run, it should display a window:
+Bu dastur ishga tushirilganda oyna ko'rsatilishi kerak:
 
 <img src="pygame_first.gif">
 
-The program only consists of displaying a window, and it runs until the user closes the window.
+Dastur faqat oynani ko'rsatishdan iborat va foydalanuvchi oynani yopguncha ishlaydi.
 
-Let's take a closer look at the steps required to achieve this. The first line takes the pygame library into use: `import pygame`. The next command `pygame.init` initializes the pygame modules, and the next one creates a window with the function `pygame.display.set_mode`.
+Buning uchun zarur bo'lgan qadamlarni batafsilroq ko'rib chiqamiz. Birinchi qator pygame library-sini ishlatishga tayyorlaydi: `import pygame`. Keyingi buyruq `pygame.init` pygame module-larini (modul) ishga tushiradi, undan keyingisi esa `pygame.display.set_mode` function-i (funksiya) yordamida oyna yaratadi.
 
 ```python
 pygame.init()
 window = pygame.display.set_mode((640, 480))
 ```
 
-The `set_mode` function takes the window dimensions as an argument. The tuple `(640, 480)` indicates that the window is 640 pixels wide and 480 pixels high. The variable name `window` can be used later to access the window, for example to draw something in it.
+`set_mode` function-i oyna o'lchamlarini argument (argument) sifatida qabul qiladi. `(640, 480)` tuple-i (kortej) oyna eni 640 piksel, bo'yi esa 480 piksel ekanini bildiradi. `window` variable nomi (o'zgaruvchi) orqali keyinchalik oynaga murojaat qilish mumkin, masalan, unga biror narsa chizish uchun.
 
-The following two commands do just that:
+Quyidagi ikki buyruq aynan shuni bajaradi:
 
 ```python
 window.fill((0, 0, 0))
 pygame.display.flip()
 ```
 
-The `fill` method fills the window with the colour passed as an argument. In this case the colour is black, passed as an RGB value in the tuple `(0, 0, 0)`. The `pygame.display.flip` updates the contents of the window.
+`fill` method-i (metod) oynani argument sifatida berilgan rang bilan to'ldiradi. Bu holda rang qora bo'lib, u `(0, 0, 0)` tuple-idagi RGB qiymati sifatida berilgan. `pygame.display.flip` oyna mazmunini yangilaydi.
 
-After these initialization commands the _main loop_ of the program begins:
+Ushbu boshlang'ich buyruqlardan so'ng dasturning _asosiy sikli_ (main loop) boshlanadi:
 
 ```python
 while True:
@@ -110,15 +110,15 @@ while True:
             exit()
 ```
 
-The main loop handles all events the operating system passes to the program. With each iteration the function `pygame.event.get` returns a list of any events collected since the previous iteration.
+Asosiy sikl operatsion tizim dasturga uzatgan barcha event-larni qayta ishlaydi. Har bir iteratsiyada `pygame.event.get` function-i oldingi iteratsiyadan beri to'plangan event-lar ro'yxatini (list) qaytaradi.
 
-In the example above the program only handles events of type `pygame.QUIT`. This event is raised by, for example, clicking on the exit button in the corner of the window. If the `pygame.QUIT` event is raised, the program exits through the `exit` function.
+Yuqoridagi misolda dastur faqat `pygame.QUIT` turidagi event-larni qayta ishlaydi. Bu event, masalan, oyna burchagidagi yopish tugmasi bosilganda yuzaga keladi. Agar `pygame.QUIT` event-i yuzaga kelsa, dastur `exit` function-i orqali tugaydi.
 
-You can try and see what happens if your program doesn't handle the `pygame.QUIT` event. This should mean that clicking on the exit button does nothing, which would be confusing for the user. As the program is run from the command line, you can still stop it from the command line with Control+C.
+Dasturingiz `pygame.QUIT` event-ini qayta ishlamasa nima bo'lishini sinab ko'rishingiz mumkin. Bunda yopish tugmasini bosish hech narsa qilmaydi, bu esa foydalanuvchini chalkashtiradi. Dastur buyruqlar satridan ishga tushirilgani uchun, uni baribir buyruqlar satridan Control+C bilan to'xtatishingiz mumkin.
 
-## Add an image
+## Rasm qo'shish
 
-Let's add an image to the window:
+Oynaga rasm qo'shamiz:
 
 ```python
 import pygame
@@ -138,21 +138,21 @@ while True:
             exit()
 ```
 
-The program uses this image of a robot, which is stored in the file `robot.png`:
+Dastur `robot.png` faylida saqlangan quyidagi robot rasmidan foydalanadi:
 
 <img src="robot.png">
 
-The file `robot.png` has to be in the same directory with the source code of the your program, or the program won't be able to find it. In the exercise templates for this part the images are waiting in the exercise directory.
+`robot.png` fayli dasturingizning manba kodi bilan bir xil papkada bo'lishi kerak, aks holda dastur uni topa olmaydi. Ushbu qismdagi mashq (exercise) shablonlarida rasmlar mashq papkasida tayyor turibdi.
 
-The window should now look like this:
+Oyna endi quyidagicha ko'rinishi kerak:
 
 <img src="pygame_pic.gif">
 
-The function `pygame.image.load` loads the image in the file `robot.png` and stores a reference to it in the variable named `robot`. The method `blit` draws the image at the location `(100, 50)`, and the function `pygame.display.flip` updates the window contents, as before. The location `(100, 50)` means that the _top left corner_ of the image is at that location within the window.
+`pygame.image.load` function-i `robot.png` faylidagi rasmni yuklaydi va unga havola (reference) ni `robot` nomli variable-da saqlaydi. `blit` method-i rasmni `(100, 50)` joyida chizadi, `pygame.display.flip` function-i esa avvalgidek oyna mazmunini yangilaydi. `(100, 50)` joy rasmning _yuqori chap burchagi_ oyna ichida shu joyda ekanini bildiradi.
 
-In pygame the origo point `(0, 0)` is in the top left corner of the window. The x coordinates increase to the right, and the y coordinates increase downwards, so that the bottom right corner has the coordinates `(640, 480)`. This is contrary to how coordinates are usually handled in e.g. mathematics, but it is quite common in a programming context, and worth getting used to.
+pygame-da koordinatalar boshi `(0, 0)` oynaning yuqori chap burchagida joylashgan. x koordinatalari o'ngga qarab, y koordinatalari esa pastga qarab ortadi, shuning uchun pastki o'ng burchakning koordinatalari `(640, 480)` bo'ladi. Bu, masalan, matematikada koordinatalar odatda qanday qo'llanilishiga teskari, lekin dasturlash sohasida ancha keng tarqalgan va unga ko'nikib olish foydali.
 
-Once you have loaded an image, you can use it many times within the same window. The following code draws the image of the robot at three different locations:
+Rasmni yuklaganingizdan keyin, uni bir oyna ichida ko'p marta ishlatishingiz mumkin. Quyidagi kod robot rasmini uch xil joyda chizadi:
 
 ```python
 window.blit(robot, (0, 0))
@@ -160,11 +160,11 @@ window.blit(robot, (300, 0))
 window.blit(robot, (100, 200))
 ```
 
-The window should look like this as a result:
+Natijada oyna quyidagicha ko'rinishi kerak:
 
 <img src="pygame_pic2.gif">
 
-Here we set the location of the image so that it lies at the centre of the window:
+Bu yerda rasmning joyini uning oyna markazida turadigan qilib belgilaymiz:
 
 ```python
 width = robot.get_width()
@@ -172,23 +172,23 @@ height = robot.get_height()
 window.blit(robot, (320-width/2, 240-height/2))
 ```
 
-The window should now look like this:
+Oyna endi quyidagicha ko'rinishi kerak:
 
 <img src="pygame_pic3.gif">
 
-The method `get_width` returns the width of the image, and the method `get_height` returns its height, both in pixels. The centre of the window is at half its width and height, so at `(320, 240)`, which we can use to calculate a suitable location for the top left corner of the image, so that it lies exactly at the centre.
+`get_width` method-i rasmning enini, `get_height` method-i esa bo'yini qaytaradi, ikkalasi ham piksellarda. Oynaning markazi uning eni va bo'yining yarmida, ya'ni `(320, 240)` joyda. Shundan rasmning yuqori chap burchagi uchun mos joyni hisoblash mumkin, shunda rasm aynan markazda turadi.
 
-<text-box variant='hint' name='Pygame exercises'>
+<text-box variant='hint' name='Pygame mashqlari'>
 
-The exercises in this part of the course have no automated tests, as the results as visually verified. The tests grant points automatically as you submit your solution to the server, no matter what your implementation. Only submit your solution when you are ready, and your solution matches the exercise description. The exercises may not have automatic tests, but the course staff will still see your solution. Also submitting incomplete solution to TMC Paste grants points automatically, so it should not be used when asking for help with the exercises in this part. You can use [Pastebin.com](https://pastebin.com/) or some another internet pastebin service when asking for help in the course's support channels.
+Kursning ushbu qismidagi mashqlar uchun avtomatik testlar yo'q, chunki natijalar ko'z bilan tekshiriladi. Yechimingizni serverga yuborganingizda, test amalga oshirilishidan qat'i nazar, ballar avtomatik beriladi. Yechimingizni faqat tayyor bo'lganda va mashq tavsifiga mos kelganda yuboring. Mashqlarda avtomatik testlar bo'lmasligi mumkin, lekin kurs xodimlari baribir yechimingizni ko'radi. Shuningdek, to'liq bo'lmagan yechimni TMC Paste-ga yuborish ham avtomatik ball beradi, shuning uchun ushbu qismdagi mashqlar bo'yicha yordam so'rayotganda undan foydalanmaslik kerak. Kursning yordam kanallarida yordam so'rayotganda [Pastebin.com](https://pastebin.com/) yoki boshqa internet pastebin xizmatidan foydalanishingiz mumkin.
 
-If your solution clearly does not match the exercise description, you may lose the points granted for the exercises in this part.
+Agar yechimingiz mashq tavsifiga aniq mos kelmasa, ushbu qismdagi mashqlar uchun berilgan ballarni yo'qotishingiz mumkin.
 
 </text-box>
 
 <programming-exercise name='Four robots' tmcname='part13-01_four_robots'>
 
-Please write a program which draws a robot in each of the four corners of the window. The end result should look like this:
+Iltimos, oynaning to'rt burchagining har biriga bittadan robot chizadigan dastur yozing. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_four.gif">
 
@@ -196,7 +196,7 @@ Please write a program which draws a robot in each of the four corners of the wi
 
 <programming-exercise name='Robots in a row' tmcname='part13-02_robots_row'>
 
-Please write a program which draws ten robots in a row. The end result should look like this:
+Iltimos, bir qatorda o'nta robot chizadigan dastur yozing. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_row.gif">
 
@@ -204,7 +204,7 @@ Please write a program which draws ten robots in a row. The end result should lo
 
 <programming-exercise name='A hundred robots' tmcname='part13-03_hundred_robots'>
 
-Please write a program which draws a hundred robots: ten rows with ten robots in each row. The end result should look like this:
+Iltimos, yuzta robot chizadigan dastur yozing: o'nta qator, har bir qatorda o'ntadan robot. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_hundred.gif">
 
@@ -212,7 +212,7 @@ Please write a program which draws a hundred robots: ten rows with ten robots in
 
 <programming-exercise name='Random robots' tmcname='part13-04_random_robots'>
 
-Please write a program which draws _a thousand_ robots in random places. The end result should look like this:
+Iltimos, tasodifiy joylarda _mingta_ robot chizadigan dastur yozing. Yakuniy natija quyidagicha ko'rinishi kerak:
 
 <img src="pygame_thousand.gif">
 
