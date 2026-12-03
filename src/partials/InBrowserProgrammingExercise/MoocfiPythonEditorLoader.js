@@ -80,7 +80,7 @@ class InBrowserProgrammingExercisePartial extends React.Component {
     } = this.props
 
     if (!this.state.render) {
-      return <div>Loading</div>
+      return <div>Yuklanmoqda...</div>
     }
 
     const loginPrompt = (

@@ -144,7 +144,7 @@ class CreateAccountForm extends React.Component {
   render() {
     if (this.context.loggedIn) {
       navigate("/")
-      return <div>Redirecting...</div>
+      return <div>Yo'naltirilmoqda...</div>
     }
     return (
       <FormContainer>

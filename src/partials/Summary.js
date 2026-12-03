@@ -35,7 +35,7 @@ const Summary = (props) => {
   })
   return (
     <Wrapper>
-      <Header>Tässä osiossa käsiteltiin seuraavat asiat:</Header>
+      <Header>Ushbu bo'limda quyidagi mavzular ko'rib chiqildi:</Header>
       <Split />
       {updatedPropsChildren}
     </Wrapper>

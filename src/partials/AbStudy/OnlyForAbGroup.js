@@ -15,7 +15,7 @@ class OnlyForAbGroup extends Component {
 
   render() {
     if (!this.state.render) {
-      return <div>Loading...</div>
+      return <div>Yuklanmoqda...</div>
     }
     if (!this.context) {
       return (

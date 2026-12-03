@@ -6,13 +6,13 @@ const WorkShopSchedule = ({ slug }) => {
   const language = CourseSettings.language
   return (
     <iframe
-      title="WorkShop Schedule"
+      title="Amaliy mashg'ulotlar jadvali"
       src={`https://study.cs.helsinki.fi/pajat/api/v2/${slug}/current?name=false&lang=${language}`}
       width="100%"
       height="528"
       frameBorder="0"
     >
-      Your browser does not support iframes.
+      Brauzeringiz iframe-larni qo'llab-quvvatlamaydi.
     </iframe>
   )
 }

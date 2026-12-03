@@ -37,7 +37,7 @@ const Points = (props) => {
   const { data, loading, error, refetch } = useQuery(PROGRESS)
 
   if (loading) {
-    return <>Loading...</>
+    return <>Yuklanmoqda...</>
   }
 
   if (error) {
@@ -52,9 +52,9 @@ const Points = (props) => {
             refetch()
           }}
         >
-          Refresh
+          Yangilash
         </Button>
-        <p>Please log in to see your points.</p>
+        <p>Ballaringizni ko'rish uchun tizimga kiring.</p>
       </>
     )
   }

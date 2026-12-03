@@ -18,7 +18,7 @@ export default function withSimpleErrorBoundary(Component) {
       if (this.state.error) {
         return (
           <div>
-            Ohjelman osa kaatui:
+            Dasturning bir qismida xato yuz berdi:
             <pre>{this.state.error}</pre>
           </div>
         )

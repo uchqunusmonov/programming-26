@@ -24,7 +24,7 @@ class MissingInfo extends React.Component {
       if (typeof window !== "undefined") {
         navigate("/sign-in")
       }
-      return <div>Redirecting...</div>
+      return <div>Yo'naltirilmoqda...</div>
     }
     return (
       <Layout>

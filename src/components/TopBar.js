@@ -33,7 +33,7 @@ class TopBar extends React.Component {
         {CourseSettings.useNewPointsVisualization && this.context.loggedIn && (
           <Button to="/progress">
             <StyledIcon icon={pointsIcon} />
-            Pisteet
+            Ballar
           </Button>
         )}
         <LoginControls />

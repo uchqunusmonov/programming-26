@@ -15,11 +15,11 @@ class CodeStatesVisualizerWrapper extends React.Component {
 
   render() {
     if (!this.state.render) {
-      return <div>Loading...</div>
+      return <div>Yuklanmoqda...</div>
     }
     const { input } = this.props
     return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div>Yuklanmoqda...</div>}>
         <CodeStatesVisualizer input={input} language="python" />
       </Suspense>
     )

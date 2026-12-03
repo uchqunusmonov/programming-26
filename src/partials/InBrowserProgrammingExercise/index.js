@@ -34,7 +34,9 @@ class MoocFiPythonEditorWrapper extends React.Component {
       )
     }
     return (
-      <Suspense fallback={<div style={{ height: "540px" }}>Loading...</div>}>
+      <Suspense
+        fallback={<div style={{ height: "540px" }}>Yuklanmoqda...</div>}
+      >
         <StyledPaper>
           <MoocFiPythonEditor {...this.props} />
         </StyledPaper>

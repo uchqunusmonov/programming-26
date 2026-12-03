@@ -119,7 +119,7 @@ class ProgrammingExercise extends React.Component {
     const { children, name, difficulty } = this.props
 
     if (!this.state.render) {
-      return <div>Loading</div>
+      return <div>Yuklanmoqda...</div>
     }
 
     const completed = get(this.state, "exerciseDetails.completed")
@@ -187,7 +187,7 @@ class ProgrammingExercise extends React.Component {
                   )}
                   <ExerciseDescription>{children}</ExerciseDescription>
                   {this.state.exerciseDetails === null && (
-                    <div>Error loading exercise details</div>
+                    <div>Mashq tafsilotlarini yuklashda xato</div>
                   )}
                 </div>
               ) : (

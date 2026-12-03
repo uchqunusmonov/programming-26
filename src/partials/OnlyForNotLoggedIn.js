@@ -17,7 +17,7 @@ class OnlyForNotLoggedIn extends Component {
 
   render() {
     if (!this.state.render) {
-      return <div>Loading...</div>
+      return <div>Yuklanmoqda...</div>
     }
     if (!this.context.loggedIn) {
       return <div>{this.props.children}</div>

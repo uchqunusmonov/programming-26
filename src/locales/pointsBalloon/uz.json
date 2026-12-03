@@ -1,0 +1,12 @@
+{
+    "gotPoints": "Olingan ballar: ",
+    "maxPoints": "Maksimal ballar: ",
+    "programmingService": "Dasturlash mashqlari",
+    "quizService": "Testlar",
+    "totalPoints": "Jami ballar",
+    "noTimeLimit": "Siz kursni muddatlarsiz o'tyapsiz va o'qishga joy uchun ariza bera olmaysiz.",
+    "canApplyForStudyRight": "O'qishga joy uchun ariza berish uchun muddatli kursdagi dasturlash mashqlari ballarining 90% talab qilinadi. Hozirgi natijangiz: ",
+    "progress":"Natijalar (beta)",
+    "close": "yopish ",
+    "error":"Natijalar ma'lumotlarini olishda quyidagi xato yuz berdi: "
+}

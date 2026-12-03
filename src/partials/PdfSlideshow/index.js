@@ -44,7 +44,9 @@ class PdfSlideshowWrapper extends React.Component {
       )
     }
     return (
-      <Suspense fallback={<div style={{ height: "540px" }}>Loading...</div>}>
+      <Suspense
+        fallback={<div style={{ height: "540px" }}>Yuklanmoqda...</div>}
+      >
         <StyledPaper>
           <PdfSlideshow slideWidth={800} pdfLocation={this.state.path} />
         </StyledPaper>

@@ -42,16 +42,16 @@ const DropdownMenu = ({ selectedVariant, setSelectedVariant, t }) => {
         }
       >
         <MenuItem value={"dl"}>
-          Aikataulutettu Ohjelmoinnin MOOC, Ohjelmoinnin perusteet
+          Muddatli dasturlash MOOC, Dasturlash asoslari
         </MenuItem>
         <MenuItem value={"nodl"}>
-          Aikatauluton Ohjelmoinnin MOOC, Ohjelmoinnin perusteet
+          Muddatsiz dasturlash MOOC, Dasturlash asoslari
         </MenuItem>
         <MenuItem value={"ohja-dl"}>
-          Aikataulutettu Ohjelmoinnin MOOC, Ohjelmoinnin jatkokurssi
+          Muddatli dasturlash MOOC, Dasturlash bo'yicha davomiy kurs
         </MenuItem>
         <MenuItem value={"ohja-nodl"}>
-          Aikatauluton Ohjelmoinnin MOOC, Ohjelmoinnin jatkokurssi
+          Muddatsiz dasturlash MOOC, Dasturlash bo'yicha davomiy kurs
         </MenuItem>
       </Select>
     </StyledFormControl>

@@ -40,11 +40,11 @@ const SqltrainerExercise = (props) => {
     >
       <Header>
         <StyledIcon icon={icon} size="1x" />
-        SQL Trainer -tehtävä: {props.name}
+        SQL Trainer mashqi: {props.name}
       </Header>
       <Body>
         {props.children}
-        Löydät harjoittelujärjestelmän osoitteesta{" "}
+        Mashq qilish tizimi quyidagi manzilda:{" "}
         <a
           href="https://sql-t.herokuapp.com/"
           target="_blank"

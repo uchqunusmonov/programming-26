@@ -38,11 +38,11 @@ const GoogleFormLink = ({ children, href, t, emailfieldname }) => {
   }
 
   if (userDetails.loading) {
-    return <div>Loading...</div>
+    return <div>Yuklanmoqda...</div>
   }
 
   if (userDetails.error) {
-    return <div>Error while loading user information.</div>
+    return <div>Foydalanuvchi ma'lumotlarini yuklashda xato.</div>
   }
 
   const email = userDetails.value.email

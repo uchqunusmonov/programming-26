@@ -40,7 +40,7 @@ const MoodleExercise = (props) => {
     >
       <Header>
         <StyledIcon icon={icon} size="1x" />
-        Moodle-tehtävä: {props.name}
+        Moodle mashqi: {props.name}
       </Header>
       <Body>{props.children}</Body>
     </Wrapper>

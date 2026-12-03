@@ -8,8 +8,8 @@ const NotFoundPage = () => (
   <Layout>
     <Container>
       <Helmet title="404" />
-      <h1>Ei löytynyt</h1>
-      <p>Olet päätynyt osoitteeseen, jota ei ole olemassa.</p>
+      <h1>Sahifa topilmadi</h1>
+      <p>Siz mavjud bo'lmagan manzilga kirdingiz.</p>
     </Container>
   </Layout>
 )

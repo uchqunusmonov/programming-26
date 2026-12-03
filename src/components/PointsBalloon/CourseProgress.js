@@ -12,7 +12,7 @@ const CourseProgress = ({
     (currentCourseVariant === "ohja-dl" ||
     currentCourseVariant === "ohja-nodl" ? (
       <div>
-        <h4>Ohjelmoinnin jatkokurssi</h4>
+        <h4>Dasturlash bo'yicha davomiy kurs</h4>
         {Object.entries(data).map(([name, data]) => {
           return (
             <PartProgress
@@ -25,12 +25,12 @@ const CourseProgress = ({
       </div>
     ) : (
       <div>
-        {splitCourses && <h4>Ohjelmoinnin perusteet</h4>}
+        {splitCourses && <h4>Dasturlash asoslari</h4>}
         {Object.entries(data).map(([name, data]) => {
           if (name === "osa08" && splitCourses) {
             return (
               <div>
-                <h4>Ohjelmoinnin jatkokurssi</h4>
+                <h4>Dasturlash bo'yicha davomiy kurs</h4>
                 <PartProgress
                   appliesForStudyRight={appliesForStudyRight}
                   name={name}

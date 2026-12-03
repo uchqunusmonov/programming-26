@@ -30,7 +30,7 @@ class EditPage extends React.Component {
 
   render() {
     if (this.state.path === "") {
-      return <div>Loading...</div>
+      return <div>Yuklanmoqda...</div>
     }
     return (
       <Layout>

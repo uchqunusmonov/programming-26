@@ -57,18 +57,19 @@ class MissingInfo extends React.Component {
       if (typeof window !== "undefined") {
         navigate("/sign-in")
       }
-      return <div>Redirecting...</div>
+      return <div>Yo'naltirilmoqda...</div>
     }
 
     return (
       <Layout>
         <Container>
-          <Helmet title="Profiili" />
-          <h1>Profiili</h1>
+          <Helmet title="Profil" />
+          <h1>Profil</h1>
 
           <p>
-            Täällä voit muokata mooc.fi -tilisi asetuksia tämän kurssin osalta.
-            Katso myös profiilisi mooc.fi:n Test My Code -palvelussa:{" "}
+            Bu yerda mooc.fi hisobingizning ushbu kurs uchun sozlamalarini
+            tahrirlashingiz mumkin. Profilingizni mooc.fi Test My Code xizmatida
+            ham ko'ring:{" "}
             <a href="https://tmc.mooc.fi" rel="noopener noreferrer">
               https://tmc.mooc.fi
             </a>

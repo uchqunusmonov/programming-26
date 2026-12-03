@@ -7,6 +7,9 @@ import userEN from "./locales/user/en"
 import commonFI from "./locales/common/fi"
 import pointsBalloonFI from "./locales/pointsBalloon/fi"
 import userFI from "./locales/user/fi"
+import commonUZ from "./locales/common/uz"
+import pointsBalloonUZ from "./locales/pointsBalloon/uz"
+import userUZ from "./locales/user/uz"
 
 const resources = {
   en: {
@@ -19,6 +22,11 @@ const resources = {
     "points-balloon": pointsBalloonFI,
     user: userFI,
   },
+  uz: {
+    common: commonUZ,
+    "points-balloon": pointsBalloonUZ,
+    user: userUZ,
+  },
 }
 
 i18n.use(initReactI18next).init({
@@ -29,6 +37,7 @@ i18n.use(initReactI18next).init({
     wait: true,
   },
   lng: CourseSettings.language,
+  fallbackLng: "en",
 })
 
 export default i18n

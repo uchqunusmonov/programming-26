@@ -17,7 +17,11 @@ class Quiznator extends React.Component {
   render() {
     const { id } = this.props
     if (!id) {
-      return <div>There should be quiz here but no quiz id is specified.</div>
+      return (
+        <div>
+          Bu yerda test bo'lishi kerak edi, lekin test id ko'rsatilmagan.
+        </div>
+      )
     }
     return (
       <quizWrapper id={normalizeExerciseId(`quiz-${id}`)}>

@@ -82,7 +82,7 @@ export default class Notification extends React.Component {
           action={[
             <IconButton
               key="close"
-              aria-label="Close"
+              aria-label="Yopish"
               color="inherit"
               onClick={this.handleClose}
             >

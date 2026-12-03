@@ -96,7 +96,7 @@ class SignInPage extends React.Component {
   render() {
     if (this.context.loggedIn && !this.state.submitting) {
       navigate("/")
-      return <div>Redirecting....</div>
+      return <div>Yo'naltirilmoqda...</div>
     }
     return (
       <Layout>

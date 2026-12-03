@@ -40,12 +40,22 @@ const GithubContainer = styled.div`
   }
 `
 
+const AttributionContainer = styled.div`
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+  p {
+    margin: 0.5rem 0;
+  }
+`
+
 const ButtonContainer = styled.div`
   padding: 1rem 0;
 `
 
 const FooterWrapper = styled.footer`
-  height: 35rem;
+  min-height: 35rem;
+  padding: 2rem 0;
   position: relative;
   a {
     color: #006fe6;
@@ -107,6 +117,39 @@ const Footer = ({ t }) => {
       <FooterContent>
         <StyledCard>
           <StyledCardContent>
+            <AttributionContainer>
+              <strong>{t("attributionTitle")}</strong>
+              <p>{t("attribution1")}</p>
+              <p>
+                {t("attributionOriginal")}:{" "}
+                <a
+                  href={CourseSettings.originalSiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {CourseSettings.originalSiteUrl}
+                </a>
+                <br />
+                {t("attributionSource")}:{" "}
+                <a
+                  href={CourseSettings.originalGithubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {CourseSettings.originalGithubUrl}
+                </a>
+              </p>
+              <p>
+                {t("attribution2")}{" "}
+                <a
+                  href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  CC BY-NC-SA 4.0
+                </a>
+              </p>
+            </AttributionContainer>
             <GithubContainer>
               <a
                 href={CourseSettings.githubUrl}
@@ -161,7 +204,7 @@ const Footer = ({ t }) => {
                 href="https://www.youtube.com/channel/UCkHoQ5p9skFdyjrV3_tnUrA"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={t("facebook-aria")}
+                aria-label={t("yourube-aria")}
               >
                 <StyledIcon icon={faYoutube} size="3x" />
               </a>
@@ -172,7 +215,7 @@ const Footer = ({ t }) => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img alt="Helsingin yliopisto" src={UHLogo} />
+                <img alt="Xelsinki universiteti" src={UHLogo} />
               </a>
               <a
                 href="https://mooc.fi"

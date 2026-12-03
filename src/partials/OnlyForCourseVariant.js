@@ -22,7 +22,7 @@ class OnlyForCourseVariant extends Component {
 
   render() {
     if (!this.state.render && !this.state.organization && !this.state.course) {
-      return <div>Loading...</div>
+      return <div>Yuklanmoqda...</div>
     }
     if (!this.context.loggedIn) {
       return <div />

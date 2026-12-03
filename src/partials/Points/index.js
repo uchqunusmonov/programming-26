@@ -13,7 +13,7 @@ export default class Points extends React.Component {
   }
   render() {
     if (!this.state.render) {
-      return <div>Loading...</div>
+      return <div>Yuklanmoqda...</div>
     }
     const apolloClient = new ApolloClient({
       uri: "https://www.mooc.fi/api",

@@ -49,7 +49,7 @@ const OverallPoints = ({ courseName, progress, refetch }) => {
             refetch()
           }}
         >
-          Refresh
+          Yangilash
         </Button>
       </CardContent>
     </Card>
