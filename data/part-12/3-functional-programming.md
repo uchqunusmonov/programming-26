@@ -376,7 +376,7 @@ Xuddi shunday list comprehension-dan foydalanib, bir xil natijaga erishishimiz m
 over_a_kilo = [fish for fish in fishes if fish.weight >= 1000]
 ```
 
-## The return value of filter is an iterator
+## filter-ning qaytariladigan qiymati iterator hisoblanadi {#the-return-value-of-filter-is-an-iterator}
 
 `filter` funksiyasi `map` funksiyasiga _iterator_ qaytarishi bilan ham o'xshaydi. `filter` bilan ayniqsa ehtiyot bo'lish kerak bo'lgan holatlar bor, chunki iterator-larni faqat bir marta aylanib chiqish mumkin. Shunday ekan, katta baliqlar to'plamini ikki marta chop etishga urinish siz o'ylagandek oddiy ishlamaydi:
 
