@@ -1,28 +1,28 @@
 ---
 path: '/part-9/5-class-attributes'
-title: 'Class attributes'
+title: "Class atribut-lari"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with the terms class variable and class method
-- You will know how static traits are different from the traits of instances
-- You will be able to add static traits to your own classes
+- Class variable (sinf o'zgaruvchisi) va class method (sinf metodi) atamalari bilan tanish bo'lasiz
+- Static trait-lar instance-larning trait-laridan qanday farq qilishini bilib olasiz
+- O'z class-laringizga static trait-lar qo'sha olasiz
 
 </text-box>
 
-The _traits_ of objects are a central concept in object oriented programming. The term encompasses the methods and variables defined in the class definition. Again, not all Python programmers use the term "traits", some preferring _attributes_, _features_ or _members_. Traits is quite accepted in the wider object oriented programming world, so that is the term we use here.
+Object (obyekt)-larning _trait_ (xususiyat)-lari object oriented programming (obyektga yo'naltirilgan dasturlash)ning markaziy tushunchasidir. Bu atama class (sinf) ta'rifida aniqlangan method (metod) va variable (o'zgaruvchi)-larni o'z ichiga oladi. Yana bir bor ta'kidlaymiz, barcha Python dasturchilari "trait" atamasini ishlatavermaydi, ba'zilari _attribute_, _feature_ yoki _member_ so'zlarini afzal ko'radi. Trait keng object oriented programming olamida ancha qabul qilingan, shuning uchun biz bu yerda aynan shu atamadan foydalanamiz.
 
-Thus far we have dealt mostly with _traits of objects_. These include the methods and attributes accessible in any instance of a class. In fact, classes _themselves_ can also have traits, which are sometimes called _static traits_, or more specifically _class variables_ and _class methods_.
+Hozirgacha biz asosan _object-larning trait-lari_ bilan ishladik. Ularga class-ning istalgan instance (nusxa)-ida mavjud bo'lgan method va attribute (atribut)-lar kiradi. Aslida class-larning _o'zlari_ ham trait-larga ega bo'lishi mumkin, ularni ba'zan _static trait-lar_, aniqrog'i _class variable-lar_ va _class method-lar_ deb ataladi.
 
-## Class variables
+## Class variable-lar
 
-Each instance of a class has its own specific values for each attribute defined in the class, as we've seen in the examples in the previous sections. But what if we wanted to have some data that is shared by the different instances? Enter _class variables_, also known as static variables. A class variable is a variable which is accessed through the class itself, not through the instances created based on the class. At any given time during the execution of the program a class variable has one single value, no matter how many instances of the class are created.
+Class-ning har bir instance-i, oldingi bo'limlardagi misollarda ko'rganimizdek, class-da aniqlangan har bir attribute uchun o'ziga xos qiymatlarga ega. Lekin turli instance-lar o'rtasida umumiy bo'lgan ma'lumot kerak bo'lsa-chi? Bunda _class variable-lar_, ya'ni static variable-lar yordamga keladi. Class variable bu class asosida yaratilgan instance-lar orqali emas, balki class-ning o'zi orqali murojaat qilinadigan variable. Dastur bajarilishining istalgan paytida class variable class-ning nechta instance-i yaratilganidan qat'i nazar, bitta yagona qiymatga ega bo'ladi.
 
-A class variable is declared without the `self` prefix, and usually outside any method definition as it should be accessible from anywhere within the class, or even from outside the class.
+Class variable `self` prefiksisiz e'lon qilinadi va odatda hech qanday method ta'rifidan tashqarida bo'ladi, chunki unga class ichidagi istalgan joydan, hatto class tashqarisidan ham murojaat qilish mumkin bo'lishi kerak.
 
 ```python
 class SavingsAccount:
@@ -44,9 +44,9 @@ class SavingsAccount:
         return self.__balance
 ```
 
-As the variable `general_rate` is defined within the class but outside any method definitions, and it does not use the `self` prefix, it is a class variable.
+`general_rate` variable-i class ichida, lekin method ta'riflaridan tashqarida aniqlangani va `self` prefiksidan foydalanmagani uchun u class variable hisoblanadi.
 
-A class variable is accessed through the name of the class, for example like this:
+Class variable-ga class nomi orqali murojaat qilinadi, masalan, mana bunday:
 
 ```python
 # The general rate exists independently of any object instances
@@ -65,9 +65,9 @@ The general interest rate is 0.03
 
 </sample-output>
 
-So, the class variables are accessed through the name of the class, for instance with `SavingsAccount.general_rate`, while instance variables are accessed through the name of the object variable, such as `account.balance`. An instance variable naturally only exists when an instance of the class has been created, but a class variable is available everywhere and at any point in time where the class itself is available.
+Demak, class variable-larga class nomi orqali murojaat qilinadi, masalan `SavingsAccount.general_rate` kabi, instance variable-larga esa object variable nomi orqali, masalan `account.balance` kabi murojaat qilinadi. Instance variable tabiiyki faqat class-ning instance-i yaratilganda mavjud bo'ladi, class variable esa class-ning o'zi mavjud bo'lgan har qanday joyda va har qanday vaqtda mavjud.
 
-Class variables are useful when there is need for values which are shared by all instances of the class. In the example above we assumed the total interest rate of all savings accounts is formed from two components: the general rate of interest is shared by all accounts, but each account also has it's own interest rate in an instance variable. The general rate may also change, but the change will then affect all instances of the class equally.
+Class variable-lar class-ning barcha instance-lari uchun umumiy bo'lgan qiymatlar kerak bo'lganda foydalidir. Yuqoridagi misolda biz barcha jamg'arma hisoblarining umumiy foiz stavkasi ikki tarkibiy qismdan tashkil topadi deb faraz qildik: umumiy foiz stavkasi barcha hisoblar uchun bir xil, lekin har bir hisobning instance variable-ida o'zining foiz stavkasi ham bor. Umumiy stavka ham o'zgarishi mumkin, ammo bu o'zgarish class-ning barcha instance-lariga bir xilda ta'sir qiladi.
 
 ```python
 class SavingsAccount:
@@ -120,9 +120,9 @@ General interest rate: 0.1
 
 </sample-output>
 
-When the general rate of interest changes, the total interest rate for all instances of the class changes. As you can see above, it is possible to add a getter method with the `@property` decorator even though there isn't an attribute of the same name in the class. This method returns the sum of the general rate of interest and the account specific interest rate.
+Umumiy foiz stavkasi o'zgarganda, class-ning barcha instance-lari uchun jami foiz stavkasi ham o'zgaradi. Yuqorida ko'rganingizdek, class-da shu nomli attribute bo'lmasa ham, `@property` decorator (dekorator) yordamida getter method qo'shish mumkin. Bu method umumiy foiz stavkasi va hisobga xos foiz stavkasi yig'indisini qaytaradi.
 
-Let's have a look at another example. The class `PhoneNumber` is used to define a single phone number, but it also contains some country codes in a dictionary. This dictionary is a class variable, and as such is shared by all the instances of the class, because the country code for phone numbers from a single country is always the same.
+Keling, yana bir misolni ko'rib chiqamiz. `PhoneNumber` class-i bitta telefon raqamini aniqlash uchun ishlatiladi, lekin u dictionary (lug'at)da ba'zi mamlakat kodlarini ham o'z ichiga oladi. Bu dictionary class variable bo'lib, class-ning barcha instance-lari uchun umumiy, chunki bir mamlakatdagi telefon raqamlarining mamlakat kodi doimo bir xil.
 
 ```python
 class PhoneNumber:
@@ -151,9 +151,9 @@ print(paulas_no.phone_number)
 
 </sample-output>
 
-Each PhoneNumber object contains the name of the owner, the number itself, and the country of the phone number. When the attribute containing the phone number is accessed with the getter method, the appropriate country code is retrieved from the class variable dictionary based on the country attribute, and the result is prefixed to the number.
+Har bir PhoneNumber object-i egasining ismini, raqamning o'zini va telefon raqami tegishli mamlakatni o'z ichiga oladi. Telefon raqamini saqlovchi attribute getter method bilan olinganda, country attribute-iga qarab class variable dictionary-dan mos mamlakat kodi olinadi va natija raqam oldiga qo'shiladi.
 
-The example implementation above is not yet very functional otherwise. In the following example we've added getter and setters for all attributes:
+Yuqoridagi misol amalga oshirilishi boshqa jihatlardan hali unchalik funksional emas. Quyidagi misolda biz barcha attribute-lar uchun getter va setter-larni qo'shdik:
 
 ```python
 class PhoneNumber:
@@ -225,13 +225,13 @@ if __name__ == "__main__":
 
 </sample-output>
 
-<programming-exercise name='Postcodes' tmcname='part09-13_postcodes'>
+<programming-exercise name='Pochta indekslari' tmcname='part09-13_postcodes'>
 
-The exercise template contains the class definition `City` which is a model for a single city.
+Mashq shablonida bitta shaharning modeli bo'lgan `City` class ta'rifi mavjud.
 
-Please add a class variable named `postcodes` which refers to a dictionary. The keys of the dictionary are names of cities, and the values attached are the postcodes for those cities. Both are strings.
+Iltimos, dictionary-ga havola qiluvchi `postcodes` nomli class variable qo'shing. Dictionary kalitlari shahar nomlari, ularga biriktirilgan qiymatlar esa shu shaharlarning pochta indekslari. Ikkalasi ham string (satr)lar.
 
-The dictionary should contain (at least) the following postcodes:
+Dictionary (kamida) quyidagi pochta indekslarini o'z ichiga olishi kerak:
 
 * Helsinki 00100
 * Turku 20100
@@ -239,19 +239,19 @@ The dictionary should contain (at least) the following postcodes:
 * Rovaniemi 96100
 * Oulu 90100
 
-You do not need to implement any other functionality.
+Boshqa hech qanday funksionallikni amalga oshirishingiz shart emas.
 
 </programming-exercise>
 
-## Class methods
+## Class method-lar
 
-A class method, also called a static method, is a method which is not attached to any single instance of the class. A class method can be called without creating any instances of the class. 
+Class method, static method deb ham ataladi, class-ning birorta ham instance-iga bog'lanmagan method. Class method-ni class-ning birorta ham instance-ini yaratmasdan chaqirish mumkin.
 
-Class methods are usually tools which have something to do with the purpose of the class, but which are detached in the sense that it should not be necessary to create instances of the class in order to be able to call them. Class methods are usually public, so that they can be called both from outside the class and from within the class, including from within instances of the class.
+Class method-lar odatda class maqsadiga qandaydir aloqador bo'lgan, lekin ularni chaqirish uchun class instance-larini yaratish shart bo'lmasligi ma'nosida mustaqil vositalardir. Class method-lar odatda public bo'ladi, shunda ularni class tashqarisidan ham, class ichidan, shu jumladan class instance-lari ichidan ham chaqirish mumkin.
 
-A class method is defined with the `@classmethod` annotation. The first parameter is always `cls`. The variable name `cls` is similar to the `self` parameter. The difference is that `cls` points to the class while `self` point to an instance of the class. Neither parameter is included in the argument list when the function is called; Python fills in the appropriate value automatically.
+Class method `@classmethod` annotation (izoh belgisi) bilan aniqlanadi. Birinchi parameter (parametr) doimo `cls` bo'ladi. `cls` variable nomi `self` parametriga o'xshaydi. Farqi shundaki, `cls` class-ning o'ziga, `self` esa class-ning instance-iga ishora qiladi. Function (funksiya) chaqirilganda ikkala parametr ham argument (argument) ro'yxatiga kiritilmaydi, Python mos qiymatni avtomatik to'ldiradi.
 
-In the following example we have a class modelling vehicle registrations. The `Registration` class contains a static method for checking whether a license plate is valid. The method is a static class method because it is useful to be able to check if a license plate is valid even before a single Registration object is created:
+Quyidagi misolda transport vositalarini ro'yxatdan o'tkazishni modellashtiruvchi class bor. `Registration` class-i avtomobil raqami yaroqli yoki yo'qligini tekshirish uchun static method-ni o'z ichiga oladi. Bu method static class method, chunki birorta ham Registration object-i yaratilmasdan oldin ham avtomobil raqami yaroqli ekanligini tekshira olish foydali:
 
 ```python
 class Registration:
@@ -309,16 +309,16 @@ This is a valid license plate!
 
 </sample-output>
 
-The validity of a license plate can be checked even without creating a single instance of the class, for example with `Registration.license_plate_valid("xyz-789")`. The same method is called within the constructor of the class. NB: even within the constructor this method is accessed through the name of the class, not `self`!
+Avtomobil raqamining yaroqliligini class-ning birorta ham instance-ini yaratmasdan ham tekshirish mumkin, masalan `Registration.license_plate_valid("xyz-789")` bilan. Xuddi shu method class-ning constructor (konstruktor)i ichida ham chaqiriladi. Eslatma: constructor ichida ham bu method-ga `self` orqali emas, class nomi orqali murojaat qilinadi!
 
-<programming-exercise name='List helper' tmcname='part09-14_list_helper'>
+<programming-exercise name="Ro'yxat yordamchisi" tmcname='part09-14_list_helper'>
 
-Please create a class named `ListHelper` which contains the following two class methods.
+Iltimos, quyidagi ikkita class method-ni o'z ichiga olgan `ListHelper` nomli class yarating.
 
-* `greatest_frequency(my_list: list)` returns the most common item on the list
-* `doubles(my_list: list)` returns the number of unique items which appear at least twice on the list
+* `greatest_frequency(my_list: list)` list (ro'yxat)dagi eng ko'p uchraydigan elementni qaytaradi
+* `doubles(my_list: list)` list-da kamida ikki marta uchraydigan noyob elementlar sonini qaytaradi
 
-It should be possible to use these methods without creating an instance of the class. An example of how the methods could be used:
+Bu method-lardan class-ning instance-ini yaratmasdan foydalanish mumkin bo'lishi kerak. Method-lardan qanday foydalanish mumkinligiga misol:
 
 ```python
 numbers = [1, 1, 2, 1, 3, 3, 4, 5, 5, 5, 6, 5, 5, 5]
