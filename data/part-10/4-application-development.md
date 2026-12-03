@@ -1,67 +1,67 @@
 ---
 path: '/part-10/4-application-development'
-title: 'Developing a larger application'
+title: "Kattaroq dastur ishlab chiqish"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with some basic principles of application development
-- You will be comfortable with differentiating between the different parts of an application (user interface, program logic and file handling)
-- You will have practiced writing your own somewhat larger application
+- Dastur (application) ishlab chiqishning ba'zi asosiy tamoyillari bilan tanish bo'lasiz
+- Dasturning turli qismlarini (foydalanuvchi interfeysi, dastur mantig'i va fayl bilan ishlash) bir-biridan ajrata olasiz
+- O'zingizning ancha kattaroq dasturingizni yozishni mashq qilgan bo'lasiz
 
 </text-box>
 
-Thus far in this course material we have covered a large number of Python features.
+Shu paytgacha ushbu kurs materialida biz Python'ning ko'plab imkoniyatlarini ko'rib chiqdik.
 
-The Introduction to Programming course introduced control structures, such as while and for, functions, and basic data structures, such as lists, tuples and dictionaries. In principle, those tools are all that is needed to express anything a programmer may wish to express with Python.
+Dasturlashga kirish kursida while va for kabi control structure (boshqaruv tuzilmalari), function (funksiya)-lar, shuningdek list (ro'yxat), tuple (kortej) va dictionary (lug'at) kabi asosiy data structure (ma'lumotlar tuzilmasi)-lar bilan tanishdingiz. Printsipial jihatdan, dasturchi Python bilan ifodalamoqchi bo'lgan istalgan narsani ifodalash uchun faqat shu vositalarning o'zi yetarli.
 
-On this Advanced Course in Programming, beginning in part 8 of the material, you have become familiar with classes and objects. Let's take a moment to consider when and _why_ they are necessary, if those basic tools from parts 1 to 7 should be enough.
+Ushbu Dasturlash bo'yicha ilg'or kursda, materialning 8-qismidan boshlab, siz class (sinf)-lar va object (obyekt)-lar bilan tanishdingiz. Keling, 1-qismdan 7-qismgacha bo'lgan asosiy vositalar yetarli bo'lishi kerak bo'lsa, ularga qachon va _nima uchun_ ehtiyoj borligini bir lahza o'ylab ko'raylik.
 
-## Managing complexity
+## Murakkablikni boshqarish
 
-Objects and classes are by no means necessary in every programming context. For example, if you are programming a smallish script for one-time use, objects are usually surplus to requirement. However, when you are programming something larger and more complicated, objects become very useful.
+Object va class-lar har bir dasturlash kontekstida zarur emas. Masalan, bir martalik foydalanish uchun kichikroq skript dasturlayotgan bo'lsangiz, object-lar odatda ortiqcha. Biroq kattaroq va murakkabroq narsani dasturlaganingizda, object-lar juda foydali bo'lib qoladi.
 
-When programs grow in complexity, the amount of details quickly becomes unmanageable, unless the program is organised in some systematic way. Even some of the more complicated exercises on this course so far would have benefited from the examples set in this part of the material.
+Dasturlar murakkablashganda, agar dastur qandaydir tizimli tarzda tashkil etilmagan bo'lsa, tafsilotlar miqdori tezda boshqarib bo'lmaydigan bo'lib qoladi. Hatto bu kursdagi hozirgacha bo'lgan ba'zi murakkabroq mashqlar ham materialning ushbu qismida keltirilgan namunalardan foyda ko'rgan bo'lardi.
 
-Fo decades the concept of [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns) has been one of the central principles in programming, and the larger field of computer science. Quoting from Wikipedia:
+O'nlab yillar davomida [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns) (vazifalarni ajratish) tushunchasi dasturlashning va umuman kompyuter fanlarining markaziy tamoyillaridan biri bo'lib kelgan. Vikipediyadan iqtibos:
 
-_Separation of concerns is a design principle for separating a computer program into distinct sections such that each section addresses a separate concern. A concern is a set of information that affects the code of a computer program._
+_Separation of concerns bu kompyuter dasturini alohida bo'limlarga ajratish dizayn tamoyili bo'lib, har bir bo'lim alohida vazifani (concern) hal qiladi. Vazifa bu kompyuter dasturining kodiga ta'sir qiluvchi axborot to'plamidir._
 
-Separating the program into sections, so that each has its own concern to handle, helps in managing the inevitable complexity of a computer program.
+Dasturni bo'limlarga ajratish, har birining o'z vazifasi bo'lishi, kompyuter dasturining muqarrar murakkabligini boshqarishga yordam beradi.
 
-Functions are one way of organising a program into distinct, manageable wholes. Instead of writing a single script, the idea is to formulate small, separately verifiable functions which each solve some part of the larger problem.
+Function-lar dasturni alohida, boshqariladigan butunliklarga tashkil etishning bir usulidir. Bitta skript yozish o'rniga, g'oya kattaroq muammoning qandaydir qismini hal qiluvchi, alohida tekshirilishi mumkin bo'lgan kichik function-lar tuzishdan iborat.
 
-Another common approach to managing larger programs is objects, through object oriented programming principles. There are benefits and drawbacks to both approaches, and each programmer has their own favourite. As we have seen so far, objects and classes allow us to collect all the data _and_ the code processing that data within a single unit, in the attributes and methods of an object. Furthermore, objects provide a way of encapsulating the data they control, so that other parts of the program do not have to worry about the internal details of an object.
+Kattaroq dasturlarni boshqarishning yana bir keng tarqalgan yondashuvi bu object oriented programming (obyektga yo'naltirilgan dasturlash) tamoyillari orqali object-lardir. Ikkala yondashuvning ham afzallik va kamchiliklari bor va har bir dasturchining o'z sevimlisi bor. Hozirgacha ko'rganimizdek, object va class-lar barcha ma'lumotlarni _va_ ularni qayta ishlovchi kodni object-ning attribute (atribut) va method (metod)-larida bitta birlikda to'plashga imkon beradi. Bundan tashqari, object-lar o'zlari boshqaradigan ma'lumotlarni encapsulation (inkapsulyatsiya) qilish usulini beradi, shunda dasturning boshqa qismlari object-ning ichki tafsilotlari haqida qayg'urishi shart emas.
 
-## A worked example: phone book
+## Ishlangan misol: telefon daftari
 
-How should a program be divided into classes and objects? This is by no means an easy question with a single acceptable answer, so we will proceed with an example. In part five you completed [a phone book application](/part-5/3-dictionary#programming-exercise-phone-book-version-2), and now we will implement something similar using object oriented programming principles.
+Dastur class va object-larga qanday bo'linishi kerak? Bu hech qanday yagona maqbul javobga ega oson savol emas, shuning uchun misol bilan davom etamiz. Beshinchi qismda siz [telefon daftari dasturini](/part-5/3-dictionary#programming-exercise-phone-book-version-2) bajargansiz, endi biz object oriented programming tamoyillaridan foydalanib shunga o'xshash narsani amalga oshiramiz.
 
-Following the separation of concerns principle, a program should be divided into sections which each have their own cause to take care of. In object oriented programming this translates to the [single-responsibility principle](https://en.wikipedia.org/wiki/Single-responsibility_principle). Without going into the finer details, its fundamental purpose is clear from the name: _a single class and objects created based on it should have a single responsibility in the program_.
+Separation of concerns tamoyiliga ko'ra, dastur har biri o'z vazifasi bilan shug'ullanadigan bo'limlarga bo'linishi kerak. Object oriented programming'da bu [single-responsibility principle](https://en.wikipedia.org/wiki/Single-responsibility_principle) (yagona mas'uliyat tamoyili)ga aylanadi. Nozik tafsilotlarga kirmasdan, uning asosiy maqsadi nomidan ayon: _bitta class va uning asosida yaratilgan object-lar dasturda bitta mas'uliyatga ega bo'lishi kerak_.
 
-Object oriented programming is often used as a way of modelling real world objects and phenomena. A single object in the real world is modelled with a single class in program code. In the case of a phone book such objects might be
-- a person
-- a name
-- a phone number
+Object oriented programming ko'pincha real dunyo object va hodisalarini modellashtirish usuli sifatida ishlatiladi. Real dunyodagi bitta object dastur kodida bitta class bilan modellashtiriladi. Telefon daftari holatida bunday object-lar quyidagilar bo'lishi mumkin
+- shaxs
+- ism
+- telefon raqami
 
-A name and a phone number may be thought of as just bits of data which do not merit their own classes, but a _person_ is a distinct physical entity in the real world, and in the programming world it could work as a class. A Person object would be responsible for tying together a name and the phone numbers attached to it.
+Ism va telefon raqami o'z class-lariga loyiq bo'lmagan oddiy ma'lumot bo'laklari deb o'ylanishi mumkin, lekin _shaxs_ real dunyodagi alohida jismoniy mavjudot va dasturlash olamida u class vazifasini bajarishi mumkin. Person object-i ismni va unga biriktirilgan telefon raqamlarini bog'lash uchun mas'ul bo'lardi.
 
-A _phone book_ itself could be a good candidate for a class. Its responsibility would be to manage different person objects and the data they contain.
+_Telefon daftari_ o'zi class uchun yaxshi nomzod bo'lishi mumkin. Uning mas'uliyati turli person object-larini va ular o'z ichiga olgan ma'lumotlarni boshqarish bo'lardi.
 
-Now we have outlined the core of our application: _phone book_ and _person_ constitute the programming logic of our application, or _application logic_ in short. Our application would need some other classes, too.
+Endi biz dasturimizning asosini ko'rsatib berdik: _telefon daftari_ va _shaxs_ dasturimizning dasturlash mantig'ini, qisqacha _application logic_ (dastur mantig'i)ni tashkil etadi. Dasturimizga yana ba'zi boshqa class-lar ham kerak bo'ladi.
 
-It is usually a good idea to keep any interaction with a user separate from the application logic. It is, after all, a responsibility all on its own. In addition to the core application logic, our program should therefore contain a class which handles the user interface.
+Foydalanuvchi bilan har qanday o'zaro ta'sirni dastur mantig'idan alohida saqlash odatda yaxshi g'oya. Axir bu o'z-o'zidan alohida mas'uliyat. Shuning uchun asosiy dastur mantig'idan tashqari, dasturimiz foydalanuvchi interfeysini boshqaruvchi class-ni ham o'z ichiga olishi kerak.
 
-Furthermore, our phone book should have some means of persistent storage between executions. File handling is, again, a clearly separate responsibility, so it deserves a class of its own.
+Bundan tashqari, telefon daftarimizda ishga tushirishlar oralig'ida doimiy saqlash vositasi bo'lishi kerak. Fayl (file) bilan ishlash yana-da aniq alohida mas'uliyat, shuning uchun u o'z class-iga loyiq.
 
-Now that we have an outline of the basic components of our program, the question arises: where should we begin programming? Again, there is no right or wrong answer, but it is often a good idea to start with some part of the application logic.
+Dasturimizning asosiy komponentlari rejasiga ega bo'lganimizdan so'ng, savol tug'iladi: dasturlashni qayerdan boshlashimiz kerak? Yana to'g'ri yoki noto'g'ri javob yo'q, lekin odatda dastur mantig'ining biror qismidan boshlash yaxshi g'oya.
 
-## Step 1: an outline for the application logic
+## 1-qadam: dastur mantig'i uchun reja
 
-Let's start with the class _PhoneBook_. A skeleton implementation could look like this:
+Keling, _PhoneBook_ class-idan boshlaymiz. Dastlabki amalga oshirish quyidagicha ko'rinishi mumkin:
 
 ```python
 class PhoneBook:
@@ -76,11 +76,11 @@ class PhoneBook:
 
 ```
 
-This class consists of a list of persons along with methods for both adding and fetching data.
+Bu class shaxslar list-idan, shuningdek ma'lumot qo'shish va olish method-laridan iborat.
 
-Each person may be connected with multiple numbers, so let's implement the internal structure of `persons` with a dictionary. A dictionary allows us to search for keys by name, and the value attached to a dictionary key can be a list. So far it looks like we don't really need a separate class to represent a person - an entry in a dictionary will do.
+Har bir shaxs bir nechta raqamga bog'langan bo'lishi mumkin, shuning uchun `persons`ning ichki tuzilmasini dictionary bilan amalga oshiramiz. Dictionary kalitlarni ism bo'yicha qidirish imkonini beradi va dictionary kalitiga biriktirilgan qiymat list bo'lishi mumkin. Hozircha shaxsni ifodalash uchun alohida class bizga kerak emasdek ko'rinadi - dictionary yozuvi yetarli.
 
-Let's implement the methods listed above, and test our phone book:
+Keling, yuqorida sanab o'tilgan method-larni amalga oshiramiz va telefon daftarimizni sinab ko'ramiz:
 
 ```python
 class PhoneBook:
@@ -107,7 +107,7 @@ print(phonebook.get_numbers("Eric"))
 print(phonebook.get_numbers("Emily"))
 ```
 
-This should print out the following:
+Bu quyidagini chop etishi kerak:
 
 <sample-output>
 
@@ -116,15 +116,15 @@ None
 
 </sample-output>
 
-The method `get_numbers` returns `None` if a name is not included in the phone book. If the name is found, it returns the list of numbers attached to the name.
+`get_numbers` method-i, agar ism telefon daftarida bo'lmasa, `None` qaytaradi. Agar ism topilsa, u ismga biriktirilgan raqamlar list-ini qaytaradi.
 
-Whenever you make changes to a program it is _always_ worth testing that the code works as expected, before moving on to any other changes. The code used for testing is usually something that is deleted soon after, and as such you might think it's not worth the trouble to write any tests in the first place. In most cases this is not true. Testing is essential to good programming results.
+Dasturga o'zgartirish kiritganingizda boshqa o'zgartirishlarga o'tishdan oldin kod kutilganidek ishlashini _har doim_ tekshirib ko'rishga arziydi. Sinov uchun ishlatiladigan kod odatda tez orada o'chirib tashlanadigan narsa va shuning uchun hech qanday test yozishga arzimaydi deb o'ylashingiz mumkin. Ko'p hollarda bu unday emas. Testlash yaxshi dasturlash natijalari uchun muhim.
 
-A bug in the program should be caught and fixed as soon as possible. If you get into the habit of verifying the functionality of practically every new line of code, you will find that the bugs are usually easy to locate and fix, as you can be quite certain that the bug was caused by the most recent change. If you only test the program after adding dozens of lines of code, the potential sources for bugs also increase by dozens of times.
+Dasturdagi bug (xatolik)ni imkon qadar tezroq topib tuzatish kerak. Agar deyarli har bir yangi kod qatorining funksionalligini tekshirish odatini shakllantirsangiz, bug-larni topish va tuzatish odatda oson ekanini ko'rasiz, chunki bug eng oxirgi o'zgartirish tufayli yuzaga kelganiga ancha amin bo'lasiz. Agar dasturni faqat o'nlab kod qatorlari qo'shilgandan keyingina sinab ko'rsangiz, bug-lar uchun potentsial manbalar ham o'nlab marta ko'payadi.
 
-## Step 2: an outline for the user interface
+## 2-qadam: foydalanuvchi interfeysi uchun reja
 
-With the core application logic out of the way, it is time to implement a text-based user interface. We will need a new class, `PhoneBookApplication`, with the following initial functionality:
+Asosiy dastur mantig'i tayyor bo'lgach, matnga asoslangan foydalanuvchi interfeysini amalga oshirish vaqti keldi. Bizga quyidagi dastlabki funksionallikka ega yangi class, `PhoneBookApplication` kerak bo'ladi:
 
 ```python
 class PhoneBookApplication:
@@ -147,9 +147,9 @@ application = PhoneBookApplication()
 application.execute()
 ```
 
-This program doesn't do very much yet, but let's go through the contents. The constructor method creates a new PhoneBook, which is stored in a private attribute. The method `execute(self)` starts the program's text-based user interface, the core of which is the `while` loop, which keeps asking the user for commands until they type in the command for exiting. There is also a method for intructions, `help(self)`, which is called before entering the loop, so that the instructions are printed out.
+Bu dastur hozircha unchalik ko'p ish qilmaydi, lekin mazmunini ko'rib chiqamiz. Constructor (konstruktor) method-i yangi PhoneBook yaratadi, u private attribute-da saqlanadi. `execute(self)` method-i dasturning matnli foydalanuvchi interfeysini ishga tushiradi, uning asosi `while` loop (sikl) bo'lib, u foydalanuvchi chiqish buyrug'ini kiritmaguncha buyruqlarni so'rashda davom etadi. Shuningdek ko'rsatmalar uchun `help(self)` method-i ham bor, u loop-ga kirishdan oldin chaqiriladi, shunda ko'rsatmalar chop etiladi.
 
-Now, let's add some actual functionality. First, we implement adding new data to the phone book:
+Endi haqiqiy funksionallik qo'shamiz. Avval telefon daftariga yangi ma'lumot qo'shishni amalga oshiramiz:
 
 ```python
 class PhoneBookApplication:
@@ -177,11 +177,11 @@ application = PhoneBookApplication()
 application.execute()
 ```
 
-If the user types in _1_ for adding a new number, the user interface asks for a name and a number, and adds these to the PhoneBook using the appropriate method defined in the class.
+Agar foydalanuvchi yangi raqam qo'shish uchun _1_ ni kiritsa, foydalanuvchi interfeysi ism va raqamni so'raydi va ularni class-da aniqlangan tegishli method yordamida PhoneBook-ga qo'shadi.
 
-The only responsibility of the user interface is to communicate with the user. Any other functionality, such as storing a new name-number pair, is the responsibility of the PhoneBook object.
+Foydalanuvchi interfeysining yagona mas'uliyati foydalanuvchi bilan muloqot qilishdir. Yangi ism-raqam juftligini saqlash kabi har qanday boshqa funksionallik PhoneBook object-ining mas'uliyati hisoblanadi.
 
-There is room for improvement in the structure of our user interface class. Let's create a method `add_entry(self)` which handles the command for adding a new entry:
+Foydalanuvchi interfeysi class-imiz tuzilmasini yaxshilash uchun joy bor. Yangi yozuv qo'shish buyrug'ini boshqaruvchi `add_entry(self)` method-ini yarataylik:
 
 ```python
 class PhoneBookApplication:
@@ -213,9 +213,9 @@ application = PhoneBookApplication()
 application.execute()
 ```
 
-The _separation of concerns_ principle extends to the level of methods, too. We could have the entire functionality of the user interface in a single complicated `while` loop, but it is better to separate each functionality into its own method. The responsibility of the `execute()` method is just delegating the commands typed in by the user to the relevant methods. This helps with managing the growing complexity of our program. For example, if we want to later change the way adding entries works, it is immediately clear that we must then focus our efforts on the `add_entry()` method.
+_Separation of concerns_ tamoyili method-lar darajasiga ham tatbiq etiladi. Foydalanuvchi interfeysining butun funksionalligini bitta murakkab `while` loop-da joylashtirishimiz mumkin edi, lekin har bir funksionallikni o'z method-iga ajratgan ma'qul. `execute()` method-ining mas'uliyati faqat foydalanuvchi kiritgan buyruqlarni tegishli method-larga topshirishdan iborat. Bu dasturimizning o'sib borayotgan murakkabligini boshqarishga yordam beradi. Masalan, agar keyinroq yozuv qo'shish usulini o'zgartirmoqchi bo'lsak, bu holda e'tiborni `add_entry()` method-iga qaratish kerakligi darhol ayon.
 
-Let's include functionality for searching for entries in our user interface. This should have its own method, too:
+Keling, foydalanuvchi interfeysimizga yozuvlarni qidirish funksionalligini qo'shamiz. Buning ham o'z method-i bo'lishi kerak:
 
 ```python
 class PhoneBookApplication:
@@ -260,7 +260,7 @@ application = PhoneBookApplication()
 application.execute()
 ```
 
-We now have a simple working phone book application ready for testing. The following is an example run:
+Endi bizda sinovga tayyor oddiy ishlaydigan telefon daftari dasturi bor. Quyida ishga tushirish misoli keltirilgan:
 
 <sample-output>
 
@@ -290,18 +290,18 @@ command: **0**
 
 </sample-output>
 
-For such a simple application we have written quite a lot of code. If we'd written it all within the one `while` loop we could probably have gotten away with a lot less code. It is, however, quite easy to read the code, the structure is clear, and we should have no trouble adding new features.
+Bunday oddiy dastur uchun biz ancha ko'p kod yozdik. Agar hammasini bitta `while` loop ichida yozganimizda, ehtimol ancha kamroq kod bilan kifoyalanardik. Biroq kodni o'qish ancha oson, tuzilma aniq va yangi imkoniyatlarni qo'shishda qiyinchilik bo'lmasligi kerak.
 
-## Step 3: importing data from a file
+## 3-qadam: ma'lumotlarni fayldan import qilish
 
-Let's assume we already have some phone numbers stored in a file, and we want to read this as the program starts up. The data file is in the following CSV format:
+Aytaylik, bizda allaqachon fayl ichida saqlangan ba'zi telefon raqamlari bor va biz buni dastur ishga tushganda o'qimoqchimiz. Ma'lumotlar fayli quyidagi CSV formatida:
 
 ```csv
 Eric;02-1234567;045-4356713
 Emily;040-324344
 ```
 
-Handling files is clearly its own area of responsibility, so it merits a class of its own:
+Fayllar bilan ishlash aniq alohida mas'uliyat sohasi, shuning uchun u o'z class-iga loyiq:
 
 ```python
 class FileHandler:
@@ -319,9 +319,9 @@ class FileHandler:
         return names
 ```
 
-The constructor method takes the name of the file as its argument. The method `load_file(self)` reads the contents of the file. It splits each line into two parts: a name and a list of numbers. It then adds these to a dictionary, using the name as the key and the list as the value.
+Constructor method fayl nomini argument sifatida qabul qiladi. `load_file(self)` method-i fayl mazmunini o'qiydi. U har bir qatorni ikki qismga ajratadi: ism va raqamlar list-i. Keyin ularni dictionary-ga qo'shadi, ism kalit, list esa qiymat bo'ladi.
 
-The method uses a nifty Python feature: it is possible to first select some items from a list separately, and then take the rest of the items in a new list. You can see an example of this below. You may remember from [part 6](/part-6/1-reading-files#reading-csv-files) that the string method `split` returns a list.
+Method Python'ning ajoyib imkoniyatidan foydalanadi: avval list-dan ba'zi elementlarni alohida tanlab, keyin qolgan elementlarni yangi list-ga olish mumkin. Misolni quyida ko'rishingiz mumkin. [6-qismdan](/part-6/1-reading-files#reading-csv-files) eslayotgan bo'lsangiz, string (satr) `split` method-i list qaytaradi.
 
 ```python
 my_list = [1, 2, 3, 4, 5]
@@ -339,9 +339,9 @@ print(rest)
 
 </sample-output>
 
-The `*` in front of the variable name `rest` in the assignment statement means that this last variable should contain all the remaining items in the list, from the third one onwards.
+Assignment statement (o'zlashtirish operatori)da `rest` variable (o'zgaruvchi) nomi oldidagi `*` bu oxirgi variable list-dagi uchinchisidan boshlab barcha qolgan elementlarni o'z ichiga olishi kerakligini bildiradi.
 
-We should absolutely test the file handler separately before including it in our application:
+Fayl bilan ishlovchi class-ni dasturimizga kiritishdan oldin uni albatta alohida sinab ko'rishimiz kerak:
 
 ```python
 t = FileHandler("phonebook.txt")
@@ -354,7 +354,7 @@ print(t.load_file())
 
 </sample-output>
 
-As the file handler seems to work fine, we can add it to our application. Let's assume we want to read the file first thing every time the program is run. The logical place for reading the file would be the constructor of the `PhoneBookApplication` class:
+Fayl bilan ishlovchi class yaxshi ishlayotganga o'xshagani uchun, uni dasturimizga qo'shishimiz mumkin. Aytaylik, dastur har safar ishga tushganda faylni birinchi bo'lib o'qimoqchimiz. Faylni o'qish uchun mantiqiy joy `PhoneBookApplication` class-ining constructor-i bo'lardi:
 
 ```python
 class PhoneBookApplication:
@@ -370,13 +370,13 @@ class PhoneBookApplication:
     # the rest of the program
 ```
 
-This functionality should also be tested. Once we've made certain the contents of the file are accessible through the user interface of our application, we can move on to the next stage.
+Bu funksionallik ham sinalishi kerak. Fayl mazmuniga dasturimizning foydalanuvchi interfeysi orqali murojaat qilish mumkinligiga ishonch hosil qilganimizdan so'ng, keyingi bosqichga o'tishimiz mumkin.
 
-## Step 4: export data to a file
+## 4-qadam: ma'lumotlarni faylga eksport qilish
 
-The final feature in our basic version of the application is saving the contents of the phone book back in the same file the data was read from.
+Dasturimizning asosiy versiyasidagi oxirgi imkoniyat telefon daftari mazmunini ma'lumotlar o'qilgan o'sha faylga qaytarib saqlashdir.
 
-This involves a change to the `PhoneBook` class. We need to be able to export the contents of the phone book:
+Bu `PhoneBook` class-ga o'zgartirish kiritishni talab qiladi. Telefon daftari mazmunini eksport qila olishimiz kerak:
 
 ```python
 class PhoneBook:
@@ -390,7 +390,7 @@ class PhoneBook:
         return self.__persons
 ```
 
-The actual saving to the file should be handled by the `FileHandler` class. Let's add the method `save_file` which takes a dictionary representation of the phone book as its argument:
+Faylga haqiqiy saqlashni `FileHandler` class-i boshqarishi kerak. Telefon daftarining dictionary ko'rinishini argument sifatida qabul qiluvchi `save_file` method-ini qo'shamiz:
 
 ```python
 class FileHandler():
@@ -407,7 +407,7 @@ class FileHandler():
                 f.write(";".join(line) + "\n")
 ```
 
-The saving should happen as the program exits. Let's add a method for this purpose to the user interface, and call it before breaking out of the `while` loop:
+Saqlash dastur chiqayotganda sodir bo'lishi kerak. Foydalanuvchi interfeysiga shu maqsad uchun method qo'shamiz va uni `while` loop-dan chiqishdan oldin chaqiramiz:
 
 ```python
 
@@ -435,9 +435,9 @@ class PhoneBookApplication:
                 self.help()
 ```
 
-<programming-exercise name='Phone book expansion, version 1' tmcname='part10-10_phone_book_v1'>
+<programming-exercise name='Telefon daftarini kengaytirish, 1-versiya' tmcname='part10-10_phone_book_v1'>
 
-In this exercise you will create a small expansion to the phone book application. The code from the above example is in the exercise template. Please add a command which lets the user search the phone book by number. After the addition the application should work as follows:
+Ushbu mashqda siz telefon daftari dasturiga kichik kengaytma yaratasiz. Yuqoridagi misoldagi kod mashq shablonida bor. Iltimos, foydalanuvchiga telefon daftarini raqam bo'yicha qidirish imkonini beruvchi buyruq qo'shing. Qo'shimchadan keyin dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -467,19 +467,19 @@ command: **0**
 
 </sample-output>
 
-Please implement this addition with respect to the current structure of the program. This means that in the `PhoneBookApplication` class you should add an appropriate helper method to allow for the new functionality, and also add a new branch to the `while` loop. In the `PhoneBook` class you should add a method which allows for searching with a number.
+Iltimos, bu qo'shimchani dasturning joriy tuzilmasiga muvofiq amalga oshiring. Bu `PhoneBookApplication` class-ida yangi funksionallik uchun mos yordamchi method qo'shishingiz va `while` loop-ga yangi tarmoq qo'shishingiz kerakligini anglatadi. `PhoneBook` class-ida raqam bo'yicha qidirishga imkon beruvchi method qo'shishingiz kerak.
 
-**NB:** as you test your program and end up with lots of different numbers stored in the `phonebook.txt` file, there is a chance the local tests will not be passed if conflicting data is read from the file as the app starts. You can try emptying the contents of any `phonebook.txt` files you find in the directory for the exercise _before_ running the local tests. Which one of the files is used by your program may depend on your Visual Studio Code settings. Please have a look at the explanation in [part 6](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file). If your solution is correct, the tests on the server should still pass normally, regardless.
+**Eslatma:** dasturingizni sinab ko'rayotganda `phonebook.txt` faylida juda ko'p turli raqamlar saqlanib qolsa, dastur ishga tushganda fayldan ziddiyatli ma'lumotlar o'qilsa, lokal testlar o'tmasligi mumkin. Lokal testlarni ishga tushirishdan _oldin_ mashq papkasidagi barcha `phonebook.txt` fayllarining mazmunini bo'shatib ko'rishingiz mumkin. Dasturingiz qaysi fayldan foydalanishi Visual Studio Code sozlamalaringizga bog'liq bo'lishi mumkin. Iltimos, [6-qismdagi](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file) tushuntirishga qarang. Agar yechimingiz to'g'ri bo'lsa, serverdagi testlar baribir odatdagidek o'tishi kerak.
 
 </programming-exercise>
 
-## Objects in a dictionary
+## Dictionary-dagi object-lar
 
-In the next exercise you are asked to change your phone book so that the values in the dictionary are _objects_, not lists.
+Keyingi mashqda sizdan telefon daftaringizni dictionary-dagi qiymatlar list-lar emas, _object-lar_ bo'ladigan qilib o'zgartirish so'raladi.
 
-There is nothing intrinsically strange about this, but this is the first time on this course that something like this is suggested, so let's go through a simpler example before diving into the exercise.
+Bunda tabiatan g'alati narsa yo'q, lekin bu kursda bunday narsa birinchi marta taklif qilinmoqda, shuning uchun mashqqa sho'ng'ishdan oldin soddaroq misolni ko'rib chiqamiz.
 
-Here we have an application which keeps track of how many exercises students have completed on a course. Each student's exercise count is stored in a simple object:
+Mana talabalar kursda nechta mashq bajarganini kuzatib boruvchi dastur. Har bir talabaning mashqlar soni oddiy object-da saqlanadi:
 
 ```python
 class ExerciseCounter:
@@ -493,7 +493,7 @@ class ExerciseCounter:
         return self.__exercises
 ```
 
-The following main function uses the above class:
+Quyidagi main function (asosiy funksiya) yuqoridagi class-dan foydalanadi:
 
 ```python
 students = {}
@@ -518,7 +518,7 @@ for student, exercises in students.items():
     print(f"{student}'s exercises: {exercises.how_many()}")
 ```
 
-Running the above could look like this:
+Yuqoridagini ishga tushirish quyidagicha ko'rinishi mumkin:
 
 <sample-output>
 
@@ -541,37 +541,37 @@ charlotte's exercises: 2
 
 </sample-output>
 
-There are a couple of things to consider in the above example. When the user inputs a name, the program first checks if the name is already a key in the dictionary. If the name is not present, a new object is created and added as an entry in the dictionary:
+Yuqoridagi misolda e'tiborga olinadigan bir nechta jihat bor. Foydalanuvchi ism kiritganda, dastur avval ism dictionary-da allaqachon kalit ekanligini tekshiradi. Agar ism mavjud bo'lmasa, yangi object yaratiladi va dictionary-ga yozuv sifatida qo'shiladi:
 
 ```python
 if not name in students:
     students[name] = ExerciseCounter()
 ```
 
-After this we can be _sure_ the object exists, attached to the name of the student which is used as the key. Either it was just created, or it already existed from a previous iteration of the loop. Either way, we can now retrieve the object with the key, and call the method `done`:
+Shundan keyin biz kalit sifatida ishlatilgan talaba ismiga biriktirilgan object mavjudligiga _amin_ bo'lishimiz mumkin. U yoki hozirgina yaratilgan, yoki loop-ning oldingi iteratsiyasidan allaqachon mavjud edi. Qanday bo'lmasin, endi object-ni kalit bilan olib, `done` method-ini chaqirishimiz mumkin:
 
 ```python
 students[name].done()
 ```
 
-The above line actually contains two separate events. We could just as well use a helper variable and write it on two separate lines of code:
+Yuqoridagi qator aslida ikkita alohida hodisani o'z ichiga oladi. Biz yordamchi variable-dan foydalanib, uni ikki alohida kod qatoriga ham yozishimiz mumkin edi:
 
 ```python
 students_counter = students[name]
 students_counter.done()
 ```
 
-NB: Even though the object is here assigned to a helper variable, the object still exists in the dictionary just as before.  The helper variable contains a _reference_ to the object in the dictionary.
+Eslatma: object bu yerda yordamchi variable-ga biriktirilgan bo'lsa ham, object avvalgidek dictionary-da mavjud bo'lib qoladi. Yordamchi variable dictionary-dagi object-ga _reference (havola)_ni saqlaydi.
 
-If you are not quite sure what actually happens in the code above, please do try it out with the [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit).
+Agar yuqoridagi kodda aslida nima sodir bo'lishiga unchalik amin bo'lmasangiz, [vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) bilan sinab ko'ring.
 
-<programming-exercise name='Phone book expansion, version 2' tmcname='part10-11_phone_book_v2'>
+<programming-exercise name='Telefon daftarini kengaytirish, 2-versiya' tmcname='part10-11_phone_book_v2'>
 
-In this exercise you will create another version of the `PhoneBookApplication`. You will add addresses to the data which can be attached to a name. For simplicity's sake the functionality for saving to file has been removed, and some other methods have been renamed to better accommodate the change.
+Ushbu mashqda siz `PhoneBookApplication`ning yana bir versiyasini yaratasiz. Ismga biriktirilishi mumkin bo'lgan ma'lumotlarga manzillarni qo'shasiz. Soddalik uchun faylga saqlash funksionalligi olib tashlangan va o'zgarishga yaxshiroq moslashish uchun ba'zi boshqa method-lar qayta nomlangan.
 
-## A separate class for a person's data
+## Shaxs ma'lumotlari uchun alohida class
 
-Please change the way the data of a person is handled. Implement a class named `Person`, which takes care of the phone numbers and addresses of persons. The class should work as follows:
+Iltimos, shaxs ma'lumotlarini qayta ishlash usulini o'zgartiring. Shaxslarning telefon raqamlari va manzillarini boshqaruvchi `Person` nomli class amalga oshiring. Class quyidagicha ishlashi kerak:
 
 ```python
 person = Person("Eric")
@@ -594,13 +594,13 @@ Mannerheimintie 10 Helsinki
 
 </sample-output>
 
-## PhoneBook uses the class Person
+## PhoneBook Person class-idan foydalanadi
 
-Please change the internal implementation of your application so that your `PhoneBook` class uses objects of class `Person` to store the data in the phone book. That is, the attribute `__persons` should still contain a dictionary, but the values should be Person-objects and not lists. The user of your application should notice no difference; the changes must not affect the user interface.
+Iltimos, dasturingizning ichki amalga oshirilishini `PhoneBook` class-ingiz telefon daftaridagi ma'lumotlarni saqlash uchun `Person` class object-laridan foydalanadigan qilib o'zgartiring. Ya'ni, `__persons` attribute-i hali ham dictionary-ni o'z ichiga olishi kerak, lekin qiymatlar list-lar emas, Person object-lari bo'lishi kerak. Dasturingiz foydalanuvchisi hech qanday farqni sezmasligi kerak; o'zgarishlar foydalanuvchi interfeysiga ta'sir qilmasligi kerak.
 
-**WARNING:** whenever you make structural changes to your code, as described in this exercise, always take baby steps and test at every possible stage. Do not try and make all the changes at once. That is a sure way of **running into serious problems with your code**.
+**OGOHLANTIRISH:** kodingizga ushbu mashqda tasvirlangandek tuzilmaviy o'zgartirishlar kiritganingizda, har doim kichik qadamlar bilan harakat qiling va har bir mumkin bo'lgan bosqichda sinab ko'ring. Barcha o'zgartirishlarni birdaniga kiritishga urinmang. Bu kodingizda **jiddiy muammolarga duch kelishning** aniq yo'li.
 
-A suitable first step might be to write some code for checking the functionality of the `PhoneBook` class directly. For example, the following should at least not cause any errors:
+Mos birinchi qadam `PhoneBook` class-ining funksionalligini to'g'ridan-to'g'ri tekshirish uchun biroz kod yozish bo'lishi mumkin. Masalan, quyidagi kod hech bo'lmaganda hech qanday xatoga olib kelmasligi kerak:
 
 ```python
 phonebook = PhoneBook()
@@ -609,13 +609,13 @@ print(phonebook.get_entry("Eric"))
 print(phonebook.get_entry("Emily"))
 ```
 
-Notice the new name for the method for fetching an entry from the phone book. The automatic tests do not check what the printout from your `get_entry` method is, but make sure no errors are raised by the above code, and that the result makes sense within your implementation.
+Telefon daftaridan yozuvni olish method-ining yangi nomiga e'tibor bering. Avtomatik testlar `get_entry` method-ingizning chop etishi nima ekanligini tekshirmaydi, lekin yuqoridagi kod hech qanday xato ko'tarmasligiga va natija sizning amalga oshirishingizda mantiqqa ega ekaniga ishonch hosil qiladi.
 
-When you've made the necessary changes in your program and have absolutely verified the functionality within the `PhoneBook` class, you can move on to the user interface, and see if everything still works as expected.
+Dasturingizga kerakli o'zgartirishlarni kiritib, `PhoneBook` class ichidagi funksionallikni albatta tekshirib bo'lganingizdan so'ng, foydalanuvchi interfeysiga o'tib, hammasi hali ham kutilganidek ishlashini ko'rishingiz mumkin.
 
-## Adding an address
+## Manzil qo'shish
 
-Please implement the functionality for adding an address to an entry in your phone book. The program should work as follows:
+Iltimos, telefon daftaringizdagi yozuvga manzil qo'shish funksionalligini amalga oshiring. Dastur quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -661,34 +661,34 @@ command: **0**
 
 </sample-output>
 
-**WARNING and hint:** as stated above in the previous exercise, do not try and make all the changes at once. That is a sure way of **running into serious problems with your code**.
+**OGOHLANTIRISH va maslahat:** oldingi mashqda aytilganidek, barcha o'zgartirishlarni birdaniga kiritishga urinmang. Bu kodingizda **jiddiy muammolarga duch kelishning** aniq yo'li.
 
-First make sure your can reliably add addresses using the `PhoneBook` class directly. Once you have verified this, you can move on to the necessary changes in the user interface.
+Avval `PhoneBook` class-idan to'g'ridan-to'g'ri foydalanib manzillarni ishonchli qo'shishingiz mumkinligiga ishonch hosil qiling. Buni tekshirib bo'lganingizdan so'ng, foydalanuvchi interfeysiga kerakli o'zgartirishlarga o'tishingiz mumkin.
 
 </programming-exercise>
 
-## Some concluding remarks
+## Yakuniy mulohazalar
 
-The structure of the PhoneBook example above follows the fundamental principles of object oriented programming rather well. The central tenet is to identify the different responsibilities in the program and divide these logically among the different classes and methods. One of the main motivations for this division is managing complexity. Another important motive is that a logical division of responsibilities - modularity, in professional terminology - often makes the code easier to maintain and expand upon.
+Yuqoridagi PhoneBook misolining tuzilmasi object oriented programming asosiy tamoyillariga ancha yaxshi amal qiladi. Asosiy qoida dasturdagi turli mas'uliyatlarni aniqlash va ularni turli class va method-lar o'rtasida mantiqan taqsimlashdir. Bu bo'linishning asosiy sabablaridan biri murakkablikni boshqarishdir. Yana bir muhim sabab shundaki, mas'uliyatlarning mantiqiy bo'linishi - professional terminologiyada modullik (modularity) - ko'pincha kodni qo'llab-quvvatlash va kengaytirishni osonlashtiradi.
 
-In the software packages being developed and used in the wider world, the overwhelmingly most expensive facet of development is maintenance and expansion, meaning debugging existing software and implementing new features. Correctly implemented modularity is financially a very important feature in software development.
+Keng dunyoda ishlab chiqilayotgan va foydalanilayotgan dasturiy ta'minot paketlarida ishlab chiqishning mutlaq eng qimmat jihati qo'llab-quvvatlash va kengaytirishdir, ya'ni mavjud dasturiy ta'minotdagi xatolarni tuzatish va yangi imkoniyatlarni amalga oshirish. To'g'ri amalga oshirilgan modullik dasturiy ta'minot ishlab chiqishda moliyaviy jihatdan juda muhim xususiyatdir.
 
-There are some more object oriented programming principles worth highlighting here. The PhoneBook is a good example of how the core application logic can (and should) be separated from _both_ the user interface _and_ any data storage facilities. This is important for a couple of different reasons. First, this separation makes it possible to test the code in smaller units, one class and method at a time. Second, as the core logic is now independent of the interfaces to the outside world, it is possible to change, to an extent, the implementation of either the core logic or the interfaces, without breaking the entire application.
+Bu yerda ta'kidlashga arziydigan yana bir nechta object oriented programming tamoyillari bor. PhoneBook asosiy dastur mantig'ini _ham_ foydalanuvchi interfeysidan, _ham_ har qanday ma'lumot saqlash vositalaridan qanday ajratish mumkinligi (va ajratish kerakligi)ning yaxshi namunasidir. Bu bir necha sabab bilan muhim. Birinchidan, bu ajratish kodni kichikroq birliklarda, bir vaqtda bitta class va method bilan sinash imkonini beradi. Ikkinchidan, asosiy mantiq endi tashqi dunyo interfeyslaridan mustaqil bo'lgani uchun, butun dasturni buzmasdan asosiy mantiqning yoki interfeyslarning amalga oshirilishini ma'lum darajada o'zgartirish mumkin.
 
-The file handling process in the PhoneBook application proceeds as follows: the program reads the file just once, as it starts up. After this all data is stored in variables in the program. When the program exits, it again stores all data, in practice overwriting the file. In most cases this is the recommended way to deal with external files, as editing the data in situ is often much more complicated.
+PhoneBook dasturidagi fayl bilan ishlash jarayoni quyidagicha kechadi: dastur faylni faqat bir marta, ishga tushganda o'qiydi. Shundan keyin barcha ma'lumotlar dasturdagi variable-larda saqlanadi. Dastur chiqayotganda u yana barcha ma'lumotlarni saqlaydi, amalda faylni qayta yozadi. Ko'p hollarda tashqi fayllar bilan ishlashning tavsiya etiladigan usuli aynan shu, chunki ma'lumotlarni joyida tahrirlash ko'pincha ancha murakkabroq.
 
-There are many good guidebooks for learning about good programming practices. One such is [Clean Code](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) by Robert Martin. The code examples in the book are implemented in Java, however, so working through the examples can be quite cumbersome at this point in your programming career, although the book itself is much recommended by the course staff. The themes of easily maintained, expandable, good quality code will be further explored on the courses
-[Software Development Methods](https://studies.helsinki.fi/courses/cu/hy-CU-118024742-2020-08-01) and [Software Engineering](https://studies.helsinki.fi/courses/cu/hy-CU-118024909-2020-08-01).
+Yaxshi dasturlash amaliyotlarini o'rganish uchun ko'plab yaxshi qo'llanmalar bor. Ulardan biri Robert Martinning [Clean Code](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) kitobi. Biroq kitobdagi kod misollari Java'da amalga oshirilgan, shuning uchun dasturchilik faoliyatingizning hozirgi bosqichida misollar ustida ishlash ancha mashaqqatli bo'lishi mumkin, garchi kursning o'zi xodimlari kitobni juda tavsiya qilsa-da. Oson qo'llab-quvvatlanadigan, kengaytiriladigan, yuqori sifatli kod mavzulari quyidagi kurslarda yanada chuqurroq o'rganiladi:
+[Dasturiy ta'minot ishlab chiqish metodlari](https://studies.helsinki.fi/courses/cu/hy-CU-118024742-2020-08-01) va [Dasturiy ta'minot injiniringi](https://studies.helsinki.fi/courses/cu/hy-CU-118024909-2020-08-01).
 
-Writing code according to established object oriented programming principles comes at a price. You will likely end up writing more code than you would, were you to write your implementation in one continuous bout of spaghetti code. One of the key skills of a porgrammer is to decide the best approach for each situation. Sometimes it is necessary to just hack something together quickly for immediate use. On the other hand, if in the foreseeable future it can be expected that the code will be reused, maintained or futher developed, either by you or, more critically, by someone else entirely, the readability and logical modularity of the program code become essential. More often than not, if it is worth doing, it is worth doing well, even in the very early stages of development.
+Belgilangan object oriented programming tamoyillariga muvofiq kod yozish o'z narxiga ega. Ehtimol, amalga oshirishni bir uzluksiz "spagetti kod" bilan yozganingizdan ko'ra ko'proq kod yozasiz. Dasturchining asosiy mahoratlaridan biri har bir vaziyat uchun eng yaxshi yondashuvni tanlashdir. Ba'zan darhol foydalanish uchun biror narsani tezda yig'ish zarur. Boshqa tomondan, agar yaqin kelajakda kod qayta ishlatilishi, qo'llab-quvvatlanishi yoki yanada rivojlantirilishi kutilsa, siz tomondan yoki, ayniqsa muhimi, butunlay boshqa kishi tomonidan, dastur kodining o'qilishi va mantiqiy modulligi muhim bo'lib qoladi. Ko'pincha, agar qilishga arziydigan ish bo'lsa, uni yaxshi qilishga arziydi, hatto ishlab chiqishning eng dastlabki bosqichlarida ham.
 
-To finish off this part of the material you will implement one more larger application.
+Materialning ushbu qismini yakunlash uchun yana bitta kattaroq dasturni amalga oshirasiz.
 
-<programming-exercise name='CourseRecords' tmcname='part10-12_course_records'>
+<programming-exercise name='Kurs yozuvlari' tmcname='part10-12_course_records'>
 
-Please write an interactive application for keeping track of your studies. The internal structure is up to you, but this would be a good opportunity to practice creating a similar structure as in the PhoneBook example above.
+Iltimos, o'qishlaringizni kuzatib borish uchun interaktiv dastur yozing. Ichki tuzilma sizga bog'liq, lekin bu yuqoridagi PhoneBook misoliga o'xshash tuzilma yaratishni mashq qilish uchun yaxshi imkoniyat bo'ladi.
 
-Your program should work as follows:
+Dasturingiz quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -762,15 +762,15 @@ command: **0**
 
 </sample-output>
 
-Each course name should result in a single entry in the records. A grade may be raised by re-entering the course details, but the grade should never be lowered.
+Har bir kurs nomi yozuvlarda bitta yozuvga olib kelishi kerak. Baho kurs ma'lumotlarini qayta kiritish orqali oshirilishi mumkin, lekin baho hech qachon pasaytirilmasligi kerak.
 
-This exercise is worth two exercise points. The first is granted after the commands 1, 2 and 0 work correctly in your program. The second is granted if command 3 also works as expected.
+Bu mashq ikki mashq balliga arziydi. Birinchisi dasturingizda 1, 2 va 0 buyruqlari to'g'ri ishlagandan keyin beriladi. Ikkinchisi 3-buyruq ham kutilganidek ishlasa beriladi.
 
 </programming-exercise>
 
-## Epilogue
+## Xotima
 
-To finish off this part of the material, let's return to the user interface of the phone book example for a moment.
+Materialning ushbu qismini yakunlash uchun, keling, bir lahzaga telefon daftari misolining foydalanuvchi interfeysiga qaytaylik.
 
 ```python
 class PhoneBookApplication:
@@ -784,9 +784,9 @@ application = PhoneBookApplication()
 application.execute()
 ```
 
-A `PhoneBookApplication` object contains both a `PhoneBook` object and a `FileHandler` object. The name of the file passed to the FileHandler is, at the moment, hard-coded into the `PhoneBookApplication` class. This is a completely irrelevant detail when it comes to the _user interface_ of the application. In fact, it breaks the _separation of concerns_ principle: where a `PhoneBook` object saves its contents should be of no concern to a `PhoneBookApplication`, yet if we wanted to change the location, we'd have to change the code of `PhoneBookApplication`.
+`PhoneBookApplication` object-i ham `PhoneBook` object-ini, ham `FileHandler` object-ini o'z ichiga oladi. FileHandler-ga uzatiladigan fayl nomi hozirda `PhoneBookApplication` class-iga qattiq yozib qo'yilgan. Bu dasturning _foydalanuvchi interfeysi_ nuqtai nazaridan mutlaqo ahamiyatsiz tafsilot. Aslida u _separation of concerns_ tamoyilini buzadi: `PhoneBook` object-i o'z mazmunini qayerga saqlashi `PhoneBookApplication`ga daxldor bo'lmasligi kerak, ammo joylashuvni o'zgartirmoqchi bo'lsak, `PhoneBookApplication` kodini o'zgartirishimiz kerak bo'lardi.
 
-It would be a better idea to create a FileHandler object somewhere _outside_ the `PhoneBookApplication` class, and pass it as an argument to the application:
+FileHandler object-ini `PhoneBookApplication` class-idan _tashqarida_ biror joyda yaratib, uni dasturga argument sifatida uzatish yaxshiroq g'oya bo'lardi:
 
 ```python
 class PhoneBookApplication:
@@ -803,7 +803,7 @@ application = PhoneBookApplication(storage_service)
 application.execute()
 ```
 
-This removes an _unnecessary dependency_ from the `PhoneBookApplication` class. If the name of the file changes, the user interface no longer needs to be changed. We just need to pass a different argument to the constructor:
+Bu `PhoneBookApplication` class-idan _keraksiz bog'liqlik_ (dependency)ni olib tashlaydi. Agar fayl nomi o'zgarsa, foydalanuvchi interfeysini endi o'zgartirish shart emas. Biz shunchaki constructor-ga boshqa argument uzatishimiz kerak:
 
 ```python
 class PhoneBookApplication:
@@ -819,9 +819,9 @@ application = PhoneBookApplication(storage_service)
 application.execute()
 ```
 
-This change also allows us to consider more exotic storage locations, for instance, a cloud service on the internet. We just need to implement a class which uses the cloud service, and offers `PhoneBookApplication` the exact same methods as `FileHandler`.
+Bu o'zgarish bizga ancha ekzotik saqlash joylarini, masalan internetdagi bulutli xizmatni ko'rib chiqish imkonini ham beradi. Biz shunchaki bulutli xizmatdan foydalanadigan va `PhoneBookApplication`ga `FileHandler` bilan aynan bir xil method-larni taklif qiladigan class amalga oshirishimiz kerak.
 
-An instance of this new "cloud handler" class can be passed as an argument to the constructor, and not a single line of code has to be changed in the user interface:
+Bu yangi "cloud handler" class-ining instance (nusxa)ini constructor-ga argument sifatida uzatish mumkin va foydalanuvchi interfeysidagi birorta ham kod qatorini o'zgartirish shart emas:
 
 ```python
 class CloudHandler:
@@ -833,11 +833,11 @@ application = PhoneBookApplication(storage_service)
 application.execute()
 ```
 
-As you have seen before, using techniques like this carries a price tag, as there is more code to write, so a programmer needs to consider whether that is an acceptable tradeoff.
+Avval ko'rganingizdek, bunday texnikalardan foydalanish o'z narxiga ega, chunki ko'proq kod yozish kerak, shuning uchun dasturchi bu maqbul kelishuv ekanligini o'ylab ko'rishi kerak.
 
-The technique outlined above is called _dependency injection_. As the name implies, the idea is to provide any dependency required by an object from _outside_ the object. It is a very useful tool in a programmer's toolbox, as it makes it easier to implement new features in programs and facilitates automatic testing. This theme will be further explored on the aforementioned courses [Software Development Methods](https://studies.helsinki.fi/courses/cu/hy-CU-118024742-2020-08-01) and [Software Engineering](https://studies.helsinki.fi/courses/cu/hy-CU-118024909-2020-08-01).
+Yuqorida bayon etilgan texnika _dependency injection_ (bog'liqlikni kiritish) deb ataladi. Nomidan ko'rinib turibdiki, g'oya object talab qiladigan har qanday bog'liqlikni object-ning _tashqarisidan_ taqdim etishdir. Bu dasturchining asboblar to'plamidagi juda foydali vosita, chunki u dasturlarga yangi imkoniyatlarni amalga oshirishni osonlashtiradi va avtomatik testlashga yordam beradi. Bu mavzu yuqorida tilga olingan [Dasturiy ta'minot ishlab chiqish metodlari](https://studies.helsinki.fi/courses/cu/hy-CU-118024742-2020-08-01) va [Dasturiy ta'minot injiniringi](https://studies.helsinki.fi/courses/cu/hy-CU-118024909-2020-08-01) kurslarida yanada chuqurroq o'rganiladi.
 
-Please respond to a quick questionnaire on this part of the course.
+Iltimos, kursning ushbu qismi bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="0341ead5-6a31-5ce5-92e8-215b8c990c32"></quiz>
 
