@@ -1,19 +1,19 @@
 ---
 path: '/part-10/2-access-modifiers'
-title: 'Access modifiers'
+title: 'Access modifier-lar'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will understand the access modifiers private and protected
-- You will know how the visibility of traits is determined in Python
+- Private va protected access modifier (kirish modifikatorlari)ni tushunasiz
+- Python'da trait (xususiyat)-larning ko'rinishi qanday aniqlanishini bilib olasiz
 
 </text-box>
 
-If a trait is defined as private in the base class, it is not directly accessible in any derived classes, as was briefly mentioned in the previous section. Let's take a look at an example. In the `Notebook` class below the notes are stored in a list, and the list attribute is private:
+Agar trait base class (asos sinf)-da private deb aniqlangan bo'lsa, oldingi bo'limda qisqacha aytib o'tilganidek, unga hech bir derived class (hosila sinf)-dan to'g'ridan-to'g'ri murojaat qilib bo'lmaydi. Keling, misolni ko'rib chiqamiz. Quyidagi `Notebook` class-ida yozuvlar list (ro'yxat)-da saqlanadi va bu list attribute (atribut) private hisoblanadi:
 
 ```python
 
@@ -35,7 +35,7 @@ class Notebook:
 
 ```
 
-If the integrity of the class is key, making the list attribute `notes` private makes sense. The class provides the client with suitable methods for adding and browsing notes, after all. This approach becomes problematic if we define a new class `NotebookPro`, which inherits the `Notebook` class. The private list attribute is not accessible to the client, but neither is it accessible to the derived classes. If we try to access it, as in the `find_notes` method below, we get an error:
+Agar class yaxlitligi muhim bo'lsa, `notes` list attribute-ni private qilish mantiqan to'g'ri. Axir class mijozga (client) yozuvlarni qo'shish va ko'rish uchun mos method (metod)-larni taqdim etadi. Bu yondashuv `Notebook` class-ini meros qilib oluvchi yangi `NotebookPro` class-ini aniqlaganimizda muammoli bo'lib qoladi. Private list attribute mijozga ko'rinmaydi, shuningdek derived class-larga ham ko'rinmaydi. Agar unga murojaat qilishga urinsak, quyidagi `find_notes` method-idagi kabi, xatoga duch kelamiz:
 
 ```python
 class NotebookPro(Notebook):
@@ -62,25 +62,25 @@ AttributeError: 'NotebookPro' object has no attribute '_NotebookPro__notes'
 
 </sample-output>
 
-## Protected traits
+## Protected trait-lar
 
-Many object oriented programming languages have a feature, usually a special keyword, for _protecting_ traits. This means that a trait should be hidden from the clients of the class, but kept accessible to its subclasses. Python in general abhors keywords, so no such feature is directly available in Python. Instead, there is a _convention_ of marking protected traits in a certain way. 
+Ko'plab object oriented programming (obyektga yo'naltirilgan dasturlash) tillarida trait-larni _himoyalash_ uchun maxsus imkoniyat, odatda maxsus kalit so'z mavjud. Bu trait class mijozlaridan yashirilishi, lekin uning subclass-lariga ochiq qolishi kerakligini bildiradi. Python umuman kalit so'zlarni yoqtirmaydi, shuning uchun Python'da bunday imkoniyat to'g'ridan-to'g'ri mavjud emas. Buning o'rniga protected trait-larni ma'lum bir usulda belgilash bo'yicha _kelishuv_ (convention) bor.
 
-Remember, a trait can be hidden by prefixing its name with two underscores:
+Esingizda bo'lsin, trait nomi oldiga ikkita pastki chiziq qo'yish orqali yashirilishi mumkin:
 
 ```python
 def __init__(self):
     self.__notes = []
 ```
 
-The agreed convention to _protect_ a trait is to prefix the name with a _single_ underscore. Now, this is _just_ a convention. Nothing prevents a programmer from breaking the convention, but it is considered a bad programming practice.
+Trait-ni _himoyalash_ uchun kelishilgan convention uning nomi oldiga _bitta_ pastki chiziq qo'yishdir. Bu _faqat_ kelishuv. Dasturchining bu kelishuvni buzishiga hech narsa to'sqinlik qilmaydi, lekin bu yomon dasturlash odati hisoblanadi.
 
 ```python
 def __init__(self):
     self._notes = []
 ```
 
-Below we have the entire Notebook example, with protected `_notes` instead of private `__notes`:
+Quyida Notebook misolining to'liq varianti keltirilgan, unda private `__notes` o'rniga protected `_notes` ishlatilgan:
 
 ```python
 class Notebook:
@@ -116,15 +116,15 @@ class NotebookPro(Notebook):
 
 ```
 
-Below we have a handy table for the visibility of attributes with different access modifiers:
+Quyida turli access modifier-larga ega attribute-larning ko'rinishi bo'yicha qulay jadval keltirilgan:
 
-Access modifier	| Example | Visible to client | Visible to derived class
+Access modifier	| Misol | Mijozga ko'rinadi | Derived class-ga ko'rinadi
 :--------:|:-------------:|:---:|:----:
-Public    | `self.name`   | yes | yes
-Protected | `self._name`  | no  | yes
-Private   | `self.__name` | no  | no
+Public    | `self.name`   | ha | ha
+Protected | `self._name`  | yo'q  | ha
+Private   | `self.__name` | yo'q  | yo'q
 
-Access modifiers work the same with all traits. For example, in the `Person` class below we have the protected method `capitalize_initials`. It can be used from the derived class `Footballer`:
+Access modifier-lar barcha trait-lar bilan bir xil ishlaydi. Masalan, quyidagi `Person` class-ida protected `capitalize_initials` method-i mavjud. Undan `Footballer` derived class-ida foydalanish mumkin:
 
 ```python
 class Person:
@@ -168,19 +168,19 @@ Footballer - name: Peter Pythons, nickname: Pyper, position: forward
 </sample-output>
 
 
-<programming-exercise name='Supergroup' tmcname='part10-05_supergroup'>
+<programming-exercise name='Superguruh' tmcname='part10-05_supergroup'>
 
-The exercise template contains the class definition for a `SuperHero`.
+Mashq shablonida `SuperHero` uchun class ta'rifi mavjud.
 
-Please define a class named `SuperGroup` which represents a group of superheroes. The class should contain the following members:
+Superqahramonlar guruhini ifodalovchi `SuperGroup` nomli class aniqlang. Class quyidagi a'zolarni o'z ichiga olishi kerak:
 
-* **Protected** attributes name (str), location (str) and members (list)
-* A constructor which takes the name and location of the group as arguments, in that order
-* Getter methods for the name and location attributes
-* A method named `add_member(hero: SuperHero)` which adds a new member to the group
-* A method named `print_group` which prints out information about the group and its members, following the format specified below
+* **Protected** attribute-lar: name (str), location (str) va members (list)
+* Guruhning nomi va joylashuvini argument sifatida shu tartibda qabul qiluvchi constructor (konstruktor)
+* Name va location attribute-lari uchun getter method-lar
+* Guruhga yangi a'zo qo'shadigan `add_member(hero: SuperHero)` nomli method
+* Guruh va uning a'zolari haqidagi ma'lumotni quyida ko'rsatilgan formatda chop etuvchi `print_group` nomli method
 
-An example of the class in action:
+Class ishlashiga misol:
 
 ```python
 superperson = SuperHero("SuperPerson", "Superspeed, superstrength")
@@ -201,31 +201,31 @@ Invisible Inca, superpowers: Invisibility
 
 </sample-output>
 
-If you need a refresher on getter and setter methods, please have a look at [this section in the previous part](/part-9/3-encapsulation#getters-and-setters) of the material.
+Agar getter va setter method-lar haqida eslatma kerak bo'lsa, materialning [oldingi qismidagi ushbu bo'limga](/part-9/3-encapsulation#getters-and-setters) qarang.
 
 </programming-exercise>
 
-<programming-exercise name='Secret magic potion' tmcname='part10-06_secret_magic_potion'>
+<programming-exercise name="Maxfiy sehrli iksir" tmcname='part10-06_secret_magic_potion'>
 
-The exercise template contains the class definition for a `MagicPotion` which allows you to save a recipe for a magic potion. The class definition contains a constructor along with the methods
+Mashq shablonida sehrli iksir retseptini saqlash imkonini beruvchi `MagicPotion` uchun class ta'rifi mavjud. Class ta'rifi constructor-ni hamda quyidagi method-larni o'z ichiga oladi:
 
 * `add_ingredient(ingredient: str, amount: float)` and
 * `print_recipe()`
 
-Please define a class named `SecretMagicPotion` which inherits the `MagicPotion` class and allows you to also protect the recipe with a password.
+`SecretMagicPotion` nomli class aniqlang, u `MagicPotion` class-idan meros oladi va retseptni parol bilan himoyalash imkonini ham beradi.
 
-The new class should have a constructor which also takes the password string as an argument.
+Yangi class-ning constructor-i parol satrini ham argument sifatida qabul qilishi kerak.
 
-The class should also contain the following methods:
+Class shuningdek quyidagi method-larni ham o'z ichiga olishi kerak:
 
 * `add_ingredient(ingredient: str, amount: float, password: str)`
 * `print_recipe(password: str)`
 
-If the password argument given to either of these methods is wrong, the methods should raise a `ValueError` exception.
+Bu method-lardan biriga berilgan parol argument noto'g'ri bo'lsa, method-lar `ValueError` exception (istisno)ni ko'tarishi kerak.
 
-If the password is correct, each method should call the relevant method in the parent class. Do not copy and paste anything from the MagicPotion class.
+Agar parol to'g'ri bo'lsa, har bir method parent class (ota sinf)-dagi tegishli method-ni chaqirishi kerak. MagicPotion class-idan hech narsani nusxalab qo'ymang.
 
-An example of how this would work:
+Bu qanday ishlashiga misol:
 
 ```python
 diminuendo = SecretMagicPotion("Diminuendo maximus", "hocuspocus")
