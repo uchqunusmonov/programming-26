@@ -1,19 +1,19 @@
 ---
 path: '/part-9/1-objects-and-references'
-title: 'Objects and references'
+title: "Obyektlar va havolalar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be able to use different data structures for handling objects
-- You will know how objects can be passed as arguments
+- Object (obyekt)-larni qayta ishlash uchun turli data structure (ma'lumotlar tuzilmasi)-lardan foydalana olasiz
+- Object-larni argument (argument) sifatida qanday uzatish mumkinligini bilib olasiz
 
 </text-box>
 
-Every value in Python is an object. Any object you create based on a class you've defined yourself works exactly the same as any "regular" Python object. For example, objects can be stored in a list:
+Python'dagi har bir qiymat object hisoblanadi. O'zingiz aniqlagan class (sinf) asosida yaratgan har qanday object xuddi "oddiy" Python object-i kabi ishlaydi. Masalan, object-larni list (ro'yxat)da saqlash mumkin:
 
 ```python
 from datetime import date
@@ -60,15 +60,15 @@ Total credits received: 20
 
 </sample-output>
 
-<programming-exercise name='The fastest car' tmcname='part09-01_fastest_car'>
+<programming-exercise name='Eng tez avtomobil' tmcname='part09-01_fastest_car'>
 
-The exercise template contains a class named `Car` which represents the features of a car through two attributes: `make (str)` and `top_speed (int)`.
+Mashq shablonida avtomobilning xususiyatlarini ikkita attribute (atribut) orqali ifodalovchi `Car` nomli class bor: `make (str)` va `top_speed (int)`.
 
-Please write a function named `fastest_car(cars: list)` which takes a list of `Car` objects as its argument.
+Iltimos, argument sifatida `Car` object-lari list-ini qabul qiluvchi `fastest_car(cars: list)` nomli function (funksiya) yozing.
 
-The function should return the make of the fastest car. You may assume there will always be a single car with the highest top speed. Do not change the list given as an argument, or make any changes to the `Car` class definition.
+Function eng tez avtomobilning markasini qaytarishi kerak. Eng yuqori tezlikka ega avtomobil doimo bitta bo'ladi deb hisoblashingiz mumkin. Argument sifatida berilgan list-ni o'zgartirmang va `Car` class ta'rifiga hech qanday o'zgartirish kiritmang.
 
-You may use the following code to test your function:
+Function-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -89,15 +89,15 @@ Ferrari
 
 </programming-exercise>
 
-<programming-exercise name='Passing submissions' tmcname='part09-02_passing_submissions'>
+<programming-exercise name="O'tgan topshiriqlar" tmcname='part09-02_passing_submissions'>
 
-The exercise template contains a class named `ExamSubmission` which, as the name implies, models an examinee's submission in an exam. The class has two attributes defined: `examinee (str)` and `points (int)`.
+Mashq shablonida `ExamSubmission` nomli class bor, u nomidan ko'rinib turibdiki, imtihon topshiruvchining imtihondagi ishini modellashtiradi. Class-da ikkita attribute aniqlangan: `examinee (str)` va `points (int)`.
 
-Please write a function named `passed(submissions: list, lowest_passing: int)` which takes a list of exam submissions and an integer number representing the lowest passing grade as its arguments.
+Iltimos, argument sifatida imtihon ishlari list-ini va eng past o'tish balini ifodalovchi butun son (integer)ni qabul qiluvchi `passed(submissions: list, lowest_passing: int)` nomli function yozing.
 
-The function should create and return a new list, which contains only the passed submissions from the original list. Please do not change the list given as an argument, or make any changes to the `ExamSubmission` class definition.
+Function yangi list yaratib qaytarishi kerak, unda asl list-dagi faqat o'tgan ishlar bo'lishi lozim. Iltimos, argument sifatida berilgan list-ni o'zgartirmang va `ExamSubmission` class ta'rifiga hech qanday o'zgartirish kiritmang.
 
-You may use the following code to test your function:
+Function-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -122,7 +122,7 @@ ExamSubmission (examinee: Persephone, points: 17)
 
 </programming-exercise>
 
-You may remember that lists do not contain any objects themselves. They contain _references to objects_. The exact same object can appear multiple times in a single list, and it can be referred to multiple times within the list or outside it. Let's have a look at an example:
+Eslayotgan bo'lsangiz, list-lar o'zlarida hech qanday object saqlamaydi. Ular _object-larga reference (havola)-lar_ni saqlaydi. Aynan bir xil object bitta list-da bir necha marta uchrashi mumkin va unga list ichida ham, tashqarisida ham bir necha marta murojaat qilish mumkin. Keling, misolni ko'rib chiqamiz:
 
 ```python
 class Product:
@@ -142,7 +142,7 @@ if __name__ == "__main__":
 
 <img src="9_1_1.png">
 
-If there is more than one reference to the same object, it makes no difference which one of the references is used:
+Agar bir xil object-ga bir nechta reference bo'lsa, qaysi reference ishlatilishi farq qilmaydi:
 
 ```python
 class Dog:
@@ -190,9 +190,9 @@ Fifi
 
 </sample-output>
 
-The references at indexes 0 and 1 in the list refer to the same object. Either one of the references can be used to access the object. The reference at index 2 refers to a different object, albeit with seemingly the same contents. Changing the contents of this latter object does not affect the other one.
+List-dagi 0 va 1 indeks (index)-lardagi reference-lar bir xil object-ga ishora qiladi. Object-ga murojaat qilish uchun reference-lardan istalgan birini ishlatish mumkin. 2-indeksdagi reference esa ko'rinishdan bir xil mazmunga ega bo'lsa-da, boshqa object-ga ishora qiladi. Ushbu oxirgi object mazmunini o'zgartirish boshqasiga ta'sir qilmaydi.
 
-The operator `is` is used for checking if the two references refer to the exact same object, while the operator `==` will tell you if the contents of the objects are the same. The following example hopefully makes the difference clear:
+`is` operator (operator) ikkita reference aynan bir xil object-ga ishora qilishini tekshirish uchun ishlatiladi, `==` operator esa object-larning mazmuni bir xilligini bildiradi. Quyidagi misol farqni oydinlashtirishiga umid qilamiz:
 
 ```python
 list1 = [1, 2, 3]
@@ -222,7 +222,7 @@ True
 
 </sample-output>
 
-Any Python object can also be stored in a dictionary or any other data structure. This also applies to objects created based on a class you've defined yourself.
+Har qanday Python object-ini dictionary (lug'at)da yoki boshqa istalgan data structure-da ham saqlash mumkin. Bu o'zingiz aniqlagan class asosida yaratilgan object-larga ham tegishli.
 
 ```python
 class Student:
@@ -238,16 +238,16 @@ if __name__ == "__main__":
     students["54321"] = Student("Sally Student", 67)
 ```
 
-The [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit) can help in making sense of the above example:
+[Vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) yuqoridagi misolni tushunishga yordam beradi:
 
 <img src="9_1_2.png">
 
 
-## Self or no self?
+## Self yoki self emas?
 
-Thus far we've only touched upon the surface of using the `self` parameter name. Let's have a closer look at when it should or should not be used.
+Hozirgacha biz `self` parameter (parametr) nomidan foydalanishning faqat yuzasiga to'xtalib o'tdik. Keling, uni qachon ishlatish yoki ishlatmaslik kerakligini batafsilroq ko'rib chiqamiz.
 
-Below we have a simple class which lets us create a vocabulary object containing some words:
+Quyida bizga ba'zi so'zlarni o'z ichiga olgan lug'at object-ini yaratish imkonini beruvchi oddiy class keltirilgan:
 
 ```python
 class Vocabulary:
@@ -281,11 +281,11 @@ python
 
 </sample-output>
 
-The list of words is stored in an attribute named `self.words`. In this case the `self` parameter name is mandatory in both the constructor method of the class and in any other method accessing that variable. If `self` is left out, the different methods will not access the same list of words.
+So'zlar list-i `self.words` nomli attribute-da saqlanadi. Bu holda `self` parameter nomi class-ning constructor (konstruktor) method (metod)-ida ham, shu variable (o'zgaruvchi)ga murojaat qiluvchi har qanday boshqa method-da ham majburiy. Agar `self` tushirib qoldirilsa, turli method-lar bir xil so'zlar list-iga murojaat qilmaydi.
 
-Let's add a new method to our class definition. The method `longest_word(self)` returns (one of) the longest words in the vocabulary.
+Keling, class ta'rifimizga yangi method qo'shamiz. `longest_word(self)` method-i lug'atdagi eng uzun so'z(lar)dan birini qaytaradi.
 
-The following is one way of completing this task, but we will soon see it is not a very good way:
+Quyida bu vazifani bajarishning bir usuli keltirilgan, lekin tez orada bu unchalik yaxshi usul emasligini ko'ramiz:
 
 ```python
 class Vocabulary:
@@ -307,7 +307,7 @@ class Vocabulary:
         return self.longest
 ```
 
-This method uses two helper variables which are declared with the `self` parameter name. Remember, the names of variables do not matter in the functional sense, so these variables could also be named more confusingly as, for example, `helper` and `helper2`. The code begins to look a bit cryptic:
+Bu method `self` parameter nomi bilan e'lon qilingan ikkita yordamchi variable-dan foydalanadi. Esda tuting, variable nomlari funksional ma'noda ahamiyatga ega emas, shuning uchun bu variable-larni, masalan, `helper` va `helper2` kabi yanada chalkashroq nomlash ham mumkin edi. Kod biroz sirli ko'rina boshlaydi:
 
 ```python
 class Vocabulary:
@@ -329,11 +329,11 @@ class Vocabulary:
         return self.helper
 ```
 
-When a variable is declared with the `self` parameter name, it becomes an attribute of the object. This means that the variable will exist for as long as the object exists. Specifically, the variable will continue existing also after the method declaring it has finished its execution. In the example above this is quite unnecessary, as the helper variables are meant to be used only within the method `longest_word(self)`. So, declaring helper variables with the `self` parameter name is not a very good idea here.
+Variable `self` parameter nomi bilan e'lon qilinganda, u object-ning attribute-iga aylanadi. Bu variable object mavjud bo'lgan vaqt davomida mavjud bo'lishini anglatadi. Xususan, variable uni e'lon qilgan method o'z bajarilishini tugatgandan keyin ham mavjud bo'lishda davom etadi. Yuqoridagi misolda bu mutlaqo keraksiz, chunki yordamchi variable-lar faqat `longest_word(self)` method-i ichida ishlatilishi mo'ljallangan. Demak, bu yerda yordamchi variable-larni `self` parameter nomi bilan e'lon qilish unchalik yaxshi g'oya emas.
 
-Besides causing variables to exist beyond their "expiration date", using `self` to create new attributes where they aren't necessary can cause difficult bugs in your code. Especially generically named attributes such as `self.helper`, which are then used in various different methods, can cause unexpected behaviour which is hard to trace.
+Variable-larning "yaroqlilik muddati"dan keyin ham mavjud bo'lib qolishiga sabab bo'lishdan tashqari, kerak bo'lmagan joylarda yangi attribute-lar yaratish uchun `self`dan foydalanish kodingizda qiyin topiladigan bug (xatolik)-larga olib kelishi mumkin. Ayniqsa `self.helper` kabi umumiy nomli attribute-lar, keyin turli method-larda ishlatilganda, kutilmagan va kuzatish qiyin bo'lgan xatti-harakatlarga sabab bo'lishi mumkin.
 
-For example, if a helper variable is declared as an attribute and assigned an initial value in the constructor, but the variable is then used in an unrelated context in another method, the results are often unpredictable:
+Masalan, agar yordamchi variable attribute sifatida e'lon qilinib, constructor-da boshlang'ich qiymat berilsa, lekin keyin variable boshqa method-da aloqasiz kontekstda ishlatilsa, natijalar ko'pincha oldindan aytib bo'lmaydigan bo'ladi:
 
 ```python
 class Vocabulary:
@@ -358,9 +358,9 @@ class Vocabulary:
         return self.helper
 ```
 
-You might think this would be solved by just declaring attributes where they are used, _outside_ the constructor, but this results in a situation where the attributes accessible through an object are dependent on _which methods have been executed_. In the previous part we saw that the advantage of declaring attributes in the constructor is that all instances of the class will then have the exact same attributes. If this is not the case, using different instances of the class can easily lead to errors.
+Siz buni attribute-larni ishlatilgan joyda, constructor-dan _tashqarida_ e'lon qilish bilan hal qilish mumkin deb o'ylashingiz mumkin, lekin bu object orqali murojaat qilish mumkin bo'lgan attribute-lar _qaysi method-lar bajarilganiga_ bog'liq bo'lib qoladigan holatga olib keladi. Oldingi qismda biz attribute-larni constructor-da e'lon qilishning afzalligi shundaki, shunda class-ning barcha instance (nusxa)-lari aynan bir xil attribute-larga ega bo'lishini ko'rdik. Agar bunday bo'lmasa, class-ning turli instance-laridan foydalanish osongina xatolarga olib kelishi mumkin.
 
-In conclusion, if you need helper variables for use within a single method, the correct way to do it is _without_ `self`. To make your code easier to understand, also use informative variable names:
+Xulosa qilib aytganda, agar bitta method ichida foydalanish uchun yordamchi variable-lar kerak bo'lsa, buni to'g'ri qilish usuli `self`siz yozishdir. Kodingizni tushunarliroq qilish uchun, shuningdek ma'noli variable nomlaridan foydalaning:
 
 ```python
 class Vocabulary:
@@ -383,13 +383,13 @@ class Vocabulary:
         return longest
 ```
 
-In the above implementation the helper variables are only accessible while the method is being executed. The values stored within cannot cause complications in other parts of the program.
+Yuqoridagi amalga oshirishda yordamchi variable-lar faqat method bajarilayotgan vaqtda mavjud bo'ladi. Ularda saqlangan qiymatlar dasturning boshqa qismlarida muammo keltirib chiqara olmaydi.
 
-## Objects as arguments to functions
+## Object-lar function-larga argument sifatida
 
-The objects created based on our own classes are usually mutable. You may remember that, for instance, Python lists are mutable: when passed as arguments to functions, their contents can change as a result of the execution.
+O'z class-larimiz asosida yaratilgan object-lar odatda mutable (o'zgaruvchan) bo'ladi. Eslayotgan bo'lsangiz, masalan Python list-lari mutable: function-larga argument sifatida uzatilganda, ularning mazmuni bajarilish natijasida o'zgarishi mumkin.
 
-Let's have a look at a simple example where a function receives a reference to an object of type `Student` as its argument. The function then changes the name of the student. Both the function and the main function calling it access the same object, so the change is apparent in the main function as well.
+Keling, function argument sifatida `Student` turidagi object-ga reference oladigan oddiy misolni ko'rib chiqamiz. Keyin function talabaning ismini o'zgartiradi. Function ham, uni chaqiruvchi main function (asosiy funksiya) ham bir xil object-ga murojaat qiladi, shuning uchun o'zgarish main function-da ham ko'rinadi.
 
 ```python
 class Student:
@@ -419,7 +419,7 @@ Saul Student (12345)
 
 </sample-output>
 
-It is also possible to create objects within functions. If a function returns a reference to the newly created object, it is also accessible within the main function:
+Object-larni function-lar ichida yaratish ham mumkin. Agar function yangi yaratilgan object-ga reference qaytarsa, unga main function-da ham murojaat qilish mumkin:
 
 ```python
 from random import randint, choice
@@ -458,7 +458,7 @@ if __name__ == "__main__":
         print(student)
 ```
 
-Executing the above could result in the following printout (NB: as randomness is involved, if you try the code yourself, the results will likely be different).
+Yuqoridagini bajarish quyidagi chop etilishiga olib kelishi mumkin (Eslatma: tasodifiylik ishtirok etgani uchun, agar kodni o'zingiz sinab ko'rsangiz, natijalar ehtimol boshqacha bo'ladi).
 
 <sample-output>
 
@@ -470,9 +470,9 @@ Mary Pythons (45149)
 
 </sample-output>
 
-## Objects as arguments to methods
+## Object-lar method-larga argument sifatida
 
-Similarly, objects can act as arguments to methods. Let's have a look at an example from an amusement park:
+Xuddi shunday, object-lar method-larga argument vazifasini bajarishi mumkin. Keling, attraksionlar bog'idan misolni ko'rib chiqamiz:
 
 ```python
 class Person:
@@ -496,7 +496,7 @@ class Attraction:
     def __str__(self):
         return f"{self.name} ({self.visitors} visitors)"
 ```
-The Attraction contains a method `admit_visitor`, which takes an object of type `Person` as an argument. If the visitor is tall enough, they are admitted on board and the number of visitors is increased. The classes can be tested as follows:
+Attraction `admit_visitor` method-ini o'z ichiga oladi, u argument sifatida `Person` turidagi object-ni qabul qiladi. Agar tashrif buyuruvchining bo'yi yetarli bo'lsa, u bortga kiritiladi va tashrif buyuruvchilar soni oshiriladi. Class-larni quyidagicha sinab ko'rish mumkin:
 
 ```python
 rollercoaster = Attraction("Rollercoaster", 120)
@@ -517,13 +517,13 @@ Rollercoaster (1 visitors)
 
 </sample-output>
 
-<programming-exercise name='Baby Centre' tmcname='part09-03_baby_centre'>
+<programming-exercise name="Chaqaloqlar markazi" tmcname='part09-03_baby_centre'>
 
-The exercise template contains a class named `Person` and a skeleton implementation for the class `BabyCentre`. A `BabyCentre` object performs various actions on a `Person` object. It may, for example, weigh or feed the person. In this exercise you will implement the rest of the `BabyCentre` class. Please do not change the class definition of `Person` in any way.
+Mashq shablonida `Person` nomli class va `BabyCentre` class-ining dastlabki amalga oshirilishi bor. `BabyCentre` object-i `Person` object-i ustida turli amallarni bajaradi. U, masalan, shaxsni tortishi yoki ovqatlantirishi mumkin. Ushbu mashqda siz `BabyCentre` class-ining qolgan qismini amalga oshirasiz. Iltimos, `Person` class ta'rifini hech qanday tarzda o'zgartirmang.
 
-## Weighing persons
+## Shaxslarni tortish
 
-The `BabyCentre` class definition contains an outline for the function `weigh`:
+`BabyCentre` class ta'rifida `weigh` function-i uchun reja bor:
 
 ```python
 class BabyCentre:
@@ -532,9 +532,9 @@ class BabyCentre:
         return -1
 ```
 
-The method takes a `Person` object as its argument. It should return the weight of the person. You can access the weight of a person through the appropriate attribute defined in the `Person` class. Please fill in the rest of the implementation for the method `weigh`.
+Method argument sifatida `Person` object-ini qabul qiladi. U shaxsning vaznini qaytarishi kerak. Shaxsning vazniga `Person` class-ida aniqlangan tegishli attribute orqali murojaat qilishingiz mumkin. Iltimos, `weigh` method-ining qolgan amalga oshirilishini to'ldiring.
 
-Below is an example of a main function where a `BabyCentre` weighs two separate `Person` objects:
+Quyida `BabyCentre` ikkita alohida `Person` object-ini tortadigan main function misoli keltirilgan:
 
 ```python
 baby_centre = BabyCentre()
@@ -553,11 +553,11 @@ Peter weighs 85 kg
 
 </sample-output>
 
-## Feeding
+## Ovqatlantirish
 
-It is possible to change the state of an object passed as an argument. Please implement the method `feed(person: Person)` which increases by one the weight of the person passed as an argument.
+Argument sifatida uzatilgan object-ning holatini o'zgartirish mumkin. Iltimos, argument sifatida uzatilgan shaxsning vaznini bittaga oshiruvchi `feed(person: Person)` method-ini amalga oshiring.
 
-In the following example two persons are weighed, and then one of them is fed three times. Then the persons are weighed again:
+Quyidagi misolda ikkita shaxs tortiladi, keyin ulardan biri uch marta ovqatlantiriladi. So'ngra shaxslar yana tortiladi:
 
 ```python
 baby_centre = BabyCentre()
@@ -577,7 +577,7 @@ print(f"{eric.name} weighs {baby_centre.weigh(eric)} kg")
 print(f"{peter.name} weighs {baby_centre.weigh(peter)} kg")
 ```
 
-The printout should reveal that Eric's weight has increased by three:
+Chop etilgan natija Erik vazni uchtaga oshganini ko'rsatishi kerak:
 
 <sample-output>
 
@@ -589,9 +589,9 @@ Peter weighs 85 kg
 
 </sample-output>
 
-## Counting weigh-ins
+## Tortishlarni sanash
 
-Please implement the method `weigh_ins()` which returns the total number of weigh-ins a `BabyCentre` object has performed. NB: you will need a new attribute for keeping track of the number of weigh-ins. You can use the following code to test your method:
+Iltimos, `BabyCentre` object-i bajargan tortishlarning umumiy sonini qaytaruvchi `weigh_ins()` method-ini amalga oshiring. Eslatma: tortishlar sonini hisobga olib borish uchun sizga yangi attribute kerak bo'ladi. Method-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 baby_centre = BabyCentre()
@@ -624,17 +624,17 @@ Total number of weigh-ins is 6
 
 </programming-exercise>
 
-<programming-exercise name='LunchCard and PaymentTerminal' tmcname='part09-04_lunchcard_and_paymentterminal'>
+<programming-exercise name='LunchCard va PaymentTerminal' tmcname='part09-04_lunchcard_and_paymentterminal'>
 
-In the previous part there was an [exercise](/part-8/5-more-examples-of-classes#programming-exercise-lunchcard) where you implemented the class `LunchCard`. The card had separate methods for eating a regular and a special lunch, along with a method for depositing money on the card.
+Oldingi qismda `LunchCard` class-ini amalga oshirgan [mashq](/part-8/5-more-examples-of-classes#programming-exercise-lunchcard) bor edi. Kartada oddiy va maxsus tushlik uchun alohida method-lar, shuningdek kartaga pul qo'yish method-i bor edi.
 
-The `LunchCard` class, as you were asked to implement it, has some problems, however. The card itself had knowledge of the prices of the different lunch options, and knew to subtract the right amount of money from the balance based on these. But imagine the prices changed, or there were new items introduced to the system, but several cards were already registered in the system. This would mean all existing cards would need to be replaced by versions with knowledge of the new prices.
+Biroq siz amalga oshirishingiz so'ralgan `LunchCard` class-ida ba'zi muammolar bor. Kartaning o'zi turli tushlik variantlarining narxlarini bilar edi va shu asosda balansdan to'g'ri summani ayirishni bilar edi. Ammo tasavvur qiling, narxlar o'zgardi yoki tizimga yangi mahsulotlar kiritildi, lekin tizimda bir nechta karta allaqachon ro'yxatdan o'tgan. Bu barcha mavjud kartalarni yangi narxlarni biladigan versiyalarga almashtirish kerakligini anglatadi.
 
-A better solution would be to make the cards "stupid", ignorant of the prices of different products. The purpose of the card would be to simply keep track of the available balance. All more complicated features should be contained within another class: the payment terminal.
+Yaxshiroq yechim kartalarni "oddiy", turli mahsulotlar narxlaridan bexabar qilish bo'lardi. Kartaning vazifasi shunchaki mavjud balansni hisobga olib borish bo'lardi. Barcha murakkabroq imkoniyatlar boshqa class-da bo'lishi kerak: to'lov terminalida.
 
-## A simpler LunchCard
+## Soddaroq LunchCard
 
-Let's first implement a simpler version of the `LunchCard` class. The card should contain functionality only for finding out the current balance, depositing money on the card, and subtracting from the balance. Please fill in the `subtract_from_balance(amount)` method in the exercise template according to the instructions in the comments:
+Avval `LunchCard` class-ining soddaroq versiyasini amalga oshiramiz. Karta faqat joriy balansni bilish, kartaga pul qo'yish va balansdan ayirish funksionalligini o'z ichiga olishi kerak. Iltimos, mashq shablonidagi `subtract_from_balance(amount)` method-ini izohlardagi ko'rsatmalarga muvofiq to'ldiring:
 
 ```python
 class LunchCard:
@@ -652,7 +652,7 @@ class LunchCard:
         # Otherwise it returns False.
 ```
 
-You may use the following code to test your function:
+Function-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 if __name__ == "__main__":
@@ -676,11 +676,11 @@ Balance 2
 
 </sample-output>
 
-## The payment terminal and dealing with cash payments
+## To'lov terminali va naqd to'lovlar bilan ishlash
 
-In the student cafeteria it is possible to pay with either cash or a LunchCard. A payment terminal is used to handle both cash and card transactions. Let's start with the cash transactions.
+Talabalar oshxonasida naqd pul yoki LunchCard bilan to'lash mumkin. Naqd va karta orqali tranzaksiyalarni qayta ishlash uchun to'lov terminalidan foydalaniladi. Keling, naqd tranzaksiyalardan boshlaymiz.
 
-Here we have a skeleton implementation for a `PaymentTerminal` class. Please implement the methods as described in the comments:
+Mana `PaymentTerminal` class-ining dastlabki amalga oshirilishi. Iltimos, method-larni izohlarda tavsiflanganidek amalga oshiring:
 
 ```python
 class PaymentTerminal:
@@ -707,7 +707,7 @@ class PaymentTerminal:
         # the price, the lunch is not sold, and the entire sum is returned.
 ```
 
-You may use the following code to test your class:
+Class-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 exactum = PaymentTerminal()
@@ -737,9 +737,9 @@ Special lunches sold: 1
 
 </sample-output>
 
-## Dealing with card transactions
+## Karta tranzaksiyalari bilan ishlash
 
-Now let's implement card transactions. We will need methods which take a `LunchCard` as an argument, and reduce the balance on the card by the price of the lunch. Below you will find the outlines of these functions. Please fill in the methods as described in the comments:
+Endi karta tranzaksiyalarini amalga oshiramiz. Bizga argument sifatida `LunchCard`ni qabul qiladigan va kartadagi balansni tushlik narxiga kamaytiradigan method-lar kerak. Quyida bu function-lar uchun reja keltirilgan. Iltimos, method-larni izohlarda tavsiflanganidek to'ldiring:
 
 ```python
 class PaymentTerminal:
@@ -759,9 +759,9 @@ class PaymentTerminal:
         # and return True. If not, return False.
 ```
 
-**NB:** when paying with a LunchCard the cash funds available at the terminal do not change. However, the lunches are still sold whenever there is the required balance available, so remember to increase the number of lunches sold appropriately.
+**Eslatma:** LunchCard bilan to'langanda terminaldagi naqd mablag' o'zgarmaydi. Biroq, kerakli balans mavjud bo'lganda tushliklar baribir sotiladi, shuning uchun sotilgan tushliklar sonini tegishli ravishda oshirishni unutmang.
 
-You may use the following code to test your class:
+Class-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 exactum = PaymentTerminal()
@@ -795,16 +795,16 @@ Special lunches sold: 1
 
 </sample-output>
 
-## Depositing money on the card
+## Kartaga pul qo'yish
 
-Finally, let's add a method which lets you deposit money on the card. The card owner pays this by cash, so the deposited sum is added to the funds available at the terminal. Here is an outline for the method:
+Nihoyat, kartaga pul qo'yish imkonini beruvchi method qo'shamiz. Karta egasi buni naqd pulda to'laydi, shuning uchun qo'yilgan summa terminaldagi mavjud mablag'ga qo'shiladi. Mana method uchun reja:
 
 ```python
 def deposit_money_on_card(self, card: LunchCard, amount: float):
     pass
 ```
 
-You may use the following code to test your method:
+Method-ingizni sinash uchun quyidagi koddan foydalanishingiz mumkin:
 
 ```python
 exactum = PaymentTerminal()
@@ -842,9 +842,9 @@ Special lunches sold: 1
 
 </programming-exercise>
 
-## An instance of the same class as an argument to a method
+## Bir xil class-ning instance-i method-ga argument sifatida
 
-Below we have yet another version of the class `Person`:
+Quyida `Person` class-ining yana bir versiyasi keltirilgan:
 
 ```python
 class Person:
@@ -853,7 +853,7 @@ class Person:
         self.year_of_birth = year_of_birth
 ```
 
-Let's assume we want to write a program which compares the ages of objects of type Person. We could write a separate function for this purpose:
+Aytaylik, Person turidagi object-larning yoshini solishtiradigan dastur yozmoqchimiz. Buning uchun alohida function yozishimiz mumkin:
 
 ```python
 def older_than(person1: Person, person2: Person):
@@ -884,7 +884,7 @@ Grace Hopper is not older than Blaise Pascal
 
 </sample-output>
 
-One of the principles of object oriented programming is to include any functionality which handles objects of a certain type in the class definition, as methods. So instead of a function we could write a _method_ which allows us to compare the age of a Person object to _another_ Person object:
+Object oriented programming (obyektga yo'naltirilgan dasturlash) tamoyillaridan biri muayyan turdagi object-larni qayta ishlaydigan har qanday funksionallikni class ta'rifiga method sifatida kiritishdir. Shunday qilib, function o'rniga Person object-ining yoshini _boshqa_ Person object-i bilan solishtirish imkonini beruvchi _method_ yozishimiz mumkin:
 
 ```python
 class Person:
@@ -901,9 +901,9 @@ class Person:
             return False
 ```
 
-Here the object which the method is called on is referred to as `self`, while the other Person object is `another`.
+Bu yerda method chaqirilayotgan object `self` deb ataladi, boshqa Person object-i esa `another`.
 
-Remember, calling a method differs from calling a function. A method is attached to an object with the dot notation:
+Esda tuting, method chaqirish function chaqirishdan farq qiladi. Method object-ga nuqta notation (belgilash) yordamida bog'lanadi:
 
 ```python
 muhammad = Person("Muhammad ibn Musa al-Khwarizmi", 780)
@@ -921,11 +921,11 @@ else:
     print(f"{grace.name} is not older than {pascal.name}")
 ```
 
-To the left of the dot is the object itself, which is referred to as `self` within the method definition. In parentheses is the argument to the method, which is the object referred to as `another`.
+Nuqtaning chap tomonida object-ning o'zi turadi, u method ta'rifi ichida `self` deb ataladi. Qavs ichida method-ga argument turadi, bu `another` deb ataladigan object.
 
-The printout from the program is exactly the same as with the function implementation above.
+Dasturning chop etgan natijasi yuqoridagi function amalga oshirilishidagi bilan aynan bir xil.
 
-A rather cosmetic point to finish off: the `if...else` structure in the method `older_than` is by and large unneccessary. The value of the Boolean expression in the condition is already the exact same truth value which is returned. The method can thus be simplified:
+Tugatish uchun ancha kosmetik bir jihat: `older_than` method-idagi `if...else` tuzilmasi umuman olganda keraksiz. Shart (condition)dagi mantiqiy (Boolean) ifoda (expression)ning qiymati allaqachon aynan qaytariladigan haqiqiylik qiymatining o'zi. Demak, method-ni soddalashtirish mumkin:
 
 ```python
 class Person:
@@ -939,7 +939,7 @@ class Person:
         return self.year_of_birth < another.year_of_birth
 ```
 
-As stated in the comments in the examples above, if the parameter in a method definition is of the same type as the class itself, the type hint must be enclosed in quotation marks. Leaving the quotation marks out causes an error, which you will see if you try the following:
+Yuqoridagi misollardagi izohlarda aytilganidek, agar method ta'rifidagi parameter class bilan bir xil turda bo'lsa, type hint (tur ko'rsatmasi) tirnoq ichiga olinishi kerak. Tirnoqni tushirib qoldirish xatoga olib keladi, buni quyidagini sinab ko'rsangiz ko'rasiz:
 
 ```python
 class Person:
@@ -950,9 +950,9 @@ class Person:
         return self.year_of_birth < another.year_of_birth:
 ```
 
-<programming-exercise name='Comparing properties' tmcname='part09-05_comparing_properties'>
+<programming-exercise name='Mulklarni solishtirish' tmcname='part09-05_comparing_properties'>
 
-The database of a real estate agency keeps records of available properties with objects defined by the following class:
+Ko'chmas mulk agentligining ma'lumotlar bazasi mavjud mulklar yozuvlarini quyidagi class bilan aniqlangan object-lar orqali yuritadi:
 
 ```python
 class RealProperty:
@@ -962,13 +962,13 @@ class RealProperty:
         self.price_per_sqm = price_per_sqm
 ```
 
-Your task is to implement methods which allow for comparison between available properties.
+Sizning vazifangiz mavjud mulklarni solishtirish imkonini beruvchi method-larni amalga oshirishdir.
 
-## Is it bigger?
+## U kattaroqmi?
 
-Please write a method named `bigger(self, compared_to)` which returns `True` if the `RealProperty` object itself is bigger than the one it is compared to.
+Iltimos, `RealProperty` object-ning o'zi solishtirilayotganidan kattaroq bo'lsa `True` qaytaruvchi `bigger(self, compared_to)` nomli method yozing.
 
-An example of how the function should work:
+Function qanday ishlashi kerakligiga misol:
 
 ```python
 central_studio = RealProperty(1, 16, 5500)
@@ -986,11 +986,11 @@ True
 
 </sample-output>
 
-## Price difference
+## Narx farqi
 
-Please write a method named `price_difference(self, compared_to)` which returns the difference in price between the `RealProperty` object itself and the one it is compared to. The price difference is the absolute value of the difference between the total prices of the two properties. The total price of a property is its price per square metre multiplied by the amount of square metres in the property.
+Iltimos, `RealProperty` object-ning o'zi va u solishtirilayotgan object o'rtasidagi narx farqini qaytaruvchi `price_difference(self, compared_to)` nomli method yozing. Narx farqi ikki mulkning umumiy narxlari ayirmasining absolyut qiymatidir. Mulkning umumiy narxi uning kvadrat metr uchun narxining mulkdagi kvadrat metrlar soniga ko'paytmasiga teng.
 
-An example of how the function should work:
+Function qanday ishlashi kerakligiga misol:
 
 ```python
 central_studio = RealProperty(1, 16, 5500)
@@ -1008,11 +1008,11 @@ print(suburbs_three_bedroom.price_difference(downtown_two_bedroom))
 
 </sample-output>
 
-## Is it more expensive?
+## U qimmatroqmi?
 
-Please write a method named `more_expensive(self, compared_to)` which returns `True` if the `RealProperty` object itself is more expensive that the one it is compared to.
+Iltimos, `RealProperty` object-ning o'zi solishtirilayotganidan qimmatroq bo'lsa `True` qaytaruvchi `more_expensive(self, compared_to)` nomli method yozing.
 
-An example of how the function should work:
+Function qanday ishlashi kerakligiga misol:
 
 ```python
 central_studio = RealProperty(1, 16, 5500)
