@@ -1,32 +1,32 @@
 ---
 path: '/part-5/4-tuple'
-title: 'Tuple'
+title: 'Tuple (kortej)'
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with the tuple data type
-- You will be able to create tuples from various types of values
-- You will know the difference between a tuple and a list
-- You will be able to name some typical use cases for tuples
+- Tuple (kortej) ma'lumotlar turi bilan tanishasiz
+- Turli xil qiymatlardan tuple-lar yarata olasiz
+- Tuple va list (ro'yxat) o'rtasidagi farqni bilib olasiz
+- Tuple-larning ba'zi odatiy qo'llanilish holatlarini ayta olasiz
 
 </text-box>
 
-Tuple is a data structure which is, in many ways, similar to a list. The most important differences between the two are:
+Tuple ko'p jihatdan list-ga o'xshash ma'lumotlar tuzilmasidir. Ikkalasi o'rtasidagi eng muhim farqlar:
 
-* Tuples are enclosed in parentheses `()`, while lists are enclosed in square brackets `[]`
-* Tuples are _immutable_, while the contents of a list may change
+* Tuple-lar doira qavslar `()` ichiga olinadi, list-lar esa kvadrat qavslar `[]` ichiga olinadi
+* Tuple-lar _o'zgarmas_ (immutable), list-ning mazmuni esa o'zgarishi mumkin
 
-The following bit of code creates a tuple containing the coordinates of a point:
+Quyidagi kod nuqtaning koordinatalarini o'z ichiga olgan tuple yaratadi:
 
 ```python
 point = (10, 20)
 ```
 
-The items stored in a tuple are accessed by index, just like the items stored in a list:
+Tuple-da saqlangan elementlarga xuddi list-dagi elementlar kabi index (indeks) orqali murojaat qilinadi:
 
 ```python
 point = (10, 20)
@@ -41,7 +41,7 @@ y coordinate: 20
 
 </sample-output>
 
-The values stored in a tuple cannot be changed after the tuple has been defined. The following will _not_ work:
+Tuple-da saqlangan qiymatlarni tuple aniqlanganidan keyin o'zgartirib bo'lmaydi. Quyidagi kod _ishlamaydi_:
 
 ```python
 point = (10, 20)
@@ -54,15 +54,15 @@ TypeError: 'tuple' object does not support item assignment
 
 </sample-output>
 
-<programming-exercise name='Create a tuple' tmcname='part05-23_create_tuple'>
+<programming-exercise name='Tuple yaratish' tmcname='part05-23_create_tuple'>
 
-Please write a function named `create_tuple(x: int, y: int, z: int)`, which takes three integers as its arguments, and creates and returns a tuple based on the following criteria:
+Iltimos, `create_tuple(x: int, y: int, z: int)` nomli function (funksiya) yozing. U argument sifatida uchta butun son oladi va quyidagi mezonlarga asoslanib tuple yaratib, uni qaytaradi:
 
-1. The first element in the tuple is the smallest of the arguments
-2. The second element in the tuple is the greatest of the arguments
-3. The third element in the tuple is the sum of the arguments
+1. Tuple-ning birinchi elementi argument-lar ichidagi eng kichigi
+2. Tuple-ning ikkinchi elementi argument-lar ichidagi eng kattasi
+3. Tuple-ning uchinchi elementi argument-larning yig'indisi
 
-An example of its use:
+Foydalanishga misol:
 
 ```python
 
@@ -80,11 +80,11 @@ if __name__ == "__main__":
 
 </programming-exercise>
 
-<programming-exercise name='The oldest person' tmcname='part05-24_oldest_person'>
+<programming-exercise name='Eng keksa inson' tmcname='part05-24_oldest_person'>
 
-Please write a function named `oldest_person(people: list)`, which takes a list of tuples as its argument. In each tuple, the first element is the name of a person, and the second element is their year of birth. The function should find the oldest person on the list and return their name.
+Iltimos, argument sifatida tuple-lar list-ini oladigan `oldest_person(people: list)` nomli function yozing. Har bir tuple-da birinchi element insonning ismi, ikkinchi element esa tug'ilgan yili. Function ro'yxatdagi eng keksa insonni topib, uning ismini qaytarishi kerak.
 
-An example of the function in action:
+Function ishlashiga misol:
 
 ```python
 p1 = ("Adam", 1977)
@@ -104,13 +104,13 @@ Mary
 
 </programming-exercise>
 
-<programming-exercise name='Older people' tmcname='part05-25_older_people'>
+<programming-exercise name='Keksaroq insonlar' tmcname='part05-25_older_people'>
 
-In this exercise we are handling tuples just like the ones described in the previous exercise.
+Ushbu mashqda biz oldingi mashqda tasvirlangan tuple-lar bilan ishlaymiz.
 
-Please write a function named `older_people(people: list, year: int)`, which selects all those people on the list who were born _before_ the year given as an argument. The function should return the names of these people in a new list.
+Iltimos, `older_people(people: list, year: int)` nomli function yozing. U ro'yxatdagi argument sifatida berilgan yildan _oldin_ tug'ilgan barcha insonlarni tanlab oladi. Function bu insonlarning ismlarini yangi list-da qaytarishi kerak.
 
-An example of its use:
+Foydalanishga misol:
 
 ```python
 p1 = ("Adam", 1977)
@@ -131,23 +131,23 @@ print(older)
 
 </programming-exercise>
 
-## What is the purpose of a tuple?
+## Tuple nima uchun kerak?
 
-Tuples are ideal for when there is a set collection of values which are in some way connected. For example, when there is a need to handle the x and y coordinates of a point, a tuple is a natural choice, because coordinates will always consist of two values:
+Tuple-lar qandaydir tarzda o'zaro bog'liq bo'lgan, qat'iy belgilangan qiymatlar to'plami mavjud bo'lganda juda mos keladi. Masalan, nuqtaning x va y koordinatalari bilan ishlash kerak bo'lganda tuple tabiiy tanlovdir, chunki koordinatalar doim ikkita qiymatdan iborat bo'ladi:
 
 ```python
 point = (10, 20)
 ```
 
-Technically it is of course possible to also use a list to store these:
+Texnik jihatdan, ularni saqlash uchun list-dan foydalanish ham mumkin, albatta:
 
 ```python
 point = [10, 20]
 ```
 
-A list is a collection of consecutive items in a certain order. The size of a list may also change. When we are storing the coordinates of a point, we want to store the x and y coordinates specifically, not an arbitrary list containing those values.
+List ma'lum tartibdagi ketma-ket elementlar to'plamidir. List-ning o'lchami ham o'zgarishi mumkin. Nuqtaning koordinatalarini saqlayotganimizda, biz aynan x va y koordinatalarini saqlamoqchimiz, shu qiymatlarni o'z ichiga olgan ixtiyoriy list-ni emas.
 
-Because tuples are immutable, unlike lists, they can be used as keys in a dictionary. The following bit of code creates a dictionary, where the keys are coordinate points:
+Tuple-lar list-lardan farqli o'laroq o'zgarmas bo'lgani uchun, ulardan dictionary (lug'at)-da kalit sifatida foydalanish mumkin. Quyidagi kod dictionary yaratadi, uning kalitlari koordinata nuqtalaridir:
 
 ```python
 points = {}
@@ -161,7 +161,7 @@ print(points[(3, 5)])
 monkey
 </sample-output>
 
-Attempting a similar dictionary definition using lists would _not_ work:
+List-lar yordamida xuddi shunday dictionary aniqlashga urinish _ishlamaydi_:
 
 ```python
 points = {}
@@ -177,9 +177,9 @@ TypeError: unhashable type: 'list'
 
 </sample-output>
 
-## Tuples without parentheses
+## Qavssiz tuple-lar
 
-The parentheses are not strictly necessary when defining tuples. The following two variable assignments are identical in their results:
+Tuple-larni aniqlashda qavslar qat'iy shart emas. Quyidagi ikkita variable (o'zgaruvchi)-ga qiymat berish natijasi jihatidan bir xil:
 
 ```python
 numbers = (1, 2, 3)
@@ -189,7 +189,7 @@ numbers = (1, 2, 3)
 numbers = 1, 2, 3
 ```
 
-This means we can also easily return multiple values using tuples. Let's have alook at he following example:
+Bu tuple-lar yordamida bir nechta qiymatni osongina qaytarish mumkinligini anglatadi. Quyidagi misolga qaraylik:
 
 ```python
 def minmax(my_list):
@@ -207,19 +207,19 @@ The smallest item is 5 and the greatest item is 312
 
 </sample-output>
 
-This function returns two values in a tuple. The return value is assigned to two variables at once:
+Bu function tuple ichida ikkita qiymat qaytaradi. Qaytarilgan qiymat bir vaqtning o'zida ikkita variable-ga beriladi:
 
 ```python
 min_value, max_value = minmax(my_list)
 ```
 
-Using parentheses may make the notation more clear. On the left hand side of the assignment statement we also have a tuple, which contains two variable names. The values contained within the tuple returned by the function are assigned to these two variables.
+Qavslardan foydalanish yozuvni aniqroq qilishi mumkin. Qiymat berish operatorining chap tomonida ham tuple bor, u ikkita variable nomini o'z ichiga oladi. Function qaytargan tuple ichidagi qiymatlar shu ikki variable-ga beriladi.
 
 ```python
 (min_value, max_value) = minmax(my_list)
 ```
 
-You may remember the dictionary method `items` in the previous section. We used it to access all the keys and values stored in a dictionary:
+Oldingi bo'limdagi dictionary-ning `items` metod (method)-ini eslab qolgan bo'lishingiz mumkin. Biz uni dictionary-da saqlangan barcha kalit va qiymatlarga murojaat qilish uchun ishlatgan edik:
 
 ```python
 my_dictionary = {}
@@ -233,15 +233,15 @@ for key, value in my_dictionary.items():
     print("value:", value)
 ```
 
-Tuples are at work here, too. The method `my_dictionary.items()` returns each key-value pair as a tuple, where the first item is the key and the second item is the value.
+Bu yerda ham tuple-lar ishlamoqda. `my_dictionary.items()` metod-i har bir kalit-qiymat juftligini tuple sifatida qaytaradi, unda birinchi element kalit, ikkinchi element esa qiymat bo'ladi.
 
-Another common use case for tuples is swapping the values of two variables:
+Tuple-larning yana bir keng tarqalgan qo'llanilishi ikkita variable-ning qiymatlarini almashtirishdir:
 
 ```python
 number1, number2 = number2, number1
 ```
 
-The assignment statement above swaps the values stored in the variables `number1` and `number2`. The result is identical to what is achieved with the following bit of code, using a helper variable:
+Yuqoridagi qiymat berish operatori `number1` va `number2` variable-larida saqlangan qiymatlarni almashtiradi. Natija yordamchi variable ishlatilgan quyidagi kod bilan erishiladigan natija bilan bir xil:
 
 ```python
 helper_var = number1
@@ -249,15 +249,15 @@ number1 = number2
 number2 = helper_var
 ```
 
-<programming-exercise name='Student database' tmcname='part05-26_student_database'>
+<programming-exercise name="Talabalar ma'lumotlar bazasi" tmcname='part05-26_student_database'>
 
-In this series of exercises you will create a simple student database. Before diving in, please spend a moment reading through the instructions and thinking about what sort of data structures are necessary for organising the data stored by your program.
+Ushbu mashqlar seriyasida siz oddiy talabalar ma'lumotlar bazasini yaratasiz. Boshlashdan oldin, ko'rsatmalarni o'qib chiqish va dasturingiz saqlaydigan ma'lumotlarni tartibga solish uchun qanday ma'lumotlar tuzilmalari kerakligini o'ylab ko'rish uchun biroz vaqt ajrating.
 
-#### adding students
+#### talabalarni qo'shish
 
-First write a function named `add_student`, which adds a new student to the database. Also write a preliminary version of the function `print_student`, which prints out the information of a single student.
+Avval ma'lumotlar bazasiga yangi talaba qo'shadigan `add_student` nomli function yozing. Shuningdek, bitta talabaning ma'lumotlarini chiqaradigan `print_student` function-ining dastlabki versiyasini ham yozing.
 
-These function are used as follows:
+Bu function-lar quyidagicha ishlatiladi:
 
 ```python
 students = {}
@@ -268,7 +268,7 @@ print_student(students, "Eliza")
 print_student(students, "Jack")
 ```
 
-Your program should now print out
+Dasturingiz endi quyidagini chiqarishi kerak
 
 <sample-output>
 
@@ -282,9 +282,9 @@ Jack: no such person in the database
 
 </sample-output>
 
-#### adding completed courses
+#### tugallangan kurslarni qo'shish
 
-Please write a function named `add_course`, which adds a completed course to the information of a specific student in the database. The course data is a tuple consisting of the name of the course and the grade:
+Iltimos, ma'lumotlar bazasidagi ma'lum bir talabaning ma'lumotlariga tugallangan kursni qo'shadigan `add_course` nomli function yozing. Kurs ma'lumoti kurs nomi va bahodan iborat tuple-dir:
 
 ```python
 students = {}
@@ -294,7 +294,7 @@ add_course(students, "Peter", ("Advanced Course in Programming", 2))
 print_student(students, "Peter")
 ```
 
-When some courses have been added, the information printed out changes:
+Ba'zi kurslar qo'shilgandan keyin chiqariladigan ma'lumot o'zgaradi:
 
 <sample-output>
 
@@ -308,9 +308,9 @@ Peter:
 
 </sample-output>
 
-#### repeating courses
+#### kurslarni qayta topshirish
 
-Courses with grade 0 should be ignored when adding course information. Additionally, if the course is already in the database in that specific student's information, the grade recorded in the database should never be lowered if the course is repeated.
+Kurs ma'lumotlarini qo'shishda bahosi 0 bo'lgan kurslar e'tiborga olinmasligi kerak. Bundan tashqari, agar kurs ma'lumotlar bazasida o'sha talabaning ma'lumotlarida allaqachon mavjud bo'lsa, kurs qayta topshirilganda ma'lumotlar bazasida qayd etilgan baho hech qachon pasaytirilmasligi kerak.
 
 ```python
 students = {}
@@ -334,9 +334,9 @@ Peter:
 
 </sample-output>
 
-#### summary of database
+#### ma'lumotlar bazasining xulosasi
 
-Please write a function named `summary`, which prints out a summary based on all the information stored in the database.
+Iltimos, ma'lumotlar bazasida saqlangan barcha ma'lumotlar asosida xulosa chiqaradigan `summary` nomli function yozing.
 
 ```python
 students = {}
@@ -350,7 +350,7 @@ add_course(students, "Eliza", ("Introduction to Computer Science", 4))
 summary(students)
 ```
 
-This should print out
+Bu quyidagini chiqarishi kerak
 
 <sample-output>
 
@@ -364,11 +364,11 @@ best average grade 4.5 Eliza
 
 </programming-exercise>
 
-<programming-exercise name="A square of letters" tmcname="part05-27_letter_square">
+<programming-exercise name="Harflar kvadrati" tmcname="part05-27_letter_square">
 
-This final exercise in this part is a relatively demanding problem solving task. It can be solved in many different ways. Even though this current section in the material covers tuples, tuples are not necessarily the best way to go about solving this.
+Ushbu qismdagi bu yakuniy mashq nisbatan murakkab masala yechish topshirig'idir. Uni ko'plab turli usullar bilan yechish mumkin. Materialning joriy bo'limi tuple-lar haqida bo'lsa-da, tuple-lar uni yechishning eng yaxshi usuli bo'lishi shart emas.
 
-Please write a program which prints out a square of letters as specified in the examples below. You may assume there will be at most 26 layers.
+Iltimos, quyidagi misollarda ko'rsatilganidek harflar kvadratini chiqaradigan dastur yozing. Qatlamlar soni ko'pi bilan 26 ta bo'ladi deb hisoblashingiz mumkin.
 
 <sample-output>
 
@@ -398,7 +398,7 @@ DDDDDDD
 
 </sample-output>
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
@@ -409,6 +409,6 @@ A quiz to review the contents of this section:
 -->
 
 
-Please respond to a quick questionnaire on this week's materials.
+Iltimos, ushbu haftaning materiallari bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="751a95a2-e308-58a0-8283-74fbef6259ed"></quiz>

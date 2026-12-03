@@ -1,27 +1,27 @@
 ---
 path: '/part-5/3-dictionary'
-title: 'Dictionary'
+title: "Dictionary (lug'at)"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will be familiar with the dictionary data structure
-- You will be able to use a dictionary with different types of keys and values
-- You will know how to traverse through the contents of a dictionary
-- You will be able to name some typical use cases for dictionaries
+- Dictionary (lug'at) ma'lumotlar tuzilmasi bilan tanishasiz
+- Dictionary-dan turli turdagi kalit va qiymatlar bilan foydalana olasiz
+- Dictionary mazmuni bo'ylab qanday aylanib chiqishni bilib olasiz
+- Dictionary-larning ba'zi odatiy qo'llanilish holatlarini ayta olasiz
 
 </text-box>
 
-Lists can be handy in many situations, but they are limited by the fact that the items are accessed through indexes; 0, 1, 2, and so forth. If you want to find some item in a list, you will either have to know its index, or, at worst, traverse through the entire list.
+List (ro'yxat)-lar ko'p holatlarda qulay bo'lishi mumkin, lekin ularning cheklovi shundaki, elementlarga index (indeks)-lar orqali murojaat qilinadi: 0, 1, 2 va hokazo. Agar list-dan biror elementni topmoqchi bo'lsangiz, uning indeksini bilishingiz kerak yoki eng yomon holatda butun list bo'ylab aylanib chiqishingiz kerak bo'ladi.
 
-Another central data structure in Python is the _dictionary_. In a dictionary, the items are indexed by _keys_. Each key maps to a _value_. The values stored in the dictionary can be accessed and changed using the key.
+Python-dagi yana bir markaziy ma'lumotlar tuzilmasi _dictionary_ (lug'at)dir. Dictionary-da elementlar _kalitlar_ (keys) bilan indekslanadi. Har bir kalit bitta _qiymat_ (value)-ga mos keladi. Dictionary-da saqlangan qiymatlarga kalit yordamida murojaat qilish va ularni o'zgartirish mumkin.
 
-## Using a dictionary
+## Dictionary-dan foydalanish
 
-The following example shows you how the dictionary data structure works. Here is a simple dictionary from Finnish to English:
+Quyidagi misol dictionary ma'lumotlar tuzilmasi qanday ishlashini ko'rsatadi. Bu yerda fincha tilidan ingliz tiliga oddiy dictionary keltirilgan:
 
 ```python
 my_dictionary = {}
@@ -43,9 +43,9 @@ monkey
 
 </sample-output>
 
-The notation `{}` creates an empty dictionary, to which we can now add content. Three key-value pairs are added:`"apina"` maps to `"monkey"`, `"banaani"` maps to `"banana"`, and `"cembalo"` maps to `"harpsichord"`. Finally, the number of key-value pairs in the dictionary is printed, along with the entire dictionary, and the value mapped to the key `"apina"`.
+`{}` yozuvi bo'sh dictionary yaratadi va endi unga mazmun qo'shishimiz mumkin. Uchta kalit-qiymat juftligi qo'shiladi: `"apina"` kaliti `"monkey"` qiymatiga, `"banaani"` kaliti `"banana"` qiymatiga va `"cembalo"` kaliti `"harpsichord"` qiymatiga mos keladi. Nihoyat, dictionary-dagi kalit-qiymat juftliklari soni, butun dictionary va `"apina"` kalitiga mos keladigan qiymat chiqariladi.
 
-After defining the dictionary we could also use it with user input:
+Dictionary aniqlangandan keyin, undan foydalanuvchi kiritgan ma'lumot bilan ham foydalanishimiz mumkin:
 
 ```python
 word = input("Please type in a word: ")
@@ -55,7 +55,7 @@ else:
     print("Word not found")
 ```
 
-Notice the use of the `in` operator above. When used on a variable of type dictionary, it checks whether the first operand is among the keys stored in the dictionary. Given different inputs, this program might print out the following:
+Yuqoridagi `in` operator (operator)-ning ishlatilishiga e'tibor bering. U dictionary turidagi variable (o'zgaruvchi)-ga qo'llanilganda, birinchi operand dictionary-da saqlangan kalitlar orasida bor-yo'qligini tekshiradi. Turli kiritishlarda bu dastur quyidagilarni chiqarishi mumkin:
 
 <sample-output>
 
@@ -71,9 +71,9 @@ Word not found
 
 </sample-output>
 
-## What can be stored in a dictionary?
+## Dictionary-da nimalarni saqlash mumkin?
 
-The data type is called dictionary, but it does not have to contain only strings. For example, in the following dictionary the keys are strings, but the values are integers:
+Ma'lumotlar turi dictionary (lug'at) deb ataladi, lekin u faqat string (satr)-larni o'z ichiga olishi shart emas. Masalan, quyidagi dictionary-da kalitlar satrlar, qiymatlar esa butun sonlardir:
 
 ```python
 results = {}
@@ -82,7 +82,7 @@ results["Alice"] = 5
 results["Larry"] = 2
 ```
 
-Here the keys are integers and the values are lists:
+Bu yerda kalitlar butun sonlar, qiymatlar esa list-lardir:
 
 ```python
 lists = {}
@@ -91,9 +91,9 @@ lists[42] = [5, 4, 5, 4, 5]
 lists[100] = [5, 2, 3]
 ```
 
-## How keys and values work
+## Kalit va qiymatlar qanday ishlaydi
 
-Each key can appear only once in the dictionary. If you add an entry using a key that already exists in the dictionary, the original value mapped to that key is replaced with the new value:
+Har bir kalit dictionary-da faqat bir marta uchrashi mumkin. Agar dictionary-da allaqachon mavjud bo'lgan kalit bilan yozuv qo'shsangiz, o'sha kalitga mos asl qiymat yangi qiymat bilan almashtiriladi:
 
 ```python
 my_dictionary["suuri"] = "big"
@@ -107,7 +107,7 @@ large
 
 </sample-output>
 
-All keys in a dictionary must be _immutable_. So, a list cannot be used as a key, because it can be changed. For example, executing the following code causes an error:
+Dictionary-dagi barcha kalitlar _o'zgarmas_ (immutable) bo'lishi kerak. Shuning uchun list-ni kalit sifatida ishlatib bo'lmaydi, chunki uni o'zgartirish mumkin. Masalan, quyidagi kodni bajarish xatoga olib keladi:
 
 ```python
 my_dictionary[[1, 2, 3]] = 5
@@ -119,23 +119,23 @@ TypeError: unhashable type: 'list'
 
 </sample-output>
 
-<text-box variant="hint" name="Hash table">
+<text-box variant="hint" name="Hash jadval">
 
-Notice the word 'unhashable' in the error message above. This is a reference to the inner workings of the dictionary data type. Python stores the contents of a dictionary in a _hash table_. Each key is reduced to a _hash value_, which determines where the key is stored in computer memory. The error message above indicates that a list cannot be processed into a hash value, so it cannot be used as a key in a dictionary.
+Yuqoridagi xato xabaridagi 'unhashable' so'ziga e'tibor bering. Bu dictionary ma'lumotlar turining ichki ishlashiga ishoradir. Python dictionary mazmunini _hash jadval_ (hash table)da saqlaydi. Har bir kalit _hash qiymat_ (hash value)ga keltiriladi va bu qiymat kalit kompyuter xotirasining qayerida saqlanishini belgilaydi. Yuqoridagi xato xabari list-ni hash qiymatga aylantirib bo'lmasligini, shuning uchun uni dictionary-da kalit sifatida ishlatib bo'lmasligini bildiradi.
 
-The _Data Structures and Algorithms_ courses will further explore hash tables.
+_Ma'lumotlar tuzilmalari va algoritmlar_ (Data Structures and Algorithms) kurslarida hash jadvallar yanada chuqurroq o'rganiladi.
 
 </text-box>
 
-Unlike keys, the _values_ stored in a dictionary can change, so any type of data is acceptable as a value. A value can also be mapped to more than one key in the same dictionary.
+Kalitlardan farqli o'laroq, dictionary-da saqlangan _qiymatlar_ o'zgarishi mumkin, shuning uchun qiymat sifatida istalgan turdagi ma'lumot qabul qilinadi. Bitta qiymat bir dictionary-dagi bir nechta kalitga ham mos kelishi mumkin.
 
-<programming-exercise name='Times ten' tmcname='part05-14_times_ten'>
+<programming-exercise name="O'nga ko'paytirish" tmcname='part05-14_times_ten'>
 
-Please write a function named `times_ten(start_index: int, end_index: int)`, which creates and returns a new dictionary. The keys of the dictionary should be the numbers between `start_index` and `end_index` inclusive
+Iltimos, yangi dictionary yaratib, uni qaytaradigan `times_ten(start_index: int, end_index: int)` nomli function (funksiya) yozing. Dictionary kalitlari `start_index` va `end_index` oralig'idagi (ikkalasi ham kiradi) sonlar bo'lishi kerak
 
-The value mapped to each key should be the key times ten.
+Har bir kalitga mos keladigan qiymat shu kalitning o'nga ko'paytmasi bo'lishi kerak.
 
-For example:
+Masalan:
 
 ```python
 d = times_ten(3, 6)
@@ -150,13 +150,13 @@ print(d)
 
 </programming-exercise>
 
-<programming-exercise name='Factorials' tmcname='part05-15_factorials'>
+<programming-exercise name='Faktoriallar' tmcname='part05-15_factorials'>
 
-Please write a function named `factorials(n: int)`, which returns the factorials of the numbers 1 to `n` in a dictionary. The number is the key, and the factorial of that number is the value mapped to it.
+Iltimos, 1 dan `n` gacha bo'lgan sonlarning faktoriallarini dictionary-da qaytaradigan `factorials(n: int)` nomli function yozing. Son kalit, shu sonning faktoriali esa unga mos keladigan qiymat bo'ladi.
 
-A reminder: the factorial of the number `n` is written `n`! and is calculated by multiplying the number by each integer smaller than itself. For example, the factorial of 4 is 4 * 3 * 2 * 1 = 24.
+Eslatma: `n` sonining faktoriali `n`! deb yoziladi va sonni o'zidan kichik har bir butun songa ko'paytirish orqali hisoblanadi. Masalan, 4 ning faktoriali 4 * 3 * 2 * 1 = 24 ga teng.
 
-An example of the function in action:
+Function ishlashiga misol:
 
 ```python
 k = factorials(5)
@@ -175,9 +175,9 @@ print(k[5])
 
 </programming-exercise>
 
-## Traversing a dictionary
+## Dictionary bo'ylab aylanib chiqish
 
-The familiar `for item in collection` loop can be used to traverse a dictionary, too. When used on the dictionary directly, the loop goes through the keys stored in the dictionary, one by one. In the following example, all keys and values stored in the dictionary are printed out:
+Tanish `for item in collection` loop (sikl)-i dictionary bo'ylab aylanib chiqish uchun ham ishlatilishi mumkin. U to'g'ridan-to'g'ri dictionary-ga qo'llanilganda, sikl dictionary-da saqlangan kalitlar bo'ylab birma-bir o'tadi. Quyidagi misolda dictionary-da saqlangan barcha kalit va qiymatlar chiqariladi:
 
 ```python
 my_dictionary = {}
@@ -202,7 +202,7 @@ value: harpsichord
 
 </sample-output>
 
-Sometimes you need to traverse the entire contents of a dictionary. The method `items` returns all the keys and values stored in the dictionary, one pair at a time:
+Ba'zan dictionary-ning butun mazmuni bo'ylab o'tish kerak bo'ladi. `items` method (metod)-i dictionary-da saqlangan barcha kalit va qiymatlarni bir vaqtda bir juftlikdan qaytaradi:
 
 ```python
 
@@ -211,11 +211,11 @@ for key, value in my_dictionary.items():
     print("value:", value)
 ```
 
-In the examples above, you may have noticed that the keys are processed in the same order as they were added to the dictionary. As the keys are processed based on a hash value, the order should not usually matter in applications. In fact, in many older versions of Python the order is not guaranteed to follow the time of insertion.
+Yuqoridagi misollarda kalitlar dictionary-ga qo'shilgan tartibda qayta ishlanishini payqagan bo'lishingiz mumkin. Kalitlar hash qiymat asosida qayta ishlanganligi sababli, ilovalarda tartib odatda ahamiyatli bo'lmasligi kerak. Aslida, Python-ning ko'plab eski versiyalarida tartibning qo'shilish vaqtiga mos kelishi kafolatlanmagan.
 
-## Some more advanced ways to use dictionaries
+## Dictionary-lardan foydalanishning ba'zi murakkabroq usullari
 
-Let's have a look at a list of words:
+Keling, so'zlar list-iga qaraylik:
 
 ```python
 word_list = [
@@ -225,9 +225,9 @@ word_list = [
 ]
 ```
 
-We would like to analyze this list of words in different ways. For instance, we would like to know how many times each word appears in the list.
+Biz bu so'zlar list-ini turli usullarda tahlil qilmoqchimiz. Masalan, har bir so'z list-da necha marta uchrashini bilmoqchimiz.
 
-A dictionary can be a useful tool in managing this kind of information. In the example below, we go through the items in the list one by one. Using the words in the list as keys in a new dictionary, the value mapped to each key is the number of times the word has appeared:
+Dictionary bunday ma'lumotni boshqarishda foydali vosita bo'lishi mumkin. Quyidagi misolda biz list-dagi elementlar bo'ylab birma-bir o'tamiz. List-dagi so'zlarni yangi dictionary-da kalit sifatida ishlatamiz, har bir kalitga mos qiymat esa so'z necha marta uchragani bo'ladi:
 
 ```python
 def counts(my_list):
@@ -244,7 +244,7 @@ def counts(my_list):
 print(counts(word_list))
 ```
 
-The program prints out the following:
+Dastur quyidagini chiqaradi:
 
 <sample-output>
 
@@ -252,7 +252,7 @@ The program prints out the following:
 
 </sample-output>
 
-What if we wanted to categorize the words based on the initial letter in each word? One way to accomplish this would be to use dictionaries:
+Agar so'zlarni har bir so'zning bosh harfi bo'yicha guruhlamoqchi bo'lsak-chi? Buni amalga oshirishning bir usuli dictionary-lardan foydalanishdir:
 
 ```python
 def categorize_by_initial(my_list):
@@ -273,7 +273,7 @@ for key, value in groups.items():
     for word in value:
         print(word)
 ```
-The structure of the function is very similar to the previous exercise but this time the values mapped to the keys are lists. The program prints out the following:
+Function tuzilishi oldingi mashqqa juda o'xshash, lekin bu safar kalitlarga mos keladigan qiymatlar list-lardir. Dastur quyidagini chiqaradi:
 
 <sample-output>
 
@@ -305,11 +305,11 @@ tomato
 
 </sample-output>
 
-<programming-exercise name='Histogram' tmcname='part05-16_histogram'>
+<programming-exercise name='Gistogramma' tmcname='part05-16_histogram'>
 
-Please write a function named `histogram`, which takes a string as its argument. The function should print out a histogram representing the number of times each letter occurs in the string. Each occurrence of a letter should be represented by a star on the specific line for that letter.
+Iltimos, argument sifatida satr oladigan `histogram` nomli function yozing. Function satrdagi har bir harf necha marta uchrashini ko'rsatadigan gistogrammani chiqarishi kerak. Harfning har bir uchrashi shu harfga ajratilgan qatorda bitta yulduzcha bilan ifodalanishi kerak.
 
-For example, the function call `histogram("abba")` should print out
+Masalan, `histogram("abba")` function chaqiruvi quyidagini chiqarishi kerak
 
 <sample-output>
 
@@ -320,7 +320,7 @@ b **
 
 </sample-output>
 
-while `histogram("statistically")` should print out
+`histogram("statistically")` esa quyidagini chiqarishi kerak
 
 <sample-output>
 
@@ -338,9 +338,9 @@ y *
 
 </programming-exercise>
 
-<programming-exercise name='Phone book, version 1' tmcname='part05-17_phone_book_v1'>
+<programming-exercise name='Telefon daftari, 1-versiya' tmcname='part05-17_phone_book_v1'>
 
-Please write a phone book application. It should work as follows:
+Iltimos, telefon daftari ilovasini yozing. U quyidagicha ishlashi kerak:
 
 <sample-output>
 
@@ -370,15 +370,15 @@ quitting...
 
 </sample-output>
 
-As you can see above, each name can be attached to a single number only. If a new entry with the same name is added, the number attached to the old entry is replaced with the new number.
+Yuqorida ko'rganingizdek, har bir ismga faqat bitta raqam biriktirilishi mumkin. Agar xuddi shu ism bilan yangi yozuv qo'shilsa, eski yozuvga biriktirilgan raqam yangi raqam bilan almashtiriladi.
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Phone book, version 2' tmcname='part05-18_phone_book_v2'>
+<programming-exercise name='Telefon daftari, 2-versiya' tmcname='part05-18_phone_book_v2'>
 
-Please write an improved version of the phone book application. Each entry should now accommodate multiple phone numbers. The application should work otherwise exactly as above, but this time _all_ numbers attached to a name should be printed.
+Iltimos, telefon daftari ilovasining yaxshilangan versiyasini yozing. Endi har bir yozuvda bir nechta telefon raqami bo'lishi mumkin. Ilova boshqa jihatdan xuddi yuqoridagidek ishlashi kerak, lekin bu safar ismga biriktirilgan _barcha_ raqamlar chiqarilishi kerak.
 
 <sample-output>
 
@@ -411,9 +411,9 @@ quitting...
 
 </programming-exercise>
 
-## Removing keys and values from a dictionary
+## Dictionary-dan kalit va qiymatlarni o'chirish
 
-It is naturally possible to also remove key-value pairs from the dictionary. There are two ways to accomplish this. The first is the command `del`:
+Dictionary-dan kalit-qiymat juftliklarini o'chirish ham tabiiyki mumkin. Buni amalga oshirishning ikki yo'li bor. Birinchisi `del` buyrug'i:
 
 ```python
 staff = {"Alan": "lecturer", "Emily": "professor", "David": "lecturer"}
@@ -427,7 +427,7 @@ print(staff)
 
 </sample-output>
 
-If you try to use the `del` command to delete a key which doesn't exist in the dictionary, there will be an error:
+Agar `del` buyrug'i bilan dictionary-da mavjud bo'lmagan kalitni o'chirishga urinsangiz, xato yuz beradi:
 
 ```python
 staff = {"Alan": "lecturer", "Emily": "professor", "David": "lecturer"}
@@ -445,7 +445,7 @@ KeyError: 'Paul'
 
 </sample-output>
 
-So, before deleting a key you should check if it is present in the dictionary:
+Shuning uchun kalitni o'chirishdan oldin uning dictionary-da bor-yo'qligini tekshirish kerak:
 
 ```python
 staff = {"Alan": "lecturer", "Emily": "professor", "David": "lecturer"}
@@ -456,7 +456,7 @@ else:
   print("This person is not a staff member")
 ```
 
-The other way to delete entries in a dictionary is the method `pop`:
+Dictionary-dagi yozuvlarni o'chirishning ikkinchi yo'li `pop` method-idir:
 
 ```python
 staff = {"Alan": "lecturer", "Emily": "professor", "David": "lecturer"}
@@ -472,9 +472,9 @@ lecturer deleted
 
 </sample-output>
 
-As you can see above, `pop` also returns the value from the deleted entry.
+Yuqorida ko'rganingizdek, `pop` o'chirilgan yozuvdagi qiymatni ham qaytaradi.
 
-By default, `pop` will also cause an error if you try to delete a key which is not present in the dictionary. It is possible to avoid this by giving the method a second argument, which contains a _default return value_. This value is returned in case the key is not found in the dictionary. The special Python value `None` will work here:
+Odatda `pop` ham dictionary-da mavjud bo'lmagan kalitni o'chirishga urinsangiz xatoga olib keladi. Buning oldini olish uchun method-ga ikkinchi argument (argument) berish mumkin, u _standart qaytariladigan qiymat_ (default return value)ni o'z ichiga oladi. Kalit dictionary-da topilmasa, shu qiymat qaytariladi. Bu yerda Python-ning maxsus `None` qiymati mos keladi:
 
 ```python
 staff = {"Alan": "lecturer", "Emily": "professor", "David": "lecturer"}
@@ -491,7 +491,7 @@ This person is not a staff member
 
 </sample-output>
 
-NB: if you need to delete the contents of the entire dictionary, and try to do it with a for loop, like so
+Eslatma: agar butun dictionary mazmunini o'chirish kerak bo'lsa va buni quyidagidek for sikli bilan qilishga urinsangiz
 
 ```python
 staff = {"Alan": "lecturer", "Emily": "professor", "David": "lecturer"}
@@ -499,7 +499,7 @@ for key in staff:
   del staff[key]
 ```
 
-you will receive an error message:
+xato xabarini olasiz:
 
 <sample-output>
 
@@ -507,19 +507,19 @@ RuntimeError: dictionary changed size during iteration
 
 </sample-output>
 
-When traversing a collection with a `for` loop, the contents may not change while the loop is in progress.
+To'plam bo'ylab `for` sikli bilan aylanib chiqayotganda, sikl davom etayotgan paytda uning mazmuni o'zgarmasligi kerak.
 
-Luckily, there is a dictionary method for just this purpose:
+Yaxshiyamki, aynan shu maqsad uchun dictionary method-i mavjud:
 
 ```python
 staff.clear()
 ```
 
-<programming-exercise name='Invert a dictionary' tmcname='part05-19_invert_dictionary'>
+<programming-exercise name="Dictionary-ni teskari aylantirish" tmcname='part05-19_invert_dictionary'>
 
-Please write a function named `invert(dictionary: dict)`, which takes a dictionary as its argument. The dictionary should be inverted in place so that values become keys and keys become values.
+Iltimos, argument sifatida dictionary oladigan `invert(dictionary: dict)` nomli function yozing. Dictionary joyida (in place) teskari aylantirilishi kerak, ya'ni qiymatlar kalitga, kalitlar esa qiymatga aylanadi.
 
-An example of its use:
+Foydalanishga misol:
 
 ```python
 s = {1: "first", 2: "second", 3: "third", 4: "fourth"}
@@ -533,15 +533,15 @@ print(s)
 
 </sample-output>
 
-**NB:** the principles regarding lists covered [here](/part-5/2-references#using-lists-as-parameters-in-functions) also hold for dictionaries passed as arguments.
+**Eslatma:** list-lar haqida [bu yerda](/part-5/2-references#using-lists-as-parameters-in-functions) ko'rib chiqilgan tamoyillar argument sifatida uzatilgan dictionary-larga ham tegishli.
 
-If you have trouble completing this exercise, the [visualisation tool](http://www.pythontutor.com/visualize.html#mode=edit) might help you understand what your code is or isn't doing.
+Agar bu mashqni bajarishda qiyinchilikka duch kelsangiz, [vizualizatsiya vositasi](http://www.pythontutor.com/visualize.html#mode=edit) kodingiz nima qilayotganini yoki nima qilmayotganini tushunishga yordam berishi mumkin.
 
 </programming-exercise>
 
-<programming-exercise name='Numbers spelled out' tmcname='part05-20_numbers_spelled_out'>
+<programming-exercise name="So'zlar bilan yozilgan sonlar" tmcname='part05-20_numbers_spelled_out'>
 
-Please write a function named `dict_of_numbers()`, which returns a new dictionary. The dictionary should have the numbers from 0 to 99 as its keys. The value attached to each key should be the number spelled out in words. Please have a look at the example below:
+Iltimos, yangi dictionary qaytaradigan `dict_of_numbers()` nomli function yozing. Dictionary-ning kalitlari 0 dan 99 gacha bo'lgan sonlar bo'lishi kerak. Har bir kalitga biriktirilgan qiymat sonning so'zlar bilan yozilishi bo'lishi kerak. Iltimos, quyidagi misolga qarang:
 
 ```python
 numbers = dict_of_numbers()
@@ -562,19 +562,19 @@ zero
 
 </sample-output>
 
-NB: Please don't formulate each spelled out number by hand. Figure out how you can use loops and dictionaries in your solution.
+Eslatma: iltimos, har bir so'z bilan yozilgan sonni qo'lda tuzmang. Yechimingizda sikllar va dictionary-lardan qanday foydalanishni o'ylab toping.
 
 </programming-exercise>
 
-## Using dictionaries for structured data
+## Tuzilmali ma'lumotlar uchun dictionary-lardan foydalanish
 
-Dictionaries are very useful for structuring data. The following code will create a dictionary which contains some personal data:
+Dictionary-lar ma'lumotlarni tuzilmalashtirish uchun juda foydali. Quyidagi kod ba'zi shaxsiy ma'lumotlarni o'z ichiga olgan dictionary yaratadi:
 
 ```python
 person = {"name": "Pippa Python", "height": 154, "weight": 61, "age": 44}
 ```
 
-This means that we have here a person named Pippa Python, whose height is 154, weight 61, and age 44. The same information could just as well be stored in variables:
+Bu bizda Pippa Python ismli, bo'yi 154, vazni 61 va yoshi 44 bo'lgan inson borligini anglatadi. Xuddi shu ma'lumotni variable-larda ham saqlash mumkin edi:
 
 ```python
 name = "Pippa Python"
@@ -583,15 +583,15 @@ weight = 61
 age = 44
 ```
 
-The advantage of a dictionary is that it is a collection. It collects related data under one variable, so it is easy to access the different components. This same advantage is offered by a list:
+Dictionary-ning afzalligi shundaki, u to'plamdir. U o'zaro bog'liq ma'lumotlarni bitta variable ostida to'playdi, shuning uchun turli tarkibiy qismlarga murojaat qilish oson. Xuddi shu afzallikni list ham taqdim etadi:
 
 ```python
 person = ["Pippa Python", 153, 61, 44]
 ```
 
-With lists, the programmer will have to remember what is stored at each index in the list. There is nothing to indicate that `person[2]` contains the weight and `person[3]` the age of the person. When using a dictionary this problem is avoided, as each bit of data is accessed through a named key.
+List-lar bilan dasturchi list-ning har bir indeksida nima saqlanganini eslab qolishi kerak. `person[2]` da vazn, `person[3]` da esa insonning yoshi saqlanayotganini hech narsa ko'rsatmaydi. Dictionary-dan foydalanilganda bu muammo bo'lmaydi, chunki har bir ma'lumot nomlangan kalit orqali olinadi.
 
-Assuming we have defined multiple people using the same format, we can access their data in the following manner:
+Faraz qilaylik, bir nechta insonni xuddi shu formatda aniqlaganmiz, ularning ma'lumotlariga quyidagicha murojaat qilishimiz mumkin:
 
 ```python
 person1 = {"name": "Pippa Python", "height": 154, "weight": 61, "age": 44}
@@ -619,20 +619,20 @@ The average height is 173.0
 
 </sample-output>
 
-<programming-exercise name='Movie database' tmcname='part05-21_movie_database'>
+<programming-exercise name="Filmlar ma'lumotlar bazasi" tmcname='part05-21_movie_database'>
 
-Please write a function named `add_movie(database: list, name: str, director: str, year: int, runtime: int)`, which adds a new movie object into a movie database.
+Iltimos, filmlar ma'lumotlar bazasiga yangi film obyekti (object) qo'shadigan `add_movie(database: list, name: str, director: str, year: int, runtime: int)` nomli function yozing.
 
-The database is a list, and each movie object in the list is a dictionary. The dictionary should contain the following keys.
+Ma'lumotlar bazasi list bo'lib, list-dagi har bir film obyekti dictionary-dir. Dictionary quyidagi kalitlarni o'z ichiga olishi kerak.
 
 * name
 * director
 * year
 * runtime
 
-The values attached to these keys are given as arguments to the function.
+Bu kalitlarga biriktirilgan qiymatlar function-ga argument sifatida beriladi.
 
-An example of its use:
+Foydalanishga misol:
 
 ```python
 database = []
@@ -649,11 +649,11 @@ print(database)
 
 </programming-exercise>
 
-<programming-exercise name='Find movies' tmcname='part05-22_find_movies'>
+<programming-exercise name='Filmlarni topish' tmcname='part05-22_find_movies'>
 
-Please write a function named `find_movies(database: list, search_term: str)`, which processes the movie database created in the previous exercise. The function should formulate a new list, which contains only the movies whose title includes the word searched for. Capitalisation is irrelevant here. A search for `ana` should return a list containing both `Anaconda` and `Management`.
+Iltimos, oldingi mashqda yaratilgan filmlar ma'lumotlar bazasini qayta ishlaydigan `find_movies(database: list, search_term: str)` nomli function yozing. Function faqat nomida izlanayotgan so'z bor filmlarni o'z ichiga olgan yangi list tuzishi kerak. Bu yerda bosh va kichik harflar ahamiyatga ega emas. `ana` bo'yicha qidiruv `Anaconda` va `Management` ikkalasini ham o'z ichiga olgan list qaytarishi kerak.
 
-An example of its use:
+Foydalanishga misol:
 
 ```python
 database = [{"name": "Gone with the Python", "director": "Victor Pything", "year": 2017, "runtime": 116},
@@ -672,7 +672,7 @@ print(my_movies)
 
 </programming-exercise>
 
-At this point in the course, you can choose to participate in a research study related to learning programming. Participation is voluntary and individual participants cannot be identified from the data gathered in the study. You can freely quit the experiment at any point. [Click here to begin the study!](https://runestone.academy/ns/books/published/p3pt/index.html)
+Kursning shu bosqichida siz dasturlashni o'rganish bilan bog'liq tadqiqotda ishtirok etishni tanlashingiz mumkin. Ishtirok ixtiyoriy va tadqiqotda to'plangan ma'lumotlardan alohida ishtirokchilarni aniqlab bo'lmaydi. Tajribadan istalgan vaqtda erkin chiqib ketishingiz mumkin. [Tadqiqotni boshlash uchun shu yerni bosing!](https://runestone.academy/ns/books/published/p3pt/index.html)
 
 <!---
 A quiz to review the contents of this section:

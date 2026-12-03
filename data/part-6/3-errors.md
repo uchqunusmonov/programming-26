@@ -1,41 +1,41 @@
 ---
 path: '/part-6/3-errors'
-title: 'Handling errors'
+title: "Xatolarni qayta ishlash"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to handle invalid input
-- You will understand what are exceptions in programming
-- You will be familiar with the most common exception types in Python
-- You will be able to handle exceptions in your own programs
+- Noto'g'ri input (kiritish)-ni qanday qayta ishlashni bilib olasiz
+- Dasturlashda exception (istisno)-lar nima ekanligini tushunasiz
+- Python-dagi eng keng tarqalgan exception turlari bilan tanishasiz
+- O'z dasturlaringizda exception-larni qayta ishlay olasiz
 
 </text-box>
 
-The are two basic categories of errors that come up in programming contexts:
+Dasturlashda error (xato)-larning ikkita asosiy toifasi uchraydi:
 
-1. Syntax errors, which prevent the execution of the program
-2. Runtime errors, which halt the execution
+1. Sintaksis xatolari (syntax errors), ular dasturning bajarilishiga to'sqinlik qiladi
+2. Ish vaqtidagi xatolar (runtime errors), ular bajarilishni to'xtatadi
 
-Errors in category 1 are usually easy to fix, as the Python interpreter flags the error location when attempting to execute the program. Common syntax errors include a missing colon at the end of a header line, or a missing quotation mark at the end of a string.
+1-toifadagi xatolarni odatda tuzatish oson, chunki Python interpretatori dasturni bajarishga urinayotganda xato joylashgan o'rinni ko'rsatadi. Keng tarqalgan sintaksis xatolariga sarlavha qatori oxiridagi ikki nuqtaning tushib qolishi yoki string (satr) oxiridagi qo'shtirnoqning tushib qolishi kiradi.
 
-Errors in category 2 can be harder to spot, as it may happen that they only occur at a certain point in the execution of a program, and only in certain circumstances. The program may work just fine in most situations, but halt due to an error in a specific marginal case. We will now concentrate on handling these types of errors.
+2-toifadagi xatolarni payqash qiyinroq bo'lishi mumkin, chunki ular dastur bajarilishining faqat ma'lum bir nuqtasida va faqat muayyan sharoitlardagina yuz berishi mumkin. Dastur ko'p holatlarda yaxshi ishlashi, lekin biror chekka holatdagi xato tufayli to'xtab qolishi mumkin. Endi biz shunday turdagi xatolarni qayta ishlashga e'tibor qaratamiz.
 
-## Input validation
+## Kiritilgan ma'lumotni tekshirish (input validation)
 
-Many errors that come up during the execution of a program have to do with invalid input. Some examples include:
+Dastur bajarilishi vaqtida paydo bo'ladigan ko'plab xatolar noto'g'ri kiritilgan ma'lumot bilan bog'liq. Ba'zi misollar:
 
-* missing or empty input values in mandatory fields, such as empty strings when the length of the string is critical
-* negative values where only positive values are accepted, such as -15 as the amount of an ingredient in a recipe
-* missing files or typos in filenames
-* values that are too small or too large, for example when working with dates and times
-* invalid indexes, such as trying to access index 3 in the string "hey"
-* values of a wrong type, such as strings when integers are expected
+* majburiy maydonlardagi yetishmayotgan yoki bo'sh qiymatlar, masalan satr uzunligi muhim bo'lgan joyda bo'sh satrlar
+* faqat musbat qiymatlar qabul qilinadigan joyda manfiy qiymatlar, masalan retseptdagi ingredient miqdori sifatida -15
+* mavjud bo'lmagan file (fayl)-lar yoki fayl nomlaridagi imlo xatolari
+* juda kichik yoki juda katta qiymatlar, masalan sana va vaqt bilan ishlaganda
+* noto'g'ri index (indeks)-lar, masalan "hey" satrida 3-indeksga murojaat qilishga urinish
+* noto'g'ri turdagi qiymatlar, masalan butun son kutilgan joyda satr
 
-Fortunately, we as programmers can prepare for most errors. Let's have a look at a program which asks the user for their age, and makes sure it is an acceptable number (between 0 and 150, in this case):
+Yaxshiyamki, biz dasturchilar ko'p xatolarga oldindan tayyorgarlik ko'rishimiz mumkin. Keling, foydalanuvchidan yoshini so'raydigan va uning qabul qilinadigan son ekanligini (bu holda 0 va 150 oralig'ida) tekshiradigan dasturni ko'rib chiqaylik:
 
 ```python
 age = int(input("Please type in your age: "))
@@ -59,7 +59,7 @@ This is not a valid age
 
 </sample-output>
 
-As long as the user types in an integer value, our input validation seems to work fine. But what if they type in a string?
+Foydalanuvchi butun son kiritar ekan, bizning kiritilgan ma'lumotni tekshirishimiz yaxshi ishlayotganday ko'rinadi. Lekin agar u satr kiritsa-chi?
 
 <sample-output>
 
@@ -68,15 +68,15 @@ ValueError: invalid literal for int() with base 10: 'twenty-three'
 
 </sample-output>
 
-The `int` function is unable to parse the input string `twenty-three` as a valid integer value. The execution halts and the above error message is printed.
+`int` function (funksiya)-i `twenty-three` kiritilgan satrni to'g'ri butun son qiymati sifatida tahlil qila olmaydi. Bajarilish to'xtaydi va yuqoridagi xato xabari chiqariladi.
 
-## Exceptions
+## Exception-lar
 
-Errors that occur while the program is already running are called _exceptions_. It is possible to prepare for exceptions, and handle them so that the execution continues despite them occurring.
+Dastur allaqachon ishlayotgan vaqtda yuz beradigan xatolar _exception (istisno)-lar_ deb ataladi. Exception-larga oldindan tayyorgarlik ko'rish va ularni shunday qayta ishlash mumkinki, ular yuz berganiga qaramay bajarilish davom etadi.
 
-Exception handling in Python is accomplished with `try` and `except` statements. The idea is that if something within a `try` block causes an exception, Python checks if there is a corresponding `except` block. If such a block exists, it is executed and the program then continues as if nothing happened.
+Python-da exception-larni qayta ishlash `try` va `except` operatorlari yordamida amalga oshiriladi. G'oya shundaki, agar `try` bloki ichidagi biror narsa exception keltirib chiqarsa, Python mos keladigan `except` bloki bor-yo'qligini tekshiradi. Agar bunday blok mavjud bo'lsa, u bajariladi va dastur go'yo hech narsa bo'lmagandek davom etadi.
 
-Let's change the above example so that the program is prepared for the `ValueError` exception:
+Keling, yuqoridagi misolni dastur `ValueError` exception-iga tayyor bo'ladigan qilib o'zgartiraylik:
 
 ```python
 try:
@@ -97,11 +97,11 @@ This is not a valid age
 
 </sample-output>
 
-We can use the `try` block to flag that the code within the block may cause an error. In the `except` statement directly after the block the relevant error is mentioned. In the above example we covered only a `ValueError` exception. If the exception had some other cause, the execution would still have halted, despite the `try` and `except` blocks.
+Biz `try` blokidan blok ichidagi kod xatoga olib kelishi mumkinligini bildirish uchun foydalanishimiz mumkin. Blokdan keyingi `except` operatorida tegishli xato ko'rsatiladi. Yuqoridagi misolda biz faqat `ValueError` exception-ini qamrab oldik. Agar exception boshqa sababga ko'ra yuz bergan bo'lsa, `try` va `except` bloklariga qaramay, bajarilish baribir to'xtagan bo'lardi.
 
-In the above example, if the error is caught, the value of `age` is set to -1. This is an invalid input value which we have already programmed behaviour for, as the program expects the age of the user to be greater than 0.
+Yuqoridagi misolda, agar xato ushlansa, `age` qiymati -1 ga o'rnatiladi. Bu biz uchun xatti-harakatini allaqachon dasturlagan noto'g'ri kiritish qiymatidir, chunki dastur foydalanuvchi yoshining 0 dan katta bo'lishini kutadi.
 
-In the following example we have a function `read_integer`, which asks the user to type in an integer value, but the function is also prepared for invalid input. The function keeps asking for integers until the user types in a valid input value.
+Quyidagi misolda bizda `read_integer` function-i bor. U foydalanuvchidan butun son kiritishni so'raydi, lekin function noto'g'ri kiritishga ham tayyor. Function foydalanuvchi to'g'ri qiymat kiritmaguncha butun son so'rashda davom etadi.
 
 ```python
 def read_integer():
@@ -129,9 +129,9 @@ Thank you!
 
 </sample-output>
 
-Sometimes it is enough to catch exceptions with a try-except structure, without doing anything about them. That is, we can just ignore the situation in the `except` block.
+Ba'zan exception-larni try-except tuzilmasi bilan ushlashning o'zi yetarli bo'ladi, ular bilan hech narsa qilmasdan. Ya'ni, biz `except` blokida vaziyatni shunchaki e'tiborsiz qoldirishimiz mumkin.
 
-If we were to change the above example so that we only accepted integers smaller than 100, the results could look like this:
+Agar yuqoridagi misolni faqat 100 dan kichik butun sonlarni qabul qiladigan qilib o'zgartirsak, natija quyidagicha bo'lishi mumkin:
 
 ```python
 def read_small_integer():
@@ -162,13 +162,13 @@ Thank you!
 
 </sample-output>
 
-Now the `except` block only contains the command `pass`, which doesn't do anything. Python does not allow empty blocks, so the command is necessary.
+Endi `except` blokida faqat hech narsa qilmaydigan `pass` buyrug'i bor. Python bo'sh bloklarga ruxsat bermaydi, shuning uchun bu buyruq zarur.
 
-<programming-exercise name='Reading input' tmcname='part06-17_read_input'>
+<programming-exercise name="Kiritishni o'qish" tmcname='part06-17_read_input'>
 
-Please write a function named `read_input`, which asks the user for input until the user types in an integer which falls within the bounds given as arguments to the function. The function should return the final valid integer value typed in by the user.
+Iltimos, foydalanuvchi function-ga argument (argument) sifatida berilgan chegaralar ichiga tushadigan butun son kiritmaguncha undan kiritish so'rashda davom etadigan `read_input` nomli function yozing. Function foydalanuvchi kiritgan oxirgi to'g'ri butun sonni qaytarishi kerak.
 
-An example of the function in action:
+Function ishlashiga misol:
 
 ```python
 number = read_input("Please type in a number: ", 5, 10)
@@ -188,33 +188,33 @@ You typed in: 8
 
 </programming-exercise>
 
-## Typical errors
+## Odatiy xatolar
 
-Here is a selection of typical errors you will likely come across, along with some situations where they may occur.
+Quyida siz ehtimol duch keladigan odatiy xatolar tanlovi va ular yuz berishi mumkin bo'lgan ba'zi holatlar keltirilgan.
 
 **ValueError**
 
-This error is often thrown when the argument passed to a function is somehow invalid. For example, the function call `float("1,23")`causes an error, because decimals are always separated by a point in Python, and here we have a comma. 
+Bu xato ko'pincha function-ga uzatilgan argument qandaydir tarzda noto'g'ri bo'lganda yuzaga keladi. Masalan, `float("1,23")` function chaqiruvi xatoga olib keladi, chunki Python-da o'nli kasrlar doim nuqta bilan ajratiladi, bu yerda esa vergul bor. 
 
 **TypeError**
 
-This error occurs when a value is of the wrong type. For example, the function call `len(10)` causes a `TypeError`, because the function `len` requires a value whose length can be calculated, such as a string or a list.
+Bu xato qiymat noto'g'ri turda bo'lganda yuz beradi. Masalan, `len(10)` function chaqiruvi `TypeError`-ga olib keladi, chunki `len` function-i uzunligini hisoblash mumkin bo'lgan qiymatni, masalan satr yoki list (ro'yxat)-ni talab qiladi.
 
 **IndexError**
 
-This common error occurs when trying to refer to an index which doesn't exist. For example, the expression `"abc"[5]` causes an `IndexError`, because the string in question has no index 5.
+Bu keng tarqalgan xato mavjud bo'lmagan indeksga murojaat qilishga urinilganda yuz beradi. Masalan, `"abc"[5]` ifodasi `IndexError`-ga olib keladi, chunki bu satrda 5-indeks yo'q.
 
 **ZeroDivisionError**
 
-As the name implies, this error is thrown when trying to divide by zero, which we know from mathematics to always be a bad idea. For example, if we try to determine the arithmetic mean of values in a list with the formula `sum(my_list) / len(my_list)`, but our list has length zero, this error will occur.
+Nomidan ko'rinib turibdiki, bu xato nolga bo'lishga urinilganda yuzaga keladi, matematikadan bilamizki, bu doim yomon g'oya. Masalan, agar list-dagi qiymatlarning o'rtacha arifmetigini `sum(my_list) / len(my_list)` formulasi bilan aniqlamoqchi bo'lsak, lekin list-ning uzunligi nolga teng bo'lsa, bu xato yuz beradi.
 
-**Exceptions in file handling**
+**Fayllar bilan ishlashdagi exception-lar**
 
-Some common errors when working with files are **FileNotFoundError** (when trying to access a file which doesn't exist), **io.UnsupportedOperation** (when trying to perform an operation on a file which is not supported by the mode in which the file is opened) or **PermissionError** (the program lacks necessary permissions to access the file).
+Fayllar bilan ishlashda ba'zi keng tarqalgan xatolar: **FileNotFoundError** (mavjud bo'lmagan faylga murojaat qilishga urinilganda), **io.UnsupportedOperation** (fayl ochilgan rejim qo'llab-quvvatlamaydigan amalni bajarishga urinilganda) yoki **PermissionError** (dasturda faylga murojaat qilish uchun zarur ruxsatlar yo'q).
 
-## Handling multiple exceptions at once
+## Bir vaqtda bir nechta exception-ni qayta ishlash
 
-There may be more than one `except` block attached to each `try` block. For example, the following program can handle both a `FileNotFoundException` and a `PermissionError`:
+Har bir `try` blokiga bir nechta `except` bloki biriktirilishi mumkin. Masalan, quyidagi dastur ham `FileNotFoundException`-ni, ham `PermissionError`-ni qayta ishlay oladi:
 
 ```python
 try:
@@ -227,7 +227,7 @@ except PermissionError:
     print("No permission to access the file example.txt")
 ```
 
-Sometimes it is not necessary to specify the error the program prepares for. Especially when dealing with files, it is often enough to know that an error has occurred, and safely exit the program. It is not always necessary to know _why_ the error occurred. If we need to cover for all possible exceptions, we can use the `except` block without specifying the error:
+Ba'zan dastur qaysi xatoga tayyorlanayotganini aniq ko'rsatish shart emas. Ayniqsa fayllar bilan ishlaganda, xato yuz berganini bilish va dasturdan xavfsiz chiqish ko'pincha yetarli bo'ladi. Xato _nima uchun_ yuz berganini bilish doim ham zarur emas. Agar barcha mumkin bo'lgan exception-larni qoplash kerak bo'lsa, `except` blokidan xatoni ko'rsatmasdan foydalanishimiz mumkin:
 
 ```python
 
@@ -240,9 +240,9 @@ except:
 
 ```
 
-NB: the `except` statement here covers all possible errors, even those caused by the programming mistakes. Only syntax errors will not be caught by this, as they prevent the code from being executed in the first place.
+Eslatma: bu yerdagi `except` operatori barcha mumkin bo'lgan xatolarni, hatto dasturlash xatolari keltirib chiqargan xatolarni ham qamrab oladi. Faqat sintaksis xatolari ushlanmaydi, chunki ular kodning umuman bajarilishiga to'sqinlik qiladi.
 
-For example, the following program will always throw an error, because the variable name `my_file` is written as `myfile` on the third line.
+Masalan, quyidagi dastur doim xato chiqaradi, chunki uchinchi qatorda `my_file` variable (o'zgaruvchi) nomi `myfile` deb yozilgan.
 
 ```python
 try:
@@ -253,13 +253,13 @@ except:
     print("There was an error when reading the file.")
 ```
 
-An `except` block can hide the actual error: the problem here was not caused by file handling as such, but by the variable name which was misspelled. Without the `except` block the error thrown would be shown, and the cause could be found more easily. Therefore it is usually a good idea to use only `except` blocks specifically declared for certain error types.
+`except` bloki haqiqiy xatoni yashirishi mumkin: bu yerdagi muammo fayllar bilan ishlashdan emas, balki noto'g'ri yozilgan variable nomidan kelib chiqqan. `except` bloki bo'lmaganida, yuzaga kelgan xato ko'rsatilgan bo'lardi va sababni osonroq topish mumkin edi. Shuning uchun odatda faqat muayyan xato turlari uchun maxsus e'lon qilingan `except` bloklaridan foydalanish yaxshi g'oyadir.
 
-## Passing exceptions
+## Exception-larni uzatish
 
-If executing a function causes an exception, and this exception is not handled, it is passed on to the section of code which called the function, and so forth up the call chain, until it reaches the main function level. If it is not handled there, either, the execution of the program halts, and the exception is usually printed out for the user to see.
+Agar function bajarilishi exception keltirib chiqarsa va bu exception qayta ishlanmasa, u shu function-ni chaqirgan kod qismiga uzatiladi, va shunday qilib chaqiruvlar zanjiri bo'ylab main function darajasiga yetguncha yuqoriga ko'tariladi. Agar u yerda ham qayta ishlanmasa, dasturning bajarilishi to'xtaydi va exception odatda foydalanuvchi ko'rishi uchun chiqariladi.
 
-In the following example we have the function `testing`. If it causes an exception, this is not handled within the function itself, but in the main function:
+Quyidagi misolda bizda `testing` function-i bor. Agar u exception keltirib chiqarsa, bu function ichida emas, balki main function-da qayta ishlanadi:
 
 ```python
 def testing(x):
@@ -279,13 +279,13 @@ Something went wrong
 
 </sample-output>
 
-## Raising exceptions
+## Exception-larni ko'tarish (raise)
 
-You can also raise exceptions, with the command `raise`. It may seem like an odd idea to purposefully cause errors in your programs, but it can, in fact, be a very useful mechanism.
+Exception-larni `raise` buyrug'i bilan ham ko'tarish mumkin. Dasturlaringizda ataylab xato keltirib chiqarish g'alati fikrdek tuyulishi mumkin, lekin aslida bu juda foydali mexanizm bo'la oladi.
 
-For instance, it can sometimes be a good idea to raise an error when detecting invalid parameters. So far we have usually printed out messages when validating input, but if we are writing a function which is executed from elsewhere, just printing something out can go unnoticed when the function is called. Raising an error can make debugging easier.
+Masalan, noto'g'ri parameter (parametr)-larni aniqlaganda xato ko'tarish ba'zan yaxshi g'oya bo'ladi. Hozirgacha kiritilgan ma'lumotni tekshirishda odatda xabarlar chiqargan edik, lekin agar biz boshqa joydan bajariladigan function yozayotgan bo'lsak, shunchaki biror narsani chiqarish function chaqirilganda e'tibordan chetda qolishi mumkin. Xato ko'tarish debugging (xatolarni tuzatish)-ni osonlashtirishi mumkin.
 
-In the following example we have a function which calculates factorials (for example, the factorial of the number 5 is 1 * 2 * 3 * 4 * 5). If the argument passed to the function is negative, the function raises an error:
+Quyidagi misolda bizda faktoriallarni hisoblaydigan function bor (masalan, 5 sonining faktoriali 1 * 2 * 3 * 4 * 5 ga teng). Agar function-ga uzatilgan argument manfiy bo'lsa, function xato ko'taradi:
 
 ```python
 def factorial(n):
@@ -315,25 +315,25 @@ ValueError: The input was negative: -1
 </sample-output>
 
 
-<programming-exercise name='Parameter validation' tmcname='part06-18_parameter_validation'>
+<programming-exercise name='Parametrlarni tekshirish' tmcname='part06-18_parameter_validation'>
 
-Please write a function named `new_person(name: str, age: int)`, which creates and returns a tuple containing the data in the arguments. The first element should be the name and the second the age.
+Iltimos, argument-lardagi ma'lumotlarni o'z ichiga olgan tuple (kortej) yaratib, uni qaytaradigan `new_person(name: str, age: int)` nomli function yozing. Birinchi element ism, ikkinchisi yosh bo'lishi kerak.
 
-If the values stored in the parameter variables are not valid, the function should throw a `ValueError` exception.
+Agar parametr variable-larida saqlangan qiymatlar to'g'ri bo'lmasa, function `ValueError` exception-ini chiqarishi kerak.
 
-Invalid parameters in this case include:
+Bu holatda noto'g'ri parametrlar:
 
-* name is an empty string
-* name contains less than two words
-* name is longer than 40 characters
-* age is a negative number
-* age is greater than 150
+* name bo'sh satr
+* name ikki so'zdan kam so'zni o'z ichiga oladi
+* name 40 belgidan uzun
+* age manfiy son
+* age 150 dan katta
 
 </programming-exercise>
 
-<programming-exercise name='Incorrect lottery numbers' tmcname='part06-19_incorrect_lottery_numbers'>
+<programming-exercise name="Noto'g'ri lotereya raqamlari" tmcname='part06-19_incorrect_lottery_numbers'>
 
-The file `lottery_numbers.csv` containts winning lottery numbers in the following format:
+`lottery_numbers.csv` fayli lotereyaning yutuqli raqamlarini quyidagi formatda o'z ichiga oladi:
 
 <sample-data>
 
@@ -343,11 +343,11 @@ week 2;9,13,14,24,34,35,37
 
 </sample-data>
 
-Each line should contain a header `week x`, followed by seven integer numbers which are all between 1 and 39 inclusive.
+Har bir qator `week x` sarlavhasini va undan keyin 1 dan 39 gacha (ikkalasi ham kiradi) bo'lgan yettita butun sonni o'z ichiga olishi kerak.
 
-The file has been corrupted. Lines in the file may contain the following kinds of errors (these exact lines may not be present in the file, but errors in a similar format will be):
+Fayl buzilgan. Fayldagi qatorlarda quyidagi turdagi xatolar bo'lishi mumkin (aynan shu qatorlar faylda bo'lmasligi mumkin, lekin shunga o'xshash formatdagi xatolar bo'ladi):
 
-The week number is incorrect:
+Hafta raqami noto'g'ri:
 
 <sample-data>
 
@@ -355,7 +355,7 @@ week zzc;1,5,13,22,24,25,26
 
 </sample-data>
 
-One or more numbers are not correct:
+Bir yoki bir nechta raqam noto'g'ri:
 
 <sample-data>
 
@@ -363,7 +363,7 @@ week 22;1,**,5,6,13,2b,34
 
 </sample-data>
 
-Too few numbers:
+Raqamlar juda kam:
 
 <sample-data>
 
@@ -371,7 +371,7 @@ week 13;4,6,17,19,24,33
 
 </sample-data>
 
-The numbers are too small or large:
+Raqamlar juda kichik yoki juda katta:
 
 <sample-data>
 
@@ -379,7 +379,7 @@ week 39;5,9,15,35,39,41,105
 
 </sample-data>
 
-The same number appears twice:
+Bir xil raqam ikki marta uchraydi:
 
 <sample-data>
 
@@ -387,7 +387,7 @@ week 41;5,12,3,35,12,14,36
 
 </sample-data>
 
-Please write a function named `filter_incorrect()`, which creates a file called `correct_numbers.csv`. The file should contain only those lines from the original file which are in the correct format.
+Iltimos, `correct_numbers.csv` nomli faylni yaratadigan `filter_incorrect()` nomli function yozing. Fayl asl fayldagi faqat to'g'ri formatdagi qatorlarni o'z ichiga olishi kerak.
 
 </programming-exercise>
 

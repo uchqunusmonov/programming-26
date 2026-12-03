@@ -1,27 +1,27 @@
 ---
 path: '/part-6/4-scope-of-variables'
-title: 'Local and global variables'
+title: "Lokal va global o'zgaruvchilar"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know what is meant by a local variable
-- You will know how the scope of a variable affects how it is used
-- You will know what the Python keyword `global`means
-- You will be able to use local and global variables in the correct contexts
+- Lokal variable (o'zgaruvchi) nimani anglatishini bilib olasiz
+- Variable-ning scope (ko'rinish sohasi) uning qo'llanilishiga qanday ta'sir qilishini bilib olasiz
+- Python-dagi `global` kalit so'zi nimani anglatishini bilib olasiz
+- Lokal va global variable-lardan to'g'ri kontekstlarda foydalana olasiz
 
 </text-box>
 
-The _scope_ of a variable refers to the sections of a program where a variable is accessible. A _local_ variable is only accessible in a defined section of the program, while a _global_ variable is available for use in any section of the program.
+Variable-ning _scope_-i (ko'rinish sohasi) dasturning qaysi qismlarida variable-ga murojaat qilish mumkinligini bildiradi. _Lokal_ variable faqat dasturning belgilangan qismidagina mavjud bo'ladi, _global_ variable esa dasturning istalgan qismida ishlatilishi mumkin.
 
-## Local variables
+## Lokal variable-lar
 
-Variables defined within a Python function are local variables, only available within the function. This applies to both function parameters, and other variables defined within the function definition. A variable which is local to a function _does not exist outside the function_.
+Python function (funksiya) ichida aniqlangan variable-lar lokal variable-lar bo'lib, ular faqat function ichida mavjud bo'ladi. Bu function parameter-lariga ham, function ta'rifi ichida aniqlangan boshqa variable-larga ham tegishli. Function uchun lokal bo'lgan variable _function tashqarisida mavjud emas_.
 
-In the following example we are trying to access the variable `x` in the main function, but this causes an error:
+Quyidagi misolda biz main function-da `x` variable-iga murojaat qilmoqchi bo'lamiz, lekin bu xatoga olib keladi:
 
 ```python
 def testing():
@@ -39,11 +39,11 @@ NameError: name 'x' is not defined
 
 </sample-output>
 
-The variable `x` only exists while the function `testing` is being executed. Other functions or the main function cannot access the variable.
+`x` variable-i faqat `testing` function-i bajarilayotgan vaqtdagina mavjud bo'ladi. Boshqa function-lar yoki main function bu variable-ga murojaat qila olmaydi.
 
-## Global variables
+## Global variable-lar
 
-Variables defined within the main function are global variables. We previously defined the main function as those sections of code in a Python program which do not fall within any other function. The value stored in a global variable can be accessed from any other function in the program, so the following does not cause any errors:
+Main function ichida aniqlangan variable-lar global variable-lardir. Main function-ni avval Python dasturining boshqa hech bir function ichiga kirmaydigan kod qismlari sifatida aniqlagan edik. Global variable-da saqlangan qiymatga dasturdagi istalgan boshqa function-dan murojaat qilish mumkin, shuning uchun quyidagi kod hech qanday xatoga olib kelmaydi:
 
 ```python
 def testing():
@@ -59,7 +59,7 @@ testing()
 
 </sample-output>
 
-A global variable cannot be changed directly from within another function. The following function _has no effect_ on the value stored in the global variable:
+Global variable-ni boshqa function ichidan to'g'ridan-to'g'ri o'zgartirib bo'lmaydi. Quyidagi function global variable-da saqlangan qiymatga _hech qanday ta'sir ko'rsatmaydi_:
 
 ```python
 def testing():
@@ -78,9 +78,9 @@ print(x)
 
 </sample-output>
 
-Here the function `testing` creates a _new, local_ variable `x`, which "masks" the global variable while the function is being executed. This variable has the value 5, but it is a different variable than the global `x` which is defined in the main function.
+Bu yerda `testing` function-i _yangi, lokal_ `x` variable-ini yaratadi va u function bajarilayotgan vaqtda global variable-ni "to'sib qo'yadi". Bu variable-ning qiymati 5, lekin u main function-da aniqlangan global `x`-dan boshqa variable.
 
-But what would the following code do?
+Ammo quyidagi kod nima qiladi?
 
 ```python
 def testing():
@@ -99,9 +99,9 @@ UnboundLocalError: local variable 'x' referenced before assignment
 </sample-output>
 
 
-The function `testing` assigns a value to the variable `x`, so Python interprets `x` to be a local variable instead of the global variable of the same name. The function attempts to access the variable before it is defined, so there is an error.
+`testing` function-i `x` variable-iga qiymat beradi, shuning uchun Python `x`-ni xuddi shu nomdagi global variable emas, balki lokal variable deb hisoblaydi. Function variable-ga u aniqlanmasdan oldin murojaat qilmoqchi bo'ladi, shuning uchun xato yuz beradi.
 
-If we wish to specify that we mean to change the global variable within a function, we will need the Python keyword `global`:
+Agar function ichida aynan global variable-ni o'zgartirmoqchi ekanligimizni ko'rsatmoqchi bo'lsak, Python-ning `global` kalit so'zi kerak bo'ladi:
 
 ```python
 def testing():
@@ -121,11 +121,11 @@ print(x)
 
 </sample-output>
 
-Now the assignment `x = 3` within the function also affects the main function. All sections of the program are using the same global variable `x`.
+Endi function ichidagi `x = 3` qiymat berish operatsiyasi main function-ga ham ta'sir qiladi. Dasturning barcha qismlari bitta global `x` variable-idan foydalanmoqda.
 
-## When should you use global variables?
+## Global variable-lardan qachon foydalanish kerak?
 
-Global variables are not a way to bypass function parameters or return values, and they should not be used as such. That is, it is _possible_ to write a function which stores its results directly in a global variable:
+Global variable-lar function parameter-lari yoki return value (qaytariladigan qiymat)-larni chetlab o'tish usuli emas va ulardan bunday maqsadda foydalanmaslik kerak. Ya'ni, natijalarini to'g'ridan-to'g'ri global variable-da saqlaydigan function yozish _mumkin_:
 
 ```python
 def calculate_sum(a, b):
@@ -136,7 +136,7 @@ calculate_sum(2, 3)
 print(result)
 ```
 
-It is better to write a function with a return value, as we are used to do by now:
+Hozirgacha o'rganib kelganimizdek, return value-ga ega function yozgan ma'qulroq:
 
 ```python
 def calculate_sum(a, b):
@@ -146,9 +146,9 @@ result = calculate_sum(2, 3)
 print(result)
 ```
 
-The advantage of the latter approach is that the function is an _independent_ whole. It has certain, defined parameters, and it returns a result. It has no side effects, so it can be tested and changed independently of the other sections of the program.
+Ikkinchi yondashuvning afzalligi shundaki, function _mustaqil_ butunlikka aylanadi. U aniq, belgilangan parameter-larga ega va natija qaytaradi. Uning yon ta'sirlari (side effects) yo'q, shuning uchun uni dasturning boshqa qismlaridan mustaqil ravishda test qilish va o'zgartirish mumkin.
 
-Global variables are useful in situations where we need to have some common, "higher level" information available to all functions in the program. The following is an example of just such a situation:
+Global variable-lar dasturdagi barcha function-lar uchun umumiy, "yuqori darajadagi" ma'lumot kerak bo'lgan holatlarda foydalidir. Quyida aynan shunday vaziyatga misol keltirilgan:
 
 ```python
 def calculate_sum(a, b):
@@ -180,14 +180,14 @@ There were 4 function calls
 
 </sample-output>
 
-In this case we want to keep track of how many times either of the functions were called during the execution of the program. The global variable `count` is useful here, because we can increment it from the functions themselves as they are executed, but still access the final value in the main function.
+Bu holatda biz dastur bajarilishi davomida function-lardan qaysi biri necha marta chaqirilganini kuzatib borishni xohlaymiz. Global `count` variable-i bu yerda foydali, chunki biz uni function-larning o'zidan, ular bajarilayotgan vaqtda oshirib borishimiz va shunga qaramay yakuniy qiymatga main function-dan murojaat qilishimiz mumkin.
 
-## Passing data from one function to another, revisited
+## Ma'lumotni bir function-dan boshqasiga uzatish, takror
 
 <!--- see also section 4-6, some significant overlap-->
-If a program consists of multiple functions, the question of passing data from one function to another often comes up.
+Agar dastur bir nechta function-dan iborat bo'lsa, ma'lumotni bir function-dan boshqasiga uzatish masalasi tez-tez paydo bo'ladi.
 
-When we touched upon this topic [previously](/part-4/6-strings-and-lists#passing-data-from-one-function-to-another), we had a program which asks the user for some integer values, prints them out, and performs some statistical analysis on the numbers. The program was divided into three separate functions:
+Bu mavzuga [avval](/part-4/6-strings-and-lists#passing-data-from-one-function-to-another) to'xtalganimizda, foydalanuvchidan bir nechta butun son so'raydigan, ularni chiqaradigan va sonlar ustida statistik tahlil o'tkazadigan dasturga ega edik. Dastur uchta alohida function-ga bo'lingan edi:
 
 ```python
 def input_from_user(how_many: int):
@@ -216,7 +216,7 @@ analysis_result = analyze(inputs)
 print(analysis_result)
 ```
 
-An example of the program's execution:
+Dastur bajarilishiga misol:
 
 <sample-output>
 
@@ -236,15 +236,15 @@ There are altogether 5 numbers, the mean is 11.6, the smallest is -53 and the gr
 
 </sample-output>
 
-The basic principle here is that the main function "stores" the data processed by the program. Here, this means the numbers typed in by the user, which are stored in the variable `inputs`.
+Bu yerdagi asosiy tamoyil shundaki, main function dastur qayta ishlayotgan ma'lumotni "saqlaydi". Bu holda bu foydalanuvchi kiritgan sonlar bo'lib, ular `inputs` variable-ida saqlanadi.
 
-If the numbers are needed in some function, the variable is passed as an argument, as seen above when the functions `print_result` and `analyze` are called. If the function produces a result that is relevant elsewhere in the program, the function returns this with a `return` statement, as seen with the functions `input_from_user` and `analyse` above.
+Agar biror function-ga sonlar kerak bo'lsa, variable argument sifatida uzatiladi, yuqorida `print_result` va `analyze` function-lari chaqirilganda ko'rganimizdek. Agar function dasturning boshqa joyida muhim bo'lgan natija hosil qilsa, function uni `return` operatori bilan qaytaradi, yuqoridagi `input_from_user` va `analyse` function-larida ko'rganimizdek.
 
-As always in programming, there are many ways to arrive at the same functionality. It would be possible to use the keyword `global` and have the functions directly access the `inputs` variable defined in the main function. There are good reasons why [this is not a smart move](https://softwareengineering.stackexchange.com/questions/148108/why-is-global-state-so-evil), however. When many different functions can access and potentially alter a variable directly, it becomes difficult to reliably track the program's state, which can make the program unpredictable. This is particularly true as the number of functions involved increases, which is common in large software projects.
+Dasturlashda doim bo'lgani kabi, bir xil funksionallikka erishishning ko'plab yo'llari bor. `global` kalit so'zidan foydalanib, function-larga main function-da aniqlangan `inputs` variable-iga to'g'ridan-to'g'ri murojaat qildirish ham mumkin edi. Biroq [bu aqlli qaror emasligining](https://softwareengineering.stackexchange.com/questions/148108/why-is-global-state-so-evil) yaxshi sabablari bor. Ko'plab turli function-lar variable-ga to'g'ridan-to'g'ri murojaat qila olsa va uni o'zgartirishi mumkin bo'lsa, dastur holatini ishonchli kuzatib borish qiyinlashadi va bu dasturni oldindan aytib bo'lmaydigan qilib qo'yishi mumkin. Bu ayniqsa ishtirok etayotgan function-lar soni ortganda yaqqol seziladi, katta dasturiy ta'minot loyihalarida esa bu odatiy holdir.
 
-In conclusion, passing data into and out of functions is best handled by arguments and return values.
+Xulosa qilib aytganda, ma'lumotni function-larga uzatish va ulardan qaytarish uchun argument va return value-lardan foydalanish eng yaxshi usuldir.
 
-You could also separate the implicit main function in the example above into its own, explicit `main` function. Then the variable `inputs` would no longer be a global variable, but instead a local variable within the `main` function:
+Yuqoridagi misoldagi yashirin main function-ni alohida, aniq `main` function-ga ajratish ham mumkin. Shunda `inputs` variable-i endi global variable bo'lmaydi, balki `main` function ichidagi lokal variable bo'ladi:
 
 ```python
 # your main function goes here
@@ -265,6 +265,6 @@ A quiz to review the contents of this section:
 <quiz id="69694e01-4c47-5b9d-8a00-b0d96a477dc7"></quiz>
 -->
 
-Please respond to a quick questionnaire on this week's materials.
+Iltimos, ushbu haftaning materiallari bo'yicha qisqa so'rovnomaga javob bering.
 
 <quiz id="413a67e5-2eb9-5652-9ab0-58dfc4ebb021"></quiz>
