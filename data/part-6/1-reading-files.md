@@ -1,39 +1,39 @@
 ---
 path: '/part-6/1-reading-files'
-title: 'Reading files'
+title: "Fayllarni o'qish"
 hidden: false
 ---
 
-<text-box variant='learningObjectives' name="Learning objectives">
+<text-box variant='learningObjectives' name="O'quv maqsadlari">
 
-After this section
+Ushbu bo'limdan so'ng
 
-- You will know how to read the contents of files with Python
-- You will know what a text file and a CSV file are
-- You will be able to process the contents of a CSV file in your programs
+- Python yordamida file (fayl)lar mazmunini o'qishni bilib olasiz
+- Matnli fayl va CSV fayl nima ekanligini bilib olasiz
+- CSV fayl mazmunini o'z dasturlaringizda qayta ishlay olasiz
 
 </text-box>
 
 <!--the same text is in sections 3-1, 5-1 and 6-1, check them all if you're changing this-->
-<text-box variant='hint' name="About the exercises on this course">
+<text-box variant='hint' name="Ushbu kursdagi mashqlar haqida">
 
-Becoming a proficient programmer requires a lot of practice, sometimes even quite mechanical practice. It also involves developing problem solving skills and applying intuition. This is why there are a lot of exercises of different kinds on this course. Some of them ask you to quite straightforwardly apply what you have learnt in the material, but some of them are intentionally more challenging and open-ended.
+Malakali dasturchi bo'lish ko'p mashq qilishni, ba'zan hatto ancha mexanik mashqlarni ham talab qiladi. Bu shuningdek masalalarni yechish ko'nikmalarini rivojlantirish va intuitsiyadan foydalanishni o'z ichiga oladi. Shuning uchun ushbu kursda turli xil mashqlar juda ko'p. Ularning ba'zilari sizdan materialda o'rgangan narsangizni oddiygina qo'llashni talab qiladi, ba'zilari esa ataylab murakkabroq va ochiq yechimli.
 
-Some of the exercises might at first seem overwhelming, but this is nothing to worry about. None of the exercises is strictly mandatory, and in fact _only 25 % of the points in each part is required to pass the course._ You can find more details about passing the course on the [page on grading](/grading-and-exams).
+Ba'zi mashqlar dastlab juda qiyin tuyulishi mumkin, lekin bunda tashvishlanishga hojat yo'q. Mashqlarning hech biri qat'iy majburiy emas, aslida kursdan o'tish uchun _har bir qismdagi ballarning atigi 25 % i talab qilinadi._ Kursdan o'tish haqida batafsil ma'lumotni [baholash sahifasida](/grading-and-exams) topishingiz mumkin.
 
-**The exercises are not in any specific order of difficulty.** Each section usually introduces some new programming concepts, and these are then practised with both simpler and more complicated exercises. **If you come across an exercise that feels too difficult, move on to the next one.** You can always come back to the more difficult exercises if you have time later.
+**Mashqlar qiyinlik darajasi bo'yicha biror tartibda joylashtirilmagan.** Har bir bo'lim odatda ba'zi yangi dasturlash tushunchalarini taqdim etadi, so'ngra bu tushunchalar ham oddiyroq, ham murakkabroq mashqlar bilan mustahkamlanadi. **Agar siz juda qiyin tuyulgan mashqqa duch kelsangiz, keyingisiga o'ting.** Keyinroq vaqtingiz bo'lsa, qiyinroq mashqlarga istalgan payt qaytishingiz mumkin.
 
-When the going inevitably gets tough, a word of consolation: a task that seems impossibly difficult this week will likely feel rather easy in about four weeks' time.
+Ishlar muqarrar ravishda qiyinlashganda, bir tasalli so'z: bu hafta imkonsiz darajada qiyin tuyulgan topshiriq, taxminan to'rt haftadan keyin ancha oson bo'lib tuyulishi ehtimoldan xoli emas.
 
 </text-box>
 
-A very common use case for programming is handling data stored in files. Programs can read data from files and write the computed results to files. Even large amounts of data become easy to process automatically when files are used.
+Dasturlashning juda keng tarqalgan qo'llanilishi fayllarda saqlangan ma'lumotlar bilan ishlashdir. Dasturlar fayllardan ma'lumotlarni o'qishi va hisoblangan natijalarni fayllarga yozishi mumkin. Fayllardan foydalanilganda hatto katta hajmdagi ma'lumotlarni ham avtomatik qayta ishlash oson bo'ladi.
 
-On this course we only deal with _text files_. All the files used will consist of lines of text. As an example, the Visual Studio Code editor we use on this course works with text files. NB: even though word processors such as Microsoft Word are usually used with files that contain text, Word documents themselves aren't text files. They also contain formatting information, and are encoded in a way that makes handling them in a program more complicated.
+Ushbu kursda biz faqat _matnli fayllar_ bilan ishlaymiz. Foydalaniladigan barcha fayllar matn qatorlaridan iborat bo'ladi. Masalan, ushbu kursda ishlatadigan Visual Studio Code muharriri matnli fayllar bilan ishlaydi. Eslatma: Microsoft Word kabi matn protsessorlari odatda matnni o'z ichiga olgan fayllar bilan ishlatilsa-da, Word hujjatlarining o'zi matnli fayl emas. Ular formatlash ma'lumotlarini ham o'z ichiga oladi va dasturda ishlashni murakkablashtiradigan tarzda kodlangan.
 
-## Reading data from a file
+## Fayldan ma'lumot o'qish
 
-Let's first work with a file called `example.txt`, with the following contents:
+Avval quyidagi mazmundagi `example.txt` nomli fayl bilan ishlaylik:
 
 <sample-data>
 
@@ -43,9 +43,9 @@ This is the last line.
 
 </sample-data>
 
-A simple way to include files in a Python program is to use the `with` statement. The header line opens the file, and the block where the file can be accessed follows. After the block the file is automatically closed, and can no longer be accessed.
+Python dasturiga fayllarni kiritishning oddiy usuli `with` operatoridan foydalanishdir. Sarlavha qatori faylni ochadi, undan keyin faylga murojaat qilish mumkin bo'lgan blok keladi. Blokdan keyin fayl avtomatik yopiladi va unga endi murojaat qilib bo'lmaydi.
 
-So, the following code opens the file, reads the contents, prints them out, and then closes the file:
+Shunday qilib, quyidagi kod faylni ochadi, mazmunini o'qiydi, chiqaradi va keyin faylni yopadi:
 
 ```python
 with open("example.txt") as new_file:
@@ -61,19 +61,19 @@ This is the last line.
 
 </sample-output>
 
-The variable `new_file` above is a _file handle_. Through it the file can accessed while it is still open. Here we used the method `read`, which returns the contents of the file as a single string. So, in this case the string returned by `read` would be
+Yuqoridagi `new_file` variable (o'zgaruvchi)-i _fayl dastagi_ (file handle)dir. U orqali fayl ochiq turgan vaqtda unga murojaat qilish mumkin. Bu yerda biz fayl mazmunini bitta string (satr) sifatida qaytaradigan `read` method (metod)-idan foydalandik. Demak, bu holda `read` qaytargan satr quyidagicha bo'ladi
 
 ```
 "Hello there!\nThis example file contains three lines of text.\nThis is the last line."
 ```
 
-## Going through the contents of a file
+## Fayl mazmuni bo'ylab aylanib chiqish
 
-The `read` method is useful for printing out the contents of the entire file, but more often we will want to go through the file line by line.
+`read` metod-i butun fayl mazmunini chiqarish uchun foydali, lekin ko'pincha biz faylni qatorma-qator ko'rib chiqishni xohlaymiz.
 
-Text files can be thought of as lists of strings, each string representing a single line in the file. We can go through the list with a `for` loop.
+Matnli fayllarni satrlar list (ro'yxat)i deb tasavvur qilish mumkin, har bir satr faylning bitta qatorini ifodalaydi. List bo'ylab `for` loop (sikl)i bilan aylanib chiqishimiz mumkin.
 
-The following example reads our example file using a `for` loop, removes line breaks from the end of each line, counts the number of lines, and prints each line with its line number. It also keeps track of the length of the lines:
+Quyidagi misol namunaviy faylimizni `for` sikli yordamida o'qiydi, har bir qator oxiridagi qator uzilishlarini olib tashlaydi, qatorlar sonini sanaydi va har bir qatorni uning raqami bilan chiqaradi. Shuningdek, u qatorlar uzunligini ham kuzatib boradi:
 
 ```python
 with open("example.txt") as new_file:
@@ -99,11 +99,11 @@ Total length of lines: 81
 
 </sample-output>
 
-There is a line break `\n` at the end of each line in the file, but the `print` function also adds a line break by default. There are no extra line breaks in the printout above, because the line breaks at the ends of the lines are removed with the `replace` method. It replaces each line break character with an empty string. This way the lengths of the lines are also calculated correctly.
+Fayldagi har bir qator oxirida `\n` qator uzilishi bor, lekin `print` function (funksiya)-i ham sukut bo'yicha qator uzilishi qo'shadi. Yuqoridagi chiqishda ortiqcha qator uzilishlari yo'q, chunki qatorlar oxiridagi uzilishlar `replace` metod-i bilan olib tashlangan. U har bir qator uzilishi belgisini bo'sh satr bilan almashtiradi. Shu tarzda qatorlar uzunliklari ham to'g'ri hisoblanadi.
 
-<programming-exercise name='Largest number' tmcname='part06-01_largest_number'>
+<programming-exercise name='Eng katta son' tmcname='part06-01_largest_number'>
 
-The file `numbers.txt` contains integer numbers, one number per line. The contents could look like this:
+`numbers.txt` fayli butun sonlarni o'z ichiga oladi, har bir qatorda bittadan son. Mazmuni quyidagicha bo'lishi mumkin:
 
 ```sh
 2
@@ -115,54 +115,54 @@ The file `numbers.txt` contains integer numbers, one number per line. The conten
 ...etc...
 ```
 
-Please write a function named `largest`, which reads the file and returns the largest number in the file.
+Iltimos, faylni o'qib, fayldagi eng katta sonni qaytaradigan `largest` nomli function yozing.
 
-Notice that the function does not take any arguments. The file you are working with is always named `numbers.txt`.
+E'tibor bering, function hech qanday argument (argument) olmaydi. Siz ishlayotgan fayl doim `numbers.txt` deb nomlanadi.
 
-**NB:** If Visual Studio Code can't find the file and you have checked that there are no spelling errors, take a look at the instructions following this exercise.
+**Eslatma:** Agar Visual Studio Code faylni topa olmasa va imlo xatolari yo'qligini tekshirgan bo'lsangiz, ushbu mashqdan keyingi ko'rsatmalarga qarang.
 
 </programming-exercise>
 
-## What if Visual Studio Code cannot find my file?
+## Agar Visual Studio Code faylimni topa olmasa-chi?
 
-When you execute your code, Visual Studio Code might complain about not finding the file, even though you have checked and double-checked the file name was written correctly, and the file exists. Changing the following setting may fix the problem:
+Kodingizni bajarganingizda, fayl nomi to'g'ri yozilganini va fayl mavjudligini qayta-qayta tekshirgan bo'lsangiz ham, Visual Studio Code faylni topa olmayotgani haqida shikoyat qilishi mumkin. Quyidagi sozlamani o'zgartirish muammoni hal qilishi mumkin:
 
-* Open the settings from the menu bar: _File_ -> _Preferences_ -> _Settings_
-* Find the relevant setting with the search term "executeinfile"
-* Choose the tab _Workspace_
-* Select the option under _Python_ -> _Terminal_ -> _Execute In File Dir_
+* Menyu qatoridan sozlamalarni oching: _File_ -> _Preferences_ -> _Settings_
+* "executeinfile" qidiruv so'zi bilan kerakli sozlamani toping
+* _Workspace_ yorlig'ini tanlang
+* _Python_ -> _Terminal_ -> _Execute In File Dir_ ostidagi variantni tanlang
 
-Your settings window should now look somewhat like this:
+Sozlamalar oynangiz endi taxminan quyidagicha ko'rinishi kerak:
 
 <img src="6_1_1.png">
 
-If this doesn't help, you can copy the file in the _src_ directory
+Agar bu yordam bermasa, _src_ katalogidagi faylni
 
 <img src="6_1_2.png">
 
-directly to the root of the exercise directory
+to'g'ridan-to'g'ri mashq katalogining ildiziga nusxalashingiz mumkin
 
 <img src="6_1_3.png">
 
-## Debugging code which handles files
+## Fayllar bilan ishlaydigan kodni debugging (xatolarni tuzatish)
 
-Using the Visual Studio Code [debugger](/part-4/1-vscode#the-built-in-debugger) with programs which handle files will often result in a nasty looking error message:
+Fayllar bilan ishlaydigan dasturlarda Visual Studio Code [debugger](/part-4/1-vscode#the-built-in-debugger)-idan foydalanish ko'pincha yoqimsiz ko'rinishdagi xato xabariga olib keladi:
 
 <img src="6_1_4.png">
 
-The reason is that the debugger will always look for files in the root of the exercise directory. The _Execute In File Dir_ setting mentioned above will have no effect on this. The easiest solution is to just copy the file to the root of the directory.
+Sababi shundaki, debugger fayllarni doim mashq katalogining ildizidan qidiradi. Yuqorida eslatilgan _Execute In File Dir_ sozlamasi bunga ta'sir qilmaydi. Eng oson yechim - faylni shunchaki katalog ildiziga nusxalash.
 
-You may need to restart Visual Studio Code after copying all the necessary files.
+Barcha kerakli fayllarni nusxalaganingizdan keyin Visual Studio Code-ni qayta ishga tushirishingiz kerak bo'lishi mumkin.
 
-## Reading CSV files
+## CSV fayllarni o'qish
 
-A CSV file, short for _comma-separated Values_, is a text file which contains data separated by a predetermined character. The most common characters used for this purpose are the comma `,` and the semicolon `;`, but any character is, in principle, possible.
+CSV fayl, _comma-separated values_ (vergul bilan ajratilgan qiymatlar) so'zlarining qisqartmasi, oldindan belgilangan belgi bilan ajratilgan ma'lumotlarni o'z ichiga olgan matnli fayldir. Bu maqsadda eng ko'p ishlatiladigan belgilar vergul `,` va nuqtali vergul `;`, lekin printsipial jihatdan istalgan belgi mumkin.
 
-CSV files are commonly used to store records of different kinds. Many database and spreadsheet programs, such as Excel, can import and export data in CSV format, which makes data exchange between different systems easy.
+CSV fayllar odatda turli xil yozuvlarni saqlash uchun ishlatiladi. Excel kabi ko'plab ma'lumotlar bazasi va elektron jadval dasturlari ma'lumotlarni CSV formatida import va eksport qila oladi, bu esa turli tizimlar o'rtasida ma'lumot almashishni osonlashtiradi.
 
-We already learnt we can go through the lines in a file with a `for` loop, but how can we separate the different fields on a single line? Python has a string method `split` for just this purpose. The method takes the separator character(s) as a string argument, and returns the contents of the target string as a list of strings, separated at the separator.
+Fayldagi qatorlar bo'ylab `for` sikli bilan aylanib chiqishimiz mumkinligini allaqachon o'rgandik, lekin bitta qatordagi turli maydonlarni qanday ajratish mumkin? Python-da aynan shu maqsad uchun `split` satr metod-i bor. Metod ajratuvchi belgi(lar)ni satr argument-i sifatida oladi va maqsadli satr mazmunini ajratuvchi bo'yicha ajratilgan satrlar list-i sifatida qaytaradi.
 
-An example of how the method works:
+Metod qanday ishlashiga misol:
 
 ```python
 text = "monkey,banana,harpsichord"
@@ -179,7 +179,7 @@ harpsichord
 
 </sample-output>
 
-Let's assume we have a file `grades.csv`, which contains names of students and the grades they received on some courses. Each line has the data of a single student, and the data is separated by a semicolon.
+Faraz qilaylik, bizda talabalar ismlari va ular ba'zi kurslarda olgan baholarini o'z ichiga olgan `grades.csv` fayli bor. Har bir qatorda bitta talabaning ma'lumotlari bor va ma'lumotlar nuqtali vergul bilan ajratilgan.
 
 <sample-data>
 
@@ -189,7 +189,7 @@ Ruth;4;5;5;4;5;5;4;5;4;4
 
 </sample-data>
 
-The following program goes through the file line by line, splits each line into its separate parts, and prints out the name and grades of each student.
+Quyidagi dastur faylni qatorma-qator ko'rib chiqadi, har bir qatorni alohida qismlarga ajratadi va har bir talabaning ismi va baholarini chiqaradi.
 
 ```python
 with open("grades.csv") as new_file:
@@ -213,9 +213,9 @@ Grades: ['4', '5', '5', '4', '5', '5', '4', '5', '4', '4']
 
 </sample-output>
 
-<programming-exercise name='Fruit market' tmcname='part06-02_fruit_market'>
+<programming-exercise name='Mevalar bozori' tmcname='part06-02_fruit_market'>
 
-The file `fruits.csv` contains names of fruits, and their prices, in the format specified in this example:
+`fruits.csv` fayli mevalar nomlari va ularning narxlarini ushbu misolda ko'rsatilgan formatda o'z ichiga oladi:
 
 ```sh
 banana;6.50
@@ -224,15 +224,15 @@ orange;8.0
 ...etc...
 ```
 
-Please write a function named `read_fruits`, which reads the file and returns a dictionary based on the contents. In the dictionary, the name of the fruit should be the key, and the value should be its price. Prices should be of type `float`.
+Iltimos, faylni o'qib, mazmuni asosida dictionary (lug'at) qaytaradigan `read_fruits` nomli function yozing. Dictionary-da mevaning nomi kalit, qiymati esa uning narxi bo'lishi kerak. Narxlar `float` turida bo'lishi kerak.
 
-NB: the function does not take any arguments. The file you are working with is always named `fruits.csv`.
+Eslatma: function hech qanday argument olmaydi. Siz ishlayotgan fayl doim `fruits.csv` deb nomlanadi.
 
 </programming-exercise>
 
-<programming-exercise name='Matrix' tmcname='part06-03_matrix'>
+<programming-exercise name='Matritsa' tmcname='part06-03_matrix'>
 
-The file `matrix.txt` contains a matrix in the format specified in the example below:
+`matrix.txt` fayli matritsani quyidagi misolda ko'rsatilgan formatda o'z ichiga oladi:
 
 ```sh
 1,0,2,8,2,1,3,2,5,2,2,2
@@ -240,26 +240,26 @@ The file `matrix.txt` contains a matrix in the format specified in the example b
 ...etc...
 ```
 
-Please write two functions, named `matrix_sum` and `matrix_max`. Both go through the matrix in the file, and then return the sum of the elements or the element with the greatest value, as the names of the functions imply.
+Iltimos, `matrix_sum` va `matrix_max` nomli ikkita function yozing. Ikkalasi ham fayldagi matritsa bo'ylab o'tadi va function nomlaridan ko'rinib turganidek, elementlar yig'indisini yoki eng katta qiymatga ega elementni qaytaradi.
 
-Please also write the function `row_sums`, which returns a list containing the sum of each row in the matrix. For example, calling `row_sums` when the matrix in the file is defined as
+Shuningdek, matritsadagi har bir qator yig'indisini o'z ichiga olgan list qaytaradigan `row_sums` function-ini ham yozing. Masalan, fayldagi matritsa quyidagicha aniqlangan bo'lsa, `row_sums` chaqirilganda
 
 ```sh
 1,2,3
 2,3,4
 ```
 
-the function should return the list `[6, 9]`.
+function `[6, 9]` list-ini qaytarishi kerak.
 
-Hint: you can also include other helper functions in your program. It is very worthwhile to spend a moment considering which functionalities are shared by the three functions you are asked to write. Notice that the three functions named above do not take any arguments, but any helper functions you write may take arguments. The file you are working with is always named `matrix.txt`.
+Maslahat: dasturingizga boshqa yordamchi function-larni ham kiritishingiz mumkin. Yozishingiz so'ralgan uchta function qanday umumiy funksionalliklarga ega ekanligini o'ylab ko'rishga biroz vaqt sarflash juda foydali. E'tibor bering, yuqorida nomlari keltirilgan uchta function hech qanday argument olmaydi, lekin siz yozgan yordamchi function-lar argument olishi mumkin. Siz ishlayotgan fayl doim `matrix.txt` deb nomlanadi.
 
-**NB:** If Visual Studio Code can't find the file and you have checked that there are no spelling errors, take a look at the instructions before this exercise.
+**Eslatma:** Agar Visual Studio Code faylni topa olmasa va imlo xatolari yo'qligini tekshirgan bo'lsangiz, ushbu mashqdan oldingi ko'rsatmalarga qarang.
 
 </programming-exercise>
 
-## Reading the same file multiple times
+## Bir xil faylni bir necha marta o'qish
 
-Sometimes it is necessary to process the contents of a file more than once in a single program. Let's have a look at a program which works with some personal data stored in a CSV file:
+Ba'zan fayl mazmunini bitta dasturda bir martadan ko'proq qayta ishlash zarur bo'ladi. Keling, CSV faylda saqlangan ba'zi shaxsiy ma'lumotlar bilan ishlaydigan dasturni ko'rib chiqaylik:
 
 <sample-data>
 Peter;40;Helsinki
@@ -288,7 +288,7 @@ with open("people.csv") as new_file:
     print("the oldest is", oldest)
 ```
 
-Running this will result in a somewhat cryptic error message:
+Buni bajarish biroz sirli xato xabariga olib keladi:
 
 ```python
 Traceback (most recent call last):
@@ -296,9 +296,9 @@ Traceback (most recent call last):
 UnboundLocalError: local variable 'oldest' referenced before assignment
 ```
 
-The reason this happens is that the latter `for` loop is not executed at all, beacuse the file can only be processed once. Once the last line is read, the file handle rests at the end of the file, and the data in the file can no longer be accessed.
+Bunday bo'lishining sababi shundaki, ikkinchi `for` sikli umuman bajarilmaydi, chunki faylni faqat bir marta qayta ishlash mumkin. Oxirgi qator o'qilgandan keyin fayl dastagi fayl oxirida qoladi va fayldagi ma'lumotlarga endi murojaat qilib bo'lmaydi.
 
-If we want to access the contents in the second `for` loop, we will have to `open` the file a second time:
+Agar ikkinchi `for` siklida mazmunga murojaat qilmoqchi bo'lsak, faylni ikkinchi marta `open` qilishimiz kerak:
 
 ```python
 with open("people.csv") as new_file:
@@ -320,7 +320,7 @@ with open("people.csv") as new_file:
     print("the oldest is", oldest)
 ```
 
-While the above code would work, it contains unnecessary repetition. It is usually best to read the file just once, and store its contents in an appropriate format for further processing:
+Yuqoridagi kod ishlasa-da, u keraksiz takrorlanishni o'z ichiga oladi. Odatda faylni faqat bir marta o'qib, uning mazmunini keyingi qayta ishlash uchun mos formatda saqlash eng yaxshisidir:
 
 ```python
 people = []
@@ -345,9 +345,9 @@ for person in people:
 print("the oldest is", oldest)
 ```
 
-## More CSV file processing
+## CSV fayllarni qayta ishlashni davom ettirish
 
-Let's continue with the file `grades.csv`, which has the following contents:
+Keling, quyidagi mazmundagi `grades.csv` fayli bilan davom etaylik:
 
 <sample-data>
 
@@ -357,7 +357,7 @@ Ruth;4;5;5;4;5;5;4;5;4;4
 
 </sample-data>
 
-This following program creates a dictionary `grades` based on the contents of the file. The keys are the names of the students, and the value attached to each key is the list of grades attained by the student. The program converts the grades to integer values, so they can be processed easier.
+Quyidagi dastur fayl mazmuni asosida `grades` dictionary-sini yaratadi. Kalitlar talabalar ismlari, har bir kalitga biriktirilgan qiymat esa talaba olgan baholar list-idir. Dastur baholarni butun son qiymatlariga aylantiradi, shunda ularni qayta ishlash osonroq bo'ladi.
 
 ```python
 grades = {}
@@ -379,7 +379,7 @@ print(grades)
 
 </sample-output>
 
-Now we can print out some statistics on each student based on the contents of the dictionary `grades`:
+Endi `grades` dictionary-si mazmuni asosida har bir talaba bo'yicha ba'zi statistik ma'lumotlarni chiqarishimiz mumkin:
 
 ```python
 for name, grade_list in grades.items():
@@ -396,11 +396,11 @@ Ruth: best grade 5, average 4.50
 
 </sample-output>
 
-Please take a careful look at the program in the example above. It may seem a bit complicated at first, but the technique can be used on files containing many different types of data.
+Iltimos, yuqoridagi misoldagi dasturga diqqat bilan qarang. U dastlab biroz murakkab tuyulishi mumkin, lekin bu usul turli xil ma'lumotlarni o'z ichiga olgan fayllarda qo'llanilishi mumkin.
 
-## Removing unnecessary lines, spaces and line breaks
+## Keraksiz qatorlar, bo'sh joylar va qator uzilishlarini olib tashlash
 
-Let's assume we have a CSV file containing some names, which has been exported from Excel:
+Faraz qilaylik, bizda Excel-dan eksport qilingan, ba'zi ismlarni o'z ichiga olgan CSV fayl bor:
 
 ```sh
 first; last
@@ -409,9 +409,9 @@ Jean; Java
 Harry; Haskell
 ```
 
-Excel is notorious for adding extra whitespace. Here we have an extra space character between the items, after each semicolon.
+Excel ortiqcha bo'sh joylar qo'shishi bilan mashhur. Bu yerda elementlar orasida, har bir nuqtali verguldan keyin qo'shimcha bo'sh joy belgisi bor.
 
-We would like to print out the last names of each person on the list. The first line contains the headers for the data, and it can be safely ignored:
+Biz ro'yxatdagi har bir insonning familiyasini chiqarmoqchimiz. Birinchi qatorda ma'lumotlar sarlavhalari bor va uni xavfsiz e'tiborsiz qoldirish mumkin:
 
 ```python
 last_names = []
@@ -426,7 +426,7 @@ with open("people.csv") as new_file:
 print(last_names)
 ```
 
-Exectuing this would print out
+Buni bajarish quyidagini chiqaradi
 
 <sample-output>
 
@@ -434,11 +434,11 @@ Exectuing this would print out
 
 </sample-output>
 
-The first two items have a line break character at the end, and all three have an extra leading space character.
+Dastlabki ikkita elementning oxirida qator uzilishi belgisi bor va uchalasining ham boshida qo'shimcha bo'sh joy belgisi bor.
 
-We have already used the `replace` method to remove extra whitespace, but a more efficient solution is to use the Python string method `strip`, which removes whitespace from the beginning and end of a string. It removes all spaces, line breaks, tabs and other characters which would not normally be printed out.
+Biz ortiqcha bo'sh joylarni olib tashlash uchun `replace` metod-idan allaqachon foydalangan edik, lekin yanada samaraliroq yechim Python-ning satr boshi va oxiridagi bo'sh joylarni olib tashlaydigan `strip` satr metod-idan foydalanishdir. U barcha bo'sh joylarni, qator uzilishlarini, tabulyatsiyalarni va odatda chiqarilmaydigan boshqa belgilarni olib tashlaydi.
 
-You can try it out in the Python console:
+Buni Python konsolida sinab ko'rishingiz mumkin:
 
 ```python
 >>> " tryout ".strip()
@@ -448,7 +448,7 @@ You can try it out in the Python console:
 >>>
 ```
 
-Stripping the string requires only a small change to the program:
+Satrni tozalash dasturga faqat kichik o'zgartirish kiritishni talab qiladi:
 
 ```python
 last_names = []
@@ -461,7 +461,7 @@ with open("people.csv") as new_file:
 print(last_names)
 ```
 
-Now we have the desired tidy printout:
+Endi bizda istalgan tartibli chiqish bor:
 
 <sample-output>
 
@@ -469,7 +469,7 @@ Now we have the desired tidy printout:
 
 </sample-output>
 
-There are also the related string methods `lstrip` and `rstrip`. They remove only the leading or trailing unprintable characters, l for the left edge of the string and r for the right:
+Shuningdek, bog'liq `lstrip` va `rstrip` satr metodlari ham mavjud. Ular faqat boshidagi yoki oxiridagi chiqarilmaydigan belgilarni olib tashlaydi, l satrning chap chetini, r esa o'ng chetini bildiradi:
 
 ```python
 >>> " teststring  ".rstrip()
@@ -478,9 +478,9 @@ There are also the related string methods `lstrip` and `rstrip`. They remove onl
 'teststring  '
 ```
 
-## Combining data from different files
+## Turli fayllardagi ma'lumotlarni birlashtirish
 
-It is very common for the data processed by a program to be scattered in multiple files. Lets have a look at a situation where the personal details of the personnel of a company are stored in a file called `employees.csv`:
+Dastur qayta ishlaydigan ma'lumotlarning bir nechta faylda tarqoq bo'lishi juda keng tarqalgan. Keling, kompaniya xodimlarining shaxsiy ma'lumotlari `employees.csv` nomli faylda saqlanadigan vaziyatni ko'rib chiqaylik:
 
 ```csv
 pic;name;address;city
@@ -490,7 +490,7 @@ pic;name;address;city
 010499-345K;Leevi Hellas;Tapiolantie 11 B;02000 Espoo
 ```
 
-The salaries are stored in a separate file `salaries.csv`:
+Maoshlar alohida `salaries.csv` faylida saqlanadi:
 
 ```csv
 pic;salary;bonus
@@ -499,7 +499,7 @@ pic;salary;bonus
 010479-007Z;1300;1200
 ```
 
-Each data line in both files contains the _personal identity code_, which identifies whose data we are dealing with. Using the personal identity code as a common factor, it is easy to connect the names and salaries of each employee. We can, for example, print out the following list of monthly incomes:
+Ikkala fayldagi har bir ma'lumot qatori qaysi insonning ma'lumotlari bilan ishlayotganimizni aniqlaydigan _shaxsiy identifikatsiya kodi_ (personal identity code)ni o'z ichiga oladi. Shaxsiy identifikatsiya kodini umumiy omil sifatida ishlatib, har bir xodimning ismi va maoshini bog'lash oson. Masalan, quyidagi oylik daromadlar ro'yxatini chiqarishimiz mumkin:
 
 <sample-output>
 
@@ -512,7 +512,7 @@ Arto Vihavainen  2500 euros
 
 </sample-output>
 
-This program uses two dictionaries as helper data structures: `names` and `salaries`. Both use the PIC as key:
+Bu dastur ikkita dictionary-ni yordamchi ma'lumotlar tuzilmasi sifatida ishlatadi: `names` va `salaries`. Ikkalasi ham kalit sifatida PIC-dan foydalanadi:
 
 ```python
 names = {}
@@ -543,7 +543,7 @@ for pic, name in names.items():
         print(f"{name:16} 0 euros")
 ```
 
-First the program produces the dictionaries `names` and `salaries`. They have the following contents:
+Avval dastur `names` va `salaries` dictionary-larini hosil qiladi. Ularning mazmuni quyidagicha:
 
 ```sh
 {
@@ -560,15 +560,15 @@ First the program produces the dictionaries `names` and `salaries`. They have th
 }
 ```
 
-The `for` loop at the end of the program combines the names of the employees with their respective salaries.
+Dastur oxiridagi `for` sikli xodimlarning ismlarini ularning tegishli maoshlari bilan birlashtiradi.
 
-The program also takes care of situations where the employee's pic is not present in the salary file.
+Dastur shuningdek xodimning pic-i maosh faylida mavjud bo'lmagan holatlarni ham hisobga oladi.
 
-Remember, the order in which items are stored in a dictionary does not matter, as the keys are processed based on hash values.
+Esingizda bo'lsin, elementlar dictionary-da qaysi tartibda saqlanishi ahamiyatli emas, chunki kalitlar hash qiymatlar asosida qayta ishlanadi.
 
-<programming-exercise name='Course grading, part 1' tmcname='part06-04_course_grading_part_1'>
+<programming-exercise name='Kurs baholash, 1-qism' tmcname='part06-04_course_grading_part_1'>
 
-This program works with two CSV files. One of them contains information about some students on a course:
+Bu dastur ikkita CSV fayl bilan ishlaydi. Ulardan biri kursdagi ba'zi talabalar haqidagi ma'lumotni o'z ichiga oladi:
 
 ```csv
 id;first;last
@@ -577,7 +577,7 @@ id;first;last
 12345699;alice;adder
 ```
 
-The other contains the number of exercises each student has completed each week:
+Ikkinchisi har bir talaba har hafta nechta mashq bajarganini o'z ichiga oladi:
 
 ```csv
 id;e1;e2;e3;e4;e5;e6;e7
@@ -586,9 +586,9 @@ id;e1;e2;e3;e4;e5;e6;e7
 12345699;10;2;2;7;10;2;2
 ```
 
-As you can see above, both CSV files also have a header row, which tells you what each column contains.
+Yuqorida ko'rganingizdek, ikkala CSV faylda ham har bir ustunda nima borligini bildiruvchi sarlavha qatori bor.
 
-Please write a program which asks the user for the names of these two files, reads the files, and then prints out the total number of exercises completed by each student. If the files have the contents in the examples above, the program should print out the following:
+Iltimos, foydalanuvchidan ushbu ikkita faylning nomlarini so'raydigan, fayllarni o'qiydigan va so'ngra har bir talaba bajargan mashqlarning umumiy sonini chiqaradigan dastur yozing. Agar fayllar mazmuni yuqoridagi misollardagidek bo'lsa, dastur quyidagini chiqarishi kerak:
 
 <sample-output>
 
@@ -600,7 +600,7 @@ liisa virtanen 35
 
 </sample-output>
 
-Hint: while testing your program, you may quickly run out of patience if you always have to type in the file names at the prompt. You might want to hard-code the user input, like so:
+Maslahat: dasturingizni sinab ko'rayotganda, agar fayl nomlarini doim so'rovda kiritishingiz kerak bo'lsa, sabringiz tezda tugashi mumkin. Foydalanuvchi kiritishini quyidagicha qattiq kodlashingiz mumkin:
 
 ```python
 if False:
@@ -613,9 +613,9 @@ else:
     exercise_data = "exercises1.csv"
 ```
 
-The actual functionality of the program is now "hidden" in the `False` branch of an `if` statement. It will never be executed.
+Dasturning haqiqiy funksionalligi endi `if` operatorining `False` shoxida "yashiringan". U hech qachon bajarilmaydi.
 
-Now, if you want to quickly verify the program works correctly also with user input, you can just replace `False` with `True`:
+Endi, agar dasturning foydalanuvchi kiritishi bilan ham to'g'ri ishlashini tezda tekshirmoqchi bo'lsangiz, `False`-ni `True` bilan almashtirishingiz mumkin:
 
 ```python
 
@@ -628,17 +628,17 @@ else:
     exercise_data = "exercises1.csv"
 ```
 
-When you have verified your program works correctly, you can remove the `if` structure, keeping the commands asking for input.
+Dasturingiz to'g'ri ishlashini tekshirganingizdan keyin, kiritishni so'raydigan buyruqlarni saqlab qolgan holda `if` tuzilmasini olib tashlashingiz mumkin.
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
-**NB2:** If Visual Studio can't find the file and you have checked that there are no spelling errors, take a look at [these instructions](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file).
+**Eslatma 2:** Agar Visual Studio faylni topa olmasa va imlo xatolari yo'qligini tekshirgan bo'lsangiz, [ushbu ko'rsatmalarga](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file) qarang.
 
 </programming-exercise>
 
-<programming-exercise name='Course grading, part 2' tmcname='part06-05_course_grading_part_2'>
+<programming-exercise name='Kurs baholash, 2-qism' tmcname='part06-05_course_grading_part_2'>
 
-Let's expand the program created in the previous exercise. Now also the exam points awarded to each student are contained in a CSV file. The contents of the file follow this format:
+Keling, oldingi mashqda yaratilgan dasturni kengaytiraylik. Endi har bir talabaga berilgan imtihon ballari ham CSV faylda saqlanadi. Fayl mazmuni quyidagi formatga amal qiladi:
 
 ```csv
 id;e1;e2;e3
@@ -647,9 +647,9 @@ id;e1;e2;e3
 12345699;10;2;2
 ```
 
-In the above example the student whose student number is 12345678 was awarded 4+1+4 points in the exam, which equals a total of 9 points. 
+Yuqoridagi misolda talaba raqami 12345678 bo'lgan talabaga imtihonda 4+1+4 ball berilgan, bu jami 9 ballga teng. 
 
-The program should again ask the user for the names of the files. Then the program should process the files and print out a grade for each student.
+Dastur yana foydalanuvchidan fayllar nomlarini so'rashi kerak. So'ngra dastur fayllarni qayta ishlab, har bir talaba uchun baho chiqarishi kerak.
 
 <sample-output>
 
@@ -662,26 +662,26 @@ liisa virtanen 3
 
 </sample-output>
 
-Each completed exercise is counted towards _exercise points_, so that completing at least 10 % of the total exercices awards 1 point, completing at least 20 % awards 2 points, etc. Completing all 40 exercises awards 10 points. The number of points awarded is always an integer number.
+Har bir bajarilgan mashq _mashq ballari_ hisobiga qo'shiladi, shunday qilib mashqlarning kamida 10 % ini bajarish 1 ball, kamida 20 % ini bajarish 2 ball va hokazo beradi. Barcha 40 ta mashqni bajarish 10 ball beradi. Beriladigan ballar soni doim butun son bo'ladi.
 
-The final grade for the course is determined based on the sum of exam and exercise points according to the following table:
+Kursning yakuniy bahosi imtihon va mashq ballari yig'indisiga asoslanib, quyidagi jadvalga muvofiq aniqlanadi:
 
-exam points + exercise points   | grade
+imtihon ballari + mashq ballari   | baho
 :--:|:----:
-0-14 | 0 (fail)
+0-14 | 0 (o'ta olmadi)
 15-17 | 1
 18-20 | 2
 21-23 | 3
 24-27 | 4
 28- | 5
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Course grading, part 3' tmcname='part06-06_course_grading_part_3'>
+<programming-exercise name='Kurs baholash, 3-qism' tmcname='part06-06_course_grading_part_3'>
 
-This exercise will continue from the previous one. Now we shall print out some statistics based on the CSV files.
+Bu mashq oldingisidan davom etadi. Endi biz CSV fayllar asosida ba'zi statistik ma'lumotlarni chiqaramiz.
 
 <sample-output>
 
@@ -697,11 +697,11 @@ liisa virtanen                35        8         14        22        3
 
 </sample-output>
 
-Each row contains the information for a single student. The number of exercises completed, the number of exercise points awarded, the number of exam points awarded, the total number of points awarded, and the grade are all displayed in tidy columns. The width of the column for the name should be 30 characters, while the other columns should be 10 characters wide.
+Har bir qator bitta talaba haqidagi ma'lumotni o'z ichiga oladi. Bajarilgan mashqlar soni, berilgan mashq ballari soni, berilgan imtihon ballari soni, berilgan umumiy ballar soni va baho tartibli ustunlarda ko'rsatiladi. Ism uchun ustun kengligi 30 belgi bo'lishi, boshqa ustunlar esa 10 belgi kenglikda bo'lishi kerak.
 
-You might find the f-strings covered in [part 4](/part-4/5-print-statement-formatting) useful here.
+Bu yerda [4-qism](/part-4/5-print-statement-formatting)da ko'rib chiqilgan f-string-lar foydali bo'lishi mumkin.
 
-F-strings differentiate between strings and numbers when it comes to justifying columns:
+F-string-lar ustunlarni tekislashda satrlar va sonlarni farqlaydi:
 
 ```python
 word = "python"
@@ -718,9 +718,9 @@ python    continues
 
 </sample-output>
 
-As you can see above, by default strings are justified to the _left_ edge of the area specified for them. The `>` symbol can be used to justify to the right edge.
+Yuqorida ko'rganingizdek, sukut bo'yicha satrlar ular uchun belgilangan maydonning _chap_ chetiga tekislanadi. O'ng chetga tekislash uchun `>` belgisidan foydalanish mumkin.
 
-With number values the logic is reversed:
+Son qiymatlarida mantiq teskari:
 
 ```python
 number = 42
@@ -737,15 +737,15 @@ print(f"{number:<10}continues")
 
 </sample-output>
 
-With numbers the default behaviour is to justify to the _right_ edge. The symbol `<` can be used to justify to the left edge.
+Sonlarda sukut bo'yicha xatti-harakat _o'ng_ chetga tekislashdir. Chap chetga tekislash uchun `<` belgisidan foydalanish mumkin.
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
 </programming-exercise>
 
-<programming-exercise name='Spell checker' tmcname='part06-07_spellchecker'>
+<programming-exercise name="Imlo tekshirgich" tmcname='part06-07_spellchecker'>
 
-Please write a program which asks the user to type in some text. Your program should then perform a spell check, and print out feedback to the user, so that all misspelled words have stars around them. Please see the two examples below:
+Iltimos, foydalanuvchidan matn kiritishni so'raydigan dastur yozing. Dasturingiz imlo tekshiruvini amalga oshirishi va foydalanuvchiga shunday fikr-mulohaza chiqarishi kerakki, barcha noto'g'ri yozilgan so'zlar atrofida yulduzchalar bo'lsin. Iltimos, quyidagi ikkita misolga qarang:
 
 <sample-output>
 
@@ -765,22 +765,22 @@ This is *acually* good and *usefull* program
 
 </sample-output>
 
-The case of the letters should be irrelevant to the functioning of your program.
+Harflar registri dasturingiz ishlashi uchun ahamiyatsiz bo'lishi kerak.
 
-The exercise template includes the file `wordlist.txt`, which contains all the words the spell checker should accept as correct.
+Mashq shablonida imlo tekshirgich to'g'ri deb qabul qilishi kerak bo'lgan barcha so'zlarni o'z ichiga olgan `wordlist.txt` fayli bor.
 
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
+**Eslatma:** bu mashq sizdan hech qanday function yozishni talab qilmaydi, shuning uchun hech qanday kodni `if __name__ == "__main__"` bloki ichiga joylashtirmasligingiz kerak.
 
-**NB2** If Visual Studio can't find the file and you have checked that there are no spelling errors, take a look at [these instructions](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file).
+**Eslatma 2** Agar Visual Studio faylni topa olmasa va imlo xatolari yo'qligini tekshirgan bo'lsangiz, [ushbu ko'rsatmalarga](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file) qarang.
 
 
 </programming-exercise>
 
-<programming-exercise name='Recipe search' tmcname='part06-08_recipe_search'>
+<programming-exercise name='Retsept qidirish' tmcname='part06-08_recipe_search'>
 
-This exercise is about creating a program which allows the user to search for recipes based on their names, preparation times, or ingredients used. The program should read the recipes from a file submitted by the user.
+Bu mashq foydalanuvchiga retseptlarni nomi, tayyorlash vaqti yoki ishlatiladigan ingredientlar bo'yicha qidirish imkonini beradigan dastur yaratish haqida. Dastur retseptlarni foydalanuvchi bergan fayldan o'qishi kerak.
 
-Each recipe consists of three or more lines. The first line has the name of the recipe, the second line contains an integer number representing the preparation time in minutes, and the remaining line or lines contain the ingredients used, one on each line. The recipe ends with an empty line, with the exception of the final recipe in the file which just ends with the end of the file. So, there can be more than one recipe in a single file, like in the example below.
+Har bir retsept uch yoki undan ortiq qatordan iborat. Birinchi qatorda retsept nomi, ikkinchi qatorda daqiqalarda tayyorlash vaqtini ifodalovchi butun son, qolgan qator yoki qatorlarda esa ishlatiladigan ingredientlar bor, har bir qatorda bittadan. Retsept bo'sh qator bilan tugaydi, faqat fayldagi oxirgi retsept bundan mustasno, u shunchaki fayl oxiri bilan tugaydi. Shunday qilib, bitta faylda bir nechta retsept bo'lishi mumkin, quyidagi misoldagidek.
 
 ```sh
 Pancakes
@@ -819,13 +819,13 @@ cardamom
 butter
 ```
 
-**Hint:** it might be best to first read through all the lines in the file and pop them into a list, which is then easier to manipulate in the way described in the exercise.
+**Maslahat:** avval fayldagi barcha qatorlarni o'qib, ularni list-ga solish yaxshi bo'lishi mumkin, shunda uni mashqda tasvirlangan tarzda boshqarish osonroq bo'ladi.
 
-#### Search for recipes based on the name of the recipe 
+#### Retseptlarni retsept nomi bo'yicha qidirish 
 
-Please write a function named `search_by_name(filename: str, word: str)`, which takes a filename and a search string as its arguments. The function should go through the file and select all recipes whose _name_ contains the given search string. The names of these recipes are then returned in a list.
+Iltimos, argument sifatida fayl nomi va qidiruv satrini oladigan `search_by_name(filename: str, word: str)` nomli function yozing. Function faylni ko'rib chiqishi va _nomida_ berilgan qidiruv satri bor barcha retseptlarni tanlashi kerak. Bu retseptlarning nomlari so'ngra list-da qaytariladi.
 
-An example of the function in action:
+Function ishlashiga misol:
 
 ```python
 found_recipes = search_by_name("recipes1.txt", "cake")
@@ -841,15 +841,15 @@ Cake pops
 
 </sample-output>
 
-As you can see in the example above, the case of the letters is irrelevant. The search term _cake_ returns both _Pancakes_ and _Cake pops_, even though the latter is capitalized.
+Yuqoridagi misolda ko'rganingizdek, harflar registri ahamiyatsiz. _cake_ qidiruv so'zi _Pancakes_ va _Cake pops_ ikkalasini ham qaytaradi, garchi ikkinchisi bosh harf bilan yozilgan bo'lsa ham.
 
-**NB:** If Visual Studio can't find the file and you have checked that there are no spelling errors, take a look at [these instructions](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file).
+**Eslatma:** Agar Visual Studio faylni topa olmasa va imlo xatolari yo'qligini tekshirgan bo'lsangiz, [ushbu ko'rsatmalarga](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file) qarang.
 
-#### Search for recipes based on the preparation time
+#### Retseptlarni tayyorlash vaqti bo'yicha qidirish
 
-Please write a function named `search_by_time(filename: str, prep_time: int)`, which takes a filename and an integer as its arguments. The function should go through the file and select all recipes whose preparation time is at most the number given.
+Iltimos, argument sifatida fayl nomi va butun sonni oladigan `search_by_time(filename: str, prep_time: int)` nomli function yozing. Function faylni ko'rib chiqishi va tayyorlash vaqti ko'pi bilan berilgan songa teng bo'lgan barcha retseptlarni tanlashi kerak.
 
-The names of these recipes are again returned in a list, but the preparation time should be appended to each name. Please have a look at the example below.
+Bu retseptlarning nomlari yana list-da qaytariladi, lekin har bir nomga tayyorlash vaqti qo'shilishi kerak. Iltimos, quyidagi misolga qarang.
 
 ```python
 found_recipes = search_by_time("recipes1.txt", 20)
@@ -864,13 +864,13 @@ Pancakes, preparation time 15 min
 
 </sample-output>
 
-#### Search for recipes based on the ingredients
+#### Retseptlarni ingredientlar bo'yicha qidirish
 
-**A word of caution:** this third part of the exercise is considerably more demanding than the previous two. If you feel like you aren't making headway, it may be worth your while to move on, complete the other exercises in this part of the material, and then come back to this exercise if you have time later. Remember, you can submit and receive points for the first two parts of this exercise even if you haven't completed the third part.
+**Ogohlantirish:** mashqning bu uchinchi qismi avvalgi ikkitasidan ancha murakkabroq. Agar oldinga siljimayotganingizni his qilsangiz, davom etib, materialning ushbu qismidagi boshqa mashqlarni bajarib, keyinroq vaqtingiz bo'lsa bu mashqqa qaytish foydali bo'lishi mumkin. Esingizda bo'lsin, uchinchi qismni bajarmagan bo'lsangiz ham, bu mashqning dastlabki ikki qismini topshirib, ball olishingiz mumkin.
 
-Please write a function named `search_by_ingredient(filename: str, ingredient: str)`, which takes a filename and a search string as its arguments. The function should go through the file and select all recipes whose _ingredients_ contain the given search string.
+Iltimos, argument sifatida fayl nomi va qidiruv satrini oladigan `search_by_ingredient(filename: str, ingredient: str)` nomli function yozing. Function faylni ko'rib chiqishi va _ingredientlarida_ berilgan qidiruv satri bor barcha retseptlarni tanlashi kerak.
 
-The names of these recipes are returned in a list just like in the second part, with the preparation time appended. Please have a look at the example below.
+Bu retseptlarning nomlari ikkinchi qismdagidek list-da qaytariladi, tayyorlash vaqti qo'shilgan holda. Iltimos, quyidagi misolga qarang.
 
 ```python
 found_recipes = search_by_ingredient("recipes1.txt", "eggs")
@@ -889,11 +889,11 @@ Cake pops, preparation time 60 min
 
 </programming-exercise>
 
-<programming-exercise name='City bikes' tmcname='part06-09_city_bikes'>
+<programming-exercise name='Shahar velosipedlari' tmcname='part06-09_city_bikes'>
 
-In this exercise we will write some functions for working on a file containing location data from the stations for [city bikes in Helsinki](https://www.hsl.fi/en/citybikes).
+Ushbu mashqda biz [Xelsinkidagi shahar velosipedlari](https://www.hsl.fi/en/citybikes) stansiyalarining joylashuv ma'lumotlarini o'z ichiga olgan fayl bilan ishlash uchun ba'zi function-lar yozamiz.
 
-Each file will follow this format:
+Har bir fayl quyidagi formatga amal qiladi:
 
 ```csv
 Longitude;Latitude;FID;name;total_slot;operative;id
@@ -902,11 +902,11 @@ Longitude;Latitude;FID;name;total_slot;operative;id
 24.944927399779715;60.158189199971673;3;Kapteeninpuistikko;16;Yes;003
 ```
 
-Each station has a single line in the file. The line contains the coordinates, name, and other identifying information for the station.
+Har bir stansiya faylda bitta qatorga ega. Qator stansiyaning koordinatalari, nomi va boshqa identifikatsiya ma'lumotlarini o'z ichiga oladi.
 
-#### Distance between stations
+#### Stansiyalar orasidagi masofa
 
-First, write a function named `get_station_data(filename: str)`. This function should read the names and locations of all the stations in the file, and return them in a dictionary with the following format:
+Avval `get_station_data(filename: str)` nomli function yozing. Bu function fayldagi barcha stansiyalarning nomlari va joylashuvlarini o'qishi va ularni quyidagi formatdagi dictionary-da qaytarishi kerak:
 
 <sample-output>
 
@@ -920,11 +920,11 @@ First, write a function named `get_station_data(filename: str)`. This function s
 
 </sample-output>
 
-Dictionary keys are the names of the stations, and the value attached is a tuple containing the location coordinates of the station. The first element in the tuple is the _Longitude_ field, and the second is the _Latitude_ field.
+Dictionary kalitlari stansiyalar nomlari, biriktirilgan qiymat esa stansiyaning joylashuv koordinatalarini o'z ichiga olgan tuple (kortej)dir. Tuple-ning birinchi elementi _Longitude_ maydoni, ikkinchisi esa _Latitude_ maydoni.
 
-Next, write a function named `distance(stations: dict, station1: str, station2: str)`, which returns the distance between the two stations given as arguments.
+Keyin argument sifatida berilgan ikkita stansiya orasidagi masofani qaytaradigan `distance(stations: dict, station1: str, station2: str)` nomli function yozing.
 
-The distance is calculated using the Pythagorean theorem. The multiplication factors below are approximate values for converting latitudes and longitudes to distances in kilometres in the Helsinki region.
+Masofa Pifagor teoremasi yordamida hisoblanadi. Quyidagi ko'paytirish koeffitsiyentlari Xelsinki hududida kenglik va uzunlikni kilometrlardagi masofalarga aylantirish uchun taxminiy qiymatlardir.
 
 ```python
 # we will need the function sqrt from the math module 
@@ -935,7 +935,7 @@ y_km = (latitude1 - latitude2) * 111.2
 distance_km = math.sqrt(x_km**2 + y_km**2)
 ```
 
-Some examples of the function in action:
+Function ishlashiga ba'zi misollar:
 
 ```python
 stations = get_station_data('stations1.csv')
@@ -952,11 +952,11 @@ print(d)
 
 </sample-output>
 
-**NB:** If Visual Studio can't find the file and you have checked that there are no spelling errors, take a look at [these instructions](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file).
+**Eslatma:** Agar Visual Studio faylni topa olmasa va imlo xatolari yo'qligini tekshirgan bo'lsangiz, [ushbu ko'rsatmalarga](/part-6/1-reading-files#what-if-visual-studio-code-cannot-find-my-file) qarang.
 
-#### The greatest distance
+#### Eng katta masofa
 
-Please write a function named `greatest_distance(stations: dict)`, which works out the two stations on the list with the greatest distance from each other. The function should return a tuple, where the first two elements are the names of the two stations, and the third element is the distance between the two.
+Iltimos, ro'yxatdagi bir-biridan eng katta masofada joylashgan ikkita stansiyani aniqlaydigan `greatest_distance(stations: dict)` nomli function yozing. Function tuple qaytarishi kerak, uning dastlabki ikkita elementi ikkita stansiyaning nomlari, uchinchi elementi esa ular orasidagi masofa bo'lishi kerak.
 
 ```python
 stations = get_station_data('stations1.csv')
